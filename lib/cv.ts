@@ -1,3 +1,4 @@
+import { tr } from "./i18n";
 import type { Profile } from "./types";
 
 // A CV in the structure of the Europass CV (europass.europa.eu): the same sections, order and
@@ -53,14 +54,14 @@ export const EMPTY_CV: Cv = {
 
 // European Qualifications Framework levels, as Europass asks for them.
 export const EQF = [
-  { value: "", label: "EQF level (optional)" },
-  { value: "2", label: "EQF 2: lower secondary" },
-  { value: "3", label: "EQF 3: vocational qualification" },
-  { value: "4", label: "EQF 4: upper secondary (Matura, high school diploma)" },
-  { value: "5", label: "EQF 5: short higher education, HTL diploma (Austria)" },
-  { value: "6", label: "EQF 6: bachelor's degree" },
-  { value: "7", label: "EQF 7: master's degree" },
-  { value: "8", label: "EQF 8: doctorate" },
+  { value: "", get label() { return tr("cv.eqfLevelOptional"); } },
+  { value: "2", get label() { return tr("cv.eqf2LowerSecondary"); } },
+  { value: "3", get label() { return tr("cv.eqf3VocationalQualification"); } },
+  { value: "4", get label() { return tr("cv.eqf4UpperSecondaryMaturaHigh"); } },
+  { value: "5", get label() { return tr("cv.eqf5ShortHigherEducationHtl"); } },
+  { value: "6", get label() { return tr("cv.eqf6BachelorsDegree"); } },
+  { value: "7", get label() { return tr("cv.eqf7MastersDegree"); } },
+  { value: "8", get label() { return tr("cv.eqf8Doctorate"); } },
 ];
 
 export const EXTRA_HEADINGS = ["Projects", "Honours and awards", "Volunteering", "Certificates", "Conferences and seminars", "Hobbies and interests"];

@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { useState } from "react";
 import type { CoachStep } from "@/app/api/coach/route";
 import { formatDate } from "@/lib/dates";
@@ -49,17 +50,17 @@ export function Coach() {
   return (
     <section className="space-y-3 rounded-xl border border-slate-200 bg-panel p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">Your weekly coach</h2>
+        <h2 className="text-lg font-semibold">{tr("coach.yourWeeklyCoach")}</h2>
         {active && (
           <button onClick={run} disabled={state === "loading"} className="rounded bg-violet-600 px-3 py-1.5 text-sm text-white disabled:opacity-50">
-            {state === "loading" ? "Thinking…" : result ? "Make a new plan" : "Make this week's plan"}
+            {state === "loading" ? tr("coach.thinking") : result ? tr("coach.makeANewPlan") : tr("coach.makeThisWeeksPlan")}
           </button>
         )}
       </div>
 
-      {!active && <p className="text-sm text-slate-600">The coach unlocks when your Premium subscription is active.</p>}
-      {state === "locked" && <p className="text-sm text-amber-700">PayPal says this subscription is not active. Check the status above.</p>}
-      {state === "error" && <p className="text-sm text-rose-700">The coach is unavailable right now. Try again in a minute.</p>}
+      {!active && <p className="text-sm text-slate-600">{tr("coach.theCoachUnlocksWhenYourPremium")}</p>}
+      {state === "locked" && <p className="text-sm text-amber-700">{tr("coach.paypalSaysThisSubscriptionIsNot")}</p>}
+      {state === "error" && <p className="text-sm text-rose-700">{tr("coach.theCoachIsUnavailableRightNow")}</p>}
 
       {active && result && (
         <div className="space-y-3">
@@ -73,10 +74,10 @@ export function Coach() {
                 <p className="text-slate-600">{s.why}</p>
                 {s.title && (
                   <p className="mt-1 text-xs text-slate-500">
-                    {s.title} · Deadline: {formatDate(s.deadline)} ·{" "}
+                    {tr("coach.titleDeadlineDate", { title: s.title, date: formatDate(s.deadline) })}{" "}
                     {s.sourceUrl && (
                       <a href={s.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-teal-700 underline">
-                        Official page
+                        {tr("common.officialPage")}
                       </a>
                     )}
                   </p>
@@ -84,7 +85,7 @@ export function Coach() {
               </li>
             ))}
           </ol>
-          <p className="text-xs text-slate-500">Made {new Date(result.createdAt).toLocaleString("en-GB")}. Built only from checked data; always confirm on the official page.</p>
+          <p className="text-xs text-slate-500">{tr("coach.madeValueBuiltOnlyFromChecked", { value: new Date(result.createdAt).toLocaleString("en-GB") })}</p>
         </div>
       )}
     </section>

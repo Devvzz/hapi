@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { track } from "@/lib/track";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -11,7 +12,7 @@ type Msg = { role: "user" | "assistant"; content: string };
 const NO_MESSAGES: Msg[] = [];
 const CHAT_KEY = "hapi.chat";
 
-const STARTERS = ["What can I apply to this month?", "Which universities are cheapest for me?", "Which scholarships fit me?", "How do I write a motivation letter?"];
+const STARTERS = () => [tr("chatWidget.whatCanIApplyToThis"), tr("chatWidget.whichUniversitiesAreCheapestForMe"), tr("chatWidget.whichScholarshipsFitMe"), tr("chatWidget.howDoIWriteAMotivation")];
 
 // Turns [text](/path) and [text](https://...) into links; everything else stays plain text.
 function Rich({ text: raw }: { text: string }) {
@@ -93,16 +94,16 @@ export function ChatWidget() {
         <div className="welcome-in flex h-[min(34rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-violet-400/30 bg-white shadow-xl backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
             <div>
-              <p className="font-display text-sm font-semibold text-slate-900">Ask Hapi</p>
-              <p className="text-[11px] text-slate-500">Answers from checked data only</p>
+              <p className="font-display text-sm font-semibold text-slate-900">{tr("common.askHapi")}</p>
+              <p className="text-[11px] text-slate-500">{tr("chatWidget.answersFromCheckedDataOnly")}</p>
             </div>
             <div className="flex items-center gap-1">
               {active && messages.length > 0 && (
                 <button onClick={() => setMessages([])} className="rounded-full px-2 py-1 text-xs text-slate-500 hover:text-slate-900">
-                  Clear
+                  {tr("chatWidget.clear")}
                 </button>
               )}
-              <button onClick={() => setOpen(false)} aria-label="Close chat" className="rounded-full px-2 py-1 text-lg leading-none text-slate-500 hover:text-slate-900">
+              <button onClick={() => setOpen(false)} aria-label={tr("chatWidget.closeChat")} className="rounded-full px-2 py-1 text-lg leading-none text-slate-500 hover:text-slate-900">
                 ×
               </button>
             </div>
@@ -110,11 +111,11 @@ export function ChatWidget() {
 
           {!active ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-              <p className="text-xs font-medium uppercase tracking-[0.3em] text-amber-700">Premium</p>
-              <p className="font-display text-lg font-semibold text-slate-900">Your own study-abroad assistant</p>
-              <p className="text-sm text-slate-600">Ask anything: what you can apply to, which universities you can afford, how to write your motivation letter. It knows your profile and only uses checked data.</p>
+              <p className="text-xs font-medium uppercase tracking-[0.3em] text-amber-700">{tr("common.premium")}</p>
+              <p className="font-display text-lg font-semibold text-slate-900">{tr("chatWidget.yourOwnStudyAbroadAssistant")}</p>
+              <p className="text-sm text-slate-600">{tr("chatWidget.askAnythingWhatYouCanApply")}</p>
               <Link href="/premium" onClick={() => setOpen(false)} className="premium-btn relative overflow-hidden rounded-full px-5 py-2 text-sm font-semibold text-white">
-                <span className="relative">Get Premium · €2.99/month</span>
+                <span className="relative">{tr("common.getPremium299Month")}</span>
               </Link>
             </div>
           ) : (
@@ -122,9 +123,9 @@ export function ChatWidget() {
               <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm">
                 {messages.length === 0 && (
                   <div className="space-y-3">
-                    <p className="text-slate-600">Hi! Ask me about opportunities, universities, costs or applications. I only use what Hapi has checked for you.</p>
+                    <p className="text-slate-600">{tr("chatWidget.hiAskMeAboutOpportunitiesUniversities")}</p>
                     <div className="flex flex-wrap gap-2">
-                      {STARTERS.map((s) => (
+                      {STARTERS().map((s) => (
                         <button key={s} onClick={() => send(s)} className="rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1.5 text-left text-xs text-violet-200 transition hover:border-cyan-300/60 hover:text-slate-900">
                           {s}
                         </button>
@@ -140,13 +141,13 @@ export function ChatWidget() {
                   </div>
                 ))}
                 {state === "thinking" && (
-                  <div className="flex gap-1 px-1" aria-label="Thinking">
+                  <div className="flex gap-1 px-1" aria-label={tr("chatWidget.thinking")}>
                     {[0, 1, 2].map((i) => (
                       <span key={i} className="h-2 w-2 animate-bounce rounded-full bg-violet-300" style={{ animationDelay: `${i * 120}ms` }} />
                     ))}
                   </div>
                 )}
-                {state === "error" && <p className="text-xs text-rose-700">The AI is busy right now. Try again in a moment.</p>}
+                {state === "error" && <p className="text-xs text-rose-700">{tr("chatWidget.theAiIsBusyRightNow")}</p>}
                 <div ref={end} />
               </div>
               <form
@@ -159,12 +160,12 @@ export function ChatWidget() {
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask anything about going abroad…"
+                  placeholder={tr("chatWidget.askAnythingAboutGoingAbroad")}
                   maxLength={1500}
                   className="min-w-0 flex-1 rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm"
                 />
                 <button type="submit" disabled={!input.trim() || state === "thinking"} className="rounded-full bg-teal-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
-                  Send
+                  {tr("chatWidget.send")}
                 </button>
               </form>
             </>
@@ -173,7 +174,7 @@ export function ChatWidget() {
       )}
       <button
         onClick={() => setOpen((o) => !o)}
-        aria-label={open ? "Close chat" : "Open Ask Hapi chat"}
+        aria-label={open ? tr("chatWidget.closeChat") : tr("chatWidget.openAskHapiChat")}
         className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-slate-900 text-white shadow-xl transition-transform hover:scale-105"
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

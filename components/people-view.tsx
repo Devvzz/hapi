@@ -1,5 +1,7 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
+import { typeLabel } from "@/lib/i18n";
 import { capitalizeName } from "@/lib/user";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -24,8 +26,8 @@ export function PeopleView({ id }: { id: string }) {
     };
   }, [id]);
 
-  if (!data) return <p className="pt-10 text-center text-sm text-slate-500">Loading…</p>;
-  if (!data.profile) return <p className="pt-10 text-center text-slate-600">This profile does not exist.</p>;
+  if (!data) return <p className="pt-10 text-center text-sm text-slate-500">{tr("common.loading")}</p>;
+  if (!data.profile) return <p className="pt-10 text-center text-slate-600">{tr("peopleView.thisProfileDoesNotExist")}</p>;
   const { profile, likes, reviews } = data;
   const liked = likes.map((l) => opportunities.find((o) => o.id === l)).filter((o) => o !== undefined);
   const mine = account.userId === id;
@@ -37,28 +39,28 @@ export function PeopleView({ id }: { id: string }) {
           {profile.display_name.charAt(0).toUpperCase()}
         </span>
         <div className="relative space-y-1">
-          <p className="welcome-in text-xs font-medium uppercase tracking-[0.3em] text-violet-300">{mine ? "Your public profile" : "Student on Hapi"}</p>
+          <p className="welcome-in text-xs font-medium uppercase tracking-[0.3em] text-violet-300">{mine ? tr("peopleView.yourPublicProfile") : tr("peopleView.studentOnHapi")}</p>
           <h1 className="welcome-in text-4xl font-extrabold tracking-tight sm:text-5xl" style={{ animationDelay: "80ms" }}>
             {capitalizeName(profile.display_name)}
           </h1>
           <p className="welcome-in text-sm text-slate-500" style={{ animationDelay: "160ms" }}>
-            Joined {timeAgo(profile.created_at)} · {liked.length} liked · {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+            {tr("peopleView.joinedTimeagoCountLikedCount2Extra", { timeAgo: timeAgo(profile.created_at), count: liked.length, count2: reviews.length, extra: reviews.length === 1 ? tr("common.review") : tr("common.reviews") })}
           </p>
         </div>
       </header>
 
       <section className="space-y-3">
         <h2 className="flex items-center gap-2 text-2xl font-bold">
-          <HeartIcon className="text-rose-700" filled /> Liked
+          <HeartIcon className="text-rose-700" filled /> {tr("common.liked")}
         </h2>
         {liked.length === 0 ? (
-          <p className="text-sm text-slate-500">Nothing liked yet.</p>
+          <p className="text-sm text-slate-500">{tr("peopleView.nothingLikedYet")}</p>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {liked.map((o, i) => (
               <li key={o.id} className="welcome-in" style={{ animationDelay: `${i * 40}ms` }}>
                 <Link href={`/opportunities/${o.id}`} className="glow-card block rounded-2xl border border-slate-200 bg-panel p-4">
-                  <p className="text-xs uppercase tracking-wider text-slate-500">{o.type}</p>
+                  <p className="text-xs uppercase tracking-wider text-slate-500">{typeLabel(o.type)}</p>
                   <p className="font-medium text-slate-900">{o.title}</p>
                 </Link>
               </li>
@@ -68,9 +70,9 @@ export function PeopleView({ id }: { id: string }) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-2xl font-bold">Reviews</h2>
+        <h2 className="text-2xl font-bold">{tr("peopleView.reviews")}</h2>
         {reviews.length === 0 ? (
-          <p className="text-sm text-slate-500">No reviews yet.</p>
+          <p className="text-sm text-slate-500">{tr("peopleView.noReviewsYet")}</p>
         ) : (
           <ul className="grid gap-3 md:grid-cols-2">
             {reviews.map((r) => {
@@ -83,7 +85,7 @@ export function PeopleView({ id }: { id: string }) {
                     </Link>
                     <Stars value={r.rating} />
                   </div>
-                  <p className="text-xs text-slate-500">Took part in {r.year}</p>
+                  <p className="text-xs text-slate-500">{tr("peopleView.tookPartInYear", { year: r.year })}</p>
                   <p className="whitespace-pre-line text-sm text-slate-700">{r.body}</p>
                 </li>
               );
@@ -101,10 +103,10 @@ export function PersonFromQuery() {
   if (!id)
     return (
       <div className="mx-auto max-w-md space-y-3 pt-10 text-center">
-        <h1 className="text-2xl font-extrabold">No profile picked</h1>
-        <p className="text-slate-600">Open an opportunity and tap a student who joined it to see their profile here.</p>
+        <h1 className="text-2xl font-extrabold">{tr("peopleView.noProfilePicked")}</h1>
+        <p className="text-slate-600">{tr("peopleView.openAnOpportunityAndTapA")}</p>
         <Link href="/opportunities" className="inline-block rounded-full bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">
-          See opportunities
+          {tr("peopleView.seeOpportunities")}
         </Link>
       </div>
     );

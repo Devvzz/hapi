@@ -1,5 +1,7 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
+import { trx } from "./rich-text";
 import Link from "next/link";
 import type { MouseEvent, ReactNode } from "react";
 import { EDUCATION } from "@/lib/education";
@@ -87,14 +89,14 @@ export function HomeStart() {
   if (!profileIsSet(profile)) {
     return (
       <section className="space-y-3 rounded-2xl border border-violet-400/30 bg-panel p-6 ">
-        <h2 className="text-xl font-semibold">{user.name ? `${user.name}, start with your profile` : "Start with your profile"}</h2>
-        <p className="text-sm text-slate-600">Nationality, age, school, languages and budget. Then Hapi shows only what you can really apply to.</p>
+        <h2 className="text-xl font-semibold">{user.name ? tr("homeStart.nameStartWithYourProfile", { name: user.name }) : tr("homeStart.startWithYourProfile")}</h2>
+        <p className="text-sm text-slate-600">{tr("homeStart.nationalityAgeSchoolLanguagesAndBudget")}</p>
         <div className="flex flex-wrap gap-3">
           <Link href="/profile" className="rounded bg-teal-700 px-4 py-2 text-sm font-medium text-white">
-            Set up my profile
+            {tr("common.setUpMyProfile")}
           </Link>
           <Link href="/?demo=1" className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm">
-            Try it with a sample student
+            {tr("homeStart.tryItWithASampleStudent")}
           </Link>
         </div>
       </section>
@@ -104,27 +106,20 @@ export function HomeStart() {
   return (
     <section className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <h2 className="text-2xl font-bold">{user.name ? `${user.name}, what are you looking for?` : "What are you looking for?"}</h2>
+        <h2 className="text-2xl font-bold">{user.name ? tr("homeStart.nameWhatAreYouLookingFor", { name: user.name }) : tr("common.whatAreYouLookingFor")}</h2>
         <p className="text-xs text-slate-500">
           {profile.nationality} · {profile.age} · {stage.toLowerCase()} ·{" "}
           <Link href="/profile" className="text-violet-300 underline underline-offset-2 hover:text-teal-800">
-            edit profile
+            {tr("homeStart.editProfile")}
           </Link>
         </p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <ChoiceCard href="/universities" title="Universities" text="Bachelor programmes you can apply to, the fee you would pay, entry tests and scholarships." art={<GlobeArt />} cta="Explore universities" />
-        <ChoiceCard href="/opportunities" title="Opportunities" text="Hackathons, competitions, exchanges, internships, certificates and events you can join." art={<RiseArt />} cta="Explore opportunities" />
+        <ChoiceCard href="/universities" title={tr("common.universities")} text={tr("homeStart.bachelorProgrammesYouCanApplyTo")} art={<GlobeArt />} cta={tr("homeStart.exploreUniversities")} />
+        <ChoiceCard href="/opportunities" title={tr("common.opportunities")} text={tr("homeStart.hackathonsCompetitionsExchangesInternshipsCertificatesAnd")} art={<RiseArt />} cta={tr("homeStart.exploreOpportunities")} />
       </div>
       <p className="text-sm text-slate-600">
-        Then plan the money in your{" "}
-        <Link href="/plan" className="text-violet-300 underline underline-offset-2 hover:text-teal-800">
-          cost plan
-        </Link>{" "}
-        and keep every date in your{" "}
-        <Link href="/calendar" className="text-violet-300 underline underline-offset-2 hover:text-teal-800">
-          calendar
-        </Link>
+        {trx("homeStart.thenPlanTheMoneyInYour", { link: (c) => <Link href="/plan" className="text-violet-300 underline underline-offset-2 hover:text-teal-800">{c}</Link>, link2: (c) => <Link href="/calendar" className="text-violet-300 underline underline-offset-2 hover:text-teal-800">{c}</Link> })}
         .
       </p>
     </section>

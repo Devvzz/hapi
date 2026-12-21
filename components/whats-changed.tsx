@@ -1,16 +1,17 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { useEffect, useMemo, useState } from "react";
 import { opportunities } from "@/lib/data";
-import { daysUntil, formatDate, parseDeadline } from "@/lib/dates";
+import { formatDay, daysUntil, formatDate, parseDeadline } from "@/lib/dates";
 import type { CheckResult, ResearchRun } from "@/lib/research";
 import { useNow } from "@/lib/storage";
 
 const CHANGE_TEXT: Record<NonNullable<CheckResult["change"]>, string> = {
-  "date-changed": "Date changed",
-  closed: "Closed",
-  "new-edition": "New edition",
-  unreachable: "Page not reachable",
+  get "date-changed"() { return tr("whatsChanged.dateChanged"); },
+  get closed() { return tr("whatsChanged.closed"); },
+  get "new-edition"() { return tr("whatsChanged.newEdition"); },
+  get unreachable() { return tr("whatsChanged.pageNotReachable"); },
 };
 
 function Check() {
@@ -25,7 +26,7 @@ function Check() {
 function nextSaturday(now: Date): string {
   const d = new Date(now);
   d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7 || 7));
-  return d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  return formatDay(d, { weekday: "short", day: "numeric", month: "short" });
 }
 
 export function WhatsChanged() {
@@ -52,18 +53,18 @@ export function WhatsChanged() {
 
   const changes = run?.checked.filter((c) => c.change) ?? [];
   const confirmed = run?.checked.filter((c) => !c.change && c.status === "open") ?? [];
-  const ranAt = run?.ranAt ? new Date(run.ranAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : null;
+  const ranAt = run?.ranAt ? formatDay(new Date(run.ranAt), { day: "numeric", month: "short", year: "numeric" }) : null;
 
   return (
     <section className="overflow-hidden rounded-[1.25rem] border border-slate-200 bg-panel">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-gradient-to-r from-violet-600/15 via-transparent to-cyan-500/10 px-6 py-4">
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300">Weekly check</p>
-          <h2 className="text-xl font-bold">What changed this week</h2>
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300">{tr("whatsChanged.weeklyCheck")}</p>
+          <h2 className="text-xl font-bold">{tr("whatsChanged.whatChangedThisWeek")}</h2>
         </div>
         {ranAt && (
           <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs text-slate-600">
-            {run?.example ? "Example run" : "Last check"} · {ranAt}
+            {run?.example ? tr("whatsChanged.exampleRun") : tr("whatsChanged.lastCheck")} · {ranAt}
           </span>
         )}
       </div>
@@ -72,9 +73,9 @@ export function WhatsChanged() {
         {run && (
           <div className="grid grid-cols-3 gap-3">
             {[
-              { n: run.checked.length, label: "official pages re-read" },
-              { n: changes.length, label: changes.length === 1 ? "change found" : "changes found" },
-              { n: now ? nextSaturday(now) : "Sat", label: "next check" },
+              { n: run.checked.length, label: tr("whatsChanged.officialPagesReRead") },
+              { n: changes.length, label: changes.length === 1 ? tr("whatsChanged.changeFound") : tr("whatsChanged.changesFound") },
+              { n: now ? nextSaturday(now) : tr("dates.sat"), label: tr("whatsChanged.nextCheck") },
             ].map((s) => (
               <div key={s.label} className="rounded-xl border border-slate-200 bg-slate-100 px-4 py-3">
                 <p className="font-display text-2xl font-bold text-gradient">{s.n}</p>
@@ -87,17 +88,17 @@ export function WhatsChanged() {
         <div className="grid gap-6 lg:grid-cols-2">
           {run && (
             <div className="space-y-3">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">Deadlines confirmed</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">{tr("whatsChanged.deadlinesConfirmed")}</h3>
               <ul className="space-y-2">
                 {changes.map((c) => (
                   <li key={c.id} className="flex items-start gap-3 rounded-xl border border-amber-300/30 bg-amber-50 px-3 py-2 text-sm">
                     <span className="mt-0.5 rounded-full bg-amber-300/20 px-2 text-xs text-amber-800">{CHANGE_TEXT[c.change!]}</span>
                     <span className="flex-1">
                       {c.title}
-                      {c.change === "date-changed" && <span className="block text-xs text-slate-500">now {formatDate(c.foundDeadline)}, was {formatDate(c.storedDeadline)}</span>}
+                      {c.change === "date-changed" && <span className="block text-xs text-slate-500">{tr("whatsChanged.nowDateWasDate2", { date: formatDate(c.foundDeadline), date2: formatDate(c.storedDeadline) })}</span>}
                     </span>
                     <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-violet-300 hover:text-teal-800">
-                      source
+                      {tr("whatsChanged.source")}
                     </a>
                   </li>
                 ))}
@@ -111,7 +112,7 @@ export function WhatsChanged() {
               </ul>
               {run.example && (
                 <p className="text-xs leading-relaxed text-slate-500">
-                  Every Saturday Hapi re-reads the official pages of open opportunities. This is a real run from {ranAt}, shown until live storage is switched on.
+                  {tr("whatsChanged.everySaturdayHapiReReadsThe", { ranAt })}
                 </p>
               )}
             </div>
@@ -119,7 +120,7 @@ export function WhatsChanged() {
 
           {closingSoon.length > 0 && (
             <div className="space-y-3">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">Closing in the next 7 days</h3>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">{tr("whatsChanged.closingInTheNext7Days")}</h3>
               <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 {closingSoon.map(({ o, days }) => {
                   const urgent = days <= 2;
@@ -137,11 +138,11 @@ export function WhatsChanged() {
  }`}
                         >
                           <span className="font-display text-lg font-bold leading-none">{days}</span>
-                          <span className="text-[9px] uppercase tracking-wider">{days === 1 ? "day" : "days"}</span>
+                          <span className="text-[9px] uppercase tracking-wider">{days === 1 ? tr("whatsChanged.day") : tr("whatsChanged.days")}</span>
                         </span>
                         <span className="min-w-0 text-sm">
                           <span className="block truncate font-medium text-slate-900">{o.title}</span>
-                          <span className="block text-xs text-slate-500">Deadline {formatDate(o.deadline)}</span>
+                          <span className="block text-xs text-slate-500">{tr("whatsChanged.deadlineDate", { date: formatDate(o.deadline) })}</span>
                         </span>
                       </a>
                     </li>

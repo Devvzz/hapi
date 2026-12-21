@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { useState } from "react";
 import { track } from "@/lib/track";
 import { EMPTY_LOG, EMPTY_PLAN, STORAGE, logEntry } from "@/lib/profile";
@@ -11,8 +12,7 @@ type Sent = { sponsorName: string; items: string; total: string; url: string };
 
 // A WhatsApp link with a ready message; the student chooses who to send it to.
 function whatsappLink(s: Sent): string {
-  const text = `Hi ${s.sponsorName}! Could you help me pay for ${s.items} (${s.total}) for my studies abroad? You can pay safely with PayPal here: ${s.url}
-Thank you so much! (sent with Hapi)`;
+  const text = tr("sponsorPanel.hiSponsornameCouldYouHelpMe", { sponsorName: s.sponsorName, items: s.items, total: s.total, url: s.url });
   return `https://wa.me/?text=${encodeURIComponent(text)}`;
 }
 
@@ -22,7 +22,7 @@ function WhatsAppButton({ sent }: { sent: Sent }) {
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z" />
       </svg>
-      Share on WhatsApp
+      {tr("sponsorPanel.shareOnWhatsapp")}
     </a>
   );
 }
@@ -64,9 +64,9 @@ export function SponsorPanel() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? "Could not draft");
       setDraft({ sponsorName: data.sponsorName, sponsorEmail: data.sponsorEmail ?? "", rowIds: data.rowIds, message: data.message });
-      setLog((l) => [logEntry("Drafted invoice", `For ${data.sponsorName}`), ...l]);
+      setLog((l) => [logEntry(tr("sponsorPanel.draftedInvoice"), tr("sponsorPanel.forSponsorname", { sponsorName: data.sponsorName })), ...l]);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Could not draft");
+      setError(e instanceof Error ? e.message : tr("sponsorPanel.couldNotDraft"));
     } finally {
       setBusy(null);
     }
@@ -95,11 +95,11 @@ export function SponsorPanel() {
       track("invoice", rows[0]?.currency ?? null);
       setSent({ sponsorName: draft.sponsorName, items: rows.map((r) => r.item).join(", "), total: `${sum.toLocaleString("en-GB")} ${rows[0]?.currency ?? "EUR"}`, url: data.payerUrl });
       setPlan((all) => all.map((r) => (draft.rowIds.includes(r.id) ? { ...r, sponsor: draft.sponsorName, status: toPlanStatus(data.status), invoiceId: data.invoiceId } : r)));
-      setLog((l) => [logEntry("Sent PayPal invoice", `${data.invoiceId} to ${draft.sponsorName} (${draft.sponsorEmail}), status ${data.status}`), ...l]);
+      setLog((l) => [logEntry(tr("sponsorPanel.sentPaypalInvoice"), `${data.invoiceId} to ${draft.sponsorName} (${draft.sponsorEmail}), status ${data.status}`), ...l]);
       setDraft(null);
       setCommand("");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "PayPal error");
+      setError(e instanceof Error ? e.message : tr("sponsorPanel.paypalError"));
     } finally {
       setBusy(null);
     }
@@ -122,9 +122,9 @@ export function SponsorPanel() {
           return found && found.status !== "UNKNOWN" ? { ...r, status: toPlanStatus(found.status) } : r;
         }),
       );
-      setLog((l) => [logEntry("Refreshed payments", data.results.map((x) => `${x.id}: ${x.status}`).join(", ")), ...l]);
+      setLog((l) => [logEntry(tr("sponsorPanel.refreshedPayments"), data.results.map((x) => `${x.id}: ${x.status}`).join(", ")), ...l]);
     } catch {
-      setError("Could not refresh from PayPal");
+      setError(tr("sponsorPanel.couldNotRefreshFromPaypal"));
     } finally {
       setBusy(null);
     }
@@ -137,23 +137,23 @@ export function SponsorPanel() {
 
   return (
     <section className="space-y-3 rounded-xl border border-slate-200 bg-panel p-4">
-      <h2 className="font-semibold">Family sponsorship with PayPal</h2>
+      <h2 className="font-semibold">{tr("sponsorPanel.familySponsorshipWithPaypal")}</h2>
       <p className="text-sm text-slate-600">
-        Ask Hapi in your own words, e.g. &quot;Ask Uncle Arben (arben@example.com) to pay the visa fee&quot;. Hapi drafts a PayPal invoice. Nothing is sent before you press Approve.
+        {tr("sponsorPanel.askHapiInYourOwnWords")}
       </p>
       <div className="flex flex-wrap gap-2">
-        <input className="min-w-64 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm" value={command} onChange={(e) => setCommand(e.target.value)} placeholder="Who should sponsor which cost?" />
+        <input className="min-w-64 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm" value={command} onChange={(e) => setCommand(e.target.value)} placeholder={tr("sponsorPanel.whoShouldSponsorWhichCost")} />
         <button onClick={makeDraft} disabled={!command.trim() || unpaid.length === 0 || busy !== null} className="rounded bg-teal-700 px-3 py-1.5 text-sm text-white disabled:opacity-50">
-          {busy === "draft" ? "Drafting…" : "Draft invoice"}
+          {busy === "draft" ? tr("sponsorPanel.drafting") : tr("sponsorPanel.draftInvoice")}
         </button>
         <button onClick={refresh} disabled={invoiceIds.length === 0 || busy !== null} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm disabled:opacity-50">
-          {busy === "refresh" ? "Refreshing…" : "Refresh payments"}
+          {busy === "refresh" ? tr("sponsorPanel.refreshing") : tr("sponsorPanel.refreshPayments")}
         </button>
       </div>
-      {unpaid.length === 0 && <p className="text-xs text-slate-500">Add an unpaid cost to the plan first.</p>}
+      {unpaid.length === 0 && <p className="text-xs text-slate-500">{tr("sponsorPanel.addAnUnpaidCostToThe")}</p>}
       {waiting.length > 0 && !sent && (
         <div className="space-y-2">
-          <p className="text-xs font-medium uppercase tracking-wider text-slate-500">Waiting for payment</p>
+          <p className="text-xs font-medium uppercase tracking-wider text-slate-500">{tr("sponsorPanel.waitingForPayment")}</p>
           {waiting.map((w) => (
             <div key={w.url} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm">
               <span>
@@ -168,15 +168,15 @@ export function SponsorPanel() {
 
       {sent && (
         <div className="space-y-2 rounded-lg border border-emerald-400/40 bg-emerald-500/10 p-4 text-sm">
-          <p className="font-medium text-slate-900">Invoice sent to {sent.sponsorName}&apos;s email.</p>
-          <p className="text-slate-600">Want to make sure they see it? Send them the payment link on WhatsApp too.</p>
+          <p className="font-medium text-slate-900">{tr("sponsorPanel.invoiceSentToSponsornameSEmail", { sponsorName: sent.sponsorName })}</p>
+          <p className="text-slate-600">{tr("sponsorPanel.wantToMakeSureTheySee")}</p>
           <div className="flex flex-wrap items-center gap-3">
             <WhatsAppButton sent={sent} />
             <button onClick={() => navigator.clipboard?.writeText(sent.url)} className="rounded-full border border-slate-200 px-3 py-2 text-xs text-slate-600 hover:text-slate-900">
-              Copy payment link
+              {tr("sponsorPanel.copyPaymentLink")}
             </button>
             <button onClick={() => setSent(null)} className="text-xs text-slate-500 hover:text-slate-900">
-              Done
+              {tr("sponsorPanel.done")}
             </button>
           </div>
         </div>
@@ -184,19 +184,19 @@ export function SponsorPanel() {
 
       {draft && (
         <div className="space-y-3 rounded-lg border-2 border-amber-300 bg-amber-50 p-4 text-sm">
-          <p className="font-semibold text-amber-900">Approve this invoice?</p>
+          <p className="font-semibold text-amber-900">{tr("sponsorPanel.approveThisInvoice")}</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="space-y-1">
-              <span className="font-medium">Sponsor</span>
+              <span className="font-medium">{tr("common.sponsor")}</span>
               <input className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={draft.sponsorName} onChange={(e) => setDraft({ ...draft, sponsorName: e.target.value })} />
             </label>
             <label className="space-y-1">
-              <span className="font-medium">Sponsor email</span>
-              <input className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={draft.sponsorEmail} onChange={(e) => setDraft({ ...draft, sponsorEmail: e.target.value })} placeholder="needed to send the invoice" />
+              <span className="font-medium">{tr("sponsorPanel.sponsorEmail")}</span>
+              <input className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={draft.sponsorEmail} onChange={(e) => setDraft({ ...draft, sponsorEmail: e.target.value })} placeholder={tr("sponsorPanel.neededToSendTheInvoice")} />
             </label>
           </div>
           <fieldset className="space-y-1">
-            <legend className="font-medium">Costs on this invoice</legend>
+            <legend className="font-medium">{tr("sponsorPanel.costsOnThisInvoice")}</legend>
             {unpaid.map((r) => (
               <label key={r.id} className="flex items-center gap-2">
                 <input
@@ -209,19 +209,19 @@ export function SponsorPanel() {
             ))}
           </fieldset>
           <label className="block space-y-1">
-            <span className="font-medium">Message preview</span>
+            <span className="font-medium">{tr("sponsorPanel.messagePreview")}</span>
             <textarea className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5" rows={3} value={draft.message} onChange={(e) => setDraft({ ...draft, message: e.target.value })} />
           </label>
-          <p className="font-medium">Total: {total.toLocaleString("en-GB")} {currency} · PayPal sandbox, no real money</p>
+          <p className="font-medium">{tr("sponsorPanel.totalValueCurrencyPaypalSandboxNo", { value: total.toLocaleString("en-GB"), currency })}</p>
           <div className="flex gap-2">
             <button onClick={approve} disabled={busy !== null || selected.length === 0 || !validEmail || new Set(selected.map((r) => r.currency)).size > 1} className="rounded bg-emerald-700 px-3 py-1.5 text-white disabled:opacity-50">
-              {busy === "send" ? "Sending…" : "Approve and send"}
+              {busy === "send" ? tr("sponsorPanel.sending") : tr("sponsorPanel.approveAndSend")}
             </button>
-            <button onClick={() => { setDraft(null); setLog((l) => [logEntry("Cancelled draft", draft.sponsorName), ...l]); }} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5">
-              Cancel
+            <button onClick={() => { setDraft(null); setLog((l) => [logEntry(tr("sponsorPanel.cancelledDraft"), draft.sponsorName), ...l]); }} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5">
+              {tr("sponsorPanel.cancel")}
             </button>
           </div>
-          {!validEmail && <p className="text-xs text-rose-700">Add the sponsor&apos;s email to send the invoice.</p>}
+          {!validEmail && <p className="text-xs text-rose-700">{tr("sponsorPanel.addTheSponsorsEmailToSend")}</p>}
         </div>
       )}
     </section>

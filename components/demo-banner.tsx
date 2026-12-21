@@ -1,5 +1,7 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
+import { trx } from "./rich-text";
 import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { DEMO_KEY, enterDemo, leaveDemo } from "@/lib/demo";
@@ -22,11 +24,8 @@ export function DemoBanner() {
 
   if (!demo) return null;
   return (
-    <aside aria-label="Demo mode" className="border-b border-amber-300/30 bg-gradient-to-r from-amber-500/15 via-violet-500/15 to-cyan-500/15 px-4 py-2 text-center text-sm text-amber-900 print:hidden">
-      Demo mode: a made-up sample student, and Premium is unlocked without PayPal.{" "}
-      <a href="?demo=0" className="font-medium underline">
-        Leave demo
-      </a>
+    <aside aria-label={tr("demoBanner.demoMode")} className="border-b border-amber-300/30 bg-gradient-to-r from-amber-500/15 via-violet-500/15 to-cyan-500/15 px-4 py-2 text-center text-sm text-amber-900 print:hidden">
+      {trx("demoBanner.demoModeAMadeUpSample", { link: (c) => <a href="?demo=0" className="font-medium underline">{c}</a> })}
     </aside>
   );
 }

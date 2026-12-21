@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { useState, type FormEvent } from "react";
 import { capitalizeName, useUser } from "@/lib/user";
 import { useAccount } from "./account-provider";
@@ -25,7 +26,7 @@ export function AuthForm({ start = "signup", name: givenName = "", onDone }: { s
     const cleanName = capitalizeName(name.trim().replace(/\s+/g, " ").slice(0, 40));
     if (mode === "signup") {
       if (cleanName.length < 2) {
-        setError("Add your first name.");
+        setError(tr("authForm.addYourFirstName"));
         setBusy(false);
         return;
       }
@@ -51,35 +52,35 @@ export function AuthForm({ start = "signup", name: givenName = "", onDone }: { s
             }}
             className={`rounded-lg py-2 transition ${mode === m ? "bg-violet-500/25 text-slate-900 " : "text-slate-600 hover:text-slate-900"}`}
           >
-            {m === "signup" ? "Create account" : "Log in"}
+            {m === "signup" ? tr("common.createAccount") : tr("common.logIn")}
           </button>
         ))}
       </div>
-      {mode === "signup" && <input className={field} placeholder="First name" autoComplete="given-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={40} />}
-      <input className={field} type="email" required placeholder="Email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+      {mode === "signup" && <input className={field} placeholder={tr("common.firstName")} autoComplete="given-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={40} />}
+      <input className={field} type="email" required placeholder={tr("common.email")} autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
       <div className="relative">
         <input
           className={`${field} pr-16`}
           type={show ? "text" : "password"}
           required
           minLength={mode === "signup" ? 8 : undefined}
-          placeholder={mode === "signup" ? "Password (at least 8 characters)" : "Password"}
+          placeholder={mode === "signup" ? tr("authForm.passwordAtLeast8Characters") : tr("authForm.password")}
           autoComplete={mode === "signup" ? "new-password" : "current-password"}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
         <button type="button" onClick={() => setShow(!show)} className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-500 hover:text-slate-900">
-          {show ? "Hide" : "Show"}
+          {show ? tr("authForm.hide") : tr("authForm.show")}
         </button>
       </div>
       {error && <p className="rounded-lg border border-rose-400/40 bg-rose-500/10 px-3 py-2 text-sm text-rose-800">{error}</p>}
       <button type="submit" disabled={busy} className="w-full rounded-xl bg-teal-700 py-3 font-semibold text-white disabled:opacity-50">
-        {busy ? "One moment…" : mode === "signup" ? "Create account" : "Log in"}
+        {busy ? tr("authForm.oneMoment") : mode === "signup" ? tr("common.createAccount") : tr("common.logIn")}
       </button>
       <p className="text-center text-xs text-slate-500">
         {mode === "signup"
-          ? "Your profile, plans, calendar and CV are saved to your account, so you can log in on any device."
-          : "Logging in loads your saved account data on this device."}
+          ? tr("authForm.yourProfilePlansCalendarAndCv")
+          : tr("authForm.loggingInLoadsYourSavedAccount")}
       </p>
     </form>
   );

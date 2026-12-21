@@ -1,5 +1,7 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
+import { typeLabel } from "@/lib/i18n";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { opportunities, programs } from "@/lib/data";
@@ -44,8 +46,8 @@ function pick(today: string): Pass[] {
       title: p.university,
       sub: p.program ?? "",
       date: p.applyBy!,
-      label: "Apply by",
-      extra: p.applicationFeeShort ? `Fee ${p.applicationFeeShort}` : p.entryTest === "no" ? "No entry test" : "Bachelor",
+      label: tr("common.applyBy"),
+      extra: p.applicationFeeShort ? tr("boardingPasses.feeApplicationfeeshort", { applicationFeeShort: p.applicationFeeShort }) : p.entryTest === "no" ? tr("boardingPasses.noEntryTest") : tr("common.bachelor"),
       tone: "",
     });
   }
@@ -53,7 +55,7 @@ function pick(today: string): Pass[] {
     .filter((o) => o.deadline && o.deadline.slice(0, 10) >= today)
     .sort((a, b) => a.deadline!.localeCompare(b.deadline!))[0];
   if (opp) {
-    const place = opp.location?.split(",")[0] || (opp.mode === "online" ? "Online" : opp.provider);
+    const place = opp.location?.split(",")[0] || (opp.mode === "online" ? tr("common.online") : opp.provider);
     out.splice(1, 0, {
       id: opp.id,
       href: `/opportunities/${opp.id}`,
@@ -62,8 +64,8 @@ function pick(today: string): Pass[] {
       title: opp.title,
       sub: opp.provider,
       date: opp.deadline!.slice(0, 10),
-      label: "Deadline",
-      extra: opp.travelPaid === "full" ? "Travel paid" : opp.costType === "free" ? "Free" : opp.type,
+      label: tr("common.deadline"),
+      extra: opp.travelPaid === "full" ? tr("common.travelPaid") : opp.costType === "free" ? tr("common.free") : typeLabel(opp.type),
       tone: "",
     });
   }
@@ -75,13 +77,13 @@ function Ticket({ p }: { p: Pass }) {
     <Link href={p.href} className="flex h-full overflow-hidden rounded-2xl border border-[#e4e0d7] bg-white text-[#0e1b2e] shadow-[0_18px_40px_-20px_rgba(14,27,46,0.35)]">
       <div className="flex min-w-0 flex-1 flex-col justify-between p-4">
         <div className="flex items-center justify-between gap-2">
-          <span className={`rounded-md ${p.tone} px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white`}>hapi pass</span>
+          <span className={`rounded-md ${p.tone} px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white`}>{tr("boardingPasses.hapiPass")}</span>
           <span className="text-[10px] font-semibold uppercase tracking-widest text-[#5f6675]">{p.label}</span>
         </div>
         <div className="flex items-center gap-3">
           <div>
-            <p className="font-display text-2xl font-extrabold leading-none">YOU</p>
-            <p className="text-[10px] uppercase text-[#5f6675]">today</p>
+            <p className="font-display text-2xl font-extrabold leading-none">{tr("boardingPasses.you")}</p>
+            <p className="text-[10px] uppercase text-[#5f6675]">{tr("common.today")}</p>
           </div>
           <div className="relative h-px flex-1 border-t-2 border-dashed border-[#cfcac0]">
             <svg viewBox="0 0 24 24" className="pass-plane absolute -top-[11px] h-5 w-5 -translate-x-1/2 text-[#1f5eff]" fill="currentColor" aria-hidden="true">
@@ -143,9 +145,9 @@ export function BoardingPasses() {
         })}
       </div>
       <div className="mt-3 flex items-center justify-between text-xs text-slate-500">
-        <span>Next real deadlines in Hapi</span>
+        <span>{tr("boardingPasses.nextRealDeadlinesInHapi")}</span>
         <button onClick={() => setFront((f) => (f + 1) % passes.length)} className="rounded-full border border-slate-300 px-3 py-1 text-slate-600 transition hover:border-slate-400 hover:text-slate-900">
-          Next pass
+          {tr("boardingPasses.nextPass")}
         </button>
       </div>
     </div>

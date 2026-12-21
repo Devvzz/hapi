@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 
 const CHARS = "0123456789";
@@ -45,9 +46,9 @@ export function DepartureBoard({ rows }: { rows: { label: string; value: string;
   return (
     <div ref={box} className="overflow-hidden rounded-2xl bg-[#1747c8] shadow-[0_14px_32px_-18px_rgba(23,71,200,0.7)]">
       <div className="flex items-center justify-between border-b border-white/15 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-[#ffd56b]">
-        <span>Departures</span>
+        <span>{tr("departureBoard.departures")}</span>
         <span className="flex items-center gap-1.5 text-[#d6e1ff]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#7cf0b0]" /> On time
+          <span className="h-1.5 w-1.5 rounded-full bg-[#7cf0b0]" /> {tr("departureBoard.onTime")}
         </span>
       </div>
       <div className="grid gap-px bg-white/15 sm:grid-cols-2 xl:grid-cols-4">

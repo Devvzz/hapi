@@ -1,22 +1,24 @@
 "use client";
 
+import { formatDay } from "@/lib/dates";
+import { tr } from "@/lib/i18n";
 import { useEffect, useState } from "react";
 import type { ResearchRun } from "@/lib/research";
 import { fetchStats, type HapiStats } from "@/lib/track";
 
 const TYPE_LABEL: Record<string, string> = {
-  hackathon: "Hackathons",
-  competition: "Competitions",
-  certificate: "Certificates",
-  course: "Courses",
-  "summer-school": "Summer schools",
-  internship: "Internships",
-  job: "Jobs",
-  scholarship: "Scholarships",
-  grant: "Grants",
-  conference: "Conferences",
-  exchange: "Exchanges",
-  "startup-program": "Startup programmes",
+  get hackathon() { return tr("liveStats.hackathons"); },
+  get competition() { return tr("liveStats.competitions"); },
+  get certificate() { return tr("liveStats.certificates"); },
+  get course() { return tr("liveStats.courses"); },
+  get "summer-school"() { return tr("liveStats.summerSchools"); },
+  get internship() { return tr("liveStats.internships"); },
+  get job() { return tr("liveStats.jobs"); },
+  get scholarship() { return tr("common.scholarships"); },
+  get grant() { return tr("liveStats.grants"); },
+  get conference() { return tr("liveStats.conferences"); },
+  get exchange() { return tr("liveStats.exchanges"); },
+  get "startup-program"() { return tr("liveStats.startupProgrammes"); },
 };
 
 function Bar({ label, n, total, tone = "from-violet-500 to-cyan-400" }: { label: string; n: number; total: number; tone?: string }) {
@@ -72,38 +74,38 @@ export function LiveStats() {
     <div className="space-y-10">
       {stats === null && (
         <p className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-slate-700">
-          Live counts appear once the counting table is set up in the database. The numbers about the data below are already live.
+          {tr("liveStats.liveCountsAppearOnceTheCounting")}
         </p>
       )}
 
       <section className="space-y-4">
-        <h2 className="font-display text-2xl font-semibold text-slate-900">Users</h2>
+        <h2 className="font-display text-2xl font-semibold text-slate-900">{tr("liveStats.users")}</h2>
         <div className="grid gap-3 sm:grid-cols-3">
-          <Tile n={s?.profiles ?? "–"} label="profiles made" note="counted once per browser" />
-          <Tile n={s?.accounts ?? "–"} label="accounts" note="students who saved their data online" />
-          <Tile n={countries.length || "–"} label="countries" />
+          <Tile n={s?.profiles ?? "–"} label={tr("liveStats.profilesMade")} note={tr("liveStats.countedOncePerBrowser")} />
+          <Tile n={s?.accounts ?? "–"} label={tr("liveStats.accounts")} note={tr("liveStats.studentsWhoSavedTheirDataOnline")} />
+          <Tile n={countries.length || "–"} label={tr("liveStats.countries")} />
         </div>
         {top.length > 0 && (
           <div className="space-y-3 rounded-2xl border border-slate-200 bg-panel p-5">
-            <p className="text-sm font-medium text-slate-600">Where students come from</p>
+            <p className="text-sm font-medium text-slate-600">{tr("liveStats.whereStudentsComeFrom")}</p>
             {top.map((c) => (
               <Bar key={c.country} label={c.country} n={c.n} total={s!.profiles} />
             ))}
-            {rest > 0 && <Bar label="Other countries" n={rest} total={s!.profiles} tone="from-slate-500 to-slate-400" />}
+            {rest > 0 && <Bar label={tr("liveStats.otherCountries")} n={rest} total={s!.profiles} tone="from-slate-500 to-slate-400" />}
           </div>
         )}
       </section>
 
       <section className="space-y-4">
-        <h2 className="font-display text-2xl font-semibold text-slate-900">Usage</h2>
+        <h2 className="font-display text-2xl font-semibold text-slate-900">{tr("liveStats.usage")}</h2>
         <div className="grid gap-3 sm:grid-cols-3">
-          <Tile n={s?.saves ?? "–"} label="items saved" />
-          <Tile n={s?.findMore ?? "–"} label="searches with “Find more with AI”" />
-          <Tile n={s?.chats ?? "–"} label="questions to the Ask Hapi chat" />
+          <Tile n={s?.saves ?? "–"} label={tr("liveStats.itemsSaved")} />
+          <Tile n={s?.findMore ?? "–"} label={tr("liveStats.searchesWithFindMoreWithAi")} />
+          <Tile n={s?.chats ?? "–"} label={tr("liveStats.questionsToTheAskHapiChat")} />
         </div>
         {s && s.saveTypes.length > 0 && (
           <div className="space-y-3 rounded-2xl border border-slate-200 bg-panel p-5">
-            <p className="text-sm font-medium text-slate-600">Most saved types</p>
+            <p className="text-sm font-medium text-slate-600">{tr("liveStats.mostSavedTypes")}</p>
             {s.saveTypes.slice(0, 6).map((t) => (
               <Bar key={t.type} label={TYPE_LABEL[t.type] ?? t.type} n={t.n} total={s.saves} tone="from-cyan-400 to-emerald-400" />
             ))}
@@ -112,43 +114,43 @@ export function LiveStats() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="font-display text-2xl font-semibold text-slate-900">The weekly AI job</h2>
-        <p className="text-sm text-slate-600">Every Saturday the AI opens the official page of the items with the closest deadlines and checks if the date is still right, if the item has closed or if a new round has started.</p>
+        <h2 className="font-display text-2xl font-semibold text-slate-900">{tr("liveStats.theWeeklyAiJob")}</h2>
+        <p className="text-sm text-slate-600">{tr("liveStats.everySaturdayTheAiOpensThe")}</p>
         <div className="grid gap-3 sm:grid-cols-3">
-          <Tile n={s ? s.aiChecks : run ? run.checked.length : "–"} label="dates checked" note={s ? "since counting started" : "in the latest run"} />
-          <Tile n={s ? corrected : runChanges} label="dates corrected or closed" note="found by the AI on the official page" />
-          <Tile n={s ? (ch["new-edition"] ?? 0) : run ? run.checked.filter((c) => c.change === "new-edition").length : "–"} label="new rounds found" />
+          <Tile n={s ? s.aiChecks : run ? run.checked.length : "–"} label={tr("liveStats.datesChecked")} note={s ? tr("liveStats.sinceCountingStarted") : tr("liveStats.inTheLatestRun")} />
+          <Tile n={s ? corrected : runChanges} label={tr("liveStats.datesCorrectedOrClosed")} note={tr("liveStats.foundByTheAiOnThe")} />
+          <Tile n={s ? (ch["new-edition"] ?? 0) : run ? run.checked.filter((c) => c.change === "new-edition").length : "–"} label={tr("liveStats.newRoundsFound")} />
         </div>
         {run && (
           <p className="text-xs text-slate-500">
-            Latest run: {new Date(run.ranAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · {run.checked.length} pages checked · {runChanges} changes
-            {run.example ? " · saved example run" : ""}
+            {tr("liveStats.latestRunValueCountPagesChecked", { value: formatDay(new Date(run.ranAt), { day: "numeric", month: "short", year: "numeric" }), count: run.checked.length, runChanges })}
+            {run.example ? tr("liveStats.savedExampleRun") : ""}
           </p>
         )}
       </section>
 
       <section className="space-y-4">
-        <h2 className="font-display text-2xl font-semibold text-slate-900">Money</h2>
+        <h2 className="font-display text-2xl font-semibold text-slate-900">{tr("liveStats.money")}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          <Tile n={s?.costPlans ?? "–"} label="cost plans started" />
-          <Tile n={s?.invoices ?? "–"} label="sponsor invoices sent with PayPal" note="PayPal sandbox: test invoices, no real money" />
+          <Tile n={s?.costPlans ?? "–"} label={tr("liveStats.costPlansStarted")} />
+          <Tile n={s?.invoices ?? "–"} label={tr("liveStats.sponsorInvoicesSentWithPaypal")} note={tr("liveStats.paypalSandboxTestInvoicesNoReal")} />
         </div>
       </section>
 
       <section className="space-y-4">
-        <h2 className="font-display text-2xl font-semibold text-slate-900">Feedback</h2>
+        <h2 className="font-display text-2xl font-semibold text-slate-900">{tr("liveStats.feedback")}</h2>
         {survey > 0 ? (
           <div className="space-y-3 rounded-2xl border border-slate-200 bg-panel p-5">
-            <p className="text-sm text-slate-600">“Did Hapi show you something you did not know about before?” · {survey} answers</p>
-            <Bar label="Yes" n={s!.surveyYes} total={survey} tone="from-emerald-400 to-cyan-400" />
-            <Bar label="Not yet" n={s!.surveyNo} total={survey} tone="from-slate-500 to-slate-400" />
+            <p className="text-sm text-slate-600">{tr("liveStats.didHapiShowYouSomethingYou", { survey })}</p>
+            <Bar label={tr("common.yes")} n={s!.surveyYes} total={survey} tone="from-emerald-400 to-cyan-400" />
+            <Bar label={tr("common.notYet")} n={s!.surveyNo} total={survey} tone="from-slate-500 to-slate-400" />
           </div>
         ) : (
-          <p className="text-sm text-slate-600">After saving something, students are asked one question: “Did Hapi show you something you did not know about before?” The answers appear here.</p>
+          <p className="text-sm text-slate-600">{tr("liveStats.afterSavingSomethingStudentsAreAsked")}</p>
         )}
       </section>
 
-      {s?.since && <p className="text-xs text-slate-500">Counting since {new Date(s.since).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}.</p>}
+      {s?.since && <p className="text-xs text-slate-500">{tr("liveStats.countingSinceValue", { value: formatDay(new Date(s.since), { day: "numeric", month: "long", year: "numeric" }) })}</p>}
     </div>
   );
 }

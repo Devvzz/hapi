@@ -1,5 +1,8 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
+import { trx } from "./rich-text";
+import { typeLabel } from "@/lib/i18n";
 import { capitalizeName } from "@/lib/user";
 import { track } from "@/lib/track";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -15,21 +18,21 @@ import type { Opportunity } from "@/lib/types";
 import { useAccount } from "./account-provider";
 import { CalendarIcon, ChatIcon, ExternalIcon, HeartIcon, PageHero, SignInPrompt, StarPicker, Stars } from "./ui";
 
-const MODE = { online: "Online", onsite: "On site", hybrid: "Hybrid" } as const;
+const MODE = { get online() { return tr("common.online"); }, get onsite() { return tr("common.onSite"); }, get hybrid() { return tr("common.hybrid"); } } as const;
 const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-const VERDICT = { fits: ["You can apply", "border-emerald-400/50 bg-emerald-500/10 text-emerald-800"], check: ["Check first", "border-amber-300/50 bg-amber-500/10 text-amber-800"], "not-eligible": ["Not open to you", "border-rose-400/50 bg-rose-500/10 text-rose-800"] } as const;
+const VERDICT = () => ({ fits: [tr("common.youCanApply"), "border-emerald-400/50 bg-emerald-500/10 text-emerald-800"], check: [tr("opportunityDetail.checkFirst"), "border-amber-300/50 bg-amber-500/10 text-amber-800"], "not-eligible": [tr("common.notOpenToYou"), "border-rose-400/50 bg-rose-500/10 text-rose-800"] }) as const;
 
 function cost(o: Opportunity): string {
-  if (o.costType === "free") return "Free";
+  if (o.costType === "free") return tr("common.free");
   if (o.price) return `${o.price.amount.toLocaleString("en-GB")} ${o.price.currency}`;
-  return "Check yourself";
+  return tr("opportunityDetail.checkYourself");
 }
 
 function Name({ id, name }: { id: string; name: string | undefined }) {
   return (
     <Link href={`/people?id=${id}`} className="font-medium text-slate-900 hover:text-teal-800">
-      {name ? capitalizeName(name) : "Student"}
+      {name ? capitalizeName(name) : tr("common.student")}
     </Link>
   );
 }
@@ -92,24 +95,24 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
 
   const facts: [string, string][] = [
-    ["Applications open", formatDate(o.applyOpens)],
-    ["Deadline", formatDate(o.deadline)],
-    ["Event", formatEventDates(o.eventDates)],
-    ["Results", formatDate(o.resultsDate)],
-    ["Cost", cost(o)],
-    ["Travel", o.travelPaid === "full" ? "Paid by organiser" : o.travelPaid === "partial" ? "Partly paid" : o.travelPaid === "none" ? "Not covered" : "Check yourself"],
-    ["Format", [o.mode ? MODE[o.mode] : "TBA", o.location].filter(Boolean).join(" · ")],
-    ["Who can apply", o.eligibility.levels ? sentence(o.eligibility.levels.map((l) => GROUP_LABEL[l]).join(", ")) : "Not limited by education level"],
+    [tr("common.applicationsOpen"), formatDate(o.applyOpens)],
+    [tr("common.deadline"), formatDate(o.deadline)],
+    [tr("common.event"), formatEventDates(o.eventDates)],
+    [tr("common.results"), formatDate(o.resultsDate)],
+    [tr("common.cost"), cost(o)],
+    [tr("opportunityDetail.travel"), o.travelPaid === "full" ? tr("opportunityDetail.paidByOrganiser") : o.travelPaid === "partial" ? tr("opportunityDetail.partlyPaid") : o.travelPaid === "none" ? tr("opportunityDetail.notCovered") : tr("opportunityDetail.checkYourself")],
+    [tr("opportunityDetail.format"), [o.mode ? MODE[o.mode] : tr("common.tba"), o.location].filter(Boolean).join(" · ")],
+    [tr("opportunityDetail.whoCanApply"), o.eligibility.levels ? sentence(o.eligibility.levels.map((l) => GROUP_LABEL[l]).join(", ")) : tr("opportunityDetail.notLimitedByEducationLevel")],
   ];
 
   return (
     <div className="space-y-10">
-      <PageHero kicker={`${o.type.replace("-", " ")} · ${o.provider}`} title={o.title} subtitle={o.note}>
+      <PageHero kicker={`${typeLabel(o.type)} · ${o.provider}`} title={o.title} subtitle={o.note}>
         <div className="flex flex-col items-end gap-2">
-          {m && <span className={`rounded-full border px-3 py-1 text-sm ${VERDICT[m.verdict][1]}`}>{VERDICT[m.verdict][0]}</span>}
+          {m && <span className={`rounded-full border px-3 py-1 text-sm ${VERDICT()[m.verdict][1]}`}>{VERDICT()[m.verdict][0]}</span>}
           {stats && stats.reviews > 0 && (
             <span className="flex items-center gap-2 text-sm text-slate-600">
-              <Stars value={stats.avg_rating ?? 0} /> {stats.avg_rating} · {stats.reviews} {stats.reviews === 1 ? "review" : "reviews"}
+              <Stars value={stats.avg_rating ?? 0} /> {stats.avg_rating} · {stats.reviews} {stats.reviews === 1 ? tr("common.review") : tr("common.reviews")}
             </span>
           )}
         </div>
@@ -119,10 +122,10 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
         <button
           onClick={toggleLike}
           disabled={!uid}
-          title={uid ? undefined : "Log in to like"}
+          title={uid ? undefined : tr("opportunityDetail.logInToLike")}
           className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm transition ${liked ? "border-rose-400/60 bg-rose-500/15 text-rose-800 " : "border-slate-200 bg-panel hover:border-rose-400/50"} disabled:opacity-60`}
         >
-          <HeartIcon filled={liked} /> {liked ? "Liked" : "Like"} · {likes + (liked && !stats ? 1 : 0)}
+          <HeartIcon filled={liked} /> {liked ? tr("common.liked") : tr("opportunityDetail.like")} · {likes + (liked && !stats ? 1 : 0)}
         </button>
         <button
           onClick={() => {
@@ -131,10 +134,10 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
           }}
           className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm transition ${inCalendar ? "border-cyan-300/60 bg-cyan-400/10 text-teal-800" : "border-slate-200 bg-panel hover:border-cyan-300/50"}`}
         >
-          <CalendarIcon /> {inCalendar ? "In your calendar" : "Add to calendar"}
+          <CalendarIcon /> {inCalendar ? tr("opportunityDetail.inYourCalendar") : tr("common.addToCalendar")}
         </button>
         <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-medium text-white">
-          Official page <ExternalIcon />
+          {tr("common.officialPage")} <ExternalIcon />
         </a>
       </div>
 
@@ -149,7 +152,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
 
       {m && m.reasons.length > 0 && (
         <section className="rounded-2xl border border-slate-200 bg-panel p-5">
-          <h2 className="mb-2 text-lg font-bold">For you</h2>
+          <h2 className="mb-2 text-lg font-bold">{tr("opportunityDetail.forYou")}</h2>
           <ul className="flex flex-wrap gap-2 text-sm">
             {m.reasons.map((r) => (
               <li key={r} className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-slate-700">
@@ -157,16 +160,16 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
               </li>
             ))}
           </ul>
-          {o.eligibility.nationality?.evidence && <p className="mt-3 text-xs text-slate-500">From the official page: &ldquo;{o.eligibility.nationality.evidence}&rdquo;</p>}
+          {o.eligibility.nationality?.evidence && <p className="mt-3 text-xs text-slate-500">{tr("opportunityDetail.fromTheOfficialPageEvidence", { evidence: o.eligibility.nationality.evidence })}</p>}
         </section>
       )}
 
       <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.3em] text-violet-300">From students who took part</p>
+            <p className="text-xs font-medium uppercase tracking-[0.3em] text-violet-300">{tr("opportunityDetail.fromStudentsWhoTookPart")}</p>
             <h2 className="text-3xl font-extrabold">
-              Reviews <span className="text-gradient">by year</span>
+              {trx("opportunityDetail.reviewsByYear", { b: (c) => <span className="text-gradient">{c}</span> })}
             </h2>
           </div>
           {reviews.length > 0 && (
@@ -175,7 +178,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
               <div className="space-y-1">
                 <Stars value={avg} />
                 <p className="text-xs text-slate-500">
-                  {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+                  {reviews.length} {reviews.length === 1 ? tr("common.review") : tr("common.reviews")}
                 </p>
               </div>
               <div className="hidden w-32 space-y-0.5 sm:block">
@@ -195,15 +198,15 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
           )}
         </div>
 
-        {uid ? <ReviewForm o={o} uid={uid} mine={reviews.filter((r) => r.user_id === uid)} onSaved={load} /> : <SignInPrompt why="Took part before? Log in to rate it and tell the next students what it was really like." />}
+        {uid ? <ReviewForm o={o} uid={uid} mine={reviews.filter((r) => r.user_id === uid)} onSaved={load} /> : <SignInPrompt why={tr("opportunityDetail.tookPartBeforeLogInTo")} />}
 
         {byYear.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">No reviews yet. If you took part in an earlier year, be the first to share how it went.</p>
+          <p className="rounded-2xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">{tr("opportunityDetail.noReviewsYetIfYouTook")}</p>
         ) : (
           byYear.map(([year, list]) => (
             <div key={year} className="space-y-3">
               <h3 className="flex items-center gap-3 text-sm font-semibold uppercase tracking-wider text-slate-500">
-                <span className="font-display text-2xl font-bold normal-case tracking-normal text-slate-900">{year}</span> {list.length} {list.length === 1 ? "review" : "reviews"}
+                <span className="font-display text-2xl font-bold normal-case tracking-normal text-slate-900">{year}</span> {list.length} {list.length === 1 ? tr("common.review") : tr("common.reviews")}
                 <span className="h-px flex-1 bg-gradient-to-r from-violet-500/40 to-transparent" />
               </h3>
               <ul className="grid gap-3 md:grid-cols-2">
@@ -220,7 +223,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
                     <p className="whitespace-pre-line text-sm text-slate-700">{r.body}</p>
                     {r.user_id === uid && (
                       <button onClick={() => deleteReview(r.id).then(load)} className="text-xs text-slate-500 hover:text-rose-700">
-                        Delete my review
+                        {tr("opportunityDetail.deleteMyReview")}
                       </button>
                     )}
                   </li>
@@ -260,9 +263,9 @@ function ReviewForm({ o, uid, mine, onSaved }: { o: Opportunity; uid: string; mi
   return (
     <div className="space-y-3 rounded-2xl border border-violet-400/30 bg-panel p-5 ">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="font-display text-lg font-semibold">Took part? Leave a review</h3>
+        <h3 className="font-display text-lg font-semibold">{tr("opportunityDetail.tookPartLeaveAReview")}</h3>
         <label className="flex items-center gap-2 text-sm text-slate-600">
-          I took part in
+          {tr("opportunityDetail.iTookPartIn")}
           <select value={year} onChange={(e) => setYear(Number(e.target.value))} className="rounded-lg border border-slate-200 px-2 py-1">
             {Array.from({ length: 7 }, (_, i) => thisYear - i).map((y) => (
               <option key={y}>{y}</option>
@@ -276,14 +279,14 @@ function ReviewForm({ o, uid, mine, onSaved }: { o: Opportunity; uid: string; mi
         maxLength={1500}
         value={body}
         onChange={(e) => setBody(e.target.value)}
-        placeholder="What was it like? Was it worth it, how hard was it to get in, what should others know?"
+        placeholder={tr("opportunityDetail.whatWasItLikeWasIt")}
         className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
       />
       <div className="flex flex-wrap items-center gap-3">
         <button onClick={submit} disabled={rating === 0 || body.trim().length < 10 || state === "saving"} className="rounded-xl bg-teal-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-40">
-          {state === "saving" ? "Saving…" : existing ? `Update my ${year} review` : "Post review"}
+          {state === "saving" ? tr("common.saving") : existing ? tr("opportunityDetail.updateMyYearReview", { year }) : tr("opportunityDetail.postReview")}
         </button>
-        <span className="text-xs text-slate-500">{state === "done" ? "Thanks! Your review is live." : state !== "idle" && state !== "saving" ? state : "Shown with your first name. At least 10 characters."}</span>
+        <span className="text-xs text-slate-500">{state === "done" ? tr("opportunityDetail.thanksYourReviewIsLive") : state !== "idle" && state !== "saving" ? state : tr("opportunityDetail.shownWithYourFirstNameAt")}</span>
       </div>
     </div>
   );
@@ -308,22 +311,22 @@ function Comments({ o, uid, comments, reload }: { o: Opportunity; uid: string | 
   return (
     <section className="space-y-4">
       <div>
-        <p className="text-xs font-medium uppercase tracking-[0.3em] text-violet-300">Ask and answer</p>
+        <p className="text-xs font-medium uppercase tracking-[0.3em] text-violet-300">{tr("opportunityDetail.askAndAnswer")}</p>
         <h2 className="flex items-center gap-2 text-3xl font-extrabold">
-          Questions <span className="text-gradient">&amp; comments</span>
+          {trx("opportunityDetail.questionsComments", { b: (c) => <span className="text-gradient">{c}</span> })}
         </h2>
       </div>
       {uid ? (
         <div className="flex gap-2">
-          <input value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} onKeyDown={(e) => e.key === "Enter" && post(text, null)} placeholder="Ask something or share a tip…" className="flex-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm" />
+          <input value={text} onChange={(e) => setText(e.target.value)} maxLength={1000} onKeyDown={(e) => e.key === "Enter" && post(text, null)} placeholder={tr("opportunityDetail.askSomethingOrShareATip")} className="flex-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm" />
           <button onClick={() => post(text, null)} disabled={!text.trim()} className="flex items-center gap-2 rounded-xl bg-teal-700 px-4 text-sm font-medium text-white disabled:opacity-40">
-            <ChatIcon size={16} /> Post
+            <ChatIcon size={16} /> {tr("opportunityDetail.post")}
           </button>
         </div>
       ) : (
-        <SignInPrompt why="Log in to ask a question or answer someone else's." />
+        <SignInPrompt why={tr("opportunityDetail.logInToAskAQuestion")} />
       )}
-      {top.length === 0 && <p className="text-sm text-slate-500">No questions yet.</p>}
+      {top.length === 0 && <p className="text-sm text-slate-500">{tr("opportunityDetail.noQuestionsYet")}</p>}
       <ul className="space-y-3">
         {top.map((c) => {
           const replies = comments.filter((r) => r.parent_id === c.id);
@@ -339,12 +342,12 @@ function Comments({ o, uid, comments, reload }: { o: Opportunity; uid: string | 
                   <div className="mt-1 flex gap-3 text-xs">
                     {uid && (
                       <button onClick={() => setReplyTo(replyTo === c.id ? null : c.id)} className="text-violet-300 hover:text-teal-800">
-                        Reply
+                        {tr("opportunityDetail.reply")}
                       </button>
                     )}
                     {c.user_id === uid && (
                       <button onClick={() => deleteComment(c.id).then(reload)} className="text-slate-500 hover:text-rose-700">
-                        Delete
+                        {tr("opportunityDetail.delete")}
                       </button>
                     )}
                   </div>
@@ -358,7 +361,7 @@ function Comments({ o, uid, comments, reload }: { o: Opportunity; uid: string | 
                       <p className="whitespace-pre-line text-slate-700">{r.body}</p>
                       {r.user_id === uid && (
                         <button onClick={() => deleteComment(r.id).then(reload)} className="text-xs text-slate-500 hover:text-rose-700">
-                          Delete
+                          {tr("opportunityDetail.delete")}
                         </button>
                       )}
                     </li>
@@ -367,9 +370,9 @@ function Comments({ o, uid, comments, reload }: { o: Opportunity; uid: string | 
               )}
               {replyTo === c.id && (
                 <div className="ml-12 flex gap-2">
-                  <input autoFocus value={reply} onChange={(e) => setReply(e.target.value)} maxLength={1000} onKeyDown={(e) => e.key === "Enter" && post(reply, c.id)} placeholder="Write a reply…" className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm" />
+                  <input autoFocus value={reply} onChange={(e) => setReply(e.target.value)} maxLength={1000} onKeyDown={(e) => e.key === "Enter" && post(reply, c.id)} placeholder={tr("opportunityDetail.writeAReply")} className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm" />
                   <button onClick={() => post(reply, c.id)} disabled={!reply.trim()} className="rounded-xl bg-teal-700 px-3 text-sm text-white disabled:opacity-40">
-                    Reply
+                    {tr("opportunityDetail.reply")}
                   </button>
                 </div>
               )}

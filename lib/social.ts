@@ -1,5 +1,7 @@
 "use client";
 
+import { formatDay } from "./dates";
+import { tr } from "./i18n";
 import { useSyncExternalStore } from "react";
 import { supabase } from "./supabase";
 
@@ -68,10 +70,10 @@ export async function fetchReviews(opportunityId: string): Promise<Review[]> {
 
 export async function saveReview(r: { user_id: string; opportunity_id: string; rating: number; year: number; body: string }): Promise<string | null> {
   const sb = supabase();
-  if (!sb) return "Accounts are not switched on.";
+  if (!sb) return tr("common.accountsAreNotSwitchedOn");
   const { error } = await sb.from("reviews").upsert(r, { onConflict: "user_id,opportunity_id,year" });
   void refreshStats();
-  return error ? "Could not save your review. Try again." : null;
+  return error ? tr("social.couldNotSaveYourReviewTry") : null;
 }
 
 export async function deleteReview(id: number) {
@@ -90,9 +92,9 @@ export async function fetchComments(opportunityId: string): Promise<Comment[]> {
 
 export async function addComment(c: { user_id: string; opportunity_id: string; parent_id: number | null; body: string }): Promise<string | null> {
   const sb = supabase();
-  if (!sb) return "Accounts are not switched on.";
+  if (!sb) return tr("common.accountsAreNotSwitchedOn");
   const { error } = await sb.from("comments").insert(c);
-  return error ? "Could not post. Try again." : null;
+  return error ? tr("social.couldNotPostTryAgain") : null;
 }
 
 export async function deleteComment(id: number) {
@@ -118,12 +120,12 @@ export async function fetchPublicProfile(userId: string): Promise<{ profile: Pub
 
 export function timeAgo(iso: string, now = Date.now()): string {
   const s = Math.max(1, Math.round((now - new Date(iso).getTime()) / 1000));
-  if (s < 60) return "just now";
+  if (s < 60) return tr("social.justNow");
   const m = Math.round(s / 60);
-  if (m < 60) return `${m} min ago`;
+  if (m < 60) return tr("social.mMinAgo", { m });
   const h = Math.round(m / 60);
-  if (h < 24) return `${h} h ago`;
+  if (h < 24) return tr("social.hHAgo", { h });
   const d = Math.round(h / 24);
-  if (d < 30) return `${d} days ago`;
-  return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  if (d < 30) return tr("social.dDaysAgo", { d });
+  return formatDay(new Date(iso), { day: "numeric", month: "short", year: "numeric" });
 }

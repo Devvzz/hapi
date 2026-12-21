@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { useMemo, useState } from "react";
 import { opportunities, programs } from "@/lib/data";
 import { formatDate } from "@/lib/dates";
@@ -11,9 +12,9 @@ import type { Opportunity } from "@/lib/types";
 
 // Where each scholarship lets you study: from its tags, plus ids whose tags do not name a country.
 const TAG_COUNTRY: Record<string, string> = {
-  italy: "Italy", "study-in-italy": "Italy", austria: "Austria", "study-in-austria": "Austria", germany: "Germany",
-  "study-in-germany": "Germany", netherlands: "Netherlands", switzerland: "Switzerland", france: "France", "study-in-france": "France",
-  uk: "United Kingdom", ireland: "Ireland", japan: "Japan", usa: "United States",
+  get italy() { return tr("scholarshipsList.italy"); }, get "study-in-italy"() { return tr("scholarshipsList.italy"); }, get austria() { return tr("scholarshipsList.austria"); }, get "study-in-austria"() { return tr("scholarshipsList.austria"); }, get germany() { return tr("scholarshipsList.germany"); },
+  get "study-in-germany"() { return tr("scholarshipsList.germany"); }, get netherlands() { return tr("scholarshipsList.netherlands"); }, get switzerland() { return tr("scholarshipsList.switzerland"); }, get france() { return tr("scholarshipsList.france"); }, get "study-in-france"() { return tr("scholarshipsList.france"); },
+  uk: "United Kingdom", get ireland() { return tr("scholarshipsList.ireland"); }, get japan() { return tr("scholarshipsList.japan"); }, get usa() { return tr("scholarshipsList.unitedStates"); },
 };
 const ID_COUNTRIES: Record<string, string[]> = {
   "stipendium-hungaricum": ["Hungary"], "turkiye-burslari": ["Turkey"], "czech-albania": ["Czechia"], "slovak-gov": ["Slovakia"],
@@ -28,7 +29,7 @@ function countriesOf(o: Opportunity): string[] {
 }
 
 const VERDICT = { fits: "bg-emerald-100 text-emerald-800", check: "bg-amber-100 text-amber-800", "not-eligible": "bg-rose-100 text-rose-800" } as const;
-const VERDICT_TEXT = { fits: "You can apply", check: "Check", "not-eligible": "Not for you" } as const;
+const VERDICT_TEXT = { get fits() { return tr("common.youCanApply"); }, get check() { return tr("common.check"); }, get "not-eligible"() { return tr("scholarshipsList.notForYou"); } } as const;
 
 export function ScholarshipsList({ countries }: { countries: string[] }) {
   const [profile] = useProfile();
@@ -60,13 +61,13 @@ export function ScholarshipsList({ countries }: { countries: string[] }) {
   return (
     <div className="space-y-6">
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Scholarships you apply to directly{countries.length > 0 ? ` (${countries.join(", ")})` : ""}</h2>
-        {national.length === 0 && <p className="text-sm text-slate-600">No scholarship here that you can surely apply to right now. See the university notes below.</p>}
+        <h2 className="text-lg font-semibold">{tr("scholarshipsList.scholarshipsYouApplyToDirectlyExtra", { extra: countries.length > 0 ? ` (${countries.join(", ")})` : "" })}</h2>
+        {national.length === 0 && <p className="text-sm text-slate-600">{tr("scholarshipsList.noScholarshipHereThatYouCan")}</p>}
         {all.length > sure.length && (
           <p className="text-xs text-slate-500">
-            {showAll ? "Showing all, including ones that do not apply to you." : `${all.length - sure.length} more do not apply to you: not open to you or closed.`}{" "}
+            {showAll ? tr("scholarshipsList.showingAllIncludingOnesThatDo") : tr("scholarshipsList.countMoreDoNotApplyTo", { count: all.length - sure.length })}{" "}
             <button onClick={() => setShowAll(!showAll)} className="underline">
-              {showAll ? "Show only what I can apply to" : "Show them"}
+              {showAll ? tr("common.showOnlyWhatICanApply") : tr("common.showThem")}
             </button>
           </p>
         )}
@@ -81,17 +82,17 @@ export function ScholarshipsList({ countries }: { countries: string[] }) {
                 <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${VERDICT[m.verdict]}`}>{VERDICT_TEXT[m.verdict]}</span>
               </div>
               <p className="text-xs text-slate-600">
-                Study in: {where.includes("many") ? "many countries" : where.join(", ") || "see page"}
-                {o.eligibility.levels ? ` · For ${o.eligibility.levels.map((l) => GROUP_LABEL[l]).join(", ")}` : ""}
+                {tr("scholarshipsList.studyInExtra", { extra: where.includes("many") ? tr("scholarshipsList.manyCountries") : where.join(", ") || tr("scholarshipsList.seePage") })}
+                {o.eligibility.levels ? tr("scholarshipsList.forValue", { value: o.eligibility.levels.map((l) => GROUP_LABEL[l]).join(", ") }) : ""}
               </p>
               <p className="text-xs text-slate-600">
-                Deadline: {formatDate(o.deadline)}
-                {o.applyOpens ? ` · Opens: ${formatDate(o.applyOpens)}` : ""}
+                {tr("common.deadlineDate", { date: formatDate(o.deadline) })}
+                {o.applyOpens ? tr("scholarshipsList.opensDate", { date: formatDate(o.applyOpens) }) : ""}
               </p>
               {m.reasons.length > 0 && <p className="text-xs text-slate-600">{m.reasons.join(" · ")}</p>}
               {o.note && <p className="text-xs text-slate-500">{o.note}</p>}
               <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-teal-700 underline">
-                Official page
+                {tr("common.officialPage")}
               </a>
             </li>
           ))}
@@ -99,9 +100,9 @@ export function ScholarshipsList({ countries }: { countries: string[] }) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Scholarships at the universities</h2>
-        <p className="text-xs text-slate-500">From our university research. Amounts and rules change every year, so confirm on the university page.</p>
-        {universityNotes.length === 0 && <p className="text-sm text-slate-600">No university scholarship notes for these countries.</p>}
+        <h2 className="text-lg font-semibold">{tr("scholarshipsList.scholarshipsAtTheUniversities")}</h2>
+        <p className="text-xs text-slate-500">{tr("scholarshipsList.fromOurUniversityResearchAmountsAnd")}</p>
+        {universityNotes.length === 0 && <p className="text-sm text-slate-600">{tr("scholarshipsList.noUniversityScholarshipNotesForThese")}</p>}
         <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-panel">
           {universityNotes.map((u) => (
             <li key={u.university} className="p-3 text-sm">
@@ -112,7 +113,7 @@ export function ScholarshipsList({ countries }: { countries: string[] }) {
               <p className="text-slate-700">{u.note}</p>
               {u.source && (
                 <a href={u.source} target="_blank" rel="noopener noreferrer" className="text-xs text-teal-700 underline">
-                  University page
+                  {tr("scholarshipsList.universityPage")}
                 </a>
               )}
             </li>

@@ -1,29 +1,31 @@
+import { tr } from "./i18n";
+
 // Where a student is now, and which application group that puts them in.
 export type Group = "school" | "bachelor" | "master" | "phd" | "graduate";
 
 export const EDUCATION = [
-  { value: "middle-school", label: "Middle school / lower secondary (about 11–15)", group: "school" },
-  { value: "gymnasium", label: "High school / Gymnasium / general secondary", group: "school" },
-  { value: "htl", label: "HTL or other 5-year technical school", group: "school" },
-  { value: "vocational", label: "Vocational school (BHS, BMS, professional high school)", group: "school" },
-  { value: "ib", label: "International school / IB Diploma", group: "school" },
-  { value: "school-leaver", label: "Finished school, not at university yet (gap year)", group: "school" },
-  { value: "bachelor", label: "Bachelor student", group: "bachelor" },
-  { value: "bachelor-done", label: "Finished a bachelor's degree", group: "graduate" },
-  { value: "master", label: "Master's student", group: "master" },
-  { value: "master-done", label: "Finished a master's degree", group: "graduate" },
-  { value: "phd", label: "PhD student or researcher", group: "phd" },
-  { value: "working", label: "Working, not studying", group: "graduate" },
-  { value: "other", label: "Other", group: null },
+  { value: "middle-school", get label() { return tr("education.middleSchoolLowerSecondaryAbout11"); }, group: "school" },
+  { value: "gymnasium", get label() { return tr("education.highSchoolGymnasiumGeneralSecondary"); }, group: "school" },
+  { value: "htl", get label() { return tr("education.htlOrOther5YearTechnical"); }, group: "school" },
+  { value: "vocational", get label() { return tr("education.vocationalSchoolBhsBmsProfessionalHigh"); }, group: "school" },
+  { value: "ib", get label() { return tr("education.internationalSchoolIbDiploma"); }, group: "school" },
+  { value: "school-leaver", get label() { return tr("education.finishedSchoolNotAtUniversityYet"); }, group: "school" },
+  { value: "bachelor", get label() { return tr("education.bachelorStudent"); }, group: "bachelor" },
+  { value: "bachelor-done", get label() { return tr("education.finishedABachelorsDegree"); }, group: "graduate" },
+  { value: "master", get label() { return tr("education.mastersStudent"); }, group: "master" },
+  { value: "master-done", get label() { return tr("education.finishedAMastersDegree"); }, group: "graduate" },
+  { value: "phd", get label() { return tr("education.phdStudentOrResearcher"); }, group: "phd" },
+  { value: "working", get label() { return tr("education.workingNotStudying"); }, group: "graduate" },
+  { value: "other", get label() { return tr("education.other"); }, group: null },
 ] as const satisfies readonly { value: string; label: string; group: Group | null }[];
 
 export type Education = (typeof EDUCATION)[number]["value"];
 
 export const GROUP_LABEL: Record<Group, string> = {
-  school: "school pupils",
-  bachelor: "bachelor students",
-  master: "master's students",
-  phd: "PhD students",
+  get school() { return tr("education.schoolPupils"); },
+  get bachelor() { return tr("education.bachelorStudents"); },
+  get master() { return tr("education.mastersStudents"); },
+  get phd() { return tr("education.phdStudents"); },
   graduate: "graduates",
 };
 
@@ -44,14 +46,14 @@ export function migrateEducation(old: string): Education {
 
 // The school-leaving diploma. Some countries treat diplomas from their own schools abroad like local ones.
 export const DIPLOMAS: { value: string; label: string }[] = [
-  { value: "national", label: "The state school-leaving exam of my country" },
-  { value: "austrian-matura", label: "Austrian Matura / Reifeprüfung (Austrian school abroad, e.g. an HTL)" },
-  { value: "german-abitur", label: "German Abitur (German school abroad)" },
-  { value: "italian-maturita", label: "Italian Maturità (Italian school abroad)" },
-  { value: "ib", label: "IB Diploma (International Baccalaureate)" },
-  { value: "a-levels", label: "A-levels / British curriculum" },
-  { value: "us-diploma", label: "American high school diploma (with SAT/AP)" },
-  { value: "other", label: "Other or not sure yet" },
+  { value: "national", get label() { return tr("education.theStateSchoolLeavingExamOf"); } },
+  { value: "austrian-matura", get label() { return tr("education.austrianMaturaReifeprFungAustrianSchool"); } },
+  { value: "german-abitur", get label() { return tr("education.germanAbiturGermanSchoolAbroad"); } },
+  { value: "italian-maturita", get label() { return tr("education.italianMaturitItalianSchoolAbroad"); } },
+  { value: "ib", get label() { return tr("education.ibDiplomaInternationalBaccalaureate"); } },
+  { value: "a-levels", get label() { return tr("education.aLevelsBritishCurriculum"); } },
+  { value: "us-diploma", get label() { return tr("education.americanHighSchoolDiplomaWithSat"); } },
+  { value: "other", get label() { return tr("education.otherOrNotSureYet"); } },
 ];
 
 export function diplomaLabel(value: string | undefined): string {

@@ -1,3 +1,4 @@
+import { tr } from "./i18n";
 import { paysEuFees } from "./countries";
 import type { Profile, Program } from "./types";
 
@@ -30,23 +31,23 @@ export function priceFor(p: Program, profile: Profile): Price {
   const eu = profile.nationality ? paysEuFees(profile.nationality) : false;
   const notes: string[] = [];
   let r = range(p, eu);
-  let basis = eu ? "EU/EEA fee" : profile.nationality ? "non-EU fee" : "non-EU fee (add your nationality)";
+  let basis = eu ? tr("price.euEeaFee") : profile.nationality ? tr("price.nonEuFee") : tr("price.nonEuFeeAddYourNationality");
 
   if (!eu && profile.austrianSchool && p.country === "Austria") {
     const euRange = range(p, true);
     if (r && euRange) r = { min: euRange.min, max: r.max };
-    basis = "non-EU fee, lower with equal status";
-    notes.push("Graduates of Austrian schools abroad can ask for equal status, which can mean EU fees. Confirm with the university.");
+    basis = tr("price.nonEuFeeLowerWithEqual");
+    notes.push(tr("price.graduatesOfAustrianSchoolsAbroadCan"));
   }
   // Slovenian public universities let citizens of these Western Balkan countries study for the EU (local) fee.
   if (!eu && p.country === "Slovenia" && SLOVENIA_LOCAL_FEE.includes(profile.nationality)) {
     const euRange = range(p, true);
     if (euRange) r = euRange;
-    basis = "local fee (Western Balkans agreement)";
-    notes.push(`Citizens of ${profile.nationality} pay the same as Slovenian and EU students here.`);
+    basis = tr("price.localFeeWesternBalkansAgreement");
+    notes.push(tr("price.citizensOfNationalityPayTheSame", { nationality: profile.nationality }));
   }
-  if (p.country === "Italy") notes.push("In Italy the fee usually depends on family income (ISEE), so you may pay less.");
-  if (p.country === "Switzerland") notes.push("Most Swiss universities charge more if your school diploma is from abroad.");
+  if (p.country === "Italy") notes.push(tr("price.inItalyTheFeeUsuallyDepends"));
+  if (p.country === "Switzerland") notes.push(tr("price.mostSwissUniversitiesChargeMoreIf"));
 
   const extra = p.otherFeesPerYear ?? 0;
   const min = r?.min != null ? r.min + extra : null;
@@ -57,7 +58,7 @@ export function priceFor(p: Program, profile: Profile): Price {
 }
 
 export function formatPrice(price: Price): string {
-  if (price.min === null) return "check yourself";
+  if (price.min === null) return tr("common.checkYourself");
   const f = (n: number) => `€${Math.round(n).toLocaleString("en-GB")}`;
   return price.max !== null && price.max !== price.min ? `${f(price.min)}–${f(price.max)}` : f(price.min);
 }

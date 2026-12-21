@@ -1,3 +1,5 @@
+import { getLang, tr, type Key } from "./i18n";
+
 // Deadlines in the data are ISO dates, ISO date-times or "YYYY-MM"; anything else is shown as text.
 export function parseDeadline(value: string | null): Date | null {
   if (!value) return null;
@@ -11,15 +13,22 @@ export function daysUntil(date: Date, now = new Date()): number {
   return Math.ceil((date.getTime() - now.getTime()) / 86_400_000);
 }
 
-export function formatDate(value: string | null): string {
-  if (!value) return "TBA";
-  const date = parseDeadline(value);
-  if (!date) return value;
-  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }).replace("Sept", "Sep");
+// Browsers have no Albanian date names, so the English date is built first and its month and weekday are translated.
+export function formatDay(date: Date, parts: Intl.DateTimeFormatOptions): string {
+  const english = date.toLocaleDateString("en-GB", parts).replace("Sept ", "Sep ");
+  if (getLang() === "en") return english;
+  return english.replace(/[A-Z][a-z]+/g, (name) => tr(`dates.${name.length > 3 || (name === "May" && parts.month === "long") ? `long${name}` : name.toLowerCase()}` as Key));
 }
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const day = (iso: string) => ({ y: iso.slice(0, 4), m: MONTHS[Number(iso.slice(5, 7)) - 1], d: iso.length > 7 ? String(Number(iso.slice(8, 10))) : "" });
+export function formatDate(value: string | null): string {
+  if (!value) return tr("common.tba");
+  const date = parseDeadline(value);
+  if (!date) return value;
+  return formatDay(date, { day: "numeric", month: "short", year: "numeric" });
+}
+
+const MONTHS = () => [tr("dates.jan"), tr("dates.feb"), tr("dates.mar"), tr("dates.apr"), tr("dates.may"), tr("dates.jun"), tr("dates.jul"), tr("dates.aug"), tr("dates.sep"), tr("dates.oct"), tr("dates.nov"), tr("dates.dec")];
+const day = (iso: string) => ({ y: iso.slice(0, 4), m: MONTHS()[Number(iso.slice(5, 7)) - 1], d: iso.length > 7 ? String(Number(iso.slice(8, 10))) : "" });
 const one = (iso: string) => {
   const x = day(iso);
   return [x.d, x.m, x.y].filter(Boolean).join(" ");
@@ -28,7 +37,7 @@ const one = (iso: string) => {
 // Event dates are free text with ISO dates inside ("2027-09-12/2027-09-19", "RIPE 94: 2027-05-24/2027-05-28").
 // This turns every date and range in it into "12–19 Sep 2027" style and leaves the words around them alone.
 export function formatEventDates(value: string | null): string {
-  if (!value) return "TBA";
+  if (!value) return tr("common.tba");
   const ISO = String.raw`\d{4}-\d{2}(?:-\d{2})?`;
   return value
     .replace(new RegExp(String.raw`(${ISO})\s*(?:/|to)\s*(${ISO})`, "g"), (_, a: string, b: string) => {

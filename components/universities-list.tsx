@@ -1,5 +1,7 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
+import { trx } from "./rich-text";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { costs, FOCUS_COUNTRIES, programs } from "@/lib/data";
@@ -16,9 +18,9 @@ import { ScholarshipsList } from "./scholarships-list";
 import { StudyPicker, degreeFor } from "./study-picker";
 
 const STATUS: Record<Eligibility["status"], { label: string; pill: string; bar: string }> = {
-  ok: { label: "Open to you", pill: "border-emerald-400/40 bg-emerald-500/10 text-emerald-300", bar: "before:bg-emerald-400" },
-  warn: { label: "Check the rules", pill: "border-amber-400/40 bg-amber-500/10 text-amber-700", bar: "before:bg-amber-400" },
-  no: { label: "Not open to you", pill: "border-rose-400/40 bg-rose-500/10 text-rose-700", bar: "before:bg-rose-400/70" },
+  ok: { get label() { return tr("universitiesList.openToYou"); }, pill: "border-emerald-400/40 bg-emerald-500/10 text-emerald-300", bar: "before:bg-emerald-400" },
+  warn: { get label() { return tr("universitiesList.checkTheRules"); }, pill: "border-amber-400/40 bg-amber-500/10 text-amber-700", bar: "before:bg-amber-400" },
+  no: { get label() { return tr("common.notOpenToYou"); }, pill: "border-rose-400/40 bg-rose-500/10 text-rose-700", bar: "before:bg-rose-400/70" },
 };
 
 function StatusPill({ status }: { status: Eligibility["status"] }) {
@@ -51,10 +53,10 @@ function CountryPicker({ value, onChange }: { value: string[]; onChange: (v: str
   const left = OTHER_COUNTRIES.filter((c) => !value.includes(c));
   return (
     <div className="space-y-2 rounded-2xl border border-slate-200 bg-panel p-4">
-      <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300">Where do you want to study? Pick as many as you like</p>
+      <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300">{tr("universitiesList.whereDoYouWantToStudy")}</p>
       <div className="flex flex-wrap items-center gap-2">
         <button onClick={() => onChange([])} className={chip(value.length === 0)} aria-pressed={value.length === 0}>
-          Not sure yet, show all
+          {tr("common.notSureYetShowAll")}
         </button>
         {[...FOCUS_COUNTRIES, ...extra].map((c) => (
           <button key={c} onClick={() => toggle(c)} className={chip(value.includes(c))} aria-pressed={value.includes(c)}>
@@ -64,12 +66,12 @@ function CountryPicker({ value, onChange }: { value: string[]; onChange: (v: str
         ))}
         {left.length > 0 && (
           <select
-            aria-label="Add another country"
+            aria-label={tr("universitiesList.addAnotherCountry")}
             className="rounded-full border border-dashed border-slate-200 bg-transparent px-3 py-1 text-sm text-slate-600"
             value=""
             onChange={(e) => e.target.value && onChange([...value, e.target.value])}
           >
-            <option value="">+ More countries</option>
+            <option value="">{tr("universitiesList.moreCountries")}</option>
             {left.map((c) => (
               <option key={c}>{c}</option>
             ))}
@@ -93,8 +95,8 @@ export function UniversitiesList() {
       <div className="flex flex-wrap items-center gap-2">
         {(
           [
-            ["unis", "Universities and programmes"],
-            ["scholarships", "Scholarships"],
+            ["unis", tr("universitiesList.universitiesAndProgrammes")],
+            ["scholarships", tr("common.scholarships")],
           ] as const
         ).map(([key, label]) => (
           <button
@@ -110,16 +112,13 @@ export function UniversitiesList() {
       <CountryPicker value={countries} onChange={setCountries} />
       {!profileIsSet(profile) ? (
         <p className="rounded-xl border border-dashed border-slate-300 px-4 py-2.5 text-sm text-slate-600">
-          You are browsing without a profile, so prices are the general ones and Hapi cannot tell yet what is open to you.{" "}
-          <Link href="/profile" className="font-medium text-teal-700 underline">
-            Add your profile
-          </Link>
+          {trx("universitiesList.youAreBrowsingWithoutAProfile", { link: (c) => <Link href="/profile" className="font-medium text-teal-700 underline">{c}</Link> })}
         </p>
       ) : (
       <p className="text-xs text-slate-500">
-        Prices are for you: {profile.nationality ? `${profile.nationality} passport` : "add your nationality"}
+        {tr("universitiesList.pricesAreForYouExtra", { extra: profile.nationality ? tr("universitiesList.nationalityPassport", { nationality: profile.nationality }) : tr("universitiesList.addYourNationality") })}
         {profile.diploma && profile.diploma !== "national" ? `, ${diplomaLabel(profile.diploma).split(" (")[0]}` : ""}
-        {profile.budgetPerYear !== null ? `, budget €${profile.budgetPerYear.toLocaleString("en-GB")}/year` : ""}.
+        {profile.budgetPerYear !== null ? tr("universitiesList.budgetValueYear", { value: profile.budgetPerYear.toLocaleString("en-GB") }) : ""}.
       </p>
       )}
       {tab === "unis" ? <Universities countries={countries} fields={fields} wish={wish} degree={degree} /> : <ScholarshipsList countries={countries} />}
@@ -191,7 +190,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
     if (next[p.id] === value) delete next[p.id];
     else next[p.id] = value;
     setMarks(next);
-    if (next[p.id]) setLog((l) => [logEntry(value === "apply" ? "Want to apply" : "Not interested", `${p.university}: ${p.program ?? ""}`), ...l]);
+    if (next[p.id]) setLog((l) => [logEntry(value === "apply" ? tr("universitiesList.wantToApply") : tr("universitiesList.notInterested"), `${p.university}: ${p.program ?? ""}`), ...l]);
   }
   const hiddenCount = Object.values(marks).filter((m) => m === "no").length;
   const myCount = Object.values(marks).filter((m) => m === "apply").length;
@@ -216,14 +215,14 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
     const add: PlanRow[] = [];
     const tuition = e.price.max ?? e.price.min;
     if (tuition !== null) {
-      add.push({ id: `tuition-${p.id}`, item: `Tuition year 1: ${p.university}${p.program ? `, ${p.program}` : ""}`, amount: tuition, currency: "EUR", dueDate: null, sponsor: "", status: "unpaid", sourceUrl: p.sources[0] ?? null });
+      add.push({ id: `tuition-${p.id}`, item: tr("universitiesList.tuitionYear1UniversityExtra", { university: p.university, extra: p.program ? `, ${p.program}` : "" }), amount: tuition, currency: "EUR", dueDate: null, sponsor: "", status: "unpaid", sourceUrl: p.sources[0] ?? null });
     }
     for (const c of costs.filter((c) => c.scope === p.country && c.amount !== null && c.period !== "semester" && c.period !== "year")) {
       add.push({ id: `cost-${c.id}`, item: c.item, amount: c.amount!, currency: c.currency ?? "EUR", dueDate: null, sponsor: "", status: "unpaid", sourceUrl: c.sourceUrl });
     }
     const fresh = add.filter((r) => !plan.some((x) => x.id === r.id));
     setPlan([...plan, ...fresh]);
-    setLog((l) => [logEntry("Planned programme", `${p.university}: ${fresh.length} cost rows added`), ...l]);
+    setLog((l) => [logEntry(tr("universitiesList.plannedProgramme"), tr("universitiesList.universityCountCostRowsAdded", { university: p.university, count: fresh.length })), ...l]);
   }
 
   const totalProgrammes = unis.reduce((n, u) => n + u.rows.length, 0);
@@ -231,9 +230,9 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
   if (degree === "master" && !HAS_MASTERS) {
     return (
       <div className="rounded-2xl border border-dashed border-slate-300 bg-panel p-6 text-center">
-        <p className="font-display text-lg font-bold text-slate-900">Master programmes are coming</p>
+        <p className="font-display text-lg font-bold text-slate-900">{tr("universitiesList.masterProgrammesAreComing")}</p>
         <p className="mx-auto mt-1 max-w-lg text-sm text-slate-600">
-          Hapi has checked bachelor programmes so far. Your subjects are saved, so the right master programmes show up here as soon as they are added. Switch to Bachelor above to see what is in Hapi now.
+          {tr("universitiesList.hapiHasCheckedBachelorProgrammesSo")}
         </p>
       </div>
     );
@@ -244,33 +243,33 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-3 rounded-xl border border-slate-200 bg-panel p-4 text-sm">
-        <select aria-label="Which programmes to show" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
-          <option value="all">All programmes</option>
-          {known && <option value="ok">Only where I can apply</option>}
-          {known && <option value="warn">Open + check the rules</option>}
-          <option value="mine">My list: want to apply ({myCount})</option>
+        <select aria-label={tr("universitiesList.whichProgrammesToShow")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
+          <option value="all">{tr("universitiesList.allProgrammes")}</option>
+          {known && <option value="ok">{tr("universitiesList.onlyWhereICanApply")}</option>}
+          {known && <option value="warn">{tr("universitiesList.openCheckTheRules")}</option>}
+          <option value="mine">{tr("universitiesList.myListWantToApplyMycount", { myCount })}</option>
         </select>
-        <select aria-label="Sort universities" className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
-          <option value="fit">{known ? "Sort: best fit" : "Sort: cheapest first"}</option>
-          <option value="price">Sort: cheapest for me</option>
-          <option value="name">Sort: name</option>
+        <select aria-label={tr("universitiesList.sortUniversities")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
+          <option value="fit">{known ? tr("universitiesList.sortBestFit") : tr("universitiesList.sortCheapestFirst")}</option>
+          <option value="price">{tr("universitiesList.sortCheapestForMe")}</option>
+          <option value="name">{tr("universitiesList.sortName")}</option>
         </select>
-        <input className="min-w-48 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5" placeholder="Search university, programme, field, city" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input className="min-w-48 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5" placeholder={tr("universitiesList.searchUniversityProgrammeFieldCity")} value={query} onChange={(e) => setQuery(e.target.value)} />
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={withScholarships} onChange={(e) => setWithScholarships(e.target.checked)} />
-          Offers scholarships
+          {tr("universitiesList.offersScholarships")}
         </label>
         <span className="self-center text-slate-600">
-          {unis.length} universities · {totalProgrammes} programmes
-          {hiddenCount > 0 && status !== "mine" ? ` · ${hiddenCount} marked not interested are hidden` : ""}
+          {tr("universitiesList.countUniversitiesTotalprogrammesProgrammes", { count: unis.length, totalProgrammes })}
+          {hiddenCount > 0 && status !== "mine" ? tr("universitiesList.hiddencountMarkedNotInterestedAreHidden", { hiddenCount }) : ""}
         </span>
       </div>
 
       {unis.length === 0 && wanted.length > 0 && (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-panel p-6 text-center">
-          <p className="font-display text-lg font-bold text-slate-900">No programmes for {wanted.join(", ")} in Hapi yet</p>
+          <p className="font-display text-lg font-bold text-slate-900">{tr("universitiesList.noProgrammesForValueInHapi", { value: wanted.join(", ") })}</p>
           <p className="mx-auto mt-1 max-w-lg text-sm text-slate-600">
-            Hapi started with computer science, engineering, business, maths and sport. Your choice is saved, so new programmes in your subject will show up here when they are added.
+            {tr("universitiesList.hapiStartedWithComputerScienceEngineering")}
           </p>
         </div>
       )}
@@ -288,18 +287,18 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
                     {known && <StatusPill status={u.best} />}
                   </div>
                   <p className="text-sm text-slate-600">
-                    {[u.city, u.country, u.type].filter(Boolean).join(" · ")} · {known ? `${okCount} of ${u.rows.length} programmes open to you` : `${u.rows.length} ${u.rows.length === 1 ? "programme" : "programmes"}`}
-                    {u.rows.some((r) => marks[r.p.id] === "apply") ? ` · ${u.rows.filter((r) => marks[r.p.id] === "apply").length} on your list` : ""}
+                    {[u.city, u.country, u.type].filter(Boolean).join(" · ")} · {known ? tr("universitiesList.okcountOfCountProgrammesOpenTo", { okCount, count: u.rows.length }) : `${u.rows.length} ${u.rows.length === 1 ? tr("universitiesList.programme") : tr("universitiesList.programmes")}`}
+                    {u.rows.some((r) => marks[r.p.id] === "apply") ? tr("universitiesList.countOnYourList", { count: u.rows.filter((r) => marks[r.p.id] === "apply").length }) : ""}
                   </p>
                 </div>
                 <div className="text-right text-sm">
-                  <p className="font-medium">{u.cheapestLabel === null ? "Fee: check yourself" : `From ${u.cheapestLabel}/year`}</p>
-                  <p className="text-xs text-teal-700">{isOpen ? "Hide programmes" : "Show programmes"}</p>
+                  <p className="font-medium">{u.cheapestLabel === null ? tr("universitiesList.feeCheckYourself") : tr("universitiesList.fromCheapestlabelYear", { cheapestLabel: u.cheapestLabel })}</p>
+                  <p className="text-xs text-teal-700">{isOpen ? tr("universitiesList.hideProgrammes") : tr("universitiesList.showProgrammes")}</p>
                 </div>
               </button>
               {hasScholarships(u.scholarships) && (
                 <p className="mx-4 -mt-2 mb-3 rounded bg-emerald-50 px-3 py-1.5 text-xs text-emerald-900">
-                  <span className="font-medium">Scholarships: </span>
+                  <span className="font-medium">{tr("universitiesList.scholarships")} </span>
                   {u.scholarships}
                 </p>
               )}
@@ -307,7 +306,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
                 <div className="space-y-3 border-t border-slate-100 p-4">
                   {u.feeRule && (
                     <details className="text-xs text-slate-600">
-                      <summary className="cursor-pointer font-medium">How fees work here</summary>
+                      <summary className="cursor-pointer font-medium">{tr("universitiesList.howFeesWorkHere")}</summary>
                       <p className="mt-1">{u.feeRule}</p>
                     </details>
                   )}
@@ -319,36 +318,36 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
-                              <h3 className="font-medium">{p.program ?? "Programme to choose"}</h3>
+                              <h3 className="font-medium">{p.program ?? tr("universitiesList.programmeToChoose")}</h3>
                               {known && <StatusPill status={e.status} />}
                             </div>
                             <p className="text-xs text-slate-600">
-                              {p.language ?? "language: check yourself"}
-                              {p.years ? ` · ${p.years} years` : ""}
+                              {p.language ?? tr("universitiesList.languageCheckYourself")}
+                              {p.years ? tr("universitiesList.yearsYears", { years: p.years }) : ""}
                             </p>
                           </div>
                           <div className="text-right text-sm">
                             <p className="font-medium">
                               {e.price.confirmed ? "" : "≈ "}
-                              {formatPrice(e.price)}/year
+                              {tr("universitiesList.valueYear", { value: formatPrice(e.price) })}
                             </p>
                             <p className="text-xs text-slate-500">
                               {e.price.basis}
-                              {e.price.confirmed ? "" : " · estimate"}
+                              {e.price.confirmed ? "" : tr("universitiesList.estimate")}
                             </p>
                           </div>
                         </div>
                         <dl className="mt-2 grid grid-cols-3 gap-2 rounded bg-slate-50 p-2 text-xs">
                           <div>
-                            <dt className="text-slate-500">Entry test</dt>
-                            <dd className="font-medium">{p.entryTest === "yes" ? "Yes" : p.entryTest === "no" ? "No" : "—"}</dd>
+                            <dt className="text-slate-500">{tr("universitiesList.entryTest")}</dt>
+                            <dd className="font-medium">{p.entryTest === "yes" ? tr("common.yes") : p.entryTest === "no" ? tr("universitiesList.no") : "—"}</dd>
                           </div>
                           <div>
-                            <dt className="text-slate-500">Application fee</dt>
+                            <dt className="text-slate-500">{tr("universitiesList.applicationFee")}</dt>
                             <dd className="font-medium">{p.applicationFeeShort ?? "—"}</dd>
                           </div>
                           <div>
-                            <dt className="text-slate-500">Apply by</dt>
+                            <dt className="text-slate-500">{tr("common.applyBy")}</dt>
                             <dd className="font-medium">{p.applyBy ? formatDate(p.applyBy) : "—"}</dd>
                           </div>
                         </dl>
@@ -363,10 +362,10 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
                           ))}
                         </ul>
                         <p className="mt-1 text-xs text-slate-500">
-                          Deadline: {p.deadline ?? p.nonEuWindow ?? "check yourself"}
-                          {p.admission ? ` · Admission: ${p.admission}` : ""}
+                          {tr("universitiesList.deadlineExtra", { extra: p.deadline ?? p.nonEuWindow ?? tr("common.checkYourself") })}
+                          {p.admission ? tr("universitiesList.admissionAdmission", { admission: p.admission }) : ""}
                         </p>
-                        {p.checkYourself.length > 0 && <p className="text-xs text-amber-800">Check yourself: {p.checkYourself.join("; ")}</p>}
+                        {p.checkYourself.length > 0 && <p className="text-xs text-amber-800">{tr("universitiesList.checkYourselfValue", { value: p.checkYourself.join("; ") })}</p>}
                         {ex && ex !== "loading" && ex !== "error" && (
                           <div className="mt-2 rounded bg-teal-50 p-3 text-sm text-teal-900">
                             <p>{ex.summary}</p>
@@ -379,27 +378,27 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
                             )}
                           </div>
                         )}
-                        {ex === "error" && <p className="mt-2 text-sm text-rose-700">AI is busy. The reasons above still apply.</p>}
+                        {ex === "error" && <p className="mt-2 text-sm text-rose-700">{tr("universitiesList.aiIsBusyTheReasonsAbove")}</p>}
                         <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
                           <button onClick={() => mark(p, "apply")} className={`rounded px-2 py-1 ${marks[p.id] === "apply" ? "bg-amber-400 text-[#1a1300]" : "border border-amber-500 text-amber-800"}`}>
-                            {marks[p.id] === "apply" ? "On my list" : "Want to apply"}
+                            {marks[p.id] === "apply" ? tr("universitiesList.onMyList") : tr("universitiesList.wantToApply")}
                           </button>
                           <button onClick={() => mark(p, "no")} className={`rounded px-2 py-1 ${marks[p.id] === "no" ? "bg-slate-200 text-slate-800" : "border border-slate-300 text-slate-600"}`}>
-                            {marks[p.id] === "no" ? "Marked not interested" : "Not interested"}
+                            {marks[p.id] === "no" ? tr("universitiesList.markedNotInterested") : tr("universitiesList.notInterested")}
                           </button>
                           <button onClick={() => explain(p, e)} disabled={ex === "loading"} className="rounded border border-teal-700 px-2 py-1 text-teal-800 disabled:opacity-50">
-                            {ex === "loading" ? "Explaining…" : "Explain in plain English"}
+                            {ex === "loading" ? tr("universitiesList.explaining") : tr("universitiesList.explainInPlainEnglish")}
                           </button>
                           <button onClick={() => planProgram(p, e)} disabled={planned} className="rounded bg-teal-700 px-2 py-1 text-white disabled:opacity-50">
-                            {planned ? "In cost plan" : "Plan the cost"}
+                            {planned ? tr("universitiesList.inCostPlan") : tr("universitiesList.planTheCost")}
                           </button>
                           <span className="ml-auto flex gap-2 text-xs">
                             {p.sources.slice(0, 2).map((s, i) => (
                               <a key={s} href={s} target="_blank" rel="noopener noreferrer" className="text-teal-700 underline">
-                                Source {i + 1}
+                                {tr("universitiesList.sourceValue", { value: i + 1 })}
                               </a>
                             ))}
-                            <span className="text-slate-500">{p.lastChecked ? `checked ${p.lastChecked}` : "research date unknown"}</span>
+                            <span className="text-slate-500">{p.lastChecked ? tr("universitiesList.checkedLastchecked", { lastChecked: p.lastChecked }) : tr("universitiesList.researchDateUnknown")}</span>
                           </span>
                         </div>
                       </div>
@@ -413,7 +412,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
       </ul>
       {unis.length > limit && (
         <button onClick={() => setLimit(limit + 15)} className="rounded-lg border border-slate-300 bg-panel px-4 py-2 text-sm">
-          Show more universities
+          {tr("universitiesList.showMoreUniversities")}
         </button>
       )}
     </div>

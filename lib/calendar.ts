@@ -1,3 +1,4 @@
+import { tr } from "./i18n";
 import { opportunities, programs } from "./data";
 import { parseDeadline } from "./dates";
 import type { UniMark } from "./profile";
@@ -10,14 +11,14 @@ export type CustomEvent = { id: string; date: string; title: string; note: strin
 export type Undated = { id: string; title: string; why: string; link?: string | null };
 
 export const KIND_LABEL: Record<EventKind, string> = {
-  opens: "Applications open",
-  deadline: "Deadline",
-  event: "Event",
-  results: "Results",
-  "apply-by": "Apply by",
-  payment: "Payment due",
-  step: "Plan step",
-  custom: "My event",
+  get opens() { return tr("common.applicationsOpen"); },
+  get deadline() { return tr("common.deadline"); },
+  get event() { return tr("common.event"); },
+  get results() { return tr("common.results"); },
+  get "apply-by"() { return tr("common.applyBy"); },
+  get payment() { return tr("calendar.paymentDue"); },
+  get step() { return tr("calendar.planStep"); },
+  get custom() { return tr("calendar.myEvent"); },
 };
 export const KIND_STYLE: Record<EventKind, string> = {
   opens: "bg-sky-100 text-sky-900",
@@ -65,7 +66,7 @@ export function buildEvents(saved: string[], marks: Record<string, UniMark>, pla
     add("deadline", day(o.deadline));
     add("event", firstDay(o.eventDates));
     add("results", day(o.resultsDate));
-    if (!day(o.deadline)) undated.push({ id: o.id, title: o.title, why: o.deadline ? `Deadline: ${o.deadline}` : "Deadline not published yet", link: o.sourceUrl });
+    if (!day(o.deadline)) undated.push({ id: o.id, title: o.title, why: o.deadline ? tr("calendar.deadlineDeadline", { deadline: o.deadline }) : tr("calendar.deadlineNotPublishedYet"), link: o.sourceUrl });
   }
 
   for (const [id, mark] of Object.entries(marks)) {
@@ -78,7 +79,7 @@ export function buildEvents(saved: string[], marks: Record<string, UniMark>, pla
     if (profile)
       for (const s of buildRoadmap(p, profile))
         if (s.due && !s.official) events.push({ id: `${p.id}-${s.key}`, date: s.due, title: `${s.title} · ${p.university}`, kind: "step", note: s.detail, link: "/plan", source: "university", refId: p.id });
-    else undated.push({ id: p.id, title, why: "Application date not published yet", link: p.sources[0] ?? null });
+    else undated.push({ id: p.id, title, why: tr("calendar.applicationDateNotPublishedYet"), link: p.sources[0] ?? null });
   }
 
   for (const r of plan) {
@@ -116,10 +117,10 @@ export function toIcs(events: CalEvent[], now: Date): string {
     if (desc) lines.push(`DESCRIPTION:${icsText(desc)}`);
     if (e.link) lines.push(`URL:${e.link}`);
     if (e.kind === "deadline" || e.kind === "apply-by" || e.kind === "payment") {
-      for (const [trigger, when] of [["-P14D", "In two weeks"], ["-P3D", "In 3 days"], ["-P1D", "Tomorrow"]])
+      for (const [trigger, when] of [["-P14D", tr("calendar.inTwoWeeks")], ["-P3D", tr("calendar.in3Days")], ["-P1D", tr("common.tomorrow")]])
         lines.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsText(`${when}: ${e.title}`)}`, `TRIGGER:${trigger}`, "END:VALARM");
     } else if (e.kind === "step") {
-      lines.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsText(`In 3 days: ${e.title}`)}`, "TRIGGER:-P3D", "END:VALARM");
+      lines.push("BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsText(tr("calendar.in3DaysTitle", { title: e.title }))}`, "TRIGGER:-P3D", "END:VALARM");
     }
     lines.push("END:VEVENT");
   }

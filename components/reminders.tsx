@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { buildEvents, isoDay, KIND_LABEL, type CustomEvent } from "@/lib/calendar";
@@ -17,9 +18,9 @@ function daysLeft(from: string, to: string): number {
 }
 
 function when(n: number): string {
-  if (n === 0) return "Today";
-  if (n === 1) return "Tomorrow";
-  return `In ${n} days`;
+  if (n === 0) return tr("common.today2");
+  if (n === 1) return tr("common.tomorrow");
+  return tr("reminders.inNDays", { n });
 }
 
 // Deadlines and plan steps in the next 14 days, for everyone. Optional browser notifications for the next 3 days.
@@ -58,15 +59,15 @@ export function Reminders() {
 
   if (soon.length === 0) return null;
   return (
-    <section className="space-y-3 rounded-2xl border border-amber-300 bg-amber-50 p-5" aria-label="Coming up">
+    <section className="space-y-3 rounded-2xl border border-amber-300 bg-amber-50 p-5" aria-label={tr("common.comingUp")}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-lg font-semibold text-slate-900">Coming up in the next two weeks</h2>
+        <h2 className="font-display text-lg font-semibold text-slate-900">{tr("reminders.comingUpInTheNextTwo")}</h2>
         {permission === "default" && (
           <button onClick={() => Notification.requestPermission().then(setPermission)} className="rounded-full border border-amber-300 px-3 py-1 text-xs text-amber-700 hover:bg-amber-50">
-            Turn on reminders
+            {tr("reminders.turnOnReminders")}
           </button>
         )}
-        {permission === "granted" && <span className="text-xs text-slate-500">Reminders on in this browser</span>}
+        {permission === "granted" && <span className="text-xs text-slate-500">{tr("reminders.remindersOnInThisBrowser")}</span>}
       </div>
       <ul className="space-y-2">
         {soon.slice(0, 6).map((e) => (
@@ -83,7 +84,7 @@ export function Reminders() {
       </ul>
       {soon.length > 6 && (
         <Link href="/calendar" className="text-xs text-violet-300 underline">
-          {soon.length - 6} more in your calendar
+          {tr("reminders.countMoreInYourCalendar", { count: soon.length - 6 })}
         </Link>
       )}
     </section>

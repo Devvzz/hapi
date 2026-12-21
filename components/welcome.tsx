@@ -1,8 +1,11 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
+import { trx } from "./rich-text";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { LangSwitch } from "./lang-root";
 import { WelcomeAside } from "./welcome-aside";
 import { HapiMark, Wordmark } from "./logo";
 
@@ -14,9 +17,9 @@ import { AuthForm } from "./auth-form";
 
 const noop = () => () => {};
 const GOALS: { value: NonNullable<HapiUser["goal"]>; title: string; text: string }[] = [
-  { value: "universities", title: "Study at a university", text: "Bachelor programmes, fees, entry tests, scholarships" },
-  { value: "opportunities", title: "Opportunities", text: "Hackathons, competitions, exchanges, internships" },
-  { value: "both", title: "Both", text: "Show me everything" },
+  { value: "universities", get title() { return tr("welcome.studyAtAUniversity"); }, get text() { return tr("welcome.bachelorProgrammesFeesEntryTestsScholarships"); } },
+  { value: "opportunities", get title() { return tr("common.opportunities"); }, get text() { return tr("welcome.hackathonsCompetitionsExchangesInternships"); } },
+  { value: "both", get title() { return tr("welcome.both"); }, get text() { return tr("welcome.showMeEverything"); } },
 ];
 
 // First visit: ask for a name and what the student is looking for, over an animated background.
@@ -67,7 +70,10 @@ export function Welcome() {
         <WelcomeAside />
       </div>
 
-      <div className="flex h-full overflow-y-auto px-6">
+      <div className="relative flex h-full overflow-y-auto px-6">
+        <div className="absolute right-4 top-4">
+          <LangSwitch />
+        </div>
         <div className="m-auto w-full max-w-md py-10 text-center md:text-left">
           <div className="mb-10 flex items-center justify-center gap-2 md:hidden">
             <HapiMark size={30} />
@@ -77,45 +83,42 @@ export function Welcome() {
           {step === "name" ? (
             <form onSubmit={next} key="name" className="space-y-6">
               <div className="welcome-in space-y-2" style={{ animationDelay: "120ms" }}>
-                <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal-800">Your next step abroad</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal-800">{tr("welcome.yourNextStepAbroad")}</p>
                 <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-                  Welcome to <span className="text-gradient">hapi</span>
+                  {trx("welcome.welcomeToHapi", { b: (c) => <span className="text-gradient">{c}</span> })}
                 </h1>
-                <p className="text-slate-600">Let&apos;s start with your first name.</p>
+                <p className="text-slate-600">{tr("welcome.letsStartWithYourFirstName")}</p>
               </div>
               <div className="welcome-in space-y-3" style={{ animationDelay: "260ms" }}>
                 <input
                   autoFocus
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Your first name"
+                  placeholder={tr("welcome.yourFirstName")}
                   autoComplete="given-name"
                   maxLength={40}
                   className="w-full rounded-2xl border border-slate-300 bg-white px-5 py-4 text-center text-lg md:text-left"
                 />
                 <button type="submit" disabled={clean.length < 2} className="w-full rounded-2xl bg-teal-700 px-5 py-3.5 font-semibold text-white transition disabled:opacity-40">
-                  Continue
+                  {tr("welcome.continue")}
                 </button>
               </div>
               {account.enabled && (
                 <p className="welcome-in text-sm text-slate-600" style={{ animationDelay: "330ms" }}>
-                  Already have an account?{" "}
-                  <button
+                  {trx("welcome.alreadyHaveAnAccountLogIn", { link: (c) => <button
                     type="button"
                     onClick={() => {
                       setStay(true);
                       setStep("login");
                     }}
                     className="font-medium text-violet-300 hover:text-teal-800"
-                  >
-                    Log in
-                  </button>
+                  >{c}</button> })}
                 </p>
               )}
               <p className="welcome-in text-xs text-slate-500" style={{ animationDelay: "400ms" }}>
-                {account.enabled ? "You can also continue without an account." : "Saved only in this browser. No password, no email."}{" "}
+                {account.enabled ? tr("welcome.youCanAlsoContinueWithoutAn") : tr("welcome.savedOnlyInThisBrowserNo")}{" "}
                 <Link href="/?demo=1" className="text-violet-300 underline-offset-2 hover:underline">
-                  Or try it with a sample student
+                  {tr("welcome.orTryItWithASample")}
                 </Link>
               </p>
             </form>
@@ -125,22 +128,22 @@ export function Welcome() {
                 <h1 className="text-3xl font-extrabold tracking-tight">
                   {step === "login" ? (
                     <>
-                      Welcome <span className="text-gradient">back</span>
+                      {trx("welcome.welcomeBack", { b: (c) => <span className="text-gradient">{c}</span> })}
                     </>
                   ) : (
                     <>
-                      Save your <span className="text-gradient">progress</span>
+                      {trx("welcome.saveYourProgress", { b: (c) => <span className="text-gradient">{c}</span> })}
                     </>
                   )}
                 </h1>
-                <p className="text-slate-600">{step === "login" ? "Log in to load your profile, plans and calendar." : "Create a free account to keep everything and use Hapi on any device."}</p>
+                <p className="text-slate-600">{step === "login" ? tr("welcome.logInToLoadYourProfile") : tr("welcome.createAFreeAccountToKeep")}</p>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-panel p-5">
                 <AuthForm start={step === "login" ? "login" : "signup"} name={clean} onDone={() => finish(step === "login" ? null : goal)} />
               </div>
               {step === "account" ? (
                 <button onClick={() => finish(goal)} className="text-sm text-slate-500 hover:text-slate-900">
-                  Continue without an account →
+                  {tr("welcome.continueWithoutAnAccount")}
                 </button>
               ) : (
                 <button
@@ -150,7 +153,7 @@ export function Welcome() {
                   }}
                   className="text-xs text-slate-500 hover:text-slate-900"
                 >
-                  ← Back
+                  {tr("welcome.back")}
                 </button>
               )}
             </div>
@@ -158,9 +161,9 @@ export function Welcome() {
             <div key="goal" className="space-y-6">
               <div className="welcome-in space-y-2">
                 <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-                  Nice to meet you, <span className="text-gradient">{clean}</span>.
+                  {trx("welcome.niceToMeetYouClean", { clean, b: (c) => <span className="text-gradient">{c}</span> })}
                 </h1>
-                <p className="text-slate-600">What are you looking for?</p>
+                <p className="text-slate-600">{tr("common.whatAreYouLookingFor")}</p>
               </div>
               <div className="space-y-3">
                 {GOALS.map((g, i) => (
@@ -176,7 +179,7 @@ export function Welcome() {
                 ))}
               </div>
               <button onClick={() => setStep("name")} className="text-xs text-slate-500 hover:text-slate-700">
-                ← Back
+                {tr("welcome.back")}
               </button>
             </div>
           )}

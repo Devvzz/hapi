@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { DEMO_KEY } from "@/lib/demo";
@@ -61,12 +62,12 @@ function publicName(session: Session | null): string {
 }
 
 function friendly(message: string): string {
-  if (/invalid login credentials/i.test(message)) return "Email or password is not right.";
-  if (/already registered|already been registered/i.test(message)) return "There is already an account with this email. Log in instead.";
-  if (/password/i.test(message) && /6|short|weak/i.test(message)) return "Use a password with at least 8 characters.";
-  if (/rate limit/i.test(message)) return "Too many tries. Wait a minute and try again.";
-  if (/email/i.test(message) && /invalid/i.test(message)) return "That email address does not look right.";
-  return "Something went wrong. Try again in a moment.";
+  if (/invalid login credentials/i.test(message)) return tr("accountProvider.emailOrPasswordIsNotRight");
+  if (/already registered|already been registered/i.test(message)) return tr("accountProvider.thereIsAlreadyAnAccountWith");
+  if (/password/i.test(message) && /6|short|weak/i.test(message)) return tr("accountProvider.useAPasswordWithAtLeast");
+  if (/rate limit/i.test(message)) return tr("accountProvider.tooManyTriesWaitAMinute");
+  if (/email/i.test(message) && /invalid/i.test(message)) return tr("accountProvider.thatEmailAddressDoesNotLook");
+  return tr("accountProvider.somethingWentWrongTryAgainIn");
 }
 
 export function AccountProvider({ children }: { children: ReactNode }) {
@@ -138,17 +139,17 @@ export function AccountProvider({ children }: { children: ReactNode }) {
 
   const signUp = useCallback(async (name: string, email: string, password: string): Promise<Result> => {
     const sb = supabase();
-    if (!sb) return { ok: false, message: "Accounts are not switched on." };
-    if (password.length < 8) return { ok: false, message: "Use a password with at least 8 characters." };
+    if (!sb) return { ok: false, message: tr("common.accountsAreNotSwitchedOn") };
+    if (password.length < 8) return { ok: false, message: tr("accountProvider.useAPasswordWithAtLeast") };
     const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name } } });
     if (error) return { ok: false, message: friendly(error.message) };
-    if (!data.session) return { ok: false, message: "Check your inbox to confirm your email, then log in." };
+    if (!data.session) return { ok: false, message: tr("accountProvider.checkYourInboxToConfirmYour") };
     return { ok: true };
   }, []);
 
   const signIn = useCallback(async (email: string, password: string): Promise<Result> => {
     const sb = supabase();
-    if (!sb) return { ok: false, message: "Accounts are not switched on." };
+    if (!sb) return { ok: false, message: tr("common.accountsAreNotSwitchedOn") };
     const { error } = await sb.auth.signInWithPassword({ email, password });
     return error ? { ok: false, message: friendly(error.message) } : { ok: true };
   }, []);

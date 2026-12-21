@@ -1,5 +1,7 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
+import { trx } from "./rich-text";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { programs } from "@/lib/data";
@@ -34,7 +36,7 @@ function Step({ s, today, last }: { s: RoadStep; today: string; last: boolean })
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <p className="font-semibold text-slate-900">{s.title}</p>
           <p className={`text-sm font-medium ${late ? "text-rose-700" : soon ? "text-amber-700" : "text-slate-600"}`}>
-            {s.due ? (late ? "Do it now" : `${s.official ? "Deadline" : "Suggested by"} ${formatDate(s.due)}`) : "Date not published yet"}
+            {s.due ? (late ? tr("roadmap.doItNow") : `${s.official ? tr("common.deadline") : tr("roadmap.suggestedBy")} ${formatDate(s.due)}`) : tr("roadmap.dateNotPublishedYet")}
           </p>
         </div>
         <p className="mt-1 text-sm text-slate-600">{s.detail}</p>
@@ -58,16 +60,12 @@ export function Roadmap() {
   return (
     <section className="space-y-4 rounded-2xl border border-slate-200 bg-panel p-5">
       <div>
-        <h2 className="font-display text-xl font-semibold text-slate-900">Your step-by-step plan</h2>
-        <p className="text-sm text-slate-600">From language certificate to your first day. Gold is the official deadline; the other dates are suggestions worked out backwards from it, for a start in autumn 2027.</p>
+        <h2 className="font-display text-xl font-semibold text-slate-900">{tr("roadmap.yourStepByStepPlan")}</h2>
+        <p className="text-sm text-slate-600">{tr("roadmap.fromLanguageCertificateToYourFirst")}</p>
       </div>
       {starred.length === 0 ? (
         <p className="text-sm text-slate-600">
-          Mark programmes with &quot;Want to apply&quot; on the{" "}
-          <Link href="/universities" className="text-violet-300 underline">
-            Universities
-          </Link>{" "}
-          page and your plan appears here.
+          {trx("roadmap.markProgrammesWithWantToApply", { link: (c) => <Link href="/universities" className="text-violet-300 underline">{c}</Link> })}
         </p>
       ) : (
         <>

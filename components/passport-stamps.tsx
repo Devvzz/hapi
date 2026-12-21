@@ -1,3 +1,6 @@
+"use client";
+
+import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { programs } from "@/lib/data";
 
@@ -15,18 +18,18 @@ export function PassportStamps() {
   const top = [...count.entries()].sort((a, b) => b[1].size - a[1].size).slice(0, 4);
   return (
     <div className="space-y-2">
-      <Link href="/universities" className="stamps relative block h-56 w-64" aria-label="See universities by country">
+      <Link href="/universities" className="stamps relative block h-56 w-64" aria-label={tr("passportStamps.seeUniversitiesByCountry")}>
         {top.map(([country, set], i) => (
           <div key={country} className={`stamp absolute ${STYLE[i].pos} ${STYLE[i].rot}`} style={{ animationDelay: `${200 + i * 180}ms` }}>
             <div className={`flex h-28 w-28 flex-col items-center justify-center rounded-full border-[3px] border-double ${STYLE[i].ring} bg-white text-center`}>
-              <span className="text-[9px] font-bold uppercase tracking-[0.2em] ">Study in</span>
+              <span className="text-[9px] font-bold uppercase tracking-[0.2em] ">{tr("passportStamps.studyIn")}</span>
               <span className="font-display text-sm font-extrabold uppercase leading-tight">{country}</span>
-              <span className="text-[10px] font-semibold">{set.size} universities</span>
+              <span className="text-[10px] font-semibold">{tr("passportStamps.sizeUniversities", { size: set.size })}</span>
             </div>
           </div>
         ))}
       </Link>
-      <p className="w-64 text-center text-xs text-slate-500">The countries with the most universities in Hapi so far</p>
+      <p className="w-64 text-center text-xs text-slate-500">{tr("passportStamps.theCountriesWithTheMostUniversities")}</p>
     </div>
   );
 }

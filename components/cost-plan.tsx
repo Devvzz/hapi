@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { useMemo, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 import { AllCommunityModule, ModuleRegistry, themeQuartz, type CellValueChangedEvent, type ColDef, type ICellRendererParams } from "ag-grid-community";
@@ -48,38 +49,38 @@ export function CostPlan() {
   }, [plan]);
 
   const pinned: GridRow[] = totals.map(([currency, t]) => ({
-    id: `total-${currency}`, item: `Total (${currency})`, amount: t.total, currency, dueDate: null, sponsor: "", status: "unpaid", isTotal: true,
+    id: `total-${currency}`, item: tr("costPlan.totalCurrency", { currency }), amount: t.total, currency, dueDate: null, sponsor: "", status: "unpaid", isTotal: true,
   }));
 
   const columns = useMemo<ColDef<GridRow>[]>(
     () => [
-      { field: "item", headerName: "Item", flex: 2, editable: (p) => !p.data?.isTotal },
-      { field: "amount", headerName: "Amount", flex: 1, editable: (p) => !p.data?.isTotal, cellDataType: "number", valueFormatter: (p) => (p.value == null ? "" : Number(p.value).toLocaleString("en-GB", { minimumFractionDigits: 2 })) },
-      { field: "currency", headerName: "Cur.", width: 76, editable: (p) => !p.data?.isTotal },
-      { field: "dueDate", headerName: "Due", flex: 1, editable: (p) => !p.data?.isTotal, valueFormatter: (p) => (p.data?.isTotal ? "" : formatDate(p.value ?? null)) },
-      { field: "sponsor", headerName: "Sponsor", flex: 1, editable: (p) => !p.data?.isTotal },
+      { field: "item", headerName: tr("costPlan.item"), flex: 2, editable: (p) => !p.data?.isTotal },
+      { field: "amount", headerName: tr("costPlan.amount"), flex: 1, editable: (p) => !p.data?.isTotal, cellDataType: "number", valueFormatter: (p) => (p.value == null ? "" : Number(p.value).toLocaleString("en-GB", { minimumFractionDigits: 2 })) },
+      { field: "currency", headerName: tr("costPlan.cur"), width: 76, editable: (p) => !p.data?.isTotal },
+      { field: "dueDate", headerName: tr("costPlan.due"), flex: 1, editable: (p) => !p.data?.isTotal, valueFormatter: (p) => (p.data?.isTotal ? "" : formatDate(p.value ?? null)) },
+      { field: "sponsor", headerName: tr("common.sponsor"), flex: 1, editable: (p) => !p.data?.isTotal },
       {
         field: "status",
-        headerName: "Status",
+        headerName: tr("costPlan.status"),
         width: 120,
         cellRenderer: (p: ICellRendererParams<GridRow>) =>
           p.data && !p.data.isTotal ? (
             <button
               onClick={() => toggleStatus(p.data!.id)}
-              title="Click to switch between paid and unpaid"
+              title={tr("costPlan.clickToSwitchBetweenPaidAnd")}
               className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${p.data.status === "paid" ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200" : "bg-amber-50 text-amber-800 ring-1 ring-amber-200"}`}
             >
-              {p.data.status === "paid" ? "Paid" : "Unpaid"}
+              {p.data.status === "paid" ? tr("costPlan.paid") : tr("costPlan.unpaid")}
             </button>
           ) : null,
       },
       {
-        headerName: "Edit",
+        headerName: tr("costPlan.edit"),
         width: 92,
         sortable: false,
         cellRenderer: (p: ICellRendererParams<GridRow>) =>
           p.data && !p.data.isTotal ? (
-            <button className="rounded-full px-2 py-0.5 text-xs font-medium text-rose-700 hover:bg-rose-50" onClick={() => removeRow(p.data!.id)}>Remove</button>
+            <button className="rounded-full px-2 py-0.5 text-xs font-medium text-rose-700 hover:bg-rose-50" onClick={() => removeRow(p.data!.id)}>{tr("common.remove")}</button>
           ) : null,
       },
     ],
@@ -94,7 +95,7 @@ export function CostPlan() {
 
   function removeRow(id: string) {
     setPlan((rows) => rows.filter((r) => r.id !== id));
-    setLog((l) => [logEntry("Removed cost", id), ...l]);
+    setLog((l) => [logEntry(tr("costPlan.removedCost"), id), ...l]);
   }
 
   function onCellValueChanged(e: CellValueChangedEvent<GridRow>) {
@@ -107,7 +108,7 @@ export function CostPlan() {
     const amount = Number(newAmount);
     if (!newItem.trim() || !(amount > 0)) return;
     setPlan([...plan, { id: `own-${Date.now()}`, item: newItem.trim(), amount, currency: "EUR", dueDate: null, sponsor: "", status: "unpaid" }]);
-    setLog((l) => [logEntry("Added cost", `${newItem.trim()}: ${amount} EUR`), ...l]);
+    setLog((l) => [logEntry(tr("common.addedCost"), `${newItem.trim()}: ${amount} EUR`), ...l]);
     setNewItem("");
     setNewAmount("");
   }
@@ -120,8 +121,8 @@ export function CostPlan() {
         {totals.map(([currency, t]) => (
           <div key={currency} className="space-y-1">
             <div className="flex justify-between text-sm">
-              <span className="font-medium text-slate-700">Sponsored and paid ({currency})</span>
-              <span>{t.paid.toLocaleString("en-GB")} of {t.total.toLocaleString("en-GB")}</span>
+              <span className="font-medium text-slate-700">{tr("costPlan.sponsoredAndPaidCurrency", { currency })}</span>
+              <span>{tr("costPlan.valueOfValue2", { value: t.paid.toLocaleString("en-GB"), value2: t.total.toLocaleString("en-GB") })}</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-slate-200">
               <div className="h-2 rounded-full bg-teal-600 transition-all" style={{ width: `${t.total ? Math.round((t.paid / t.total) * 100) : 0}%` }} />
@@ -138,13 +139,13 @@ export function CostPlan() {
             pinnedBottomRowData={pinned}
             getRowId={(p) => p.data.id}
             onCellValueChanged={onCellValueChanged}
-            overlayNoRowsTemplate="No costs yet. Add a paid opportunity or plan a university."
+            overlayNoRowsTemplate={tr("costPlan.noCostsYetAddAPaid")}
           />
         </div>
         <div className="flex flex-wrap gap-2 text-sm">
-          <input aria-label="Own cost" className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2" placeholder="Own cost, e.g. visa fee" value={newItem} onChange={(e) => setNewItem(e.target.value)} />
-          <input aria-label="Amount in euro" className="w-32 rounded-xl border border-slate-300 bg-white px-3 py-2" type="number" min={0} placeholder="EUR" value={newAmount} onChange={(e) => setNewAmount(e.target.value)} />
-          <button onClick={addRow} className="rounded-xl bg-teal-700 px-4 py-2 font-semibold text-white hover:bg-teal-800">Add cost</button>
+          <input aria-label={tr("costPlan.ownCost")} className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2" placeholder={tr("costPlan.ownCostEGVisaFee")} value={newItem} onChange={(e) => setNewItem(e.target.value)} />
+          <input aria-label={tr("costPlan.amountInEuro")} className="w-32 rounded-xl border border-slate-300 bg-white px-3 py-2" type="number" min={0} placeholder="EUR" value={newAmount} onChange={(e) => setNewAmount(e.target.value)} />
+          <button onClick={addRow} className="rounded-xl bg-teal-700 px-4 py-2 font-semibold text-white hover:bg-teal-800">{tr("costPlan.addCost")}</button>
         </div>
       </section>
 
@@ -152,12 +153,12 @@ export function CostPlan() {
 
       {savedItems.length > 0 && (
         <section className="rounded-xl border border-slate-200 bg-panel p-4">
-          <h2 className="font-semibold">Saved opportunities</h2>
+          <h2 className="font-semibold">{tr("costPlan.savedOpportunities")}</h2>
           <ul className="mt-2 space-y-1 text-sm">
             {savedItems.map((o) => (
               <li key={o.id} className="flex justify-between gap-2">
                 <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-teal-700 underline">{o.title}</a>
-                <span className="text-slate-600">Deadline: {formatDate(o.deadline)}</span>
+                <span className="text-slate-600">{tr("common.deadlineDate", { date: formatDate(o.deadline) })}</span>
               </li>
             ))}
           </ul>
@@ -165,9 +166,9 @@ export function CostPlan() {
       )}
 
       <section className="rounded-xl border border-slate-200 bg-panel p-4">
-        <h2 className="font-semibold">Activity log</h2>
+        <h2 className="font-semibold">{tr("costPlan.activityLog")}</h2>
         {log.length === 0 ? (
-          <p className="text-sm text-slate-600">Nothing yet.</p>
+          <p className="text-sm text-slate-600">{tr("costPlan.nothingYet")}</p>
         ) : (
           <ul className="mt-2 max-h-60 space-y-1 overflow-y-auto text-xs text-slate-700">
             {log.slice(0, 100).map((e, i) => (

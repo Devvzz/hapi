@@ -1,3 +1,5 @@
+import { tr } from "@/lib/i18n";
+import { trx } from "./rich-text";
 import { opportunities, programs } from "@/lib/data";
 import { HapiMark, Wordmark } from "./logo";
 
@@ -5,18 +7,18 @@ const COUNTRIES = new Set(programs.map((p) => p.country)).size;
 
 const POINTS = [
   {
-    title: "Only what you can apply to",
-    text: "Checked against your passport, age and school.",
+    get title() { return tr("common.onlyWhatYouCanApplyTo"); },
+    get text() { return tr("welcomeAside.checkedAgainstYourPassportAgeAnd"); },
     icon: "M20 6 9 17l-5-5",
   },
   {
-    title: "The price you would really pay",
-    text: "Fees for your nationality, with the official source.",
+    get title() { return tr("welcomeAside.thePriceYouWouldReallyPay"); },
+    get text() { return tr("welcomeAside.feesForYourNationalityWithThe"); },
     icon: "M12 2v20 M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6",
   },
   {
-    title: "Family can help pay",
-    text: "Send a PayPal request to family for any cost.",
+    get title() { return tr("welcomeAside.familyCanHelpPay"); },
+    get text() { return tr("welcomeAside.sendAPaypalRequestToFamily"); },
     icon: "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z",
   },
 ];
@@ -42,7 +44,7 @@ export function WelcomeAside() {
 
       <div className="relative max-w-md space-y-8">
         <h2 className="font-display text-4xl font-extrabold leading-tight !text-white lg:text-5xl">
-          Every chance abroad, in one <span className="text-[#ff8a63]">honest</span> place.
+          {trx("welcomeAside.everyChanceAbroadInOneHonest", { b: (c) => <span className="text-[#ff8a63]">{c}</span> })}
         </h2>
         <ul className="space-y-5">
           {POINTS.map((p, i) => (
@@ -73,7 +75,7 @@ export function WelcomeAside() {
             </div>
           ))}
         </dl>
-        <p className="text-sm text-[#c4cfe3]">Built by a student, for students. Free, no ads.</p>
+        <p className="text-sm text-[#c4cfe3]">{tr("welcomeAside.builtByAStudentForStudents")}</p>
       </div>
     </aside>
   );

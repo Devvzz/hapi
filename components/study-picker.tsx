@@ -1,5 +1,6 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { useState } from "react";
 import { programs } from "@/lib/data";
 import { groupOf } from "@/lib/education";
@@ -46,11 +47,11 @@ export function StudyPicker({ profile, onChange, startOpen = false }: { profile:
   return (
     <div className="space-y-3 rounded-2xl border border-slate-200 bg-panel p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300">What do you want to study?</p>
-        <div className="flex rounded-full border border-slate-200 bg-white p-0.5 text-sm" role="group" aria-label="Degree">
+        <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300">{tr("studyPicker.whatDoYouWantToStudy")}</p>
+        <div className="flex rounded-full border border-slate-200 bg-white p-0.5 text-sm" role="group" aria-label={tr("studyPicker.degree")}>
           {(["bachelor", "master"] as const).map((d) => (
             <button type="button" key={d} onClick={() => set({ degree: d })} aria-pressed={degree === d} className={`rounded-full px-3 py-1 ${degree === d ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"}`}>
-              {d === "bachelor" ? "Bachelor" : "Master"}
+              {d === "bachelor" ? tr("common.bachelor") : tr("studyPicker.master")}
             </button>
           ))}
         </div>
@@ -59,15 +60,15 @@ export function StudyPicker({ profile, onChange, startOpen = false }: { profile:
       <input
         value={wish}
         onChange={(e) => set({ studyText: e.target.value.slice(0, 80) })}
-        placeholder="Type it if you know, e.g. English literature, nursing, computer science"
-        aria-label="What you want to study, in your own words"
+        placeholder={tr("studyPicker.typeItIfYouKnowE")}
+        aria-label={tr("studyPicker.whatYouWantToStudyIn")}
         className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm"
       />
       {understood.length > 0 && (
         <p className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600">
-          Hapi understood:
+          {tr("studyPicker.hapiUnderstood")}
           {understood.map((v) => (
-            <button type="button" key={v} onClick={() => toggle(v)} className="rounded-full bg-[#eef3ff] px-2 py-0.5 font-medium text-teal-800 hover:bg-[#dfe8ff]" title="Add to your subjects">
+            <button type="button" key={v} onClick={() => toggle(v)} className="rounded-full bg-[#eef3ff] px-2 py-0.5 font-medium text-teal-800 hover:bg-[#dfe8ff]" title={tr("studyPicker.addToYourSubjects")}>
               + {subjectLabel(v)}
             </button>
           ))}
@@ -76,7 +77,7 @@ export function StudyPicker({ profile, onChange, startOpen = false }: { profile:
 
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => set({ studyFields: [], studyText: "" })} className={chip(picked.length === 0 && !wish, false)} aria-pressed={picked.length === 0 && !wish}>
-          Not sure yet, show all
+          {tr("common.notSureYetShowAll")}
         </button>
         {picked.map((v) => (
           <button type="button" key={v} onClick={() => toggle(v)} className={chip(true, false)} aria-pressed="true">
@@ -84,7 +85,7 @@ export function StudyPicker({ profile, onChange, startOpen = false }: { profile:
           </button>
         ))}
         <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="rounded-full border border-dashed border-slate-300 px-3 py-1 text-sm text-slate-700 hover:border-slate-500">
-          {open ? "Close subjects" : "+ Pick subjects"}
+          {open ? tr("studyPicker.closeSubjects") : tr("studyPicker.pickSubjects")}
         </button>
       </div>
 
@@ -97,9 +98,9 @@ export function StudyPicker({ profile, onChange, startOpen = false }: { profile:
                 {g.subjects.map((s) => {
                   const n = COUNTS[degree][s.value] ?? 0;
                   return (
-                    <button type="button" key={s.value} onClick={() => toggle(s.value)} aria-pressed={picked.includes(s.value)} className={chip(picked.includes(s.value), n === 0)} title={n === 0 ? "No programmes in Hapi yet" : `${n} programmes in Hapi`}>
+                    <button type="button" key={s.value} onClick={() => toggle(s.value)} aria-pressed={picked.includes(s.value)} className={chip(picked.includes(s.value), n === 0)} title={n === 0 ? tr("studyPicker.noProgrammesInHapiYet") : tr("studyPicker.nProgrammesInHapi", { n })}>
                       {s.label}
-                      <span className="ml-1.5 text-xs opacity-70">{n === 0 ? "none yet" : n}</span>
+                      <span className="ml-1.5 text-xs opacity-70">{n === 0 ? tr("studyPicker.noneYet") : n}</span>
                     </button>
                   );
                 })}

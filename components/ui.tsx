@@ -1,11 +1,12 @@
 "use client";
 
+import { tr } from "@/lib/i18n";
 import { useState, type ReactNode, type SVGProps } from "react";
 import { useAccount } from "./account-provider";
 import { AuthForm } from "./auth-form";
 
 // Page header in the style of the welcome screen: glowing kicker, big title with a gradient word, soft entrance.
-export function PageHero({ kicker, title, highlight, subtitle, children }: { kicker: string; title: string; highlight?: string; subtitle?: ReactNode; children?: ReactNode }) {
+export function PageHero({ kicker, title, highlight, subtitle, children }: { kicker: ReactNode; title: ReactNode; highlight?: ReactNode; subtitle?: ReactNode; children?: ReactNode }) {
   return (
     <header className="relative flex flex-wrap items-end justify-between gap-6 pb-2 pt-4">
       <div className="relative max-w-3xl space-y-3">
@@ -63,7 +64,7 @@ export function ChatIcon({ size = 18, ...p }: IconProps) {
 
 export function Stars({ value, size = 16 }: { value: number; size?: number }) {
   return (
-    <span className="inline-flex items-center gap-0.5" aria-label={`${value} out of 5`}>
+    <span className="inline-flex items-center gap-0.5" aria-label={tr("ui.valueOutOf5", { value })}>
       {[1, 2, 3, 4, 5].map((i) => {
         const fill = Math.max(0, Math.min(1, value - i + 1));
         return (
@@ -85,11 +86,11 @@ export function Stars({ value, size = 16 }: { value: number; size?: number }) {
 export function StarPicker({ value, onChange }: { value: number; onChange: (v: number) => void }) {
   const [hover, setHover] = useState(0);
   const shown = hover || value;
-  const words = ["", "Poor", "Okay", "Good", "Great", "Amazing"];
+  const words = ["", tr("ui.poor"), tr("ui.okay"), tr("ui.good"), tr("ui.great"), tr("ui.amazing")];
   return (
     <span className="inline-flex items-center gap-2" onMouseLeave={() => setHover(0)}>
       {[1, 2, 3, 4, 5].map((i) => (
-        <button key={i} type="button" onMouseEnter={() => setHover(i)} onClick={() => onChange(i)} aria-label={`${i} stars`} className="transition hover:scale-110">
+        <button key={i} type="button" onMouseEnter={() => setHover(i)} onClick={() => onChange(i)} aria-label={tr("ui.iStars", { i })} className="transition hover:scale-110">
           <svg width="26" height="26" viewBox="0 0 24 24">
             <path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill={i <= shown ? "#fbbf24" : "rgb(255 255 255 / 0.12)"} style={i <= shown ? { filter: "drop-shadow(0 0 6px rgba(251,191,36,0.6))" } : undefined} />
           </svg>
@@ -104,7 +105,7 @@ export function StarPicker({ value, onChange }: { value: number; onChange: (v: n
 export function SignInPrompt({ why }: { why: string }) {
   const account = useAccount();
   const [open, setOpen] = useState(false);
-  if (!account.enabled) return <p className="text-sm text-slate-500">Accounts are not switched on for this copy of Hapi.</p>;
+  if (!account.enabled) return <p className="text-sm text-slate-500">{tr("ui.accountsAreNotSwitchedOnFor")}</p>;
   return (
     <div className="rounded-2xl border border-violet-400/30 bg-violet-500/10 p-4">
       {open ? (
@@ -115,7 +116,7 @@ export function SignInPrompt({ why }: { why: string }) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm text-slate-700">{why}</p>
           <button onClick={() => setOpen(true)} className="rounded-xl bg-teal-700 px-4 py-2 text-sm font-medium text-white">
-            Create account or log in
+            {tr("ui.createAccountOrLogIn")}
           </button>
         </div>
       )}
