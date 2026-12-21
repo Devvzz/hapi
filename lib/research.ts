@@ -20,7 +20,7 @@ export type CheckResult = {
   change: "date-changed" | "closed" | "new-edition" | "unreachable" | null;
 };
 
-export type ResearchRun = { ranAt: string; checked: CheckResult[]; example?: boolean; note?: string };
+export type ResearchRun = { ranAt: string; checked: CheckResult[] };
 
 const PER_RUN = 6;
 const FETCH_TIMEOUT_MS = 10_000;
@@ -107,7 +107,7 @@ export async function runResearch(now = new Date()): Promise<ResearchRun> {
   return { ranAt: now.toISOString(), checked };
 }
 
-// Optional storage: Upstash Redis over its REST API. Without keys the app shows the saved example run.
+// Optional storage: Upstash Redis over its REST API. Without keys no run is shown.
 const KEY = "hapi:last-run";
 
 function redis(): { url: string; token: string } | null {

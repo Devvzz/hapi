@@ -98,7 +98,7 @@ Fill in `.env.local`:
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | no | Turns on accounts: sign up with email and password, data synced to one private row per user |
 | `HAPI_DEMO` | no | Set to `off` to stop demo mode from unlocking the coach |
 | `CRON_SECRET` | for the job | Protects `/api/research`; Vercel sends it automatically |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | no | Stores the latest Saturday run; without them the app shows the saved example run |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | no | Stores the latest Saturday run; without them no run is shown |
 
 **Accounts (optional):** create a free [Supabase](https://supabase.com) project, turn off "Confirm email" under Authentication, run `supabase/setup.sql`, then `supabase/community.sql` and `supabase/stats.sql` in the SQL Editor, and set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`. Without them, Hapi saves everything in the browser only.
 
@@ -111,7 +111,6 @@ The data was researched and checked by hand before the build (31 Oct – 6 Nov 2
 - `data/opportunities.json`: 210 opportunities. Each says who can apply by education level, and 78 have a nationality rule read from the official page, with a quote as evidence. Pages that set no nationality limit count as open to everyone. By default the app shows only what a student can apply to; the rest is listed as "does not apply to you" and can be shown on request.
 - `data/programs.json`: 596 bachelor programmes in 35 countries (10 checked in detail, the rest from an earlier atlas plus 41 newly researched programmes, cleaned, with a confidence level for tuition)
 - `data/costs.json`: 22 official fees and costs
-- `data/example-run.json`: a real run of the Saturday job, shown until storage is set up
 
 The data is for all students. Without an account, nothing about the student is stored on a server: everything stays in the browser. With an account, the same data is saved in one private row per user in Supabase (EU), protected by row-level security so only that user can read it.
 

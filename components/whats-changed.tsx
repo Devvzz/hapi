@@ -55,16 +55,17 @@ export function WhatsChanged() {
   const confirmed = run?.checked.filter((c) => !c.change && c.status === "open") ?? [];
   const ranAt = run?.ranAt ? formatDay(new Date(run.ranAt), { day: "numeric", month: "short", year: "numeric" }) : null;
 
+  if (!run && closingSoon.length === 0) return null;
   return (
     <section className="overflow-hidden rounded-[1.25rem] border border-slate-200 bg-panel">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-gradient-to-r from-violet-600/15 via-transparent to-cyan-500/10 px-6 py-4">
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300">{tr("whatsChanged.weeklyCheck")}</p>
-          <h2 className="text-xl font-bold">{tr("whatsChanged.whatChangedThisWeek")}</h2>
+          {run && <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300">{tr("whatsChanged.weeklyCheck")}</p>}
+          <h2 className="text-xl font-bold">{run ? tr("whatsChanged.whatChangedThisWeek") : tr("whatsChanged.closingInTheNext7Days")}</h2>
         </div>
         {ranAt && (
           <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs text-slate-600">
-            {run?.example ? tr("whatsChanged.exampleRun") : tr("whatsChanged.lastCheck")} · {ranAt}
+            {tr("whatsChanged.lastCheck")} · {ranAt}
           </span>
         )}
       </div>
@@ -85,7 +86,7 @@ export function WhatsChanged() {
           </div>
         )}
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className={run ? "grid gap-6 lg:grid-cols-2" : ""}>
           {run && (
             <div className="space-y-3">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">{tr("whatsChanged.deadlinesConfirmed")}</h3>
@@ -110,18 +111,13 @@ export function WhatsChanged() {
                   </li>
                 ))}
               </ul>
-              {run.example && (
-                <p className="text-xs leading-relaxed text-slate-500">
-                  {tr("whatsChanged.everySaturdayHapiReReadsThe", { ranAt })}
-                </p>
-              )}
             </div>
           )}
 
           {closingSoon.length > 0 && (
             <div className="space-y-3">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">{tr("whatsChanged.closingInTheNext7Days")}</h3>
-              <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {run && <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">{tr("whatsChanged.closingInTheNext7Days")}</h3>}
+              <ul className={`grid gap-2 sm:grid-cols-2 ${run ? "lg:grid-cols-1 xl:grid-cols-2" : "lg:grid-cols-3"}`}>
                 {closingSoon.map(({ o, days }) => {
                   const urgent = days <= 2;
                   return (

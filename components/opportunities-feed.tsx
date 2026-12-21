@@ -34,6 +34,19 @@ const VERDICT_STYLE: Record<Match["verdict"], string> = {
 };
 const VERDICT_TEXT: Record<Match["verdict"], string> = { get fits() { return tr("opportunitiesFeed.fitsYou"); }, get check() { return tr("common.check"); }, get "not-eligible"() { return tr("opportunitiesFeed.notEligible"); } };
 
+type Filters = { type: string; maxPrice: number | null; sortKey: SortKey; travelOnly: boolean; certOnly: boolean; onlineOnly: boolean; soonOnly: boolean; showAll: boolean; query: string; limit: number };
+const START: Filters = { type: "all", maxPrice: null, sortKey: "match", travelOnly: false, certOnly: false, onlineOnly: false, soonOnly: false, showAll: false, query: "", limit: 30 };
+
+// The filters stay as they were when the student opens an item and comes back.
+let last: Filters = START;
+const lastFilters = () => last;
+function remember(next: Filters) {
+  last = next;
+}
+
+// "Studim në Vjenë" finds "vjene": no accents, any order of words.
+const plain = (text: string) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
 function costLabel(o: Opportunity): string {
   if (o.costType === null) return tr("opportunitiesFeed.costCheckYourself");
   if (o.costType === "free") return tr("common.free");
@@ -55,19 +68,16 @@ export function OpportunitiesFeed() {
   const [plan, setPlan] = useStored(STORAGE.plan, EMPTY_PLAN);
   const [, setLog] = useStored(STORAGE.log, EMPTY_LOG);
 
-  const [type, setType] = useState<string>("all");
-  const [cost, setCost] = useState<"all" | "free" | "paid">("all");
-  const [maxPrice, setMaxPrice] = useState<number | null>(null);
-  const [sortKey, setSortKey] = useState<SortKey>("match");
-  const [travelOnly, setTravelOnly] = useState(false);
-  const [certOnly, setCertOnly] = useState(false);
-  const [onlineOnly, setOnlineOnly] = useState(false);
+  const [f, setF] = useState(lastFilters);
+  const { type, maxPrice, sortKey, travelOnly, certOnly, onlineOnly, soonOnly, showAll, query, limit } = f;
+  // Every change starts the list from the top again, unless it only shows more of it.
+  const set = (patch: Partial<Filters>) => {
+    const next = { ...f, limit: START.limit, ...patch };
+    remember(next);
+    setF(next);
+  };
+  const filtered = (Object.keys(START) as (keyof Filters)[]).some((k) => k !== "limit" && k !== "sortKey" && k !== "showAll" && f[k] !== START[k]);
   const [viewHidden, setViewHidden] = useState(false);
-  const [showAll, setShowAll] = useState(false);
-  const [soonOnly, setSoonOnly] = useState(false);
-  const [hideClosed, setHideClosed] = useState(true);
-  const [query, setQuery] = useState("");
-  const [limit, setLimit] = useState(30);
   const [why, setWhy] = useState<Record<string, string>>({});
   const [whyState, setWhyState] = useState<"idle" | "loading" | "error">("idle");
   const now = useNow();
@@ -80,9 +90,9 @@ export function OpportunitiesFeed() {
   // Only what the student can surely apply to: eligible, open and within budget. The rest stays hidden unless asked for.
   const { ranked, hidden } = useMemo(() => {
     if (!now) return { ranked: [], hidden: 0 };
-    const q = query.trim().toLowerCase();
+    const words = plain(query).split(/\s+/).filter(Boolean);
     if (viewHidden) return { ranked: hiddenItems.map((o) => ({ o, m: matchOpportunity(o, profile, now) })), hidden: 0 };
-    const filtered = opportunities
+    const matching = opportunities
       .map((o) => {
         const m = matchOpportunity(o, profile, now);
         return { o, m: { ...m, score: m.score + taste(o).points } };
@@ -90,24 +100,21 @@ export function OpportunitiesFeed() {
       .filter(({ o, m }) => {
         if (hiddenItems.includes(o)) return false;
         if (type !== "all" && o.type !== type) return false;
-        if (cost === "free" && o.costType !== "free") return false;
-        if (cost === "paid" && o.costType !== "paid" && o.costType !== "discount") return false;
-        // An unknown price stays in the list, marked "check yourself".
-        if (maxPrice !== null && (costOf(o) ?? 0) > maxPrice) return false;
+        // An unknown price stays in the list, marked "check yourself", unless only free ones are wanted.
+        if (maxPrice !== null && (costOf(o) ?? (maxPrice === 0 ? 1 : 0)) > maxPrice) return false;
         if (travelOnly && o.travelPaid !== "full" && o.travelPaid !== "partial") return false;
         if (certOnly && !o.certificateIncluded) return false;
         if (onlineOnly && o.mode !== "online") return false;
         if (soonOnly && (m.daysLeft === null || m.closed || m.daysLeft > 30)) return false;
-        if (hideClosed && m.closed) return false;
-        if (q && !`${o.title} ${o.provider} ${o.tags.join(" ")} ${o.location ?? ""}`.toLowerCase().includes(q)) return false;
-        return true;
+        if (words.length === 0) return true;
+        const text = plain(`${o.title} ${o.provider} ${o.tags.join(" ")} ${o.location ?? ""} ${o.type} ${typeLabel(o.type)}`);
+        return words.every((w) => text.includes(w));
       })
       .sort((a, b) => compareMatches(a, b, sortKey));
-    // Without a profile Hapi cannot say what fits, so everything is shown without labels.
-    if (!profileIsSet(profile)) return { ranked: filtered, hidden: 0 };
-    const sure = filtered.filter(({ m }) => m.verdict === "fits");
-    return { ranked: showAll ? filtered : sure, hidden: filtered.length - sure.length };
-  }, [now, profile, type, cost, maxPrice, sortKey, showAll, travelOnly, certOnly, onlineOnly, soonOnly, hideClosed, query, viewHidden, hiddenItems, taste]);
+    // Without a profile Hapi cannot say what fits, so everything still open is shown without labels.
+    const sure = matching.filter(({ m }) => (profileIsSet(profile) ? m.verdict === "fits" : !m.closed));
+    return { ranked: showAll ? matching : sure, hidden: matching.length - sure.length };
+  }, [now, profile, type, maxPrice, sortKey, showAll, travelOnly, certOnly, onlineOnly, soonOnly, query, viewHidden, hiddenItems, taste]);
 
   const budget = profile.opportunityBudget ?? null;
   const priceLimits = budget === null || PRICE_LIMITS.includes(budget) ? PRICE_LIMITS : [...PRICE_LIMITS, budget].sort((a, b) => a - b);
@@ -138,7 +145,7 @@ export function OpportunitiesFeed() {
         item: o.title,
         amount: o.price.amount,
         currency: o.price.currency,
-        dueDate: o.deadline,
+        dueDate: o.deadline?.slice(0, 10) ?? null,
         sponsor: "",
         status: "unpaid",
         sourceUrl: o.sourceUrl,
@@ -173,38 +180,32 @@ export function OpportunitiesFeed() {
       )}
 
       <div className="grid gap-3 rounded-xl border border-slate-200 bg-panel p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
-        <input className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" placeholder={tr("opportunitiesFeed.searchEGAiViennaScholarship")} value={query} onChange={(e) => setQuery(e.target.value)} />
-        <select aria-label={tr("opportunitiesFeed.typeOfOpportunity")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={type} onChange={(e) => setType(e.target.value)}>
+        <input className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" placeholder={tr("opportunitiesFeed.searchEGAiViennaScholarship")} value={query} onChange={(e) => set({ query: e.target.value })} />
+        <select aria-label={tr("opportunitiesFeed.typeOfOpportunity")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={type} onChange={(e) => set({ type: e.target.value })}>
           <option value="all">{tr("opportunitiesFeed.allTypes")}</option>
           {TYPES.map((t) => <option key={t} value={t}>{typeLabel(t)}</option>)}
         </select>
-        <select aria-label={tr("common.cost")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={cost} onChange={(e) => setCost(e.target.value as typeof cost)}>
-          <option value="all">{tr("opportunitiesFeed.freeAndPaid")}</option>
-          <option value="free">{tr("common.freeOnly")}</option>
-          <option value="paid">{tr("opportunitiesFeed.paidOrDiscounted")}</option>
-        </select>
-        <select aria-label={tr("opportunitiesFeed.highestPrice")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={maxPrice ?? "any"} onChange={(e) => setMaxPrice(e.target.value === "any" ? null : Number(e.target.value))}>
+        <select aria-label={tr("opportunitiesFeed.highestPrice")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={maxPrice ?? "any"} onChange={(e) => set({ maxPrice: e.target.value === "any" ? null : Number(e.target.value) })}>
           <option value="any">{tr("opportunitiesFeed.anyPrice")}</option>
           {priceLimits.map((n) => (
             <option key={n} value={n}>
-              {tr(n === budget ? "opportunitiesFeed.upToYourLimit" : "opportunitiesFeed.upTo", { amount: n.toLocaleString("en-GB") })}
+              {n === 0 ? tr("common.freeOnly") : tr(n === budget ? "opportunitiesFeed.upToYourLimit" : "opportunitiesFeed.upTo", { amount: n.toLocaleString("en-GB") })}
             </option>
           ))}
         </select>
-        <select aria-label={tr("opportunitiesFeed.sortOpportunities")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={sortKey} onChange={(e) => setSortKey(e.target.value as SortKey)}>
+        <select aria-label={tr("opportunitiesFeed.sortOpportunities")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={sortKey} onChange={(e) => set({ sortKey: e.target.value as SortKey })}>
           <option value="match">{tr("opportunitiesFeed.sortBestMatch")}</option>
           <option value="deadline">{tr("opportunitiesFeed.sortDeadlineSoonest")}</option>
           <option value="cost">{tr("opportunitiesFeed.sortCheapest")}</option>
         </select>
         {([
-          [travelOnly, setTravelOnly, tr("common.travelPaid")],
-          [certOnly, setCertOnly, tr("opportunitiesFeed.certificateIncluded")],
-          [onlineOnly, setOnlineOnly, tr("common.online")],
-          [soonOnly, setSoonOnly, tr("opportunitiesFeed.deadlineIn30Days")],
-          [hideClosed, setHideClosed, tr("opportunitiesFeed.hideClosed")],
-        ] as const).map(([value, setter, label]) => (
+          ["travelOnly", tr("common.travelPaid")],
+          ["certOnly", tr("opportunitiesFeed.certificateIncluded")],
+          ["onlineOnly", tr("common.online")],
+          ["soonOnly", tr("opportunitiesFeed.deadlineIn30Days")],
+        ] as const).map(([key, label]) => (
           <label key={label} className="flex items-center gap-2">
-            <input type="checkbox" checked={value} onChange={(e) => setter(e.target.checked)} />
+            <input type="checkbox" checked={f[key]} onChange={(e) => set({ [key]: e.target.checked })} />
             {label}
           </label>
         ))}
@@ -224,11 +225,18 @@ export function OpportunitiesFeed() {
             {tr("opportunitiesFeed.addYourProfileToSeeWhich")}
           </Link>
         )}
-        {known && <button onClick={explainTop} disabled={whyState === "loading" || visible.length === 0} className="rounded bg-teal-700 px-3 py-1.5 text-white disabled:opacity-50">
+        {filtered && !viewHidden && (
+          <button onClick={() => set({ ...START, sortKey, showAll })} className="text-slate-600 underline">
+            {tr("opportunitiesFeed.clearFilters")}
+          </button>
+        )}
+        {known && !viewHidden && <button onClick={explainTop} disabled={whyState === "loading" || visible.length === 0} className="rounded bg-teal-700 px-3 py-1.5 text-white disabled:opacity-50">
           {whyState === "loading" ? tr("opportunitiesFeed.writing") : tr("opportunitiesFeed.whyDoMyTopMatchesFit")}
         </button>}
         {whyState === "error" && <span className="text-rose-700">{tr("opportunitiesFeed.aiIsBusyTheRuleBased")}</span>}
       </div>
+
+      {now && ranked.length === 0 && !viewHidden && <p className="rounded-2xl border border-dashed border-slate-300 bg-panel p-6 text-center text-sm text-slate-600">{tr("opportunitiesFeed.nothingFound")}</p>}
 
       <ul className="grid gap-4 md:grid-cols-2">
         {visible.map(({ o, m }, i) => {
@@ -249,10 +257,10 @@ export function OpportunitiesFeed() {
                 {known && <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${VERDICT_STYLE[m.verdict]}`}>{VERDICT_TEXT[m.verdict]}</span>}
               </div>
               <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-600">
-                <div><dt className="inline font-medium">{tr("opportunitiesFeed.opens")} </dt><dd className="inline">{formatDate(o.applyOpens)}</dd></div>
+                {o.applyOpens && <div><dt className="inline font-medium">{tr("opportunitiesFeed.opens")} </dt><dd className="inline">{formatDate(o.applyOpens)}</dd></div>}
                 <div><dt className="inline font-medium">{tr("opportunitiesFeed.deadline")} </dt><dd className="inline">{formatDate(o.deadline)}</dd></div>
-                <div><dt className="inline font-medium">{tr("opportunitiesFeed.event")} </dt><dd className="inline">{formatEventDates(o.eventDates)}</dd></div>
-                <div><dt className="inline font-medium">{tr("opportunitiesFeed.results")} </dt><dd className="inline">{formatDate(o.resultsDate)}</dd></div>
+                {o.eventDates && <div><dt className="inline font-medium">{tr("opportunitiesFeed.event")} </dt><dd className="inline">{formatEventDates(o.eventDates)}</dd></div>}
+                {o.resultsDate && <div><dt className="inline font-medium">{tr("opportunitiesFeed.results")} </dt><dd className="inline">{formatDate(o.resultsDate)}</dd></div>}
               </dl>
               <div className="flex flex-wrap gap-2 text-xs">
                 <span className="rounded bg-slate-100 px-2 py-0.5">{costLabel(o)}</span>
@@ -282,7 +290,7 @@ export function OpportunitiesFeed() {
                   </button>
                 )}
                 <Link href={`/opportunities/${o.id}`} className="inline-flex items-center gap-2 rounded border border-slate-200 px-2 py-1 text-xs text-slate-700 hover:border-violet-400/60">
-                  <HeartIcon size={13} className="text-rose-700" /> {stats.get(o.id)?.likes ?? 0}
+                  {stats.get(o.id)?.likes ? <><HeartIcon size={13} className="text-rose-700" /> {stats.get(o.id)!.likes}</> : null}
                   {stats.get(o.id)?.reviews ? (
                     <>
                       <Stars value={stats.get(o.id)!.avg_rating ?? 0} size={12} /> {stats.get(o.id)!.avg_rating}
@@ -299,7 +307,7 @@ export function OpportunitiesFeed() {
         })}
       </ul>
       {ranked.length > limit && (
-        <button onClick={() => setLimit(limit + 30)} className="rounded-lg border border-slate-300 bg-panel px-4 py-2 text-sm">
+        <button onClick={() => set({ limit: limit + 30 })} className="rounded-lg border border-slate-300 bg-panel px-4 py-2 text-sm">
           {tr("opportunitiesFeed.showMore")}
         </button>
       )}
@@ -307,8 +315,8 @@ export function OpportunitiesFeed() {
         <p className="text-xs text-slate-500">
           {showAll
             ? tr("opportunitiesFeed.showingEverythingIncludingOnesThatDo")
-            : tr("opportunitiesFeed.hiddenMoreDoNotApplyTo", { hidden })}{" "}
-          <button onClick={() => setShowAll(!showAll)} className="underline">
+            : tr(known ? "opportunitiesFeed.hiddenMoreDoNotApplyTo" : "opportunitiesFeed.moreAreClosed", { hidden })}{" "}
+          <button onClick={() => set({ showAll: !showAll })} className="underline">
             {showAll ? tr("common.showOnlyWhatICanApply") : tr("common.showThem")}
           </button>
         </p>

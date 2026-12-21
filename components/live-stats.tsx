@@ -118,13 +118,12 @@ export function LiveStats() {
         <p className="text-sm text-slate-600">{tr("liveStats.everySaturdayTheAiOpensThe")}</p>
         <div className="grid gap-3 sm:grid-cols-3">
           <Tile n={s ? s.aiChecks : run ? run.checked.length : "–"} label={tr("liveStats.datesChecked")} note={s ? tr("liveStats.sinceCountingStarted") : tr("liveStats.inTheLatestRun")} />
-          <Tile n={s ? corrected : runChanges} label={tr("liveStats.datesCorrectedOrClosed")} note={tr("liveStats.foundByTheAiOnThe")} />
+          <Tile n={s ? corrected : run ? runChanges : "–"} label={tr("liveStats.datesCorrectedOrClosed")} note={tr("liveStats.foundByTheAiOnThe")} />
           <Tile n={s ? (ch["new-edition"] ?? 0) : run ? run.checked.filter((c) => c.change === "new-edition").length : "–"} label={tr("liveStats.newRoundsFound")} />
         </div>
         {run && (
           <p className="text-xs text-slate-500">
             {tr("liveStats.latestRunValueCountPagesChecked", { value: formatDay(new Date(run.ranAt), { day: "numeric", month: "short", year: "numeric" }), count: run.checked.length, runChanges })}
-            {run.example ? tr("liveStats.savedExampleRun") : ""}
           </p>
         )}
       </section>
