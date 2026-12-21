@@ -55,8 +55,8 @@ export function DepartureBoard({ rows }: { rows: { label: string; value: string;
         {rows.map((r, row) => (
           <div key={r.label} className="flex items-center justify-between gap-3 bg-[#1747c8] px-4 py-4">
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold uppercase tracking-wider text-white">{r.label}</p>
-              {r.note && <p className="truncate text-xs text-[#d6e1ff]">{r.note}</p>}
+              <p className="text-sm font-semibold uppercase tracking-wider text-white">{r.label}</p>
+              {r.note && <p className="text-xs text-[#d6e1ff]">{r.note}</p>}
             </div>
             <div className="flex shrink-0 gap-[3px]">
               <span className="sr-only">{r.value}</span>

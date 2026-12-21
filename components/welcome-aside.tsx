@@ -26,9 +26,9 @@ const POINTS = [
 // The left side of the welcome and login screen: what Hapi is, in a few calm lines.
 export function WelcomeAside() {
   const numbers = [
-    { n: opportunities.length, l: "opportunities" },
-    { n: programs.length, l: "programmes" },
-    { n: COUNTRIES, l: "countries" },
+    { n: opportunities.length, l: tr("welcomeAside.opportunities") },
+    { n: programs.length, l: tr("welcomeAside.programmes") },
+    { n: COUNTRIES, l: tr("welcomeAside.countries") },
   ];
   return (
     <aside className="relative flex h-full flex-col justify-between overflow-hidden bg-[#0e1b2e] p-10 text-white lg:p-14">

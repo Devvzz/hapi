@@ -11,7 +11,7 @@ import { WhatsChanged } from "./whats-changed";
 
 export function HomeContent({ opportunities, programmes, universities, countries }: { opportunities: number; programmes: number; universities: number; countries: number }) {
   const rows = [
-    { label: tr("common.opportunities"), value: String(opportunities), note: "hackathons, schools, scholarships" },
+    { label: tr("common.opportunities"), value: String(opportunities), note: tr("homeContent.hackathonsSchoolsScholarships") },
     { label: tr("common.programmes"), value: String(programmes), note: tr("common.bachelorWithRealFees") },
     { label: tr("common.universities"), value: String(universities), note: tr("homeContent.inCountries", { countries }) },
     { label: tr("homeContent.costToUse"), value: "€0", note: tr("homeContent.freeNoAds") },

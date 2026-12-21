@@ -326,7 +326,8 @@
     "discover": "Discover<b>.</b>",
     "apply": "Apply<b>.</b>",
     "grow": "Grow<b>.</b>",
-    "inCountries": "in {countries} countries"
+    "inCountries": "in {countries} countries",
+    "hackathonsSchoolsScholarships": "hackathons, schools, scholarships"
   },
   "homeStart": {
     "nameStartWithYourProfile": "{name}, start with your profile",
@@ -797,7 +798,10 @@
     "familyCanHelpPay": "Family can help pay",
     "sendAPaypalRequestToFamily": "Send a PayPal request to family for any cost.",
     "everyChanceAbroadInOneHonest": "Every chance abroad, in one <b>honest</b> place.",
-    "builtByAStudentForStudents": "Built by a student, for students. Free, no ads."
+    "builtByAStudentForStudents": "Built by a student, for students. Free, no ads.",
+    "opportunities": "opportunities",
+    "programmes": "programmes",
+    "countries": "countries"
   },
   "welcome": {
     "studyAtAUniversity": "Study at a university",

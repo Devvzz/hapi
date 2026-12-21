@@ -106,7 +106,7 @@ export function CalendarView() {
         <button onClick={() => move(-1)} className="rounded-lg border border-slate-300 bg-panel px-3 py-1.5 text-sm">
           ‹
         </button>
-        <h2 className="w-44 text-center font-semibold">{formatDay(first, { month: "long", year: "numeric" })}</h2>
+        <h2 className="w-44 text-center font-semibold first-letter:uppercase">{formatDay(first, { month: "long", year: "numeric" })}</h2>
         <button onClick={() => move(1)} className="rounded-lg border border-slate-300 bg-panel px-3 py-1.5 text-sm">
           ›
         </button>
