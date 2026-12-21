@@ -8,7 +8,7 @@ import { track } from "@/lib/track";
 import Link from "next/link";
 import { opportunities } from "@/lib/data";
 import { formatDate, formatEventDates } from "@/lib/dates";
-import { compareMatches, matchOpportunity, type Match, type SortKey } from "@/lib/match";
+import { compareMatches, costOf, matchOpportunity, type Match, type SortKey } from "@/lib/match";
 import { EMPTY_LOG, EMPTY_PLAN, EMPTY_SAVED, STORAGE, logEntry, profileIsSet } from "@/lib/profile";
 import { useNow, useStored } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
@@ -23,6 +23,8 @@ const TYPES: OpportunityType[] = [
   "hackathon", "competition", "certificate", "course", "summer-school", "internship", "job",
   "scholarship", "grant", "conference", "exchange", "startup-program",
 ];
+
+const PRICE_LIMITS = [0, 50, 100, 300]; // euro
 
 const VERDICT_STYLE: Record<Match["verdict"], string> = {
   fits: "bg-emerald-100 text-emerald-800",
@@ -53,6 +55,7 @@ export function OpportunitiesFeed() {
 
   const [type, setType] = useState<string>("all");
   const [cost, setCost] = useState<"all" | "free" | "paid">("all");
+  const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [sortKey, setSortKey] = useState<SortKey>("match");
   const [travelOnly, setTravelOnly] = useState(false);
   const [certOnly, setCertOnly] = useState(false);
@@ -77,6 +80,8 @@ export function OpportunitiesFeed() {
         if (type !== "all" && o.type !== type) return false;
         if (cost === "free" && o.costType !== "free") return false;
         if (cost === "paid" && o.costType !== "paid" && o.costType !== "discount") return false;
+        // An unknown price stays in the list, marked "check yourself".
+        if (maxPrice !== null && (costOf(o) ?? 0) > maxPrice) return false;
         if (travelOnly && o.travelPaid !== "full" && o.travelPaid !== "partial") return false;
         if (certOnly && !o.certificateIncluded) return false;
         if (onlineOnly && o.mode !== "online") return false;
@@ -90,7 +95,10 @@ export function OpportunitiesFeed() {
     if (!profileIsSet(profile)) return { ranked: filtered, hidden: 0 };
     const sure = filtered.filter(({ m }) => m.verdict === "fits");
     return { ranked: showAll ? filtered : sure, hidden: filtered.length - sure.length };
-  }, [now, profile, type, cost, sortKey, showAll, travelOnly, certOnly, onlineOnly, soonOnly, hideClosed, query]);
+  }, [now, profile, type, cost, maxPrice, sortKey, showAll, travelOnly, certOnly, onlineOnly, soonOnly, hideClosed, query]);
+
+  const budget = profile.opportunityBudget ?? null;
+  const priceLimits = budget === null || PRICE_LIMITS.includes(budget) ? PRICE_LIMITS : [...PRICE_LIMITS, budget].sort((a, b) => a - b);
 
   const visible = ranked.slice(0, limit);
   const known = profileIsSet(profile);
@@ -156,6 +164,14 @@ export function OpportunitiesFeed() {
           <option value="all">{tr("opportunitiesFeed.freeAndPaid")}</option>
           <option value="free">{tr("common.freeOnly")}</option>
           <option value="paid">{tr("opportunitiesFeed.paidOrDiscounted")}</option>
+        </select>
+        <select aria-label={tr("opportunitiesFeed.highestPrice")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={maxPrice ?? "any"} onChange={(e) => setMaxPrice(e.target.value === "any" ? null : Number(e.target.value))}>
+          <option value="any">{tr("opportunitiesFeed.anyPrice")}</option>
+          {priceLimits.map((n) => (
+            <option key={n} value={n}>
+              {tr(n === budget ? "opportunitiesFeed.upToYourLimit" : "opportunitiesFeed.upTo", { amount: n.toLocaleString("en-GB") })}
+            </option>
+          ))}
         </select>
         <select aria-label={tr("opportunitiesFeed.sortOpportunities")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={sortKey} onChange={(e) => setSortKey(e.target.value as SortKey)}>
           <option value="match">{tr("opportunitiesFeed.sortBestMatch")}</option>

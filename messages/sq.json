@@ -438,7 +438,11 @@
     "reviewsDetails": "",
     "showMore": "",
     "showingEverythingIncludingOnesThatDo": "",
-    "hiddenMoreDoNotApplyTo": ""
+    "hiddenMoreDoNotApplyTo": "",
+    "highestPrice": "",
+    "anyPrice": "",
+    "upTo": "",
+    "upToYourLimit": ""
   },
   "opportunityDetail": {
     "checkFirst": "",

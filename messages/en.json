@@ -438,7 +438,11 @@
     "reviewsDetails": "Reviews & details →",
     "showMore": "Show more",
     "showingEverythingIncludingOnesThatDo": "Showing everything, including ones that do not apply to you.",
-    "hiddenMoreDoNotApplyTo": "{hidden} more do not apply to you: not open to you, above your budget or closed."
+    "hiddenMoreDoNotApplyTo": "{hidden} more do not apply to you: not open to you, above your budget or closed.",
+    "highestPrice": "Highest price",
+    "anyPrice": "Any price",
+    "upTo": "Up to €{amount}",
+    "upToYourLimit": "Up to €{amount} (your limit)"
   },
   "opportunityDetail": {
     "checkFirst": "Check first",
