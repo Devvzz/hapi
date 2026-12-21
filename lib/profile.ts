@@ -48,11 +48,13 @@ export function profileIsSet(p: Profile): boolean {
 export const EMPTY_PLAN: PlanRow[] = [];
 export const EMPTY_LOG: ActivityEntry[] = [];
 export const EMPTY_SAVED: string[] = [];
+export const EMPTY_HIDDEN: string[] = [];
 
 export const STORAGE = {
   profile: "hapi.profile",
   plan: "hapi.plan",
   saved: "hapi.saved",
+  hidden: "hapi.hidden",
   log: "hapi.activity",
   premium: "hapi.premium",
   coach: "hapi.coach",

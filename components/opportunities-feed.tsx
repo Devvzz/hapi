@@ -9,10 +9,11 @@ import Link from "next/link";
 import { opportunities } from "@/lib/data";
 import { formatDate, formatEventDates } from "@/lib/dates";
 import { compareMatches, costOf, matchOpportunity, type Match, type SortKey } from "@/lib/match";
-import { EMPTY_LOG, EMPTY_PLAN, EMPTY_SAVED, STORAGE, logEntry, profileIsSet } from "@/lib/profile";
+import { EMPTY_HIDDEN, EMPTY_LOG, EMPTY_PLAN, EMPTY_SAVED, STORAGE, logEntry, profileIsSet } from "@/lib/profile";
 import { useNow, useStored } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 import { useStats } from "@/lib/social";
+import { tasteFrom } from "@/lib/taste";
 import type { Opportunity, OpportunityType } from "@/lib/types";
 import { FindMore } from "./find-more";
 import { CalendarIcon, HeartIcon, Stars } from "./ui";
@@ -50,6 +51,7 @@ function travelLabel(o: Opportunity): string | null {
 export function OpportunitiesFeed() {
   const [profile] = useProfile();
   const [saved, setSaved] = useStored(STORAGE.saved, EMPTY_SAVED);
+  const [hiddenIds, setHiddenIds] = useStored(STORAGE.hidden, EMPTY_HIDDEN);
   const [plan, setPlan] = useStored(STORAGE.plan, EMPTY_PLAN);
   const [, setLog] = useStored(STORAGE.log, EMPTY_LOG);
 
@@ -60,6 +62,7 @@ export function OpportunitiesFeed() {
   const [travelOnly, setTravelOnly] = useState(false);
   const [certOnly, setCertOnly] = useState(false);
   const [onlineOnly, setOnlineOnly] = useState(false);
+  const [viewHidden, setViewHidden] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [soonOnly, setSoonOnly] = useState(false);
   const [hideClosed, setHideClosed] = useState(true);
@@ -70,13 +73,22 @@ export function OpportunitiesFeed() {
   const now = useNow();
   const stats = useStats();
 
+  // An item saved after it was hidden counts as saved.
+  const hiddenItems = useMemo(() => opportunities.filter((o) => hiddenIds.includes(o.id) && !saved.includes(o.id)), [hiddenIds, saved]);
+  const taste = useMemo(() => tasteFrom(opportunities.filter((o) => saved.includes(o.id)), hiddenItems), [saved, hiddenItems]);
+
   // Only what the student can surely apply to: eligible, open and within budget. The rest stays hidden unless asked for.
   const { ranked, hidden } = useMemo(() => {
     if (!now) return { ranked: [], hidden: 0 };
     const q = query.trim().toLowerCase();
+    if (viewHidden) return { ranked: hiddenItems.map((o) => ({ o, m: matchOpportunity(o, profile, now) })), hidden: 0 };
     const filtered = opportunities
-      .map((o) => ({ o, m: matchOpportunity(o, profile, now) }))
+      .map((o) => {
+        const m = matchOpportunity(o, profile, now);
+        return { o, m: { ...m, score: m.score + taste(o).points } };
+      })
       .filter(({ o, m }) => {
+        if (hiddenItems.includes(o)) return false;
         if (type !== "all" && o.type !== type) return false;
         if (cost === "free" && o.costType !== "free") return false;
         if (cost === "paid" && o.costType !== "paid" && o.costType !== "discount") return false;
@@ -95,7 +107,7 @@ export function OpportunitiesFeed() {
     if (!profileIsSet(profile)) return { ranked: filtered, hidden: 0 };
     const sure = filtered.filter(({ m }) => m.verdict === "fits");
     return { ranked: showAll ? filtered : sure, hidden: filtered.length - sure.length };
-  }, [now, profile, type, cost, maxPrice, sortKey, showAll, travelOnly, certOnly, onlineOnly, soonOnly, hideClosed, query]);
+  }, [now, profile, type, cost, maxPrice, sortKey, showAll, travelOnly, certOnly, onlineOnly, soonOnly, hideClosed, query, viewHidden, hiddenItems, taste]);
 
   const budget = profile.opportunityBudget ?? null;
   const priceLimits = budget === null || PRICE_LIMITS.includes(budget) ? PRICE_LIMITS : [...PRICE_LIMITS, budget].sort((a, b) => a - b);
@@ -109,6 +121,12 @@ export function OpportunitiesFeed() {
     setSaved(isSaved ? saved.filter((id) => id !== o.id) : [...saved, o.id]);
     if (!isSaved) track("save", o.type);
     setLog((l) => [logEntry(isSaved ? tr("opportunitiesFeed.removedFromCalendar") : tr("opportunitiesFeed.addedToCalendar"), o.title), ...l]);
+  }
+
+  function toggleHidden(o: Opportunity) {
+    const isHidden = hiddenIds.includes(o.id);
+    setHiddenIds(isHidden ? hiddenIds.filter((id) => id !== o.id) : [...hiddenIds, o.id]);
+    if (isHidden && hiddenItems.length === 1) setViewHidden(false); // the last one is back in the list
   }
 
   function addCost(o: Opportunity) {
@@ -194,8 +212,13 @@ export function OpportunitiesFeed() {
 
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <span className="text-slate-600">
-          {!now ? tr("common.loading") : !known ? tr("opportunitiesFeed.countOpportunities", { count: ranked.length }) : showAll ? tr("opportunitiesFeed.countResultsIncludingOnesToCheck", { count: ranked.length }) : tr("opportunitiesFeed.countYouCanApplyTo", { count: ranked.length })}
+          {!now ? tr("common.loading") : viewHidden ? tr("opportunitiesFeed.countHidden", { count: ranked.length }) : !known ? tr("opportunitiesFeed.countOpportunities", { count: ranked.length }) : showAll ? tr("opportunitiesFeed.countResultsIncludingOnesToCheck", { count: ranked.length }) : tr("opportunitiesFeed.countYouCanApplyTo", { count: ranked.length })}
         </span>
+        {(hiddenItems.length > 0 || viewHidden) && (
+          <button onClick={() => setViewHidden(!viewHidden)} aria-pressed={viewHidden} className="text-slate-600 underline">
+            {viewHidden ? tr("opportunitiesFeed.backToTheList") : tr("opportunitiesFeed.hiddenCount", { count: hiddenItems.length })}
+          </button>
+        )}
         {!known && (
           <Link href="/profile" className="font-medium text-teal-700 underline">
             {tr("opportunitiesFeed.addYourProfileToSeeWhich")}
@@ -239,6 +262,7 @@ export function OpportunitiesFeed() {
               </div>
               {why[o.id] && <p className="rounded bg-teal-50 p-2 text-sm text-teal-900">{why[o.id]}</p>}
               {known && m.reasons.length > 0 && <p className="text-xs text-slate-600">{m.reasons.join(" · ")}</p>}
+              {!viewHidden && taste(o).sameTopic && <p className="text-xs font-medium text-teal-800">{tr("opportunitiesFeed.likeWhatYouSaved")}</p>}
               {o.discountNote && <p className="text-xs text-slate-600">{o.discountNote}</p>}
               {o.note && <p className="text-xs text-slate-500">{o.note}</p>}
               <div className="mt-auto flex flex-wrap items-center gap-2 pt-2 text-sm">
@@ -247,6 +271,11 @@ export function OpportunitiesFeed() {
                     <CalendarIcon size={14} /> {isSaved ? tr("opportunitiesFeed.inCalendar") : tr("common.addToCalendar")}
                   </span>
                 </button>
+                {!isSaved && (
+                  <button onClick={() => toggleHidden(o)} title={viewHidden ? undefined : tr("opportunitiesFeed.hideAndShowFewer")} className="rounded border border-slate-300 px-2 py-1 text-slate-700 hover:border-slate-400">
+                    {viewHidden ? tr("opportunitiesFeed.showAgain") : tr("opportunitiesFeed.hide")}
+                  </button>
+                )}
                 {o.price && (o.costType === "paid" || o.costType === "discount") && (
                   <button onClick={() => addCost(o)} disabled={costAdded} className="rounded bg-teal-700 px-2 py-1 text-white disabled:opacity-50">
                     {costAdded ? tr("opportunitiesFeed.costInPlan") : tr("opportunitiesFeed.addCostToMyPlan")}

@@ -442,7 +442,14 @@
     "highestPrice": "Highest price",
     "anyPrice": "Any price",
     "upTo": "Up to €{amount}",
-    "upToYourLimit": "Up to €{amount} (your limit)"
+    "upToYourLimit": "Up to €{amount} (your limit)",
+    "hide": "Hide",
+    "hideAndShowFewer": "Hide this and move similar ones down",
+    "showAgain": "Show again",
+    "hiddenCount": "Hidden ({count})",
+    "countHidden": "{count} hidden by you",
+    "backToTheList": "Back to the list",
+    "likeWhatYouSaved": "More like what you saved"
   },
   "opportunityDetail": {
     "checkFirst": "Check first",

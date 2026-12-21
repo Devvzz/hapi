@@ -442,7 +442,14 @@
     "highestPrice": "",
     "anyPrice": "",
     "upTo": "",
-    "upToYourLimit": ""
+    "upToYourLimit": "",
+    "hide": "",
+    "hideAndShowFewer": "",
+    "showAgain": "",
+    "hiddenCount": "",
+    "countHidden": "",
+    "backToTheList": "",
+    "likeWhatYouSaved": ""
   },
   "opportunityDetail": {
     "checkFirst": "",
