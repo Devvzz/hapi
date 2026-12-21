@@ -4,9 +4,8 @@ import { tr } from "@/lib/i18n";
 import { useMemo, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 import { AllCommunityModule, ModuleRegistry, themeQuartz, type CellValueChangedEvent, type ColDef, type ICellRendererParams } from "ag-grid-community";
-import { opportunities } from "@/lib/data";
 import { formatDate, parseDeadline } from "@/lib/dates";
-import { EMPTY_LOG, EMPTY_PLAN, EMPTY_SAVED, STORAGE, addLog } from "@/lib/profile";
+import { EMPTY_LOG, EMPTY_PLAN, STORAGE, addLog } from "@/lib/profile";
 import { useStored } from "@/lib/storage";
 import type { PlanRow } from "@/lib/types";
 import { SponsorPanel } from "./sponsor-panel";
@@ -32,7 +31,6 @@ type GridRow = PlanRow & { isTotal?: boolean };
 
 export function CostPlan() {
   const [plan, setPlan] = useStored(STORAGE.plan, EMPTY_PLAN);
-  const [saved] = useStored(STORAGE.saved, EMPTY_SAVED);
   const [log, setLog] = useStored(STORAGE.log, EMPTY_LOG);
   const [newItem, setNewItem] = useState("");
   const [newAmount, setNewAmount] = useState("");
@@ -135,7 +133,6 @@ export function CostPlan() {
     setNewAmount("");
   }
 
-  const savedItems = opportunities.filter((o) => saved.includes(o.id));
 
   return (
     <div className="space-y-6">
@@ -172,20 +169,6 @@ export function CostPlan() {
       </section>
 
       <SponsorPanel />
-
-      {savedItems.length > 0 && (
-        <section className="rounded-xl border border-slate-200 bg-panel p-4">
-          <h2 className="font-semibold">{tr("costPlan.savedOpportunities")}</h2>
-          <ul className="mt-2 space-y-1 text-sm">
-            {savedItems.map((o) => (
-              <li key={o.id} className="flex justify-between gap-2">
-                <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-teal-700 underline">{o.title}</a>
-                <span className="text-slate-600">{tr("common.deadlineDate", { date: formatDate(o.deadline) })}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
 
       <section className="rounded-xl border border-slate-200 bg-panel p-4">
         <h2 className="font-semibold">{tr("costPlan.activityLog")}</h2>

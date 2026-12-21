@@ -6,7 +6,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { buildEvents, isoDay, KIND_LABEL, KIND_STYLE, toIcs, type CalEvent, type CustomEvent } from "@/lib/calendar";
 import { formatDay, formatDate } from "@/lib/dates";
-import { EMPTY_MARKS, EMPTY_PLAN, EMPTY_PREMIUM, EMPTY_SAVED, STORAGE } from "@/lib/profile";
+import { EMPTY_MARKS, EMPTY_PLAN, EMPTY_PREMIUM, EMPTY_SAVED, EMPTY_STATUS, STORAGE } from "@/lib/profile";
 import { useNow, useStored } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 
@@ -24,12 +24,13 @@ export function CalendarView() {
   const [custom, setCustom] = useStored(STORAGE.events, NO_CUSTOM);
   const [premium] = useStored(STORAGE.premium, EMPTY_PREMIUM);
   const [profile] = useProfile();
+  const [status] = useStored(STORAGE.status, EMPTY_STATUS);
   const now = useNow();
   const [cursor, setCursor] = useState<{ y: number; m: number } | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [form, setForm] = useState({ title: "", date: "", note: "" });
 
-  const { events, undated } = useMemo(() => buildEvents(saved, marks, plan, custom, profile), [saved, marks, plan, custom, profile]);
+  const { events, undated } = useMemo(() => buildEvents(saved, marks, plan, custom, profile, status), [saved, marks, plan, custom, profile, status]);
   const byDay = useMemo(() => {
     const map = new Map<string, CalEvent[]>();
     for (const e of events) map.set(e.date, [...(map.get(e.date) ?? []), e]);

@@ -1,12 +1,13 @@
 import { generateText, Output } from "ai";
 import { z } from "zod";
-import { RULES, withModel } from "@/lib/ai";
+import { RULES, answerIn, withModel } from "@/lib/ai";
 import { opportunities } from "@/lib/data";
 import { matchOpportunity } from "@/lib/match";
-import { profileSchema } from "@/lib/schemas";
+import { langSchema, profileSchema } from "@/lib/schemas";
 import type { Profile } from "@/lib/types";
 
 const bodySchema = z.object({
+  lang: langSchema,
   ids: z.array(z.string()).max(8),
   profile: profileSchema,
 });
@@ -33,7 +34,7 @@ export async function POST(request: Request) {
     const result = await withModel((call) =>
       generateText({
         ...call,
-        system: RULES,
+        system: RULES + answerIn(parsed.data.lang),
         output: Output.object({ schema: outputSchema }),
         prompt: `Student profile: ${JSON.stringify({ ...profile, nationality: profile.nationality || "unknown" })}
 Opportunities (with rule-based reasons already checked by code): ${JSON.stringify(items)}

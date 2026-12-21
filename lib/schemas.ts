@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+// The interface language, so the AI answers in it. Missing means English.
+export const langSchema = z.enum(["en", "sq"]).optional();
+
 // The profile as the browser sends it to the AI routes.
 export const profileSchema = z.object({
   nationality: z.string().max(60),

@@ -1,7 +1,7 @@
 import { tr } from "./i18n";
 import { opportunities, programs } from "./data";
 import { parseDeadline } from "./dates";
-import type { UniMark } from "./profile";
+import type { AppStatus, UniMark } from "./profile";
 import { buildRoadmap } from "./roadmap";
 import type { PlanRow, Profile } from "./types";
 
@@ -54,32 +54,39 @@ function firstDay(text: string | null): string | null {
   return `${m[3]}-${String(MONTHS[m[2].toLowerCase()]).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
 }
 
-export function buildEvents(saved: string[], marks: Record<string, UniMark>, plan: PlanRow[], custom: CustomEvent[], profile?: Profile): { events: CalEvent[]; undated: Undated[] } {
+export function buildEvents(saved: string[], marks: Record<string, UniMark>, plan: PlanRow[], custom: CustomEvent[], profile?: Profile, status: Record<string, AppStatus> = {}): { events: CalEvent[]; undated: Undated[] } {
   const events: CalEvent[] = [];
   const undated: Undated[] = [];
 
   for (const id of saved) {
     const o = opportunities.find((x) => x.id === id);
-    if (!o) continue;
+    const at = status[id] ?? "todo";
+    if (!o || at === "no") continue;
     const add = (kind: EventKind, date: string | null) => date && events.push({ id: `${o.id}-${kind}`, date, title: o.title, kind, link: o.sourceUrl, source: "opportunity", refId: o.id });
-    add("opens", day(o.applyOpens));
-    add("deadline", day(o.deadline));
+    // Once the application is sent, only what comes after it matters.
+    if (at === "todo") {
+      add("opens", day(o.applyOpens));
+      add("deadline", day(o.deadline));
+    }
     add("event", firstDay(o.eventDates));
     add("results", day(o.resultsDate));
-    if (!day(o.deadline)) undated.push({ id: o.id, title: o.title, why: o.deadline ? tr("calendar.deadlineDeadline", { deadline: o.deadline }) : tr("calendar.deadlineNotPublishedYet"), link: o.sourceUrl });
+    if (at === "todo" && !day(o.deadline)) undated.push({ id: o.id, title: o.title, why: o.deadline ? tr("calendar.deadlineDeadline", { deadline: o.deadline }) : tr("calendar.deadlineNotPublishedYet"), link: o.sourceUrl });
   }
 
   for (const [id, mark] of Object.entries(marks)) {
     if (mark !== "apply") continue;
     const p = programs.find((x) => x.id === id);
-    if (!p) continue;
+    const at = status[id] ?? "todo";
+    if (!p || at === "no") continue;
     const title = `${p.university}${p.program ? `: ${p.program}` : ""}`;
-    if (p.applyBy) events.push({ id: `${p.id}-apply`, date: p.applyBy, title, kind: "apply-by", link: p.sources[0] ?? null, source: "university", refId: p.id });
+    if (at !== "todo") {
+      // sent: no application date any more
+    } else if (p.applyBy) events.push({ id: `${p.id}-apply`, date: p.applyBy, title, kind: "apply-by", link: p.sources[0] ?? null, source: "university", refId: p.id });
     else undated.push({ id: p.id, title, why: tr("calendar.applicationDateNotPublishedYet"), link: p.sources[0] ?? null });
     // The suggested steps of the step-by-step plan (the official deadline is already above).
     if (profile)
       for (const s of buildRoadmap(p, profile))
-        if (s.due && !s.official) events.push({ id: `${p.id}-${s.key}`, date: s.due, title: `${s.title} · ${p.university}`, kind: "step", note: s.detail, link: "/plan", source: "university", refId: p.id });
+        if (s.due && !s.official && (at === "todo" || !["language", "test"].includes(s.key))) events.push({ id: `${p.id}-${s.key}`, date: s.due, title: `${s.title} · ${p.university}`, kind: "step", note: s.detail, link: "/plan", source: "university", refId: p.id });
   }
 
   for (const r of plan) {

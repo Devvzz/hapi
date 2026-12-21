@@ -1,8 +1,10 @@
 import { generateText, Output } from "ai";
 import { z } from "zod";
-import { RULES, withModel } from "@/lib/ai";
+import { RULES, answerIn, withModel } from "@/lib/ai";
+import { langSchema } from "@/lib/schemas";
 
 const bodySchema = z.object({
+  lang: langSchema,
   command: z.string().min(3).max(500),
   rows: z
     .array(z.object({ id: z.string(), item: z.string(), amount: z.number(), currency: z.string(), status: z.string() }))
@@ -13,7 +15,7 @@ const draftSchema = z.object({
   sponsorName: z.string().describe("Name of the person asked to pay, as written in the request"),
   sponsorEmail: z.string().nullable().describe("Email if the request contains one, otherwise null"),
   rowIds: z.array(z.string()).describe("IDs of the plan rows this sponsor should pay"),
-  message: z.string().describe("Short, warm message to the sponsor in English, max 60 words, no amounts that are not in the rows"),
+  message: z.string().describe("Short, warm message to the sponsor, max 60 words, no amounts that are not in the rows"),
 });
 
 export async function POST(request: Request) {
@@ -26,7 +28,7 @@ export async function POST(request: Request) {
     const result = await withModel((call) =>
       generateText({
         ...call,
-        system: `${RULES} You draft PayPal invoices for family sponsors. You only draft; the student approves before anything is sent.`,
+        system: `${RULES} You draft PayPal invoices for family sponsors. You only draft; the student approves before anything is sent.${answerIn(parsed.data.lang)}`,
         output: Output.object({ schema: draftSchema }),
         prompt: `Student request: "${parsed.data.command}"
 Unpaid plan rows: ${JSON.stringify(unpaid)}

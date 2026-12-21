@@ -8,11 +8,13 @@ import { track } from "@/lib/track";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { formatDate, formatEventDates } from "@/lib/dates";
+import { opportunities } from "@/lib/data";
 import { GROUP_LABEL } from "@/lib/education";
 import { matchOpportunity } from "@/lib/match";
-import { EMPTY_SAVED, STORAGE, profileIsSet } from "@/lib/profile";
+import { EMPTY_LOG, EMPTY_SAVED, STORAGE, addLog, profileIsSet } from "@/lib/profile";
 import { addComment, deleteComment, deleteReview, fetchComments, fetchReviews, myLikes, saveReview, setLike, timeAgo, useStats, type Comment, type Review } from "@/lib/social";
 import { useNow, useStored } from "@/lib/storage";
+import { tasteFrom } from "@/lib/taste";
 import { useProfile } from "@/lib/use-profile";
 import type { Opportunity } from "@/lib/types";
 import { useAccount } from "./account-provider";
@@ -51,7 +53,9 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
   const now = useNow();
   const stats = useStats().get(o.id);
   const [saved, setSaved] = useStored(STORAGE.saved, EMPTY_SAVED);
+  const [, setLog] = useStored(STORAGE.log, EMPTY_LOG);
   const [liked, setLiked] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [comments, setComments] = useState<Comment[]>([]);
   const uid = account.userId;
@@ -84,6 +88,29 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
   const m = now && profileIsSet(profile) ? matchOpportunity(o, profile, now) : null;
   const inCalendar = saved.includes(o.id);
   const likes = stats?.likes ?? 0;
+
+  // Open ones on the same subject; with a profile, only what the student can apply to.
+  const similar = useMemo(() => {
+    if (!now) return [];
+    const taste = tasteFrom([o], []);
+    return opportunities
+      .map((x) => ({ o: x, m: matchOpportunity(x, profile, now), t: taste(x) }))
+      .filter(({ m, t }) => t.sameTopic && !m.closed && (!profileIsSet(profile) || m.verdict === "fits"))
+      .sort((a, b) => b.t.points - a.t.points || b.m.score - a.m.score)
+      .slice(0, 3);
+  }, [o, now, profile]);
+
+  // The phone's own share menu, or a copied link where there is none.
+  async function share() {
+    const url = `${window.location.origin}/opportunities/${o.id}`;
+    try {
+      if (navigator.share) return await navigator.share({ title: o.title, url });
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+    } catch {
+      // closed the share menu, or copying is not allowed
+    }
+  }
 
   async function toggleLike() {
     if (!uid) return;
@@ -134,6 +161,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
         <button
           onClick={() => {
             setSaved(inCalendar ? saved.filter((x) => x !== o.id) : [...saved, o.id]);
+            setLog((l) => addLog(l, inCalendar ? tr("opportunitiesFeed.removedFromCalendar") : tr("opportunitiesFeed.addedToCalendar"), o.title));
             if (!inCalendar) track("save", o.type);
           }}
           className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm transition ${inCalendar ? "border-cyan-300/60 bg-cyan-400/10 text-teal-800" : "border-slate-200 bg-panel hover:border-cyan-300/50"}`}
@@ -143,6 +171,9 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
         <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-sm font-medium text-white">
           {tr("common.officialPage")} <ExternalIcon />
         </a>
+        <button onClick={share} className="rounded-xl border border-slate-200 bg-panel px-4 py-2.5 text-sm transition hover:border-slate-400">
+          {copied ? tr("opportunityDetail.linkCopied") : tr("opportunityDetail.share")}
+        </button>
       </div>
 
       <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -165,6 +196,23 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
             ))}
           </ul>
           {o.eligibility.nationality?.evidence && <p className="mt-3 text-xs text-slate-500">{tr("opportunityDetail.fromTheOfficialPageEvidence", { evidence: o.eligibility.nationality.evidence })}</p>}
+        </section>
+      )}
+
+      {similar.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-lg font-bold">{tr("opportunityDetail.similarOnes")}</h2>
+          <ul className="grid gap-3 md:grid-cols-3">
+            {similar.map(({ o: x }) => (
+              <li key={x.id}>
+                <Link href={`/opportunities/${x.id}`} className="glow-card block h-full space-y-1 rounded-2xl border border-slate-200 bg-panel p-4">
+                  <span className="block text-xs uppercase tracking-wide text-slate-500">{typeLabel(x.type)} · {x.provider}</span>
+                  <span className="block font-semibold text-slate-900">{x.title}</span>
+                  <span className="block text-xs text-slate-600">{tr("common.deadlineDate", { date: formatDate(x.deadline) })}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

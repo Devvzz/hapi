@@ -1,6 +1,6 @@
 "use client";
 
-import { tr } from "@/lib/i18n";
+import { getLang, tr } from "@/lib/i18n";
 import { useState } from "react";
 import { track } from "@/lib/track";
 import { EMPTY_LOG, EMPTY_PLAN, STORAGE, addLog } from "@/lib/profile";
@@ -59,7 +59,7 @@ export function SponsorPanel() {
       const res = await fetch("/api/sponsor/draft", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ command, rows: unpaid.slice(0, 100).map(({ id, item, amount, currency, status }) => ({ id, item, amount, currency, status })) }),
+        body: JSON.stringify({ lang: getLang(), command, rows: unpaid.slice(0, 100).map(({ id, item, amount, currency, status }) => ({ id, item, amount, currency, status })) }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error();

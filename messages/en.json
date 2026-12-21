@@ -215,7 +215,6 @@
     "ownCost": "Own cost",
     "ownCostEGVisaFee": "Own cost, e.g. visa fee",
     "amountInEuro": "Amount in euro",
-    "savedOpportunities": "Saved opportunities",
     "activityLog": "Activity log",
     "nothingYet": "Nothing yet.",
     "invoiceSent": "Invoice sent"
@@ -488,7 +487,10 @@
     "noQuestionsYet": "No questions yet.",
     "reply": "Reply",
     "delete": "Delete",
-    "writeAReply": "Write a reply…"
+    "writeAReply": "Write a reply…",
+    "share": "Share",
+    "linkCopied": "Link copied",
+    "similarOnes": "Similar ones"
   },
   "passportStamps": {
     "seeUniversitiesByCountry": "See universities by country",
@@ -786,7 +788,7 @@
     "onMyList": "On my list",
     "markedNotInterested": "Marked not interested",
     "explaining": "Explaining…",
-    "explainInPlainEnglish": "Explain in plain English",
+    "explainInPlainEnglish": "Explain in plain words",
     "inCostPlan": "In cost plan",
     "planTheCost": "Plan the cost",
     "checkedLastchecked": "checked {lastChecked}",
@@ -1139,5 +1141,25 @@
     "universitiesHighlight": "that fit you",
     "universitiesSubtitle": "Every programme with the fee you would pay, entry test, application fee and dates. Rules check language and budget first; the AI only explains.",
     "universitiesWhat": "universities"
+  },
+  "myList": {
+    "myList": "My list",
+    "everythingYouSaved": "Everything you saved, and how far you are with it.",
+    "toApply": "To apply",
+    "applied": "Applied",
+    "accepted": "Accepted",
+    "notThisTime": "Not this time",
+    "noDateYet": "No date published yet",
+    "passedDate": "Deadline passed on {date}",
+    "closeComparison": "Close comparison",
+    "compareProgrammes": "Compare my programmes",
+    "empty": "Nothing here yet. Add <link>opportunities</link> to your calendar or mark <link2>programmes</link2> with “Want to apply”.",
+    "statusOfTitle": "Status of {title}",
+    "removeTitle": "Remove {title}",
+    "canYouApply": "Can you apply?",
+    "feeAYear": "Fee per year for you",
+    "where": "Where",
+    "language": "Language",
+    "years": "Years"
   }
 }

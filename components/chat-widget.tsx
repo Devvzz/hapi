@@ -1,6 +1,6 @@
 "use client";
 
-import { tr } from "@/lib/i18n";
+import { getLang, tr } from "@/lib/i18n";
 import Link from "next/link";
 import { track } from "@/lib/track";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -71,6 +71,7 @@ export function ChatWidget() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          lang: getLang(),
           subscriptionId: premium.subscriptionId,
           profile,
           savedIds: saved.slice(-100),

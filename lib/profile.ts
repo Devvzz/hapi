@@ -62,10 +62,15 @@ export const STORAGE = {
   uniMarks: "hapi.uniMarks",
   events: "hapi.events",
   user: "hapi.user",
+  status: "hapi.status",
 } as const;
 
 export type UniMark = "apply" | "no";
 export const EMPTY_MARKS: Record<string, UniMark> = {};
+
+// How far the student is with a saved opportunity or programme; nothing stored means "todo".
+export type AppStatus = "todo" | "applied" | "accepted" | "no";
+export const EMPTY_STATUS: Record<string, AppStatus> = {};
 
 export type PremiumState = { subscriptionId: string | null; status: string | null };
 export const EMPTY_PREMIUM: PremiumState = { subscriptionId: null, status: null };

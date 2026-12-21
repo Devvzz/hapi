@@ -215,7 +215,6 @@
     "ownCost": "Kosto tjetër",
     "ownCostEGVisaFee": "Kosto tjetër, p.sh. tarifa e vizës",
     "amountInEuro": "Shuma në euro",
-    "savedOpportunities": "Mundësitë e ruajtura",
     "activityLog": "Historiku i veprimeve",
     "nothingYet": "Ende asgjë.",
     "invoiceSent": "Fatura u dërgua"
@@ -488,7 +487,10 @@
     "noQuestionsYet": "Ende pa pyetje.",
     "reply": "Përgjigju",
     "delete": "Fshi",
-    "writeAReply": "Shkruaj një përgjigje…"
+    "writeAReply": "Shkruaj një përgjigje…",
+    "share": "Ndaje",
+    "linkCopied": "Lidhja u kopjua",
+    "similarOnes": "Të ngjashme"
   },
   "passportStamps": {
     "seeUniversitiesByCountry": "Shiko universitetet sipas shteteve",
@@ -786,7 +788,7 @@
     "onMyList": "Në listën time",
     "markedNotInterested": "U shënua si pa interes",
     "explaining": "Po shpjegohet…",
-    "explainInPlainEnglish": "Shpjegoje thjesht (në anglisht)",
+    "explainInPlainEnglish": "Shpjegoje me fjalë të thjeshta",
     "inCostPlan": "Në planin e kostove",
     "planTheCost": "Planifiko koston",
     "checkedLastchecked": "kontrolluar më {lastChecked}",
@@ -1139,5 +1141,25 @@
     "universitiesHighlight": "që të përshtaten",
     "universitiesSubtitle": "Çdo program me tarifën që do të paguaje, provimin e pranimit, tarifën e aplikimit dhe datat. Rregullat kontrollojnë së pari gjuhën dhe buxhetin; AI vetëm shpjegon.",
     "universitiesWhat": "universitetet"
+  },
+  "myList": {
+    "myList": "Lista ime",
+    "everythingYouSaved": "Gjithçka që ke ruajtur dhe ku ke mbërritur me secilën.",
+    "toApply": "Për të aplikuar",
+    "applied": "Aplikova",
+    "accepted": "U pranova",
+    "notThisTime": "Jo këtë herë",
+    "noDateYet": "Data ende nuk është publikuar",
+    "passedDate": "Afati kaloi më {date}",
+    "closeComparison": "Mbyll krahasimin",
+    "compareProgrammes": "Krahaso programet e mia",
+    "empty": "Ende asgjë këtu. Shto <link>mundësi</link> në kalendar ose shëno <link2>programe</link2> me “Dua të aplikoj”.",
+    "statusOfTitle": "Gjendja e {title}",
+    "removeTitle": "Hiq {title}",
+    "canYouApply": "A mund të aplikosh?",
+    "feeAYear": "Tarifa në vit për ty",
+    "where": "Ku",
+    "language": "Gjuha",
+    "years": "Vite"
   }
 }

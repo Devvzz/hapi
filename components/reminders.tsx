@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { buildEvents, isoDay, KIND_LABEL, type CustomEvent } from "@/lib/calendar";
 import { formatDate } from "@/lib/dates";
-import { EMPTY_MARKS, EMPTY_PLAN, EMPTY_SAVED, STORAGE } from "@/lib/profile";
+import { EMPTY_MARKS, EMPTY_PLAN, EMPTY_SAVED, EMPTY_STATUS, STORAGE } from "@/lib/profile";
 import { useNow, useStored } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 
@@ -30,6 +30,7 @@ export function Reminders() {
   const [plan] = useStored(STORAGE.plan, EMPTY_PLAN);
   const [custom] = useStored(STORAGE.events, NO_CUSTOM);
   const [profile] = useProfile();
+  const [status] = useStored(STORAGE.status, EMPTY_STATUS);
   const [shown, setShown] = useStored(SHOWN_KEY, NONE);
   const now = useNow();
   const [permission, setPermission] = useState<NotificationPermission | "unsupported">("default");
@@ -37,11 +38,11 @@ export function Reminders() {
   const today = now ? isoDay(now) : null;
   const soon = useMemo(() => {
     if (!today) return [];
-    const { events } = buildEvents(saved, marks, plan, custom, profile);
+    const { events } = buildEvents(saved, marks, plan, custom, profile, status);
     return events
       .filter((e) => e.kind !== "event" && e.kind !== "results" && e.date >= today && daysLeft(today, e.date) <= 14)
       .map((e) => ({ ...e, left: daysLeft(today, e.date) }));
-  }, [saved, marks, plan, custom, profile, today]);
+  }, [saved, marks, plan, custom, profile, status, today]);
 
   useEffect(() => {
     const p = typeof Notification === "undefined" ? "unsupported" : Notification.permission;

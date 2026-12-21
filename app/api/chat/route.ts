@@ -1,16 +1,17 @@
 import { generateText } from "ai";
 import { z } from "zod";
-import { RULES, withModel } from "@/lib/ai";
+import { RULES, answerIn, withModel } from "@/lib/ai";
 import { opportunities, programs } from "@/lib/data";
 import { checkProgram } from "@/lib/eligibility";
 import { diplomaLabel } from "@/lib/education";
 import { formatPrice } from "@/lib/price";
 import { matchOpportunity } from "@/lib/match";
 import { requirePremium, subscriptionIdSchema } from "@/lib/premium";
-import { profileSchema } from "@/lib/schemas";
+import { langSchema, profileSchema } from "@/lib/schemas";
 import type { Profile } from "@/lib/types";
 
 const bodySchema = z.object({
+  lang: langSchema,
   subscriptionId: subscriptionIdSchema,
   profile: profileSchema,
   savedIds: z.array(z.string().max(80)).max(100),
@@ -90,7 +91,7 @@ Hapi has ${opportunities.length} opportunities and ${programs.length} programmes
     const result = await withModel((call) =>
       generateText({
         ...call,
-        system: `${CHAT_RULES}\n\nCONTEXT\n${context}`,
+        system: `${CHAT_RULES}${answerIn(parsed.data.lang)}\n\nCONTEXT\n${context}`,
         messages,
       }),
     );

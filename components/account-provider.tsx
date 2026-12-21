@@ -11,7 +11,7 @@ import { upsertProfile } from "@/lib/social";
 import { accountsEnabled, supabase } from "@/lib/supabase";
 
 // Everything a student saves in Hapi; synced as one private row per account (row-level security in Supabase).
-const SYNC_KEYS = [STORAGE.profile, STORAGE.plan, STORAGE.saved, STORAGE.hidden, STORAGE.log, STORAGE.premium, STORAGE.coach, STORAGE.cv, STORAGE.uniMarks, STORAGE.events, STORAGE.user];
+const SYNC_KEYS = [STORAGE.profile, STORAGE.plan, STORAGE.saved, STORAGE.hidden, STORAGE.log, STORAGE.premium, STORAGE.coach, STORAGE.cv, STORAGE.uniMarks, STORAGE.events, STORAGE.user, STORAGE.status];
 // Private things kept on this device only; removed at log-out too.
 const DEVICE_KEYS = ["hapi.chat", "hapi.notified"];
 const TABLE = "user_data";

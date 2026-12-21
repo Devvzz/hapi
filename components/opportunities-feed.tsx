@@ -1,6 +1,6 @@
 "use client";
 
-import { tr } from "@/lib/i18n";
+import { getLang, tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import { typeLabel } from "@/lib/i18n";
 import { useMemo, useState } from "react";
@@ -160,7 +160,7 @@ export function OpportunitiesFeed() {
       const res = await fetch("/api/why", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ profile, ids: visible.slice(0, 8).map(({ o }) => o.id) }),
+        body: JSON.stringify({ lang: getLang(), profile, ids: visible.slice(0, 8).map(({ o }) => o.id) }),
       });
       if (!res.ok) throw new Error(await res.text());
       const data = (await res.json()) as { lines: { id: string; line: string }[] };

@@ -1,13 +1,14 @@
 import { generateText, Output } from "ai";
 import { z } from "zod";
-import { RULES, withModel } from "@/lib/ai";
+import { RULES, answerIn, withModel } from "@/lib/ai";
 import { opportunities } from "@/lib/data";
 import { matchOpportunity } from "@/lib/match";
 import { requirePremium, subscriptionIdSchema } from "@/lib/premium";
-import { profileSchema } from "@/lib/schemas";
+import { langSchema, profileSchema } from "@/lib/schemas";
 import type { Profile } from "@/lib/types";
 
 const bodySchema = z.object({
+  lang: langSchema,
   subscriptionId: subscriptionIdSchema,
   profile: profileSchema,
   savedIds: z.array(z.string().max(80)).max(100),
@@ -62,7 +63,7 @@ export async function POST(request: Request) {
     const result = await withModel((call) =>
       generateText({
         ...call,
-        system: RULES,
+        system: RULES + answerIn(parsed.data.lang),
         output: Output.object({ schema: outputSchema }),
         prompt: `Today is ${now.toISOString().slice(0, 10)}.
 Student profile: ${JSON.stringify({ ...profile, nationality: profile.nationality || "unknown" })}
