@@ -26,7 +26,7 @@ export const GROUP_LABEL: Record<Group, string> = {
   get bachelor() { return tr("education.bachelorStudents"); },
   get master() { return tr("education.mastersStudents"); },
   get phd() { return tr("education.phdStudents"); },
-  graduate: "graduates",
+  get graduate() { return tr("education.graduates"); },
 };
 
 export function groupOf(e: string): Group | null {

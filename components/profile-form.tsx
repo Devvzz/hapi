@@ -149,7 +149,7 @@ export function ProfileForm() {
           <input
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5"
             inputMode="numeric"
-            placeholder="e.g. 17"
+            placeholder="17"
             value={profile.age ?? ""}
             onChange={(e) => {
               const digits = e.target.value.replace(/[^\d]/g, "").slice(0, 2);
@@ -219,7 +219,7 @@ export function ProfileForm() {
             </button>
           </div>
         ))}
-        <button type="button" className="text-teal-700" onClick={() => update({ languages: [...profile.languages, { language: unusedLanguage, level: "B1" }] })}>
+        <button type="button" disabled={profile.languages.length >= 10} className="text-teal-700 disabled:opacity-50" onClick={() => update({ languages: [...profile.languages, { language: unusedLanguage, level: "B1" }] })}>
           {tr("common.addLanguage")}
         </button>
       </fieldset>
@@ -264,7 +264,7 @@ export function ProfileForm() {
       ) : (
         <p className="rounded bg-amber-50 p-2 text-amber-900">{tr("profileForm.addAtLeastYourNationalityAnd")}</p>
       )}
-      <button type="button" className="text-xs text-slate-500 underline" onClick={() => setProfile(EMPTY_PROFILE)}>
+      <button type="button" className="text-xs text-slate-500 underline" onClick={() => window.confirm(tr("profileForm.resetSure")) && setProfile(EMPTY_PROFILE)}>
         {tr("profileForm.resetProfile")}
       </button>
     </form>

@@ -52,6 +52,7 @@ export function FindMore() {
         <input
           className="min-w-60 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
           placeholder={tr("findMore.eGAiSummerSchoolRobotics")}
+          maxLength={200}
           value={topic}
           onChange={(e) => setTopic(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && search()}

@@ -3,7 +3,7 @@
 import { tr } from "@/lib/i18n";
 import { useState } from "react";
 import { track } from "@/lib/track";
-import { EMPTY_LOG, EMPTY_PLAN, STORAGE, logEntry } from "@/lib/profile";
+import { EMPTY_LOG, EMPTY_PLAN, STORAGE, addLog } from "@/lib/profile";
 import { useStored } from "@/lib/storage";
 import type { PlanRow } from "@/lib/types";
 
@@ -48,7 +48,7 @@ export function SponsorPanel() {
   const waiting: Sent[] = [...new Set(plan.filter((r) => r.status === "invoiced" && r.invoiceId).map((r) => r.invoiceId!))].map((id) => {
     const rows = plan.filter((r) => r.invoiceId === id);
     const sum = rows.reduce((t, r) => t + r.amount, 0);
-    return { sponsorName: rows[0].sponsor ?? "there", items: rows.map((r) => r.item).join(", "), total: `${sum.toLocaleString("en-GB")} ${rows[0].currency}`, url: `https://www.sandbox.paypal.com/invoice/p/#${id}` };
+    return { sponsorName: rows[0].sponsor || tr("common.sponsor"), items: rows.map((r) => r.item).join(", "), total: `${sum.toLocaleString("en-GB")} ${rows[0].currency}`, url: `https://www.sandbox.paypal.com/invoice/p/#${id}` };
   });
   const invoiceIds = [...new Set(plan.map((r) => r.invoiceId).filter((id): id is string => !!id))];
 
@@ -59,14 +59,14 @@ export function SponsorPanel() {
       const res = await fetch("/api/sponsor/draft", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ command, rows: plan.map(({ id, item, amount, currency, status }) => ({ id, item, amount, currency, status })) }),
+        body: JSON.stringify({ command, rows: unpaid.slice(0, 100).map(({ id, item, amount, currency, status }) => ({ id, item, amount, currency, status })) }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Could not draft");
+      if (!res.ok) throw new Error();
       setDraft({ sponsorName: data.sponsorName, sponsorEmail: data.sponsorEmail ?? "", rowIds: data.rowIds, message: data.message });
-      setLog((l) => [logEntry(tr("sponsorPanel.draftedInvoice"), tr("sponsorPanel.forSponsorname", { sponsorName: data.sponsorName })), ...l]);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : tr("sponsorPanel.couldNotDraft"));
+      setLog((l) => addLog(l, tr("sponsorPanel.draftedInvoice"), tr("sponsorPanel.forSponsorname", { sponsorName: data.sponsorName })));
+    } catch {
+      setError(tr("sponsorPanel.couldNotDraft"));
     } finally {
       setBusy(null);
     }
@@ -90,16 +90,16 @@ export function SponsorPanel() {
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "PayPal error");
+      if (!res.ok) throw new Error();
       const sum = rows.reduce((s, r) => s + r.amount, 0);
       track("invoice", rows[0]?.currency ?? null);
       setSent({ sponsorName: draft.sponsorName, items: rows.map((r) => r.item).join(", "), total: `${sum.toLocaleString("en-GB")} ${rows[0]?.currency ?? "EUR"}`, url: data.payerUrl });
       setPlan((all) => all.map((r) => (draft.rowIds.includes(r.id) ? { ...r, sponsor: draft.sponsorName, status: toPlanStatus(data.status), invoiceId: data.invoiceId } : r)));
-      setLog((l) => [logEntry(tr("sponsorPanel.sentPaypalInvoice"), `${data.invoiceId} to ${draft.sponsorName} (${draft.sponsorEmail}), status ${data.status}`), ...l]);
+      setLog((l) => addLog(l, tr("sponsorPanel.sentPaypalInvoice"), `${data.invoiceId} to ${draft.sponsorName} (${draft.sponsorEmail}), status ${data.status}`));
       setDraft(null);
       setCommand("");
-    } catch (e) {
-      setError(e instanceof Error ? e.message : tr("sponsorPanel.paypalError"));
+    } catch {
+      setError(tr("sponsorPanel.paypalError"));
     } finally {
       setBusy(null);
     }
@@ -122,7 +122,7 @@ export function SponsorPanel() {
           return found && found.status !== "UNKNOWN" ? { ...r, status: toPlanStatus(found.status) } : r;
         }),
       );
-      setLog((l) => [logEntry(tr("sponsorPanel.refreshedPayments"), data.results.map((x) => `${x.id}: ${x.status}`).join(", ")), ...l]);
+      setLog((l) => addLog(l, tr("sponsorPanel.refreshedPayments"), data.results.map((x) => `${x.id}: ${x.status}`).join(", ")));
     } catch {
       setError(tr("sponsorPanel.couldNotRefreshFromPaypal"));
     } finally {
@@ -142,7 +142,7 @@ export function SponsorPanel() {
         {tr("sponsorPanel.askHapiInYourOwnWords")}
       </p>
       <div className="flex flex-wrap gap-2">
-        <input className="min-w-64 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm" value={command} onChange={(e) => setCommand(e.target.value)} placeholder={tr("sponsorPanel.whoShouldSponsorWhichCost")} />
+        <input className="min-w-64 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm" maxLength={500} value={command} onChange={(e) => setCommand(e.target.value)} placeholder={tr("sponsorPanel.whoShouldSponsorWhichCost")} />
         <button onClick={makeDraft} disabled={!command.trim() || unpaid.length === 0 || busy !== null} className="rounded bg-teal-700 px-3 py-1.5 text-sm text-white disabled:opacity-50">
           {busy === "draft" ? tr("sponsorPanel.drafting") : tr("sponsorPanel.draftInvoice")}
         </button>
@@ -217,7 +217,7 @@ export function SponsorPanel() {
             <button onClick={approve} disabled={busy !== null || selected.length === 0 || !validEmail || new Set(selected.map((r) => r.currency)).size > 1} className="rounded bg-emerald-700 px-3 py-1.5 text-white disabled:opacity-50">
               {busy === "send" ? tr("sponsorPanel.sending") : tr("sponsorPanel.approveAndSend")}
             </button>
-            <button onClick={() => { setDraft(null); setLog((l) => [logEntry(tr("sponsorPanel.cancelledDraft"), draft.sponsorName), ...l]); }} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5">
+            <button onClick={() => { setDraft(null); setLog((l) => addLog(l, tr("sponsorPanel.cancelledDraft"), draft.sponsorName)); }} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5">
               {tr("sponsorPanel.cancel")}
             </button>
           </div>

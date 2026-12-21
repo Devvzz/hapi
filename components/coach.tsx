@@ -31,8 +31,8 @@ export function Coach() {
         body: JSON.stringify({
           subscriptionId: premium.subscriptionId,
           profile,
-          savedIds: saved,
-          plan: plan.map((r) => ({ item: r.item, amount: r.amount, currency: r.currency, dueDate: r.dueDate, status: r.status })),
+          savedIds: saved.slice(-100),
+          plan: plan.slice(-100).map((r) => ({ item: r.item.slice(0, 200), amount: r.amount, currency: r.currency, dueDate: r.dueDate, status: r.status })),
         }),
       });
       if (res.status === 402) {

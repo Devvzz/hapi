@@ -5,8 +5,8 @@ import { useMemo, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
 import { AllCommunityModule, ModuleRegistry, themeQuartz, type CellValueChangedEvent, type ColDef, type ICellRendererParams } from "ag-grid-community";
 import { opportunities } from "@/lib/data";
-import { formatDate } from "@/lib/dates";
-import { EMPTY_LOG, EMPTY_PLAN, EMPTY_SAVED, STORAGE, logEntry } from "@/lib/profile";
+import { formatDate, parseDeadline } from "@/lib/dates";
+import { EMPTY_LOG, EMPTY_PLAN, EMPTY_SAVED, STORAGE, addLog } from "@/lib/profile";
 import { useStored } from "@/lib/storage";
 import type { PlanRow } from "@/lib/types";
 import { SponsorPanel } from "./sponsor-panel";
@@ -48,6 +48,9 @@ export function CostPlan() {
     return [...byCurrency.entries()];
   }, [plan]);
 
+  // The grid writes into its rows while editing, so it gets copies.
+  const rows = useMemo<GridRow[]>(() => plan.map((r) => ({ ...r })), [plan]);
+
   const pinned: GridRow[] = totals.map(([currency, t]) => ({
     id: `total-${currency}`, item: tr("costPlan.totalCurrency", { currency }), amount: t.total, currency, dueDate: null, sponsor: "", status: "unpaid", isTotal: true,
   }));
@@ -70,7 +73,7 @@ export function CostPlan() {
               title={tr("costPlan.clickToSwitchBetweenPaidAnd")}
               className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${p.data.status === "paid" ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200" : "bg-amber-50 text-amber-800 ring-1 ring-amber-200"}`}
             >
-              {p.data.status === "paid" ? tr("costPlan.paid") : tr("costPlan.unpaid")}
+              {p.data.status === "paid" ? tr("costPlan.paid") : p.data.status === "invoiced" ? tr("costPlan.invoiceSent") : tr("costPlan.unpaid")}
             </button>
           ) : null,
       },
@@ -90,25 +93,44 @@ export function CostPlan() {
   );
 
   function toggleStatus(id: string) {
-    setPlan((rows) => rows.map((r) => (r.id === id ? { ...r, status: r.status === "paid" ? "unpaid" : "paid" } : r)));
+    setPlan((rows) => rows.map((r) => (r.id === id ? { ...r, status: r.status !== "paid" ? "paid" : r.invoiceId ? "invoiced" : "unpaid" } : r)));
   }
 
   function removeRow(id: string) {
-    setPlan((rows) => rows.filter((r) => r.id !== id));
-    setLog((l) => [logEntry(tr("costPlan.removedCost"), id), ...l]);
+    let name = "";
+    setPlan((rows) => {
+      name = rows.find((r) => r.id === id)?.item ?? "";
+      return rows.filter((r) => r.id !== id);
+    });
+    setLog((l) => addLog(l, tr("costPlan.removedCost"), name));
   }
 
   function onCellValueChanged(e: CellValueChangedEvent<GridRow>) {
     if (!e.data || e.data.isTotal) return;
-    const changed = { ...e.data, amount: Number(e.data.amount) || 0 };
-    setPlan((rows) => rows.map((r) => (r.id === changed.id ? { ...r, ...changed } : r)));
+    const edited = e.data;
+    // Typed values are only kept when they make sense: a positive amount, a currency code, a real date.
+    setPlan((rows) =>
+      rows.map((r) => {
+        if (r.id !== edited.id) return r;
+        const currency = String(edited.currency ?? "").trim().toUpperCase();
+        const due = String(edited.dueDate ?? "").trim();
+        return {
+          ...r,
+          item: String(edited.item ?? "").trim() || r.item,
+          amount: Math.max(0, Number(edited.amount) || 0),
+          currency: /^[A-Z]{3}$/.test(currency) ? currency : r.currency,
+          dueDate: due === "" ? null : parseDeadline(due) ? due : r.dueDate,
+          sponsor: String(edited.sponsor ?? "").trim(),
+        };
+      }),
+    );
   }
 
   function addRow() {
     const amount = Number(newAmount);
     if (!newItem.trim() || !(amount > 0)) return;
     setPlan([...plan, { id: `own-${Date.now()}`, item: newItem.trim(), amount, currency: "EUR", dueDate: null, sponsor: "", status: "unpaid" }]);
-    setLog((l) => [logEntry(tr("common.addedCost"), `${newItem.trim()}: ${amount} EUR`), ...l]);
+    setLog((l) => addLog(l, tr("common.addedCost"), `${newItem.trim()}: ${amount} EUR`));
     setNewItem("");
     setNewAmount("");
   }
@@ -134,7 +156,7 @@ export function CostPlan() {
             theme={gridTheme}
             domLayout="autoHeight"
             defaultColDef={{ minWidth: 72, resizable: false }}
-            rowData={plan}
+            rowData={rows}
             columnDefs={columns}
             pinnedBottomRowData={pinned}
             getRowId={(p) => p.data.id}

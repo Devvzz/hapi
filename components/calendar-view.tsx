@@ -91,7 +91,7 @@ export function CalendarView() {
   }
 
   function exportIcs() {
-    const blob = new Blob([toIcs(events, new Date())], { type: "text/calendar;charset=utf-8" });
+    const blob = new Blob([toIcs(events, new Date(), window.location.origin)], { type: "text/calendar;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
@@ -230,7 +230,11 @@ function EventRow({ e, today, onRemove }: { e: CalEvent; today: string; onRemove
       <span className="w-24 shrink-0 text-xs text-slate-500">{formatDate(e.date)}</span>
       <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[e.kind]}`}>{KIND_LABEL[e.kind]}</span>
       <span className="min-w-0 flex-1">
-        {e.link ? (
+        {e.link?.startsWith("/") ? (
+          <Link href={e.link} className="hover:underline">
+            {e.title}
+          </Link>
+        ) : e.link ? (
           <a href={e.link} target="_blank" rel="noopener noreferrer" className="hover:underline">
             {e.title}
           </a>
@@ -240,8 +244,8 @@ function EventRow({ e, today, onRemove }: { e: CalEvent; today: string; onRemove
         {e.note && <span className="block text-xs text-slate-500">{e.note}</span>}
       </span>
       <span className={`text-xs ${left <= 7 && left >= 0 ? "font-semibold text-rose-700" : "text-slate-500"}`}>{left === 0 ? tr("common.today") : left === 1 ? tr("calendarView.tomorrow") : left > 0 ? tr("calendarView.inLeftDays", { left }) : left === -1 ? tr("calendarView.yesterday") : tr("calendarView.valueDaysAgo", { value: -left })}</span>
-      {e.source !== "plan" && (
-        <button onClick={() => onRemove(e)} className="text-xs text-slate-500 hover:text-rose-700" title={tr("calendarView.removeFromCalendar")}>
+      {e.source !== "plan" && e.kind !== "step" && (
+        <button onClick={() => onRemove(e)} className="text-xs text-slate-500 hover:text-rose-700" title={tr("calendarView.removeFromCalendar")} aria-label={tr("calendarView.removeFromCalendar")}>
           ✕
         </button>
       )}

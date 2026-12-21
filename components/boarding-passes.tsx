@@ -5,7 +5,7 @@ import { typeLabel } from "@/lib/i18n";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { opportunities, programs } from "@/lib/data";
-import { formatDate } from "@/lib/dates";
+import { formatDate, parseDeadline } from "@/lib/dates";
 import { isoDay } from "@/lib/calendar";
 import { useNow } from "@/lib/storage";
 
@@ -29,7 +29,8 @@ function bars(id: string): number[] {
   });
 }
 
-function pick(today: string): Pass[] {
+function pick(now: Date): Pass[] {
+  const today = isoDay(now);
   const progs = programs
     .filter((p) => p.applyBy && p.applyBy >= today && p.program)
     .sort((a, b) => a.applyBy!.localeCompare(b.applyBy!));
@@ -52,7 +53,7 @@ function pick(today: string): Pass[] {
     });
   }
   const opp = opportunities
-    .filter((o) => o.deadline && o.deadline.slice(0, 10) >= today)
+    .filter((o) => (parseDeadline(o.deadline) ?? 0) >= now)
     .sort((a, b) => a.deadline!.localeCompare(b.deadline!))[0];
   if (opp) {
     const place = opp.location?.split(",")[0] || (opp.mode === "online" ? tr("common.online") : opp.provider);
@@ -121,7 +122,7 @@ function Ticket({ p }: { p: Pass }) {
 // Three boarding passes for the next real deadlines. They shuffle on their own, fan out on hover and move on with a click.
 export function BoardingPasses() {
   const now = useNow();
-  const passes = useMemo(() => (now ? pick(isoDay(now)) : []), [now]);
+  const passes = useMemo(() => (now ? pick(now) : []), [now]);
   const [front, setFront] = useState(0);
   const [paused, setPaused] = useState(false);
 

@@ -9,7 +9,7 @@ import Link from "next/link";
 import { opportunities } from "@/lib/data";
 import { formatDate, formatEventDates } from "@/lib/dates";
 import { compareMatches, costOf, matchOpportunity, type Match, type SortKey } from "@/lib/match";
-import { EMPTY_HIDDEN, EMPTY_LOG, EMPTY_PLAN, EMPTY_SAVED, STORAGE, logEntry, profileIsSet } from "@/lib/profile";
+import { EMPTY_HIDDEN, EMPTY_LOG, EMPTY_PLAN, EMPTY_SAVED, STORAGE, addLog, profileIsSet } from "@/lib/profile";
 import { useNow, useStored } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 import { useStats } from "@/lib/social";
@@ -97,7 +97,7 @@ export function OpportunitiesFeed() {
         if (travelOnly && o.travelPaid !== "full" && o.travelPaid !== "partial") return false;
         if (certOnly && !o.certificateIncluded) return false;
         if (onlineOnly && o.mode !== "online") return false;
-        if (soonOnly && (m.daysLeft === null || m.daysLeft < 0 || m.daysLeft > 30)) return false;
+        if (soonOnly && (m.daysLeft === null || m.closed || m.daysLeft > 30)) return false;
         if (hideClosed && m.closed) return false;
         if (q && !`${o.title} ${o.provider} ${o.tags.join(" ")} ${o.location ?? ""}`.toLowerCase().includes(q)) return false;
         return true;
@@ -120,7 +120,7 @@ export function OpportunitiesFeed() {
     const isSaved = saved.includes(o.id);
     setSaved(isSaved ? saved.filter((id) => id !== o.id) : [...saved, o.id]);
     if (!isSaved) track("save", o.type);
-    setLog((l) => [logEntry(isSaved ? tr("opportunitiesFeed.removedFromCalendar") : tr("opportunitiesFeed.addedToCalendar"), o.title), ...l]);
+    setLog((l) => addLog(l, isSaved ? tr("opportunitiesFeed.removedFromCalendar") : tr("opportunitiesFeed.addedToCalendar"), o.title));
   }
 
   function toggleHidden(o: Opportunity) {
@@ -144,7 +144,7 @@ export function OpportunitiesFeed() {
         sourceUrl: o.sourceUrl,
       },
     ]);
-    setLog((l) => [logEntry(tr("common.addedCost"), `${o.title}: ${o.price!.amount} ${o.price!.currency}`), ...l]);
+    setLog((l) => addLog(l, tr("common.addedCost"), `${o.title}: ${o.price!.amount} ${o.price!.currency}`));
   }
 
   async function explainTop() {

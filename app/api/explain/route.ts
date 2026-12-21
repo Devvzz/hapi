@@ -20,7 +20,7 @@ const outputSchema = z.object({
 });
 
 export async function POST(request: Request) {
-  const parsed = bodySchema.safeParse(await request.json());
+  const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Bad request" }, { status: 400 });
   const program = programs.find((p) => p.id === parsed.data.programId);
   if (!program) return Response.json({ error: "Unknown programme" }, { status: 404 });

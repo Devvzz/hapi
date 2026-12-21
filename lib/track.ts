@@ -7,7 +7,11 @@ const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 export function track(kind: TrackKind, detail?: string | null): void {
-  if (typeof window !== "undefined" && window.localStorage.getItem("hapi.demo")) return; // demo clicks are not real use
+  try {
+    if (window.localStorage.getItem("hapi.demo")) return; // demo clicks are not real use
+  } catch {
+    // storage blocked: not in demo mode
+  }
   void count(kind, detail);
 }
 

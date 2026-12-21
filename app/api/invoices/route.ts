@@ -14,7 +14,7 @@ const bodySchema = z.object({
 
 // Only reached from the Approve button on the approval card.
 export async function POST(request: Request) {
-  const parsed = bodySchema.safeParse(await request.json());
+  const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Approve the card with a valid email first" }, { status: 400 });
   const currencies = new Set(parsed.data.lines.map((l) => l.currency));
   if (currencies.size > 1) return Response.json({ error: "One invoice can only use one currency" }, { status: 400 });

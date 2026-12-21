@@ -73,9 +73,10 @@ export function ChatWidget() {
         body: JSON.stringify({
           subscriptionId: premium.subscriptionId,
           profile,
-          savedIds: saved,
-          starredIds: Object.keys(marks).filter((k) => marks[k] === "apply"),
-          messages: next,
+          savedIds: saved.slice(-100),
+          starredIds: Object.keys(marks).filter((k) => marks[k] === "apply").slice(-100),
+          // Long answers are shortened and the first message must be the student's, or the server refuses the chat.
+          messages: next.slice(next.findIndex((x) => x.role === "user")).map((x) => ({ ...x, content: x.content.slice(0, 4000) })),
         }),
       });
       const data = (await res.json()) as { reply?: string };

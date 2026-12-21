@@ -130,7 +130,7 @@ export function matchOpportunity(o: Opportunity, p: Profile, now: Date): Match {
 
   const deadline = parseDeadline(o.deadline);
   const daysLeft = deadline ? daysUntil(deadline, now) : null;
-  const closed = daysLeft !== null && daysLeft < 0;
+  const closed = deadline !== null && deadline < now;
 
   // Hard rules first: age, nationality, education level, student status.
   const { minAge, maxAge, students } = o.eligibility;
@@ -161,9 +161,9 @@ export function matchOpportunity(o: Opportunity, p: Profile, now: Date): Match {
   if (o.costType === "free") score += 5;
   if (o.travelPaid === "full") score += 10;
   if (o.eligibility.levels && !blocked) score += 5; // made for someone at the student's stage
-  if (daysLeft !== null && daysLeft >= 0 && daysLeft <= 30) {
+  if (daysLeft !== null && !closed && daysLeft <= 30) {
     score += 10;
-    reasons.push(tr("match.deadlineInDaysleftDays", { daysLeft }));
+    reasons.push(daysLeft === 0 ? tr("match.deadlineToday") : daysLeft === 1 ? tr("match.deadlineTomorrow") : tr("match.deadlineInDaysleftDays", { daysLeft }));
   }
   if (overBudget) score -= 25;
   if (unsure) score -= 10;

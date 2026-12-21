@@ -12,6 +12,8 @@ import { accountsEnabled, supabase } from "@/lib/supabase";
 
 // Everything a student saves in Hapi; synced as one private row per account (row-level security in Supabase).
 const SYNC_KEYS = [STORAGE.profile, STORAGE.plan, STORAGE.saved, STORAGE.hidden, STORAGE.log, STORAGE.premium, STORAGE.coach, STORAGE.cv, STORAGE.uniMarks, STORAGE.events, STORAGE.user];
+// Private things kept on this device only; removed at log-out too.
+const DEVICE_KEYS = ["hapi.chat", "hapi.notified"];
 const TABLE = "user_data";
 
 type SyncStatus = "idle" | "syncing" | "saved" | "error";
@@ -77,12 +79,13 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const timer = useRef<number | null>(null);
   const userId = session?.user.id ?? null;
 
-  const push = useCallback(async (uid: string) => {
+  const push = useCallback(async (uid: string): Promise<boolean> => {
     const sb = supabase();
-    if (!sb || inDemo()) return;
+    if (!sb || inDemo()) return true;
     setStatus("syncing");
     const { error } = await sb.from(TABLE).upsert({ user_id: uid, data: snapshot(), updated_at: new Date().toISOString() });
     setStatus(error ? "error" : "saved");
+    return !error;
   }, []);
 
   // After sign-in: the account's saved data wins; a new account starts from what is on this device.
@@ -158,9 +161,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async () => {
     const sb = supabase();
     if (!sb) return;
-    if (userId) await push(userId);
+    if (timer.current) window.clearTimeout(timer.current);
+    if (userId && !(await push(userId)) && !window.confirm(tr("accountMenu.logOutAnyway"))) return;
     await sb.auth.signOut();
-    writeRaw(Object.fromEntries(SYNC_KEYS.map((k) => [k, null])));
+    writeRaw(Object.fromEntries([...SYNC_KEYS, ...DEVICE_KEYS].map((k) => [k, null])));
     setStatus("idle");
   }, [userId, push]);
 

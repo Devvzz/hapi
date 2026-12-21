@@ -10,8 +10,9 @@ import { formatPrice } from "@/lib/price";
 import { formatDate } from "@/lib/dates";
 import { diplomaLabel } from "@/lib/education";
 import { degreeOf, studyScore, subjectLabel, wantsSomething } from "@/lib/fields";
-import { EMPTY_LOG, EMPTY_MARKS, EMPTY_PLAN, STORAGE, logEntry, profileIsSet, type UniMark } from "@/lib/profile";
-import { useStored } from "@/lib/storage";
+import { EMPTY_LOG, EMPTY_MARKS, EMPTY_PLAN, STORAGE, addLog, profileIsSet, type UniMark } from "@/lib/profile";
+import { isoDay } from "@/lib/calendar";
+import { useNow, useStored } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 import type { PlanRow, Program } from "@/lib/types";
 import { ScholarshipsList } from "./scholarships-list";
@@ -137,6 +138,8 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
   const [withScholarships, setWithScholarships] = useState(false);
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(15);
+  const now = useNow();
+  const today = now ? isoDay(now) : null;
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const [explained, setExplained] = useState<Record<string, Explanation | "loading" | "error">>({});
 
@@ -190,7 +193,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
     if (next[p.id] === value) delete next[p.id];
     else next[p.id] = value;
     setMarks(next);
-    if (next[p.id]) setLog((l) => [logEntry(value === "apply" ? tr("universitiesList.wantToApply") : tr("universitiesList.notInterested"), `${p.university}: ${p.program ?? ""}`), ...l]);
+    if (next[p.id]) setLog((l) => addLog(l, value === "apply" ? tr("universitiesList.wantToApply") : tr("universitiesList.notInterested"), `${p.university}: ${p.program ?? ""}`));
   }
   const hiddenCount = Object.values(marks).filter((m) => m === "no").length;
   const myCount = Object.values(marks).filter((m) => m === "apply").length;
@@ -222,7 +225,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
     }
     const fresh = add.filter((r) => !plan.some((x) => x.id === r.id));
     setPlan([...plan, ...fresh]);
-    setLog((l) => [logEntry(tr("universitiesList.plannedProgramme"), tr("universitiesList.universityCountCostRowsAdded", { university: p.university, count: fresh.length })), ...l]);
+    setLog((l) => addLog(l, tr("universitiesList.plannedProgramme"), tr("universitiesList.universityCountCostRowsAdded", { university: p.university, count: fresh.length })));
   }
 
   const totalProgrammes = unis.reduce((n, u) => n + u.rows.length, 0);
@@ -265,6 +268,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
         </span>
       </div>
 
+      {unis.length === 0 && wanted.length === 0 && <p className="rounded-2xl border border-dashed border-slate-300 bg-panel p-6 text-center text-sm text-slate-600">{tr("universitiesList.nothingMatches")}</p>}
       {unis.length === 0 && wanted.length > 0 && (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-panel p-6 text-center">
           <p className="font-display text-lg font-bold text-slate-900">{tr("universitiesList.noProgrammesForValueInHapi", { value: wanted.join(", ") })}</p>
@@ -348,7 +352,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
                           </div>
                           <div>
                             <dt className="text-slate-500">{tr("common.applyBy")}</dt>
-                            <dd className="font-medium">{p.applyBy ? formatDate(p.applyBy) : "—"}</dd>
+                            <dd className="font-medium">{p.applyBy ? formatDate(p.applyBy) : "—"}{p.applyBy && today && p.applyBy < today ? <span className="block text-rose-700">{tr("universitiesList.passed")}</span> : null}</dd>
                           </div>
                         </dl>
                         <ul className="mt-2 list-inside list-disc text-sm text-slate-700">

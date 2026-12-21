@@ -36,7 +36,7 @@ function Step({ s, today, last }: { s: RoadStep; today: string; last: boolean })
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <p className="font-semibold text-slate-900">{s.title}</p>
           <p className={`text-sm font-medium ${late ? "text-rose-700" : soon ? "text-amber-700" : "text-slate-600"}`}>
-            {s.due ? (late ? tr("roadmap.doItNow") : `${s.official ? tr("common.deadline") : tr("roadmap.suggestedBy")} ${formatDate(s.due)}`) : tr("roadmap.dateNotPublishedYet")}
+            {s.due ? (late ? (s.official ? tr("roadmap.deadlinePassedDate", { date: formatDate(s.due) }) : tr("roadmap.doItNow")) : `${s.official ? tr("common.deadline") : tr("roadmap.suggestedBy")} ${formatDate(s.due)}`) : tr("roadmap.dateNotPublishedYet")}
           </p>
         </div>
         <p className="mt-1 text-sm text-slate-600">{s.detail}</p>

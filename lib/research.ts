@@ -3,7 +3,7 @@ import { generateText, Output } from "ai";
 import { z } from "zod";
 import { RULES, withModel } from "./ai";
 import { opportunities } from "./data";
-import { daysUntil, parseDeadline } from "./dates";
+import { parseDeadline } from "./dates";
 import type { Opportunity } from "./types";
 
 // Saturday research job: re-read the official page of a few open opportunities and report what changed.
@@ -36,7 +36,7 @@ export function pickItems(now: Date, count = PER_RUN): Opportunity[] {
   return opportunities
     .filter((o) => {
       const d = parseDeadline(o.deadline);
-      return d !== null && daysUntil(d, now) >= 0;
+      return d !== null && d >= now;
     })
     .sort((a, b) => a.lastChecked.localeCompare(b.lastChecked) || (a.deadline ?? "").localeCompare(b.deadline ?? ""))
     .slice(0, count);

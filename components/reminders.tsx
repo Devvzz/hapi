@@ -53,7 +53,13 @@ export function Reminders() {
     if (permission !== "granted" || !today) return;
     const due = soon.filter((e) => e.left <= 3 && !shown.includes(`${e.id}@${today}`));
     if (due.length === 0) return;
-    for (const e of due) new Notification(`${when(e.left)}: ${KIND_LABEL[e.kind]}`, { body: e.title, tag: e.id });
+    try {
+      for (const e of due) new Notification(`${when(e.left)}: ${KIND_LABEL[e.kind]}`, { body: e.title, tag: e.id });
+    } catch {
+      // Android browsers do not allow this kind of notification; the list on the page still works
+      queueMicrotask(() => setPermission("unsupported"));
+      return;
+    }
     setShown([...shown.filter((k) => k.endsWith(`@${today}`)), ...due.map((e) => `${e.id}@${today}`)]);
   }, [permission, soon, shown, setShown, today]);
 

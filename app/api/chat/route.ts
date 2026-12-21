@@ -16,7 +16,7 @@ const bodySchema = z.object({
   savedIds: z.array(z.string().max(80)).max(100),
   starredIds: z.array(z.string().max(120)).max(100),
   messages: z
-    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(1500) }))
+    .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().min(1).max(4000) }))
     .min(1)
     .max(20),
 });
@@ -30,7 +30,7 @@ You are the Hapi chat assistant for a Premium student. Answer questions about st
 - Keep answers short: a few sentences or a short list. Use the student's first name only if given. No emojis.`;
 
 export async function POST(request: Request) {
-  const parsed = bodySchema.safeParse(await request.json());
+  const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Bad request" }, { status: 400 });
   const { subscriptionId, savedIds, starredIds, messages } = parsed.data;
   const profile = parsed.data.profile as Profile;

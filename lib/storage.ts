@@ -51,7 +51,7 @@ function read<T>(key: string, fallback: T): T {
   let value: T = fallback;
   if (raw) {
     try {
-      value = JSON.parse(raw) as T;
+      value = (JSON.parse(raw) as T | null) ?? fallback;
     } catch {
       value = fallback;
     }

@@ -112,7 +112,8 @@
     "createAnAccountToKeepYour": "Create an account to keep your data and use it on any device.",
     "signOut": "Sign out",
     "close": "Close",
-    "yourHapiAccount": "Your Hapi account"
+    "yourHapiAccount": "Your Hapi account",
+    "logOutAnyway": "Your last changes could not be saved to your account. Log out anyway and lose them?"
   },
   "accountProvider": {
     "emailOrPasswordIsNotRight": "Email or password is not right.",
@@ -216,7 +217,8 @@
     "amountInEuro": "Amount in euro",
     "savedOpportunities": "Saved opportunities",
     "activityLog": "Activity log",
-    "nothingYet": "Nothing yet."
+    "nothingYet": "Nothing yet.",
+    "invoiceSent": "Invoice sent"
   },
   "cvBuilder": {
     "getPremium": "Get Premium",
@@ -558,13 +560,14 @@
     "languageValue": "Language {value}",
     "levelInLanguageValue": "Level in language {value}",
     "interests": "Interests",
-    "savedAutomaticallyInThisBrowserOnly": "Saved automatically in this browser only. Nothing is sent to a server until you ask the AI for help.",
+    "savedAutomaticallyInThisBrowserOnly": "Saved automatically in this browser, and in your account if you are logged in. The AI sees it only when you ask it for help.",
     "profileReadyWhatDoYouWant": "Profile ready. What do you want to look at?",
     "universities": "Universities →",
     "programmesYouCanApplyToYour": "Programmes you can apply to, your real price, scholarships",
     "opportunities": "Opportunities →",
     "hackathonsCompetitionsExchangesInternshipsAndMore": "Hackathons, competitions, exchanges, internships and more",
-    "addAtLeastYourNationalityAnd": "Add at least your nationality and age to continue."
+    "addAtLeastYourNationalityAnd": "Add at least your nationality and age to continue.",
+    "resetSure": "Reset your whole profile?"
   },
   "profileGate": {
     "firstTellHapiAboutYou": "First, tell Hapi about you",
@@ -620,7 +623,8 @@
     "findHousing": "Find housing",
     "applyForAStudentDormRight": "Apply for a student dorm right after admission; places go fast. Private rooms are usually found 1 to 2 months before the start.",
     "arriveAndEnrol": "Arrive and enrol",
-    "arriveAboutAWeekEarlyTo": "Arrive about a week early to register your address, open a bank account and enrol at the university."
+    "arriveAboutAWeekEarlyTo": "Arrive about a week early to register your address, open a bank account and enrol at the university.",
+    "deadlinePassedDate": "Deadline passed on {date}"
   },
   "scholarshipsList": {
     "italy": "Italy",
@@ -789,7 +793,9 @@
     "checkedLastchecked": "checked {lastChecked}",
     "researchDateUnknown": "research date unknown",
     "sourceValue": "Source {value}",
-    "showMoreUniversities": "Show more universities"
+    "showMoreUniversities": "Show more universities",
+    "passed": "passed",
+    "nothingMatches": "Nothing matches these filters. Try fewer filters or another search word."
   },
   "welcomeAside": {
     "checkedAgainstYourPassportAgeAnd": "Checked against your passport, age and school.",
@@ -927,7 +933,8 @@
     "ibDiplomaInternationalBaccalaureate": "IB Diploma (International Baccalaureate)",
     "aLevelsBritishCurriculum": "A-levels / British curriculum",
     "americanHighSchoolDiplomaWithSat": "American high school diploma (with SAT/AP)",
-    "otherOrNotSureYet": "Other or not sure yet"
+    "otherOrNotSureYet": "Other or not sure yet",
+    "graduates": "graduates"
   },
   "eligibility": {
     "teachingLanguageLanguageCheckTheLevel": "Teaching language: {language} (check the level needed)",
@@ -1054,7 +1061,9 @@
     "costUnknownCheckItFitsYour": "Cost unknown: check it fits your budget",
     "matchesYourInterestInValue": "Matches your interest in {value}",
     "deadlineInDaysleftDays": "Deadline in {daysLeft} days",
-    "thisRoundIsClosed": "This round is closed"
+    "thisRoundIsClosed": "This round is closed",
+    "deadlineToday": "Deadline is today",
+    "deadlineTomorrow": "Deadline is tomorrow"
   },
   "price": {
     "euEeaFee": "EU/EEA fee",

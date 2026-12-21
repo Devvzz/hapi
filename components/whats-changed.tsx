@@ -45,7 +45,7 @@ export function WhatsChanged() {
     return opportunities
       .map((o) => {
         const d = parseDeadline(o.deadline);
-        return { o, days: d ? daysUntil(d, now) : null };
+        return { o, days: d && d >= now ? daysUntil(d, now) : null };
       })
       .filter((x): x is { o: (typeof opportunities)[number]; days: number } => x.days !== null && x.days >= 0 && x.days <= 7)
       .sort((a, b) => a.days - b.days);

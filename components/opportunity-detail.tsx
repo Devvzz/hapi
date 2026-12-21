@@ -74,7 +74,11 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
     };
   }, [o.id]);
   useEffect(() => {
-    if (uid) void myLikes(uid).then((s) => setLiked(s.has(o.id)));
+    let live = true;
+    if (uid) void myLikes(uid).then((s) => live && setLiked(s.has(o.id)));
+    return () => {
+      live = false;
+    };
   }, [uid, o.id]);
 
   const m = now && profileIsSet(profile) ? matchOpportunity(o, profile, now) : null;
@@ -84,7 +88,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
   async function toggleLike() {
     if (!uid) return;
     setLiked(!liked);
-    await setLike(uid, o.id, !liked);
+    if (!(await setLike(uid, o.id, !liked))) setLiked(liked); // not saved: show it as it was
   }
 
   const byYear = useMemo(() => {
@@ -95,10 +99,10 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
 
   const facts: [string, string][] = [
-    [tr("common.applicationsOpen"), formatDate(o.applyOpens)],
-    [tr("common.deadline"), formatDate(o.deadline)],
+    [tr("common.applicationsOpen"), formatDate(o.applyOpens, now !== null)],
+    [tr("common.deadline"), formatDate(o.deadline, now !== null)],
     [tr("common.event"), formatEventDates(o.eventDates)],
-    [tr("common.results"), formatDate(o.resultsDate)],
+    [tr("common.results"), formatDate(o.resultsDate, now !== null)],
     [tr("common.cost"), cost(o)],
     [tr("opportunityDetail.travel"), o.travelPaid === "full" ? tr("opportunityDetail.paidByOrganiser") : o.travelPaid === "partial" ? tr("opportunityDetail.partlyPaid") : o.travelPaid === "none" ? tr("opportunityDetail.notCovered") : tr("opportunityDetail.checkYourself")],
     [tr("opportunityDetail.format"), [o.mode ? MODE[o.mode] : tr("common.tba"), o.location].filter(Boolean).join(" · ")],
@@ -296,11 +300,14 @@ function Comments({ o, uid, comments, reload }: { o: Opportunity; uid: string | 
   const [text, setText] = useState("");
   const [replyTo, setReplyTo] = useState<number | null>(null);
   const [reply, setReply] = useState("");
+  const [error, setError] = useState<string | null>(null);
   const top = comments.filter((c) => c.parent_id === null).reverse();
 
   async function post(body: string, parent: number | null) {
     if (!uid || !body.trim()) return;
-    await addComment({ user_id: uid, opportunity_id: o.id, parent_id: parent, body: body.trim() });
+    const err = await addComment({ user_id: uid, opportunity_id: o.id, parent_id: parent, body: body.trim() });
+    setError(err);
+    if (err) return;
     if (parent) {
       setReply("");
       setReplyTo(null);
@@ -326,6 +333,7 @@ function Comments({ o, uid, comments, reload }: { o: Opportunity; uid: string | 
       ) : (
         <SignInPrompt why={tr("opportunityDetail.logInToAskAQuestion")} />
       )}
+      {error && <p className="text-sm text-rose-700">{error}</p>}
       {top.length === 0 && <p className="text-sm text-slate-500">{tr("opportunityDetail.noQuestionsYet")}</p>}
       <ul className="space-y-3">
         {top.map((c) => {

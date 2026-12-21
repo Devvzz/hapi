@@ -75,11 +75,11 @@ export function buildEvents(saved: string[], marks: Record<string, UniMark>, pla
     if (!p) continue;
     const title = `${p.university}${p.program ? `: ${p.program}` : ""}`;
     if (p.applyBy) events.push({ id: `${p.id}-apply`, date: p.applyBy, title, kind: "apply-by", link: p.sources[0] ?? null, source: "university", refId: p.id });
+    else undated.push({ id: p.id, title, why: tr("calendar.applicationDateNotPublishedYet"), link: p.sources[0] ?? null });
     // The suggested steps of the step-by-step plan (the official deadline is already above).
     if (profile)
       for (const s of buildRoadmap(p, profile))
         if (s.due && !s.official) events.push({ id: `${p.id}-${s.key}`, date: s.due, title: `${s.title} · ${p.university}`, kind: "step", note: s.detail, link: "/plan", source: "university", refId: p.id });
-    else undated.push({ id: p.id, title, why: tr("calendar.applicationDateNotPublishedYet"), link: p.sources[0] ?? null });
   }
 
   for (const r of plan) {
@@ -93,15 +93,34 @@ export function buildEvents(saved: string[], marks: Record<string, UniMark>, pla
   return { events, undated };
 }
 
+// The calendar format allows 75 bytes a line; longer lines continue after a space.
+function foldLine(line: string): string {
+  const size = new TextEncoder();
+  let out = "";
+  let used = 0;
+  for (const ch of line) {
+    const n = size.encode(ch).length;
+    if (used + n > 74) {
+      out += "\r\n ";
+      used = 1;
+    }
+    out += ch;
+    used += n;
+  }
+  return out;
+}
+
 function icsText(s: string): string {
   return s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
 }
 
 // An .ics file that Google Calendar, Apple Calendar and Outlook can import. Deadlines get a reminder a week before.
-export function toIcs(events: CalEvent[], now: Date): string {
+// site turns links inside Hapi into full addresses.
+export function toIcs(events: CalEvent[], now: Date, site: string): string {
   const stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Hapi//Student calendar//EN", "CALSCALE:GREGORIAN"];
-  for (const e of events) {
+  for (const event of events) {
+    const e = { ...event, link: event.link?.startsWith("/") ? site + event.link : event.link };
     const start = e.date.replace(/-/g, "");
     const next = new Date(`${e.date}T12:00:00`);
     next.setDate(next.getDate() + 1);
@@ -125,5 +144,5 @@ export function toIcs(events: CalEvent[], now: Date): string {
     lines.push("END:VEVENT");
   }
   lines.push("END:VCALENDAR");
-  return lines.join("\r\n");
+  return lines.map(foldLine).join("\r\n") + "\r\n";
 }

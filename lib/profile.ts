@@ -87,6 +87,11 @@ export const INTERESTS: { label: string; tags: string[]; types?: string[] }[] = 
   { label: "Paid work", tags: ["paid", "job"], types: ["internship", "job"] },
 ];
 
+// Newest first, at most 200 entries.
+export function addLog(log: ActivityEntry[], action: string, detail: string): ActivityEntry[] {
+  return [logEntry(action, detail), ...log].slice(0, 200);
+}
+
 export function logEntry(action: string, detail: string): ActivityEntry {
   return { at: new Date().toISOString(), action, detail };
 }

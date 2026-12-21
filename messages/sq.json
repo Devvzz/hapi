@@ -112,7 +112,8 @@
     "createAnAccountToKeepYour": "Krijo një llogari për t'i ruajtur të dhënat dhe për t'i përdorur në çdo pajisje.",
     "signOut": "Dil",
     "close": "Mbyll",
-    "yourHapiAccount": "Llogaria jote në Hapi"
+    "yourHapiAccount": "Llogaria jote në Hapi",
+    "logOutAnyway": "Ndryshimet e fundit nuk u ruajtën dot në llogari. Të dalësh gjithsesi dhe t'i humbasësh?"
   },
   "accountProvider": {
     "emailOrPasswordIsNotRight": "Emaili ose fjalëkalimi nuk është i saktë.",
@@ -216,7 +217,8 @@
     "amountInEuro": "Shuma në euro",
     "savedOpportunities": "Mundësitë e ruajtura",
     "activityLog": "Historiku i veprimeve",
-    "nothingYet": "Ende asgjë."
+    "nothingYet": "Ende asgjë.",
+    "invoiceSent": "Fatura u dërgua"
   },
   "cvBuilder": {
     "getPremium": "Merr Premium",
@@ -558,13 +560,14 @@
     "languageValue": "Gjuha {value}",
     "levelInLanguageValue": "Niveli në gjuhën {value}",
     "interests": "Interesat",
-    "savedAutomaticallyInThisBrowserOnly": "Ruhet automatikisht vetëm në këtë shfletues. Asgjë nuk dërgohet në server derisa t'i kërkosh ndihmë AI-së.",
+    "savedAutomaticallyInThisBrowserOnly": "Ruhet automatikisht në këtë shfletues, dhe në llogarinë tënde nëse ke hyrë. AI e sheh vetëm kur i kërkon ndihmë.",
     "profileReadyWhatDoYouWant": "Profili është gati. Çfarë do të shikosh?",
     "universities": "Universitete →",
     "programmesYouCanApplyToYour": "Programe ku mund të aplikosh, çmimi yt real, bursa",
     "opportunities": "Mundësi →",
     "hackathonsCompetitionsExchangesInternshipsAndMore": "Hackathone, gara, shkëmbime, praktika dhe të tjera",
-    "addAtLeastYourNationalityAnd": "Shto të paktën shtetësinë dhe moshën për të vazhduar."
+    "addAtLeastYourNationalityAnd": "Shto të paktën shtetësinë dhe moshën për të vazhduar.",
+    "resetSure": "Ta rivendos të gjithë profilin?"
   },
   "profileGate": {
     "firstTellHapiAboutYou": "Së pari, trego pak për veten",
@@ -620,7 +623,8 @@
     "findHousing": "Gjej banesë",
     "applyForAStudentDormRight": "Apliko për konvikt studentor menjëherë pas pranimit; vendet mbarojnë shpejt. Dhomat private gjenden zakonisht 1 deri në 2 muaj para fillimit.",
     "arriveAndEnrol": "Mbërri dhe regjistrohu",
-    "arriveAboutAWeekEarlyTo": "Mbërri rreth një javë më herët për të regjistruar adresën, për të hapur një llogari bankare dhe për t'u regjistruar në universitet."
+    "arriveAboutAWeekEarlyTo": "Mbërri rreth një javë më herët për të regjistruar adresën, për të hapur një llogari bankare dhe për t'u regjistruar në universitet.",
+    "deadlinePassedDate": "Afati kaloi më {date}"
   },
   "scholarshipsList": {
     "italy": "Itali",
@@ -789,7 +793,9 @@
     "checkedLastchecked": "kontrolluar më {lastChecked}",
     "researchDateUnknown": "data e kërkimit e panjohur",
     "sourceValue": "Burimi {value}",
-    "showMoreUniversities": "Shfaq më shumë universitete"
+    "showMoreUniversities": "Shfaq më shumë universitete",
+    "passed": "kaloi",
+    "nothingMatches": "Asgjë nuk përputhet me këta filtra. Provo më pak filtra ose një fjalë tjetër."
   },
   "welcomeAside": {
     "checkedAgainstYourPassportAgeAnd": "Kontrolluar sipas pasaportës, moshës dhe shkollës sate.",
@@ -927,7 +933,8 @@
     "ibDiplomaInternationalBaccalaureate": "Diploma IB (International Baccalaureate)",
     "aLevelsBritishCurriculum": "A-levels / programi britanik",
     "americanHighSchoolDiplomaWithSat": "Diplomë amerikane e shkollës së mesme (me SAT/AP)",
-    "otherOrNotSureYet": "Tjetër ose ende i pasigurt"
+    "otherOrNotSureYet": "Tjetër ose ende i pasigurt",
+    "graduates": "të diplomuar"
   },
   "eligibility": {
     "teachingLanguageLanguageCheckTheLevel": "Gjuha e mësimit: {language} (kontrollo nivelin që kërkohet)",
@@ -1054,7 +1061,9 @@
     "costUnknownCheckItFitsYour": "Kosto e panjohur: kontrollo nëse e përballon buxheti yt",
     "matchesYourInterestInValue": "Përputhet me interesin tënd për {value}",
     "deadlineInDaysleftDays": "Afati pas {daysLeft} ditësh",
-    "thisRoundIsClosed": "Ky raund është mbyllur"
+    "thisRoundIsClosed": "Ky raund është mbyllur",
+    "deadlineToday": "Afati është sot",
+    "deadlineTomorrow": "Afati është nesër"
   },
   "price": {
     "euEeaFee": "tarifë BE/ZEE",

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { DEMO_SUBSCRIPTION } from "@/lib/demo";
-import { EMPTY_LOG, EMPTY_PREMIUM, STORAGE, logEntry } from "@/lib/profile";
+import { EMPTY_LOG, EMPTY_PREMIUM, STORAGE, addLog } from "@/lib/profile";
 import { useStored } from "@/lib/storage";
 
 const FEATURES: { title: string; text: string; icon: string; href?: string }[] = [
@@ -63,7 +63,7 @@ export function PremiumPanel({ children }: { children?: React.ReactNode }) {
   const returnedId = params.get("subscription_id");
   useEffect(() => {
     if (!returnedId) return;
-    setLog((log) => [logEntry(tr("premiumPanel.premiumApprovedOnPaypal"), returnedId), ...log].slice(0, 200));
+    setLog((log) => addLog(log, tr("premiumPanel.premiumApprovedOnPaypal"), returnedId));
     router.replace("/premium");
     saveStatus(returnedId).catch(() => setState("error"));
   }, [returnedId, saveStatus, router, setLog]);
@@ -75,7 +75,7 @@ export function PremiumPanel({ children }: { children?: React.ReactNode }) {
       if (!res.ok) throw new Error();
       const data = (await res.json()) as { subscriptionId: string; approveUrl: string };
       setPremium({ subscriptionId: data.subscriptionId, status: "APPROVAL_PENDING" });
-      setLog((log) => [logEntry(tr("premiumPanel.premiumSubscriptionStarted"), data.subscriptionId), ...log].slice(0, 200));
+      setLog((log) => addLog(log, tr("premiumPanel.premiumSubscriptionStarted"), data.subscriptionId));
       window.location.assign(data.approveUrl);
     } catch {
       setState("error");

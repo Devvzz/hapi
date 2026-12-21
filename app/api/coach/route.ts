@@ -39,7 +39,7 @@ export type CoachStep = {
 };
 
 export async function POST(request: Request) {
-  const parsed = bodySchema.safeParse(await request.json());
+  const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Bad request" }, { status: 400 });
   const { subscriptionId, savedIds, plan } = parsed.data;
   const profile = parsed.data.profile as Profile;
