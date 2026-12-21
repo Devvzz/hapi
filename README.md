@@ -29,6 +29,9 @@ PayPal runs in **sandbox mode**. No real money moves.
 | Accessibility | Checked with axe against WCAG 2.1 AA on 10 pages: no violations after the fixes. Every form field has a name for screen readers, text contrast is at least 4.5 : 1 on the dark background, and all animations stop when the device asks for reduced motion. |
 | Calendar | Every saved deadline, starred programme and cost-plan payment in a month view, plus the steps of the step-by-step plan, with an .ics export that reminds the student two weeks, three days and one day before each deadline. Premium only. |
 | Europass CV | A CV builder in the structure of the EU's Europass CV: personal information, work experience, education with EQF levels, languages on the CEFR self-assessment grid, digital skills and more. "Improve with AI" rewrites the student's own words without adding facts, and asks what could be added. Print or save as PDF. Premium only, checked on the server. |
+| My list | Everything the student saved, opportunities and programmes together, with a status (to apply, applied, accepted, not this time) and a side-by-side comparison of the programmes. Sent applications leave the calendar and the reminders. |
+| Phone app | Hapi can be installed from the browser on Android, iPhone and computers, and the main pages open without internet. Android and iPhone app projects are in [`mobile/`](mobile/README.md). |
+| English and Albanian | The interface and the AI answers. The Albanian texts are an AI draft that is still being checked. |
 | What changed this week | Every Saturday a Vercel Cron job re-reads the official page of a few open opportunities and reports changed dates, closed rounds and new editions. |
 
 ## How it works

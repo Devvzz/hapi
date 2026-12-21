@@ -1,0 +1,27 @@
+# XcodeGen turns this into Hapi.xcodeproj: run "xcodegen" in this folder on a Mac.
+name: Hapi
+options:
+  bundleIdPrefix: io.github.devvzz
+  deploymentTarget: { iOS: "16.0" }
+targets:
+  Hapi:
+    type: application
+    platform: iOS
+    sources: [Hapi]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.devvzz.hapi
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Hapi/Info.plist
+      properties:
+        CFBundleDisplayName: Hapi
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+        HapiURL: https://hapi-abroad.vercel.app/

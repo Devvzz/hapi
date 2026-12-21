@@ -1,0 +1,27 @@
+name: iPhone app
+
+# Builds the iPhone app on a Mac, because Apple's tools only run there. Not signed, so this only proves that it builds.
+on:
+  push:
+    paths: ["mobile/ios/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: mobile/ios
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - run: xcodegen
+      - run: xcodebuild -project Hapi.xcodeproj -scheme Hapi -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hapi-iPhone-simulator
+          path: mobile/ios/build/Build/Products/Debug-iphonesimulator/Hapi.app

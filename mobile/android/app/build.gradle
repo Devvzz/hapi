@@ -1,0 +1,25 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace = "io.github.devvzz.hapi"
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = "io.github.devvzz.hapi"
+        minSdk = 23
+        targetSdk = 35
+        versionCode = 1
+        versionName = "1.0"
+        manifestPlaceholders = [hapiHost: hapiHost]
+        resValue "string", "asset_statements", "[{ \\\"relation\\\": [\\\"delegate_permission/common.handle_all_urls\\\"], \\\"target\\\": { \\\"namespace\\\": \\\"web\\\", \\\"site\\\": \\\"https://${hapiHost}\\\" } }]"
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Opens the website full screen in Chrome's app mode, with Chrome's downloads, sharing and notifications.
+    implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0"
+}
