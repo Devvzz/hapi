@@ -3,6 +3,7 @@
 import { tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import Link from "next/link";
+import { GetApp } from "./get-app";
 import { HapiMark } from "./logo";
 
 const FOOTER_LINKS = [
@@ -27,6 +28,7 @@ export function Footer() {
               </p>
             </div>
           </div>
+          <GetApp />
           <nav aria-label={tr("footer.footer")} className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
             {FOOTER_LINKS.map((l) => (
               <Link key={l.href} href={l.href} className="text-slate-700 hover:text-teal-800">

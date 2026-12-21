@@ -1161,5 +1161,9 @@
     "where": "Where",
     "language": "Language",
     "years": "Years"
+  },
+  "getApp": {
+    "getTheApp": "Get the app",
+    "onIphone": "In Safari, tap the share button, then “Add to Home Screen”. Hapi then opens like an app and works offline."
   }
 }

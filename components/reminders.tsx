@@ -23,6 +23,17 @@ function when(n: number): string {
   return tr("reminders.inNDays", { n });
 }
 
+// Phones only allow notifications through the service worker; without one the page shows them itself.
+async function notify(title: string, options: NotificationOptions) {
+  try {
+    const worker = await navigator.serviceWorker?.getRegistration();
+    if (worker) await worker.showNotification(title, { icon: "/icon-192.png", ...options });
+    else new Notification(title, options);
+  } catch {
+    // not allowed here; the list on the page still works
+  }
+}
+
 // Deadlines and plan steps in the next 14 days, for everyone. Optional browser notifications for the next 3 days.
 export function Reminders() {
   const [saved] = useStored(STORAGE.saved, EMPTY_SAVED);
@@ -54,13 +65,7 @@ export function Reminders() {
     if (permission !== "granted" || !today) return;
     const due = soon.filter((e) => e.left <= 3 && !shown.includes(`${e.id}@${today}`));
     if (due.length === 0) return;
-    try {
-      for (const e of due) new Notification(`${when(e.left)}: ${KIND_LABEL[e.kind]}`, { body: e.title, tag: e.id });
-    } catch {
-      // Android browsers do not allow this kind of notification; the list on the page still works
-      queueMicrotask(() => setPermission("unsupported"));
-      return;
-    }
+    for (const e of due) void notify(`${when(e.left)}: ${KIND_LABEL[e.kind]}`, { body: e.title, tag: e.id });
     setShown([...shown.filter((k) => k.endsWith(`@${today}`)), ...due.map((e) => `${e.id}@${today}`)]);
   }, [permission, soon, shown, setShown, today]);
 

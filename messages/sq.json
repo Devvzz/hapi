@@ -1161,5 +1161,9 @@
     "where": "Ku",
     "language": "Gjuha",
     "years": "Vite"
+  },
+  "getApp": {
+    "getTheApp": "Merr aplikacionin",
+    "onIphone": "Në Safari, prek butonin e ndarjes, pastaj “Add to Home Screen”. Hapi hapet si aplikacion dhe punon edhe pa internet."
   }
 }

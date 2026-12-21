@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Sora } from "next/font/google";
 import { Suspense } from "react";
 import { AccountProvider } from "@/components/account-provider";
@@ -19,7 +19,10 @@ const sora = Sora({ variable: "--font-sora", subsets: ["latin"], weight: ["400",
 export const metadata: Metadata = {
   title: "Hapi – your next step abroad",
   description: "Built by a student, for students. Find opportunities you can really apply to, check universities, plan the real cost and let family sponsor it with PayPal.",
+  appleWebApp: { capable: true, title: "Hapi", statusBarStyle: "default" },
 };
+
+export const viewport: Viewport = { themeColor: "#f7f5f0" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
