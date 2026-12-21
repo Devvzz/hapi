@@ -23,5 +23,5 @@ export const RULES =
 // Added to the rules of every AI text the student reads.
 export function answerIn(lang: "en" | "sq" | undefined): string {
   if (lang !== "sq") return "";
-  return " Write your whole answer in clear, correct standard Albanian, speaking to the student with the informal 'ti'. Keep names of programmes, universities, organisations and certificates, and all links, exactly as given.";
+  return " Write your whole answer in clear, correct standard Albanian, speaking to the student with the informal 'ti' and 'yt' (never 'ju' or 'tuaj'). Always write the letters ë and ç, also when the question leaves them out. Keep names of programmes, universities, organisations and certificates, and all links, exactly as given.";
 }

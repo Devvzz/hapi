@@ -69,7 +69,7 @@ export async function POST(request: Request) {
 Student profile: ${JSON.stringify({ ...profile, nationality: profile.nationality || "unknown" })}
 Candidate opportunities (eligibility already checked by code; "saved" means the student saved it): ${JSON.stringify(candidates)}
 Unpaid costs in the student's plan: ${JSON.stringify(openCosts)}
-Make this week's plan: up to 5 steps, the most urgent first. Prefer saved items and close deadlines. Use only the candidate ids. Do not add facts that are not given.`,
+Make this week's plan: up to 5 steps, the most urgent first. Prefer saved items and close deadlines. Use only the candidate ids in opportunityId; in the texts write the title, never an id. Do not add facts that are not given.`,
       }),
     );
     const out = result.output;

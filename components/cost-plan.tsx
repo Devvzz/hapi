@@ -152,7 +152,7 @@ export function CostPlan() {
           <AgGridReact<GridRow>
             theme={gridTheme}
             domLayout="autoHeight"
-            defaultColDef={{ minWidth: 72, resizable: false }}
+            defaultColDef={{ minWidth: 104, resizable: false }}
             rowData={rows}
             columnDefs={columns}
             pinnedBottomRowData={pinned}

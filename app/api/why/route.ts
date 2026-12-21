@@ -38,7 +38,7 @@ export async function POST(request: Request) {
         output: Output.object({ schema: outputSchema }),
         prompt: `Student profile: ${JSON.stringify({ ...profile, nationality: profile.nationality || "unknown" })}
 Opportunities (with rule-based reasons already checked by code): ${JSON.stringify(items)}
-For each opportunity id, write one line "why this fits you". Base it only on the profile, the tags and the rule reasons. Do not add new facts.`,
+For each opportunity id, write one line "why this fits you". Base it only on the profile, the tags and the rule reasons. Never write an id. Do not add new facts.`,
       }),
     );
     const lines = (result.output?.lines ?? []).filter((l) => items.some((i) => i.id === l.id));
