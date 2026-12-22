@@ -631,7 +631,8 @@
     "applyForAStudentDormRight": "Apply for a student dorm right after admission; places go fast. Private rooms are usually found 1 to 2 months before the start.",
     "arriveAndEnrol": "Arrive and enrol",
     "arriveAboutAWeekEarlyTo": "Arrive about a week early to register your address, open a bank account and enrol at the university.",
-    "deadlinePassedDate": "Deadline passed on {date}"
+    "deadlinePassedDate": "Deadline passed on {date}",
+    "sendItEarlierForTheVisa": "You also need a visa, which takes weeks: send it by {date}, long before the official deadline."
   },
   "scholarshipsList": {
     "italy": "Italy",

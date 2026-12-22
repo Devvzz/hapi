@@ -631,7 +631,8 @@
     "applyForAStudentDormRight": "Apliko për konvikt studentor menjëherë pas pranimit; vendet mbarojnë shpejt. Dhomat private gjenden zakonisht 1 deri në 2 muaj para fillimit.",
     "arriveAndEnrol": "Mbërri dhe regjistrohu",
     "arriveAboutAWeekEarlyTo": "Mbërri rreth një javë më herët për të regjistruar adresën, për të hapur një llogari bankare dhe për t'u regjistruar në universitet.",
-    "deadlinePassedDate": "Afati kaloi më {date}"
+    "deadlinePassedDate": "Afati kaloi më {date}",
+    "sendItEarlierForTheVisa": "Të duhet edhe viza, e cila kërkon javë: dërgoje deri më {date}, shumë para afatit zyrtar."
   },
   "scholarshipsList": {
     "italy": "Itali",

@@ -1,5 +1,7 @@
 import { tr } from "./i18n";
-import { EU_FEE_COUNTRIES } from "./countries";
+import { EU_FEE_COUNTRIES, resolveCountry } from "./countries";
+import { formatDate } from "./dates";
+import { requiredLanguages } from "./eligibility";
 import type { Profile, Program } from "./types";
 
 // The step-by-step path from "I want to apply" to "I live there", for one programme.
@@ -33,15 +35,19 @@ function shift(iso: string, days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-export function needsVisa(nationality: string, country: string): boolean {
+export function needsVisa(nationality: string, to: string): boolean {
+  const country = resolveCountry(to) ?? to; // the data writes "UAE"
   if (!nationality || nationality === country) return false;
   return !(EU_FEE_COUNTRIES.includes(nationality) && EU_FEE_COUNTRIES.includes(country));
 }
 
 export function buildRoadmap(p: Program, profile: Profile): RoadStep[] {
   const steps: RoadStep[] = [];
-  const lang = (p.language ?? "").split(/[ /,(]/)[0];
-  const known = profile.languages.find((l) => l.language === lang);
+  // Where one of several languages is enough, the one the student already speaks.
+  const { anyOf, needs } = requiredLanguages(p.language ?? "");
+  const speaks = (language: string) => profile.languages.find((l) => l.language === language);
+  const lang = ((anyOf && needs.find((n) => speaks(n.language))) || needs[0])?.language ?? "";
+  const known = speaks(lang);
   const cert = CERTS[lang] ?? tr("roadmap.anAcceptedLanguageCertificate");
   steps.push({
     key: "language",
@@ -59,20 +65,23 @@ export function buildRoadmap(p: Program, profile: Profile): RoadStep[] {
       official: false,
     });
   }
+  // Some universities take applications until just before the start, which is too late for anyone who needs a visa.
+  const visa = needsVisa(profile.nationality, p.country);
+  const visaDay = shift(START, -75);
+  const early = visa && p.applyBy && shift(p.applyBy, 21) > shift(START, -30) ? shift(visaDay, -21) : null;
   steps.push({
     key: "apply",
     title: tr("roadmap.sendYourApplication"),
-    detail: [p.applicationFeeShort ? tr("roadmap.applicationFeeApplicationfeeshort", { applicationFeeShort: p.applicationFeeShort }) : null, tr("roadmap.uploadYourSchoolCertificatesLanguageCertificate")].filter(Boolean).join(" "),
+    detail: [p.applicationFeeShort ? tr("roadmap.applicationFeeApplicationfeeshort", { applicationFeeShort: p.applicationFeeShort }) : null, tr("roadmap.uploadYourSchoolCertificatesLanguageCertificate"), early ? tr("roadmap.sendItEarlierForTheVisa", { date: formatDate(early) }) : null].filter(Boolean).join(" "),
     due: p.applyBy ?? null,
     official: Boolean(p.applyBy),
   });
-  if (needsVisa(profile.nationality, p.country)) {
-    const visa = shift(START, -75);
+  if (visa) {
     steps.push({
       key: "visa",
       title: tr("roadmap.studentVisaOrResidencePermit"),
       detail: tr("roadmap.asACitizenOfNationalityYou", { nationality: profile.nationality, country: p.country }),
-      due: p.applyBy && shift(p.applyBy, 21) > visa ? shift(p.applyBy, 21) : visa,
+      due: !early && p.applyBy && shift(p.applyBy, 21) > visaDay ? shift(p.applyBy, 21) : visaDay,
       official: false,
     });
   }
@@ -91,5 +100,6 @@ export function buildRoadmap(p: Program, profile: Profile): RoadStep[] {
     official: false,
   });
   // In date order; steps without a date keep their place.
-  return steps.map((s, i) => ({ s, i })).sort((a, b) => (a.s.due && b.s.due ? a.s.due.localeCompare(b.s.due) : 0) || a.i - b.i).map(({ s }) => s);
+  const at = (s: RoadStep) => (s.key === "apply" && early) || s.due;
+  return steps.map((s, i) => ({ s, i, at: at(s) })).sort((a, b) => (a.at && b.at ? a.at.localeCompare(b.at) : 0) || a.i - b.i).map(({ s }) => s);
 }
