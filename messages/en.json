@@ -93,7 +93,7 @@
     "withoutAnAccountEverythingStaysIn": "Without an account, everything stays in your browser.",
     "withAnAccountYourDataIs": "With an account, your data is saved in one private row that only you can read.",
     "reviewsAndCommentsShowYourFirst": "Reviews and comments show your first name only.",
-    "forTheStatisticsPageHapiCounts": "For the statistics page, Hapi counts actions anonymously: only what kind of action it was and your country, never your name, email or account.",
+    "forTheStatisticsPageHapiCounts": "For the statistics page, Hapi counts a few actions anonymously, never with your name, email or account. The full list is on the \"Privacy and rules\" page.",
     "paypalRunsInSandboxModeFor": "PayPal runs in sandbox mode for now: no real money moves.",
     "madeBy": "Made by",
     "devisHila": "Devis Hila",
@@ -696,7 +696,7 @@
   "statsContent": {
     "whatHapi": "What Hapi",
     "does": "does",
-    "liveNumbersAboutTheDataThe": "Live numbers about the data, the people who use Hapi and the AI that keeps the dates right. Usage is counted anonymously: only the kind of action and a country, never a name or email.",
+    "liveNumbersAboutTheDataThe": "Live numbers about the data, the people who use Hapi and the AI that keeps the dates right. Usage is counted anonymously; what exactly is counted is listed at the bottom.",
     "inTheDatabase": "in the database",
     "freeToTakePart": "free to take part",
     "withTravelFullyOrPartlyPaid": "with travel fully or partly paid",
@@ -1220,5 +1220,17 @@
     "ageTitle": "Young students",
     "ageText": "If you are under 16, ask a parent before you create an account.",
     "contact": "Questions, or no access to your account any more? <link>Write to us here</link>. This page is public, so leave out private details."
+  },
+  "counted": {
+    "title": "What Hapi counts",
+    "intro": "Each count holds only the action, the detail named here, and the time:",
+    "profile": "A profile was made: the country, once per browser",
+    "save": "An opportunity was saved: its type, for example \"hackathon\"",
+    "plan": "A cost plan was started, once per browser",
+    "ai": "A \"Find more\" search or a question to Ask Hapi: only that it happened, not the text",
+    "invoice": "A sponsor invoice was sent: its currency, not the amount or the person",
+    "survey": "The quick question was answered: yes or no",
+    "accounts": "The number of accounts",
+    "never": "Never counted: names, emails, what you write, or which account did it. Nothing is counted in demo mode."
   }
 }

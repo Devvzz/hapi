@@ -93,7 +93,7 @@
     "withoutAnAccountEverythingStaysIn": "Pa llogari, gjithçka mbetet në shfletuesin tënd.",
     "withAnAccountYourDataIs": "Me llogari, të dhënat e tua ruhen në një rresht privat që mund ta lexosh vetëm ti.",
     "reviewsAndCommentsShowYourFirst": "Vlerësimet dhe komentet shfaqin vetëm emrin tënd, pa mbiemër.",
-    "forTheStatisticsPageHapiCounts": "Për faqen e statistikave, Hapi i numëron veprimet në mënyrë anonime: vetëm llojin e veprimit dhe shtetin tënd, kurrë emrin, emailin apo llogarinë.",
+    "forTheStatisticsPageHapiCounts": "Për faqen e statistikave, Hapi numëron disa veprime në mënyrë anonime, kurrë me emrin, emailin ose llogarinë tënde. Lista e plotë është te faqja \"Privatësia dhe rregullat\".",
     "paypalRunsInSandboxModeFor": "PayPal punon për momentin në modalitetin e testimit (sandbox): nuk lëvizin para të vërteta.",
     "madeBy": "Krijuar nga",
     "devisHila": "Devis Hila",
@@ -696,7 +696,7 @@
   "statsContent": {
     "whatHapi": "Çfarë bën",
     "does": "Hapi",
-    "liveNumbersAboutTheDataThe": "Shifra të drejtpërdrejta për të dhënat, për njerëzit që përdorin Hapin dhe për AI që i mban datat të sakta. Përdorimi numërohet në mënyrë anonime: vetëm lloji i veprimit dhe shteti, kurrë emri apo emaili.",
+    "liveNumbersAboutTheDataThe": "Numra të drejtpërdrejtë për të dhënat, njerëzit që përdorin Hapi dhe AI që i mban datat të sakta. Përdorimi numërohet në mënyrë anonime; çfarë numërohet saktësisht është në fund të faqes.",
     "inTheDatabase": "në bazën e të dhënave",
     "freeToTakePart": "falas për të marrë pjesë",
     "withTravelFullyOrPartlyPaid": "me udhëtim plotësisht ose pjesërisht të paguar",
@@ -1220,5 +1220,17 @@
     "ageTitle": "Nxënës të rinj",
     "ageText": "Nëse je nën 16 vjeç, pyet një prind para se të krijosh një llogari.",
     "contact": "Pyetje, ose nuk hyn dot më në llogari? <link>Na shkruaj këtu</link>. Ajo faqe është publike, prandaj mos shkruaj të dhëna private."
+  },
+  "counted": {
+    "title": "Çfarë numëron Hapi",
+    "intro": "Çdo numërim mban vetëm veprimin, hollësinë e shkruar këtu dhe kohën:",
+    "profile": "U krijua një profil: shteti, një herë për shfletues",
+    "save": "U ruajt një mundësi: lloji i saj, për shembull \"hackathon\"",
+    "plan": "Nisi një plan kostosh, një herë për shfletues",
+    "ai": "Një kërkim \"Gjej më shumë\" ose një pyetje në chat: vetëm që ndodhi, jo teksti",
+    "invoice": "U dërgua një faturë për sponsorin: monedha, jo shuma ose personi",
+    "survey": "Iu dha përgjigje pyetjes së shpejtë: po ose jo",
+    "accounts": "Numri i llogarive",
+    "never": "Nuk numërohen kurrë: emrat, emailet, çfarë shkruan ose cila llogari e bëri. Në modalitetin demo nuk numërohet asgjë."
   }
 }
