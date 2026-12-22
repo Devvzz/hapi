@@ -595,7 +595,8 @@
     "comingUpInTheNextTwo": "Coming up in the next two weeks",
     "turnOnReminders": "Turn on reminders",
     "remindersOnInThisBrowser": "Reminders on in this browser",
-    "countMoreInYourCalendar": "{count} more in your calendar"
+    "countMoreInYourCalendar": "{count} more in your calendar",
+    "remindersOn": "Reminders are on"
   },
   "roadmap": {
     "doItNow": "Do it now",
@@ -1165,5 +1166,13 @@
   "getApp": {
     "getTheApp": "Get the app",
     "onIphone": "In Safari, tap the share button, then “Add to Home Screen”. Hapi then opens like an app and works offline."
+  },
+  "storeApp": {
+    "familyTitle": "Talk about money with your family",
+    "familyCosts": "Every cost in one clear table, so your family sees what is needed and when.",
+    "planSubtitle": "Every step from language certificate to your first day, then every cost in one table.",
+    "premiumSubtitle": "A chat assistant, a weekly AI coach, a Europass CV builder and your deadline calendar.",
+    "notSoldHere": "This part belongs to Hapi Premium. Premium cannot be bought in the app.",
+    "demoBanner": "Demo mode: a made-up sample student. <link>Leave demo</link>"
   }
 }

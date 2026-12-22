@@ -595,7 +595,8 @@
     "comingUpInTheNextTwo": "Së shpejti në dy javët e ardhshme",
     "turnOnReminders": "Aktivizo kujtesat",
     "remindersOnInThisBrowser": "Kujtesat janë aktive në këtë shfletues",
-    "countMoreInYourCalendar": "{count} të tjera në kalendarin tënd"
+    "countMoreInYourCalendar": "{count} të tjera në kalendarin tënd",
+    "remindersOn": "Kujtesat janë aktive"
   },
   "roadmap": {
     "doItNow": "Bëje tani",
@@ -1165,5 +1166,13 @@
   "getApp": {
     "getTheApp": "Merr aplikacionin",
     "onIphone": "Në Safari, prek butonin e ndarjes, pastaj “Add to Home Screen”. Hapi hapet si aplikacion dhe punon edhe pa internet."
+  },
+  "storeApp": {
+    "familyTitle": "Fol për paratë me familjen",
+    "familyCosts": "Çdo kosto në një tabelë të qartë, që familja jote të shohë çfarë duhet dhe kur.",
+    "planSubtitle": "Çdo hap nga certifikata e gjuhës deri në ditën e parë, pastaj çdo kosto në një tabelë.",
+    "premiumSubtitle": "Një asistent në chat, një këshilltar javor me AI, krijuesi i CV-së Europass dhe kalendari i afateve.",
+    "notSoldHere": "Kjo pjesë i përket Hapi Premium. Premium nuk mund të blihet në aplikacion.",
+    "demoBanner": "Modaliteti demo: një student shembull i shpikur. <link>Dil nga demo</link>"
   }
 }
