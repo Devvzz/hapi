@@ -63,6 +63,7 @@ export const STORAGE = {
   events: "hapi.events",
   user: "hapi.user",
   status: "hapi.status",
+  blocked: "hapi.blocked",
 } as const;
 
 export type UniMark = "apply" | "no";

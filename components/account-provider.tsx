@@ -3,6 +3,7 @@
 import { tr } from "@/lib/i18n";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
+import { AI_OK_KEY } from "@/lib/ai-consent";
 import { DEMO_KEY } from "@/lib/demo";
 import { STORAGE } from "@/lib/profile";
 import { capitalizeName } from "@/lib/user";
@@ -11,9 +12,9 @@ import { upsertProfile } from "@/lib/social";
 import { accountsEnabled, supabase } from "@/lib/supabase";
 
 // Everything a student saves in Hapi; synced as one private row per account (row-level security in Supabase).
-const SYNC_KEYS = [STORAGE.profile, STORAGE.plan, STORAGE.saved, STORAGE.hidden, STORAGE.log, STORAGE.premium, STORAGE.coach, STORAGE.cv, STORAGE.uniMarks, STORAGE.events, STORAGE.user, STORAGE.status];
+const SYNC_KEYS = [STORAGE.profile, STORAGE.plan, STORAGE.saved, STORAGE.hidden, STORAGE.log, STORAGE.premium, STORAGE.coach, STORAGE.cv, STORAGE.uniMarks, STORAGE.events, STORAGE.user, STORAGE.status, STORAGE.blocked];
 // Private things kept on this device only; removed at log-out too.
-const DEVICE_KEYS = ["hapi.chat", "hapi.notified"];
+const DEVICE_KEYS = ["hapi.chat", "hapi.notified", AI_OK_KEY];
 const TABLE = "user_data";
 
 type SyncStatus = "idle" | "syncing" | "saved" | "error";
@@ -28,6 +29,7 @@ type Account = {
   signUp: (name: string, email: string, password: string) => Promise<Result>;
   signIn: (email: string, password: string) => Promise<Result>;
   signOut: () => Promise<void>;
+  deleteAccount: () => Promise<boolean>;
 };
 
 const AccountContext = createContext<Account | null>(null);
@@ -168,8 +170,21 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     setStatus("idle");
   }, [userId, push]);
 
+  // Removes the account and everything saved in it for good (supabase/safety.sql), then clears this device.
+  const deleteAccount = useCallback(async (): Promise<boolean> => {
+    const sb = supabase();
+    if (!sb) return false;
+    if (timer.current) window.clearTimeout(timer.current);
+    const { error } = await sb.rpc("delete_my_account");
+    if (error) return false;
+    await sb.auth.signOut({ scope: "local" });
+    writeRaw(Object.fromEntries([...SYNC_KEYS, ...DEVICE_KEYS].map((k) => [k, null])));
+    setStatus("idle");
+    return true;
+  }, []);
+
   return (
-    <AccountContext.Provider value={{ enabled: accountsEnabled, ready, email: session?.user.email ?? null, userId, status, signUp, signIn, signOut }}>
+    <AccountContext.Provider value={{ enabled: accountsEnabled, ready, email: session?.user.email ?? null, userId, status, signUp, signIn, signOut, deleteAccount }}>
       {children}
     </AccountContext.Provider>
   );

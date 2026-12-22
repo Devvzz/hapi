@@ -2,6 +2,7 @@
 
 import { tr } from "@/lib/i18n";
 import { typeLabel } from "@/lib/i18n";
+import { CountedList } from "./counted-list";
 import { LiveStats } from "./live-stats";
 import type { OpportunityType } from "@/lib/types";
 import { PageHero } from "./ui";
@@ -50,6 +51,8 @@ export function StatsContent({ total, free, travel, nationalityChecked, withDead
       </section>
 
       <LiveStats />
+
+      <CountedList />
     </div>
   );
 }

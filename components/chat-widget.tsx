@@ -1,5 +1,7 @@
 "use client";
 
+import { storeApp } from "@/lib/in-app";
+import { aiAllowed } from "@/lib/ai-consent";
 import { getLang, tr } from "@/lib/i18n";
 import Link from "next/link";
 import { track } from "@/lib/track";
@@ -60,7 +62,7 @@ export function ChatWidget() {
 
   async function send(text: string) {
     const q = text.trim().slice(0, 1500);
-    if (!q || state === "thinking" || !premium.subscriptionId) return;
+    if (!q || state === "thinking" || !premium.subscriptionId || !aiAllowed()) return;
     const next = [...messages, { role: "user" as const, content: q }].slice(-20);
     setMessages(next);
     setInput("");
@@ -90,6 +92,7 @@ export function ChatWidget() {
     }
   }
 
+  if (storeApp() && !active) return null;
   return (
     <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 print:hidden">
       {open && (

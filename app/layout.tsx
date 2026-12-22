@@ -9,6 +9,7 @@ import { DemoBanner } from "@/components/demo-banner";
 import { Footer } from "@/components/footer";
 import { LangRoot } from "@/components/lang-root";
 import { Nav } from "@/components/nav";
+import { PhoneBridge } from "@/components/phone-bridge";
 import { Welcome } from "@/components/welcome";
 import "./globals.css";
 
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <ChatWidget />
         <UsageCounter />
+        <PhoneBridge />
         </LangRoot>
         </AccountProvider>
       </body>

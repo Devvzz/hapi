@@ -1,5 +1,6 @@
 "use client";
 
+import { aiAllowed } from "@/lib/ai-consent";
 import { getLang, tr } from "@/lib/i18n";
 import { useState } from "react";
 import { track } from "@/lib/track";
@@ -53,6 +54,7 @@ export function SponsorPanel() {
   const invoiceIds = [...new Set(plan.map((r) => r.invoiceId).filter((id): id is string => !!id))];
 
   async function makeDraft() {
+    if (!aiAllowed()) return;
     setBusy("draft");
     setError(null);
     try {

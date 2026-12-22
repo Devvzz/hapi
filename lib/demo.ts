@@ -8,7 +8,7 @@ import type { PlanRow, Profile } from "./types";
 export const DEMO_KEY = "hapi.demo";
 const BACKUP_KEY = "hapi.backup";
 export const DEMO_SUBSCRIPTION = "DEMO";
-const KEYS = [STORAGE.profile, STORAGE.plan, STORAGE.saved, STORAGE.hidden, STORAGE.premium, STORAGE.coach, STORAGE.cv, STORAGE.uniMarks, STORAGE.events, STORAGE.user, STORAGE.log, STORAGE.status, "hapi.chat"];
+const KEYS = [STORAGE.profile, STORAGE.plan, STORAGE.saved, STORAGE.hidden, STORAGE.premium, STORAGE.coach, STORAGE.cv, STORAGE.uniMarks, STORAGE.events, STORAGE.user, STORAGE.log, STORAGE.status, STORAGE.blocked, "hapi.chat"];
 
 const DEMO_PROFILE: Profile = {
   nationality: "Germany",

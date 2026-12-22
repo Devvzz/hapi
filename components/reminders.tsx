@@ -1,5 +1,6 @@
 "use client";
 
+import { storeApp, tellPhone } from "@/lib/in-app";
 import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -56,13 +57,19 @@ export function Reminders() {
   }, [saved, marks, plan, custom, profile, status, today]);
 
   useEffect(() => {
+    if (storeApp() === "ios") {
+      const answer = (e: Event) => setPermission((e as Event & { detail: NotificationPermission }).detail);
+      window.addEventListener("hapi-reminders", answer);
+      tellPhone({ type: "status" });
+      return () => window.removeEventListener("hapi-reminders", answer);
+    }
     const p = typeof Notification === "undefined" ? "unsupported" : Notification.permission;
     queueMicrotask(() => setPermission(p));
   }, []);
 
   // Show each item due within 3 days once per day as a browser notification, while Hapi is open.
   useEffect(() => {
-    if (permission !== "granted" || !today) return;
+    if (permission !== "granted" || !today || storeApp() === "ios") return; // the iPhone app plans its own
     const due = soon.filter((e) => e.left <= 3 && !shown.includes(`${e.id}@${today}`));
     if (due.length === 0) return;
     for (const e of due) void notify(`${when(e.left)}: ${KIND_LABEL[e.kind]}`, { body: e.title, tag: e.id });
@@ -75,11 +82,11 @@ export function Reminders() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg font-semibold text-slate-900">{tr("reminders.comingUpInTheNextTwo")}</h2>
         {permission === "default" && (
-          <button onClick={() => Notification.requestPermission().then(setPermission)} className="rounded-full border border-amber-300 px-3 py-1 text-xs text-amber-700 hover:bg-amber-50">
+          <button onClick={() => (storeApp() === "ios" ? tellPhone({ type: "ask" }) : void Notification.requestPermission().then(setPermission))} className="rounded-full border border-amber-300 px-3 py-1 text-xs text-amber-700 hover:bg-amber-50">
             {tr("reminders.turnOnReminders")}
           </button>
         )}
-        {permission === "granted" && <span className="text-xs text-slate-500">{tr("reminders.remindersOnInThisBrowser")}</span>}
+        {permission === "granted" && <span className="text-xs text-slate-500">{storeApp() === "ios" ? tr("reminders.remindersOn") : tr("reminders.remindersOnInThisBrowser")}</span>}
       </div>
       <ul className="space-y-2">
         {soon.slice(0, 6).map((e) => (

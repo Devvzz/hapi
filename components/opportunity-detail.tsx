@@ -18,6 +18,7 @@ import { tasteFrom } from "@/lib/taste";
 import { useProfile } from "@/lib/use-profile";
 import type { Opportunity } from "@/lib/types";
 import { useAccount } from "./account-provider";
+import { SafetyButtons, useBlocked } from "./safety";
 import { CalendarIcon, ChatIcon, ExternalIcon, HeartIcon, PageHero, SignInPrompt, StarPicker, Stars } from "./ui";
 
 const MODE = { get online() { return tr("common.online"); }, get onsite() { return tr("common.onSite"); }, get hybrid() { return tr("common.hybrid"); } } as const;
@@ -56,8 +57,11 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
   const [, setLog] = useStored(STORAGE.log, EMPTY_LOG);
   const [liked, setLiked] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [reviews, setReviews] = useState<Review[]>([]);
-  const [comments, setComments] = useState<Comment[]>([]);
+  const [allReviews, setReviews] = useState<Review[]>([]);
+  const [allComments, setComments] = useState<Comment[]>([]);
+  const blocked = useBlocked().list;
+  const reviews = useMemo(() => allReviews.filter((r) => !blocked.some((b) => b.id === r.user_id)), [allReviews, blocked]);
+  const comments = useMemo(() => allComments.filter((c) => !blocked.some((b) => b.id === c.user_id)), [allComments, blocked]);
   const uid = account.userId;
 
   const load = useCallback(async () => {
@@ -273,6 +277,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
                       <Stars value={r.rating} />
                     </div>
                     <p className="whitespace-pre-line text-sm text-slate-700">{r.body}</p>
+                    <SafetyButtons kind="review" targetId={String(r.id)} userId={r.user_id} name={r.profiles?.display_name ?? tr("common.student")} text={r.body} />
                     {r.user_id === uid && (
                       <button onClick={() => deleteReview(r.id).then(load)} className="text-xs text-slate-500 hover:text-rose-700">
                         {tr("opportunityDetail.deleteMyReview")}
@@ -401,6 +406,7 @@ function Comments({ o, uid, comments, reload }: { o: Opportunity; uid: string | 
                         {tr("opportunityDetail.reply")}
                       </button>
                     )}
+                    <SafetyButtons kind="comment" targetId={String(c.id)} userId={c.user_id} name={c.profiles?.display_name ?? tr("common.student")} text={c.body} />
                     {c.user_id === uid && (
                       <button onClick={() => deleteComment(c.id).then(reload)} className="text-slate-500 hover:text-rose-700">
                         {tr("opportunityDetail.delete")}
@@ -415,6 +421,7 @@ function Comments({ o, uid, comments, reload }: { o: Opportunity; uid: string | 
                     <li key={r.id} className="text-sm">
                       <Name id={r.user_id} name={r.profiles?.display_name} /> <span className="text-xs text-slate-500">· {timeAgo(r.created_at)}</span>
                       <p className="whitespace-pre-line text-slate-700">{r.body}</p>
+                      <SafetyButtons kind="comment" targetId={String(r.id)} userId={r.user_id} name={r.profiles?.display_name ?? tr("common.student")} text={r.body} />
                       {r.user_id === uid && (
                         <button onClick={() => deleteComment(r.id).then(reload)} className="text-xs text-slate-500 hover:text-rose-700">
                           {tr("opportunityDetail.delete")}

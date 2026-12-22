@@ -1,5 +1,6 @@
 "use client";
 
+import { storeApp } from "@/lib/in-app";
 import { tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import { useMemo, useState } from "react";
@@ -53,9 +54,13 @@ export function CalendarView() {
               {tr("calendarView.waitingUpcomingExtraAlreadyWaitingFor", { waiting, extra: waiting === 1 ? tr("calendarView.dateIs") : tr("calendarView.datesAre") })}
             </p>
           )}
-          <Link href="/premium" className="premium-btn relative inline-flex items-center gap-2 overflow-hidden rounded-full px-6 py-2.5 text-sm font-semibold text-white">
-            <span className="relative">{tr("common.getPremium299Month")}</span>
-          </Link>
+          {storeApp() ? (
+            <p className="text-sm text-slate-600">{tr("storeApp.notSoldHere")}</p>
+          ) : (
+            <Link href="/premium" className="premium-btn relative inline-flex items-center gap-2 overflow-hidden rounded-full px-6 py-2.5 text-sm font-semibold text-white">
+              <span className="relative">{tr("common.getPremium299Month")}</span>
+            </Link>
+          )}
           <p className="text-xs text-slate-500">{tr("calendarView.youCanKeepAddingThingsWith")}</p>
         </div>
       </div>

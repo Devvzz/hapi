@@ -1,5 +1,6 @@
 "use client";
 
+import { aiAllowed } from "@/lib/ai-consent";
 import { tr } from "@/lib/i18n";
 import { useState } from "react";
 import { track } from "@/lib/track";
@@ -22,7 +23,7 @@ export function FindMore() {
   const [state, setState] = useState<"idle" | "loading" | "error" | "quota">("idle");
 
   async function search() {
-    if (!topic.trim()) return;
+    if (!topic.trim() || !aiAllowed()) return;
     setState("loading");
     track("find_more");
     try {

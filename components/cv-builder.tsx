@@ -1,5 +1,7 @@
 "use client";
 
+import { storeApp } from "@/lib/in-app";
+import { aiAllowed } from "@/lib/ai-consent";
 import { tr } from "@/lib/i18n";
 import { useState } from "react";
 import Link from "next/link";
@@ -34,9 +36,13 @@ export function CvBuilder() {
       <div className="mx-auto max-w-lg space-y-3 rounded-xl border border-teal-200 bg-panel p-6 text-center">
         <h2 className="text-lg font-semibold">{tr("cvBuilder.theCvBuilderIsPartOf")}</h2>
         <p className="text-sm text-slate-600">{tr("cvBuilder.aCvInTheOfficialEuropass")}</p>
-        <Link href="/premium" className="inline-block rounded bg-teal-700 px-4 py-2 text-sm font-medium text-white">
-          {tr("cvBuilder.getPremium")}
-        </Link>
+        {storeApp() ? (
+          <p className="text-sm text-slate-600">{tr("storeApp.notSoldHere")}</p>
+        ) : (
+          <Link href="/premium" className="inline-block rounded bg-teal-700 px-4 py-2 text-sm font-medium text-white">
+            {tr("cvBuilder.getPremium")}
+          </Link>
+        )}
       </div>
     );
   }
@@ -48,7 +54,7 @@ export function CvBuilder() {
   }
 
   async function improve(key: string, kind: Kind, text: string, context?: string) {
-    if (text.trim().length < 3) return;
+    if (text.trim().length < 3 || !aiAllowed()) return;
     setAi((a) => ({ ...a, [key]: "loading" }));
     try {
       const res = await fetch("/api/cv/improve", {

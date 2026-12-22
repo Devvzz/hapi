@@ -1,17 +1,20 @@
 "use client";
 
 import { Fragment, useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { storeApp } from "@/lib/in-app";
 import { getLang, loadLang, setLang, subscribeLang, tr, type Lang } from "@/lib/i18n";
 
 function useLang(): Lang {
   return useSyncExternalStore(subscribeLang, getLang, () => "en" as const);
 }
 
+const view = () => `${getLang()}-${storeApp()}`;
+
 // Draws everything again when the language changes, so every text on the page follows it.
 export function LangRoot({ children }: { children: ReactNode }) {
-  const lang = useLang();
+  const key = useSyncExternalStore(subscribeLang, view, () => "en-null");
   useEffect(loadLang, []);
-  return <Fragment key={lang}>{children}</Fragment>;
+  return <Fragment key={key}>{children}</Fragment>;
 }
 
 const LANGS: { value: Lang; name: string }[] = [

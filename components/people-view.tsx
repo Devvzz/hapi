@@ -9,6 +9,7 @@ import { useSearchParams } from "next/navigation";
 import { opportunities } from "@/lib/data";
 import { fetchPublicProfile, timeAgo, type PublicProfile, type Review } from "@/lib/social";
 import { useAccount } from "./account-provider";
+import { BlockedList, SafetyButtons, useBlocked } from "./safety";
 import { HeartIcon, Stars } from "./ui";
 
 type Data = { profile: PublicProfile | null; likes: string[]; reviews: Review[] };
@@ -17,6 +18,7 @@ type Data = { profile: PublicProfile | null; likes: string[]; reviews: Review[] 
 export function PeopleView({ id }: { id: string }) {
   const account = useAccount();
   const [data, setData] = useState<Data | null>(null);
+  const { isBlocked, unblock } = useBlocked();
 
   useEffect(() => {
     let live = true;
@@ -28,6 +30,15 @@ export function PeopleView({ id }: { id: string }) {
 
   if (!data) return <p className="pt-10 text-center text-sm text-slate-500">{tr("common.loading")}</p>;
   if (!data.profile) return <p className="pt-10 text-center text-slate-600">{tr("peopleView.thisProfileDoesNotExist")}</p>;
+  if (isBlocked(id))
+    return (
+      <p className="pt-10 text-center text-slate-600">
+        {tr("safety.youBlocked")}{" "}
+        <button onClick={() => unblock(id)} className="text-teal-700 underline">
+          {tr("safety.unblock")}
+        </button>
+      </p>
+    );
   const { profile, likes, reviews } = data;
   const liked = likes.map((l) => opportunities.find((o) => o.id === l)).filter((o) => o !== undefined);
   const mine = account.userId === id;
@@ -46,6 +57,7 @@ export function PeopleView({ id }: { id: string }) {
           <p className="welcome-in text-sm text-slate-500" style={{ animationDelay: "160ms" }}>
             {tr("peopleView.joinedTimeagoCountLikedCount2Extra", { timeAgo: timeAgo(profile.created_at), count: liked.length, count2: reviews.length, extra: reviews.length === 1 ? tr("common.review") : tr("common.reviews") })}
           </p>
+          <SafetyButtons kind="profile" targetId={id} userId={id} name={capitalizeName(profile.display_name)} text={profile.display_name} />
         </div>
       </header>
 
@@ -93,6 +105,8 @@ export function PeopleView({ id }: { id: string }) {
           </ul>
         )}
       </section>
+
+      {mine && <BlockedList />}
     </div>
   );
 }

@@ -84,6 +84,18 @@ export function AccountMenu() {
               {tr("accountMenu.signOut")}
             </button>
           )}
+          {account.email && (
+            <button
+              onClick={async () => {
+                if (!window.confirm(tr("accountMenu.deleteQuestion"))) return;
+                setOpen(false);
+                window.alert((await account.deleteAccount()) ? tr("accountMenu.deleted") : tr("accountMenu.deleteFailed"));
+              }}
+              className="w-full py-1 text-xs text-slate-500 underline hover:text-rose-800"
+            >
+              {tr("accountMenu.deleteAccount")}
+            </button>
+          )}
         </div>
       )}
 

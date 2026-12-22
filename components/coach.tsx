@@ -1,5 +1,6 @@
 "use client";
 
+import { aiAllowed } from "@/lib/ai-consent";
 import { getLang, tr } from "@/lib/i18n";
 import { useState } from "react";
 import type { CoachStep } from "@/app/api/coach/route";
@@ -22,7 +23,7 @@ export function Coach() {
   const active = premium.status === "ACTIVE" && premium.subscriptionId;
 
   async function run() {
-    if (!premium.subscriptionId) return;
+    if (!premium.subscriptionId || !aiAllowed()) return;
     setState("loading");
     try {
       const res = await fetch("/api/coach", {

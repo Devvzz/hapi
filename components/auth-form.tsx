@@ -1,6 +1,7 @@
 "use client";
 
 import { tr } from "@/lib/i18n";
+import { trx } from "./rich-text";
 import { useState, type FormEvent } from "react";
 import { capitalizeName, useUser } from "@/lib/user";
 import { useAccount } from "./account-provider";
@@ -82,6 +83,11 @@ export function AuthForm({ start = "signup", name: givenName = "", onDone }: { s
           ? tr("authForm.yourProfilePlansCalendarAndCv")
           : tr("authForm.loggingInLoadsYourSavedAccount")}
       </p>
+      {mode === "signup" && (
+        <p className="text-center text-xs text-slate-500">
+          {trx("authForm.agree", { link: (c) => <a href="/privacy" target="_blank" className="text-teal-700 underline">{c}</a> })}
+        </p>
+      )}
     </form>
   );
 }

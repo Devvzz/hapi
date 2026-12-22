@@ -1,5 +1,6 @@
 "use client";
 
+import { aiAllowed } from "@/lib/ai-consent";
 import { getLang, tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import { typeLabel } from "@/lib/i18n";
@@ -155,6 +156,7 @@ export function OpportunitiesFeed() {
   }
 
   async function explainTop() {
+    if (!aiAllowed()) return;
     setWhyState("loading");
     try {
       const res = await fetch("/api/why", {

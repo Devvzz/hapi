@@ -1,5 +1,6 @@
 "use client";
 
+import { hasBadWords } from "./clean-text";
 import { formatDay } from "./dates";
 import { tr } from "./i18n";
 import { useSyncExternalStore } from "react";
@@ -40,7 +41,7 @@ export function useStats(): Map<string, Stats> {
 export async function upsertProfile(userId: string, name: string) {
   const sb = supabase();
   const clean = name.trim().slice(0, 40);
-  if (!sb || !clean) return;
+  if (!sb || !clean || hasBadWords(clean)) return;
   await sb.from("profiles").upsert({ user_id: userId, display_name: clean });
 }
 
@@ -71,6 +72,7 @@ export async function fetchReviews(opportunityId: string): Promise<Review[]> {
 export async function saveReview(r: { user_id: string; opportunity_id: string; rating: number; year: number; body: string }): Promise<string | null> {
   const sb = supabase();
   if (!sb) return tr("common.accountsAreNotSwitchedOn");
+  if (hasBadWords(r.body)) return tr("safety.badWords");
   const { error } = await sb.from("reviews").upsert(r, { onConflict: "user_id,opportunity_id,year" });
   void refreshStats();
   return error ? tr("social.couldNotSaveYourReviewTry") : null;
@@ -93,6 +95,7 @@ export async function fetchComments(opportunityId: string): Promise<Comment[]> {
 export async function addComment(c: { user_id: string; opportunity_id: string; parent_id: number | null; body: string }): Promise<string | null> {
   const sb = supabase();
   if (!sb) return tr("common.accountsAreNotSwitchedOn");
+  if (hasBadWords(c.body)) return tr("safety.badWords");
   const { error } = await sb.from("comments").insert(c);
   return error ? tr("social.couldNotPostTryAgain") : null;
 }
@@ -101,6 +104,16 @@ export async function deleteComment(id: number) {
   const sb = supabase();
   if (!sb) return;
   await sb.from("comments").delete().eq("id", id);
+}
+
+export type ReportKind = "review" | "comment" | "profile";
+
+// Reports land in their own table that only the maker of Hapi can read (see supabase/safety.sql).
+export async function report(r: { reporter: string; kind: ReportKind; target_id: string; target_user: string; body: string }): Promise<boolean> {
+  const sb = supabase();
+  if (!sb) return false;
+  const { error } = await sb.from("reports").insert(r);
+  return !error || error.code === "23505"; // reported before
 }
 
 export async function fetchPublicProfile(userId: string): Promise<{ profile: PublicProfile | null; likes: string[]; reviews: Review[] }> {

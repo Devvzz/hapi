@@ -1,5 +1,6 @@
 "use client";
 
+import { storeApp } from "@/lib/in-app";
 import { tr } from "@/lib/i18n";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
@@ -47,7 +48,7 @@ export function GetApp() {
     };
   }, []);
 
-  if (!prompt && !apple) return null;
+  if (storeApp() || (!prompt && !apple)) return null;
   return (
     <div className="space-y-2 text-sm">
       <button

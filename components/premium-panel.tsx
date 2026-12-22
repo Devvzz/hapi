@@ -1,5 +1,6 @@
 "use client";
 
+import { storeApp } from "@/lib/in-app";
 import { tr } from "@/lib/i18n";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -87,7 +88,9 @@ export function PremiumPanel({ children }: { children?: React.ReactNode }) {
 
   return (
     <div className="space-y-6">
-      <section className="grid gap-5 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+      {storeApp() && !active && <p className="text-slate-600">{tr("storeApp.notSoldHere")}</p>}
+      <section className={storeApp() ? "" : "grid gap-5 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]"}>
+        {!storeApp() && (
         <div className="flex flex-col overflow-hidden rounded-2xl border border-[#e4e0d7] bg-white shadow-[0_18px_40px_-20px_rgba(14,27,46,0.35)]">
           <div className="flex items-center justify-between bg-[#0e1b2e] px-5 py-3 text-white">
             <span className="text-xs font-bold uppercase tracking-[0.2em]">{tr("premiumPanel.hapiPremium")}</span>
@@ -130,6 +133,7 @@ export function PremiumPanel({ children }: { children?: React.ReactNode }) {
             </div>
           </div>
         </div>
+        )}
         <ul className="grid gap-3 sm:grid-cols-2">
           {FEATURES.map((f) => (
             <li key={f.title} className="flex gap-3 rounded-2xl border border-[#e4e0d7] bg-white p-4">

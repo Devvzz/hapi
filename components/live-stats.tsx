@@ -1,5 +1,6 @@
 "use client";
 
+import { storeApp } from "@/lib/in-app";
 import { formatDay } from "@/lib/dates";
 import { tr } from "@/lib/i18n";
 import { useEffect, useState } from "react";
@@ -132,7 +133,7 @@ export function LiveStats() {
         <h2 className="font-display text-2xl font-semibold text-slate-900">{tr("liveStats.money")}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <Tile n={s?.costPlans ?? "–"} label={tr("liveStats.costPlansStarted")} />
-          <Tile n={s?.invoices ?? "–"} label={tr("liveStats.sponsorInvoicesSentWithPaypal")} note={tr("liveStats.paypalSandboxTestInvoicesNoReal")} />
+          {!storeApp() && <Tile n={s?.invoices ?? "–"} label={tr("liveStats.sponsorInvoicesSentWithPaypal")} note={tr("liveStats.paypalSandboxTestInvoicesNoReal")} />}
         </div>
       </section>
 

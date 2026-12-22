@@ -1,5 +1,6 @@
 "use client";
 
+import { storeApp } from "@/lib/in-app";
 import { tr } from "@/lib/i18n";
 import { useMemo, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
@@ -168,7 +169,7 @@ export function CostPlan() {
         </div>
       </section>
 
-      <SponsorPanel />
+      {!storeApp() && <SponsorPanel />}
 
       <section className="rounded-xl border border-slate-200 bg-panel p-4">
         <h2 className="font-semibold">{tr("costPlan.activityLog")}</h2>

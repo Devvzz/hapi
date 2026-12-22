@@ -36,7 +36,7 @@ export function Welcome() {
   const [stay, setStay] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
-  if (!mounted || (user.name && !stay) || demo || path.startsWith("/api")) return null;
+  if (!mounted || (user.name && !stay) || demo || path.startsWith("/api") || path === "/privacy") return null;
   if (typeof window !== "undefined" && new URLSearchParams(window.location.search).has("demo")) return null;
 
   const clean = name.trim().replace(/\s+/g, " ").slice(0, 40);

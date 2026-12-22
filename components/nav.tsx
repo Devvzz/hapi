@@ -1,9 +1,12 @@
 "use client";
 
+import { storeApp } from "@/lib/in-app";
 import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
+import { EMPTY_PREMIUM, STORAGE } from "@/lib/profile";
+import { useStored } from "@/lib/storage";
 import { AccountMenu } from "./account-menu";
 import { LangSwitch } from "./lang-root";
 import { Logo } from "./logo";
@@ -26,6 +29,10 @@ const LINKS: { href: string; label: string; icon: ReactNode; premium?: boolean }
 
 function Dock({ path }: { path: string }) {
   const box = useRef<HTMLDivElement>(null);
+  const [premium] = useStored(STORAGE.premium, EMPTY_PREMIUM);
+  // In the store apps Premium pages only show for students who have it; the iPhone app has its own bar for the main pages.
+  const app = storeApp();
+  const links = LINKS.filter((l) => !app || (l.premium ? premium.status === "ACTIVE" : app !== "ios"));
   // On narrow screens the dock scrolls; keep the current page in view.
   useEffect(() => {
     const el = box.current?.querySelector<HTMLElement>('[aria-current="page"]');
@@ -33,9 +40,10 @@ function Dock({ path }: { path: string }) {
       box.current.scrollTo({ left: el.offsetLeft - box.current.clientWidth / 2 + el.clientWidth / 2, behavior: "smooth" });
     }
   }, [path]);
+  if (links.length === 0) return null;
   return (
     <div ref={box} className="flex min-w-0 items-center gap-1 overflow-x-auto rounded-full border border-slate-200 bg-white p-1 [scrollbar-width:none]">
-      {LINKS.map((l) => {
+      {links.map((l) => {
         const active = path === l.href || path.startsWith(`${l.href}/`);
         return (
           <Link
@@ -93,7 +101,7 @@ export function Nav() {
           </div>
         </div>
         <div className="ml-auto flex shrink-0 items-center gap-3 lg:ml-0">
-          <PremiumButton active={path === "/premium"} />
+          {!storeApp() && <PremiumButton active={path === "/premium"} />}
           <LangSwitch />
           <AccountMenu />
         </div>

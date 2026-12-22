@@ -1,5 +1,6 @@
 "use client";
 
+import { storeApp } from "@/lib/in-app";
 import { tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import Link from "next/link";
@@ -111,7 +112,7 @@ export function AboutContent({ opportunities, programmes, universities, confirme
             {tr("aboutContent.theDataWasResearchedBeforeThe")}
           </p>
           <div className="flex flex-wrap gap-2">
-            {STACK.map((t) => (
+            {STACK.filter((t) => !(storeApp() && t.startsWith("PayPal"))).map((t) => (
               <span key={t} className="rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 text-sm text-violet-200">
                 {t}
               </span>
@@ -125,7 +126,7 @@ export function AboutContent({ opportunities, programmes, universities, confirme
             <li>{tr("aboutContent.withAnAccountYourDataIs")}</li>
             <li>{tr("aboutContent.reviewsAndCommentsShowYourFirst")}</li>
             <li>{tr("aboutContent.forTheStatisticsPageHapiCounts")}</li>
-            <li>{tr("aboutContent.paypalRunsInSandboxModeFor")}</li>
+            {!storeApp() && <li>{tr("aboutContent.paypalRunsInSandboxModeFor")}</li>}
           </ul>
         </div>
       </section>
