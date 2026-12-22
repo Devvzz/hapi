@@ -18,11 +18,18 @@ function rank(level: string): number {
   return LEVELS.indexOf(level as (typeof LEVELS)[number]);
 }
 
-function requiredLanguages(text: string): { anyOf: boolean; needs: { language: string; level: string }[] } {
-  const found = LANGS.filter((l) => text.toLowerCase().includes(l.toLowerCase()));
-  const explicit = text.match(/\b([ABC][12])\b/);
-  const needs = found.map((language) => ({ language, level: found.length === 1 && explicit ? explicit[1] : DEFAULT_LEVEL[language] ?? "B2" }));
-  return { anyOf: /\/|\bor\b/i.test(text), needs };
+// Reads what a programme asks for out of the research text, e.g. "German (some English)", "English (+German B1)" or "Italian/English".
+export function requiredLanguages(text: string): { anyOf: boolean; needs: { language: string; level: string }[] } {
+  if (/^not\b/i.test(text)) return { anyOf: false, needs: [] }; // "Not confirmed", "Not found in English": nothing known
+  const extra = text.match(/\(\+([^)]*)\)/)?.[1] ?? "";
+  // Notes in brackets and remarks after a semicolon do not name a teaching language.
+  const main = text.replace(/\([^)]*\)/g, " ").split(";")[0].replace(/,?\s*some English/i, "");
+  const inText = (t: string) => LANGS.filter((l) => t.toLowerCase().includes(l.toLowerCase()));
+  const taught = inText(main);
+  const found = [...new Set([...taught, ...inText(extra)])];
+  const only = taught.length === 1 && !extra ? text.split(";")[0].match(/\b([ABC][12])\b/)?.[1] : undefined;
+  const needs = found.map((language) => ({ language, level: text.match(new RegExp(`${language}[ (]*([ABC][12])\\b`, "i"))?.[1] ?? only ?? DEFAULT_LEVEL[language] ?? "B2" }));
+  return { anyOf: !extra && !/^mixed/i.test(text) && /\/|\bor\b/i.test(main), needs };
 }
 
 export function checkProgram(p: Program, profile: Profile): Eligibility {

@@ -58,6 +58,7 @@ function inRegion(region: string, nat: string): boolean | null {
     case "worldwide": return true;
     case "EU": return EU.includes(nat);
     case "EEA": return EU_FEE_COUNTRIES.filter((c) => c !== "Switzerland").includes(nat);
+    case "Switzerland": return nat === "Switzerland";
     case "Europe": return EUROPE.includes(nat);
     case "Western Balkans": return WESTERN_BALKANS.includes(nat);
     case "Southeast Europe": return SOUTHEAST_EUROPE.includes(nat);
@@ -90,6 +91,7 @@ function countryCheck(o: Opportunity, p: Profile): Check {
   const rule = o.eligibility.nationality;
   if (rule && p.nationality) return pageRule(rule, p.nationality);
   const list = o.eligibility.countries;
+  if (rule?.rule === "only" && !list?.length) return { ok: null, reason: tr("match.limitedToValue", { value: where(rule) }) };
   // No nationality limit found on the page: treat it as open to everyone.
   if (!list || list.length === 0) return { ok: true, reason: null };
   if (!p.nationality) return { ok: null, reason: tr("match.limitedToValue", { value: list.join("; ") }) };
