@@ -113,7 +113,11 @@
     "signOut": "Sign out",
     "close": "Close",
     "yourHapiAccount": "Your Hapi account",
-    "logOutAnyway": "Your last changes could not be saved to your account. Log out anyway and lose them?"
+    "logOutAnyway": "Your last changes could not be saved to your account. Log out anyway and lose them?",
+    "deleteAccount": "Delete my account",
+    "deleteQuestion": "Delete your account and everything saved in it? Your reviews and comments disappear too. This cannot be undone.",
+    "deleted": "Your account is deleted.",
+    "deleteFailed": "The account could not be deleted. Nothing was changed. Try again later or write to us on the privacy page."
   },
   "accountProvider": {
     "emailOrPasswordIsNotRight": "Email or password is not right.",
@@ -132,7 +136,8 @@
     "passwordAtLeast8Characters": "Password (at least 8 characters)",
     "password": "Password",
     "yourProfilePlansCalendarAndCv": "Your profile, plans, calendar and CV are saved to your account, so you can log in on any device.",
-    "loggingInLoadsYourSavedAccount": "Logging in loads your saved account data on this device."
+    "loggingInLoadsYourSavedAccount": "Logging in loads your saved account data on this device.",
+    "agree": "By creating an account you accept the <link>privacy and community rules</link>."
   },
   "boardingPasses": {
     "feeApplicationfeeshort": "Fee {applicationFeeShort}",
@@ -1174,5 +1179,17 @@
     "premiumSubtitle": "A chat assistant, a weekly AI coach, a Europass CV builder and your deadline calendar.",
     "notSoldHere": "This part belongs to Hapi Premium. Premium cannot be bought in the app.",
     "demoBanner": "Demo mode: a made-up sample student. <link>Leave demo</link>"
+  },
+  "safety": {
+    "report": "Report",
+    "reported": "Reported, thank you",
+    "reportFailed": "Could not report. Try again later.",
+    "reportQuestion": "Report this as insulting, false or dangerous?",
+    "block": "Block",
+    "blockQuestion": "Block {name}? You will no longer see their reviews and comments.",
+    "unblock": "Unblock",
+    "youBlocked": "You blocked this student.",
+    "blockedStudents": "Blocked students",
+    "badWords": "Please write it without insults or swear words."
   }
 }

@@ -113,7 +113,11 @@
     "signOut": "Dil",
     "close": "Mbyll",
     "yourHapiAccount": "Llogaria jote në Hapi",
-    "logOutAnyway": "Ndryshimet e fundit nuk u ruajtën dot në llogari. Të dalësh gjithsesi dhe t'i humbasësh?"
+    "logOutAnyway": "Ndryshimet e fundit nuk u ruajtën dot në llogari. Të dalësh gjithsesi dhe t'i humbasësh?",
+    "deleteAccount": "Fshije llogarinë time",
+    "deleteQuestion": "Ta fshijmë llogarinë dhe gjithçka të ruajtur në të? Zhduken edhe vlerësimet dhe komentet e tua. Kjo nuk mund të kthehet mbrapsht.",
+    "deleted": "Llogaria jote u fshi.",
+    "deleteFailed": "Llogaria nuk u fshi dot. Asgjë nuk ndryshoi. Provo më vonë ose na shkruaj te faqja e privatësisë."
   },
   "accountProvider": {
     "emailOrPasswordIsNotRight": "Emaili ose fjalëkalimi nuk është i saktë.",
@@ -132,7 +136,8 @@
     "passwordAtLeast8Characters": "Fjalëkalimi (të paktën 8 shenja)",
     "password": "Fjalëkalimi",
     "yourProfilePlansCalendarAndCv": "Profili, planet, kalendari dhe CV-ja jote ruhen në llogari, kështu mund të hysh nga çdo pajisje.",
-    "loggingInLoadsYourSavedAccount": "Kur hyn, të dhënat e ruajtura në llogari ngarkohen në këtë pajisje."
+    "loggingInLoadsYourSavedAccount": "Kur hyn, të dhënat e ruajtura në llogari ngarkohen në këtë pajisje.",
+    "agree": "Duke krijuar një llogari pranon <link>privatësinë dhe rregullat e komunitetit</link>."
   },
   "boardingPasses": {
     "feeApplicationfeeshort": "Tarifa {applicationFeeShort}",
@@ -1174,5 +1179,17 @@
     "premiumSubtitle": "Një asistent në chat, një këshilltar javor me AI, krijuesi i CV-së Europass dhe kalendari i afateve.",
     "notSoldHere": "Kjo pjesë i përket Hapi Premium. Premium nuk mund të blihet në aplikacion.",
     "demoBanner": "Modaliteti demo: një student shembull i shpikur. <link>Dil nga demo</link>"
+  },
+  "safety": {
+    "report": "Raporto",
+    "reported": "U raportua, faleminderit",
+    "reportFailed": "Nuk u raportua dot. Provo më vonë.",
+    "reportQuestion": "Ta raportosh si fyese, të rreme ose të rrezikshme?",
+    "block": "Blloko",
+    "blockQuestion": "Ta bllokosh {name}? Nuk do t'i shohësh më vlerësimet dhe komentet e këtij personi.",
+    "unblock": "Zhblloko",
+    "youBlocked": "E ke bllokuar këtë student.",
+    "blockedStudents": "Studentë të bllokuar",
+    "badWords": "Të lutem shkruaje pa fyerje ose fjalë të pista."
   }
 }
