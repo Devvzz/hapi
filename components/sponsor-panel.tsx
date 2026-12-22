@@ -9,7 +9,7 @@ import { useStored } from "@/lib/storage";
 import type { PlanRow } from "@/lib/types";
 
 type Draft = { sponsorName: string; sponsorEmail: string; rowIds: string[]; message: string };
-type Sent = { sponsorName: string; items: string; total: string; url: string };
+type Sent = { id: string; sponsorName: string; items: string; total: string; url: string };
 
 // A WhatsApp link with a ready message; the student chooses who to send it to.
 function whatsappLink(s: Sent): string {
@@ -29,6 +29,7 @@ function WhatsAppButton({ sent }: { sent: Sent }) {
 }
 
 const PAID = new Set(["PAID", "MARKED_AS_PAID"]);
+const OVER = new Set(["CANCELLED", "REFUNDED", "MARKED_AS_REFUNDED"]); // nobody will pay these any more
 
 function toPlanStatus(paypalStatus: string): PlanRow["status"] {
   if (PAID.has(paypalStatus)) return "paid";
@@ -49,9 +50,10 @@ export function SponsorPanel() {
   const waiting: Sent[] = [...new Set(plan.filter((r) => r.status === "invoiced" && r.invoiceId).map((r) => r.invoiceId!))].map((id) => {
     const rows = plan.filter((r) => r.invoiceId === id);
     const sum = rows.reduce((t, r) => t + r.amount, 0);
-    return { sponsorName: rows[0].sponsor || tr("common.sponsor"), items: rows.map((r) => r.item).join(", "), total: `${sum.toLocaleString("en-GB")} ${rows[0].currency}`, url: `https://www.sandbox.paypal.com/invoice/p/#${id}` };
+    return { id, sponsorName: rows[0].sponsor || tr("common.sponsor"), items: rows.map((r) => r.item).join(", "), total: `${sum.toLocaleString("en-GB")} ${rows[0].currency}`, url: `https://www.sandbox.paypal.com/invoice/p/#${id}` };
   });
-  const invoiceIds = [...new Set(plan.map((r) => r.invoiceId).filter((id): id is string => !!id))];
+  // Rows the student marked as paid stay paid, so only open invoices are asked about (at most 50 at once).
+  const invoiceIds = waiting.map((w) => w.id).slice(0, 50);
 
   async function makeDraft() {
     if (!aiAllowed()) return;
@@ -92,10 +94,13 @@ export function SponsorPanel() {
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        setError(tr(data.error === "currency" ? "sponsorPanel.currencyNotPossible" : "sponsorPanel.paypalError", { currency }));
+        return;
+      }
       const sum = rows.reduce((s, r) => s + r.amount, 0);
       track("invoice", rows[0]?.currency ?? null);
-      setSent({ sponsorName: draft.sponsorName, items: rows.map((r) => r.item).join(", "), total: `${sum.toLocaleString("en-GB")} ${rows[0]?.currency ?? "EUR"}`, url: data.payerUrl });
+      setSent({ id: data.invoiceId, sponsorName: draft.sponsorName, items: rows.map((r) => r.item).join(", "), total: `${sum.toLocaleString("en-GB")} ${rows[0]?.currency ?? "EUR"}`, url: data.payerUrl });
       setPlan((all) => all.map((r) => (draft.rowIds.includes(r.id) ? { ...r, sponsor: draft.sponsorName, status: toPlanStatus(data.status), invoiceId: data.invoiceId } : r)));
       setLog((l) => addLog(l, tr("sponsorPanel.sentPaypalInvoice"), `${data.invoiceId} to ${draft.sponsorName} (${draft.sponsorEmail}), status ${data.status}`));
       setDraft(null);
@@ -121,7 +126,8 @@ export function SponsorPanel() {
       setPlan((all) =>
         all.map((r) => {
           const found = data.results.find((x) => x.id === r.invoiceId);
-          return found && found.status !== "UNKNOWN" ? { ...r, status: toPlanStatus(found.status) } : r;
+          if (!found || found.status === "UNKNOWN" || r.status === "paid") return r;
+          return OVER.has(found.status) ? { ...r, status: "unpaid", invoiceId: null } : { ...r, status: toPlanStatus(found.status) };
         }),
       );
       setLog((l) => addLog(l, tr("sponsorPanel.refreshedPayments"), data.results.map((x) => `${x.id}: ${x.status}`).join(", ")));

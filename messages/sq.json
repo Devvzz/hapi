@@ -692,7 +692,8 @@
     "approveAndSend": "Mirato dhe dërgo",
     "cancelledDraft": "U anulua fatura e përgatitur",
     "cancel": "Anulo",
-    "addTheSponsorsEmailToSend": "Shto emailin e sponsorit për të dërguar faturën."
+    "addTheSponsorsEmailToSend": "Shto emailin e sponsorit për të dërguar faturën.",
+    "currencyNotPossible": "PayPal nuk mund të dërgojë fatura në {currency}. Ndryshoje më parë koston në EUR ose USD."
   },
   "statsContent": {
     "whatHapi": "Çfarë bën",

@@ -692,7 +692,8 @@
     "approveAndSend": "Approve and send",
     "cancelledDraft": "Cancelled draft",
     "cancel": "Cancel",
-    "addTheSponsorsEmailToSend": "Add the sponsor's email to send the invoice."
+    "addTheSponsorsEmailToSend": "Add the sponsor's email to send the invoice.",
+    "currencyNotPossible": "PayPal cannot send invoices in {currency}. Change the cost to EUR or USD first."
   },
   "statsContent": {
     "whatHapi": "What Hapi",

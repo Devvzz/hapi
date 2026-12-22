@@ -57,6 +57,13 @@ function findInvoiceId(value: unknown): string | null {
   return text.match(/INV2(?:-[A-Z0-9]{4}){4}/)?.[0] ?? null;
 }
 
+// What PayPal can invoice in; false means the currency has no cents.
+const CURRENCIES: Record<string, boolean> = {
+  AUD: true, BRL: true, CAD: true, CHF: true, CZK: true, DKK: true, EUR: true, GBP: true, HKD: true, HUF: false, ILS: true, JPY: false,
+  MXN: true, MYR: true, NOK: true, NZD: true, PHP: true, PLN: true, SEK: true, SGD: true, THB: true, TWD: false, USD: true,
+};
+export const canInvoice = (currency: string) => currency in CURRENCIES;
+
 export type InvoiceLine = { name: string; amount: number; currency: string };
 
 // The page where the sponsor sees and pays the invoice.
@@ -81,13 +88,14 @@ export async function createAndSendInvoice(input: {
     items: input.lines.map((l) => ({
       name: l.name.slice(0, 200),
       quantity: "1",
-      unit_amount: { currency_code: l.currency, value: l.amount.toFixed(2) },
+      unit_amount: { currency_code: l.currency, value: l.amount.toFixed(CURRENCIES[l.currency] ? 2 : 0) },
     })),
   });
   const invoiceId = findInvoiceId(created);
   if (!invoiceId) throw new Error("PayPal did not return an invoice ID");
   await run("send_invoice", { invoice_id: invoiceId, send_to_recipient: true });
-  return { invoiceId, status: await getInvoiceStatus(invoiceId), payerUrl: payerUrl(invoiceId) };
+  // The invoice is out: if only this status check fails, an error would make the student send it twice.
+  return { invoiceId, status: await getInvoiceStatus(invoiceId).catch(() => "SENT"), payerUrl: payerUrl(invoiceId) };
 }
 
 export async function getInvoiceStatus(invoiceId: string): Promise<string> {
