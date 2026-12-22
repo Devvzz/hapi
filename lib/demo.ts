@@ -29,7 +29,7 @@ const DEMO_PROFILE: Profile = {
 const DEMO_COSTS = ["unipd-application", "tolc", "unipd-tuition", "uni-assist-first"];
 
 function demoPlan(now: Date): PlanRow[] {
-  const year = now.getFullYear() + 1;
+  const year = now.getFullYear() + (now.getMonth() < 2 ? 0 : 1); // the coming spring
   return costs
     .filter((c) => DEMO_COSTS.includes(c.id) && c.amount !== null && c.currency !== null)
     .map((c, i) => ({
@@ -82,6 +82,7 @@ export function enterDemo(now: Date) {
 
 export function leaveDemo() {
   try {
+    if (window.localStorage.getItem(DEMO_KEY) !== "true") return; // a "?demo=0" link outside the demo must not touch saved data
     const raw = window.localStorage.getItem(BACKUP_KEY);
     const backup = raw ? (JSON.parse(raw) as Record<string, string | null>) : {};
     for (const k of KEYS) {
