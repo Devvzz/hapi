@@ -4,7 +4,7 @@ import { tr } from "@/lib/i18n";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { AI_OK_KEY } from "@/lib/ai-consent";
-import { DEMO_KEY } from "@/lib/demo";
+import { DEMO_KEY, leaveDemo } from "@/lib/demo";
 import { STORAGE } from "@/lib/profile";
 import { capitalizeName } from "@/lib/user";
 import { onStoredChange, writeRaw } from "@/lib/storage";
@@ -14,7 +14,9 @@ import { accountsEnabled, supabase } from "@/lib/supabase";
 // Everything a student saves in Hapi; synced as one private row per account (row-level security in Supabase).
 const SYNC_KEYS = [STORAGE.profile, STORAGE.plan, STORAGE.saved, STORAGE.hidden, STORAGE.log, STORAGE.premium, STORAGE.coach, STORAGE.cv, STORAGE.uniMarks, STORAGE.events, STORAGE.user, STORAGE.status, STORAGE.blocked];
 // Private things kept on this device only; removed at log-out too.
-const DEVICE_KEYS = ["hapi.chat", "hapi.notified", AI_OK_KEY];
+// UNSYNCED lists what was changed here and has not reached the account yet, so it survives a lost connection or a closed page.
+const UNSYNCED = "hapi.unsynced";
+const DEVICE_KEYS = ["hapi.chat", "hapi.notified", AI_OK_KEY, UNSYNCED];
 const TABLE = "user_data";
 
 type SyncStatus = "idle" | "syncing" | "saved" | "error";
@@ -54,6 +56,24 @@ function snapshot(): Record<string, string | null> {
   return out;
 }
 
+function unsynced(uid: string): string[] {
+  try {
+    const u = JSON.parse(window.localStorage.getItem(UNSYNCED) ?? "null") as { uid?: string; keys?: string[] } | null;
+    return u?.uid === uid && Array.isArray(u.keys) ? u.keys.filter((k) => (SYNC_KEYS as string[]).includes(k)) : [];
+  } catch {
+    return [];
+  }
+}
+
+function setUnsynced(uid: string, keys: string[]) {
+  try {
+    if (keys.length) window.localStorage.setItem(UNSYNCED, JSON.stringify({ uid, keys }));
+    else window.localStorage.removeItem(UNSYNCED);
+  } catch {
+    // storage blocked: nothing is saved on this device anyway
+  }
+}
+
 // The public name shown on reviews and comments: the first name from Hapi, or the one given at sign-up.
 function publicName(session: Session | null): string {
   try {
@@ -81,42 +101,44 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const timer = useRef<number | null>(null);
   const userId = session?.user.id ?? null;
 
-  const push = useCallback(async (uid: string): Promise<boolean> => {
+  // Brings this device and the account together. What changed here since the last sync goes up, everything else comes down,
+  // so two devices do not overwrite each other. A new account starts from what is on this device.
+  const sync = useCallback(async (uid: string): Promise<boolean> => {
     const sb = supabase();
     if (!sb || inDemo()) return true;
     setStatus("syncing");
-    const { error } = await sb.from(TABLE).upsert({ user_id: uid, data: snapshot(), updated_at: new Date().toISOString() });
-    setStatus(error ? "error" : "saved");
-    return !error;
-  }, []);
-
-  // After sign-in: the account's saved data wins; a new account starts from what is on this device.
-  const pull = useCallback(
-    async (uid: string) => {
-      const sb = supabase();
-      if (!sb || inDemo()) return;
-      setStatus("syncing");
-      const { data, error } = await sb.from(TABLE).select("data").eq("user_id", uid).maybeSingle();
-      if (error) {
+    const { data, error } = await sb.from(TABLE).select("data").eq("user_id", uid).maybeSingle();
+    if (error) {
+      setStatus("error");
+      return false;
+    }
+    if (inDemo()) return true;
+    const remote = (data?.data ?? null) as Record<string, string | null> | null;
+    const known = remote !== null && Object.values(remote).some((v) => v !== null);
+    const mine = snapshot();
+    const changed = known ? unsynced(uid) : SYNC_KEYS;
+    if (known) writeRaw(Object.fromEntries(SYNC_KEYS.filter((k) => !changed.includes(k) && (remote[k] ?? null) !== mine[k]).map((k) => [k, remote[k] ?? null])));
+    if (changed.length > 0) {
+      const next = { ...remote, ...Object.fromEntries(changed.map((k) => [k, mine[k]])) };
+      const { error: failed } = await sb.from(TABLE).upsert({ user_id: uid, data: next, updated_at: new Date().toISOString() });
+      if (failed) {
         setStatus("error");
-        return;
+        return false;
       }
-      const remote = (data?.data ?? null) as Record<string, string | null> | null;
-      if (remote && Object.values(remote).some((v) => v !== null)) {
-        writeRaw(Object.fromEntries(SYNC_KEYS.map((k) => [k, remote[k] ?? null])));
-        setStatus("saved");
-      } else {
-        await push(uid);
-      }
-    },
-    [push],
-  );
+      if (inDemo()) return true;
+      // Anything edited again while this was on its way stays on the list.
+      const after = snapshot();
+      setUnsynced(uid, unsynced(uid).filter((k) => after[k] !== mine[k]));
+    }
+    setStatus("saved");
+    return true;
+  }, []);
 
   useEffect(() => {
     const sb = supabase();
     if (!sb) return;
     const afterSignIn = async (s: Session) => {
-      await pull(s.user.id);
+      await sync(s.user.id);
       await upsertProfile(s.user.id, publicName(s));
     };
     sb.auth.getSession().then(({ data }) => {
@@ -129,7 +151,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       if (event === "SIGNED_IN" && s) void afterSignIn(s);
     });
     return () => sub.subscription.unsubscribe();
-  }, [pull]);
+  }, [sync]);
 
   // Every change saved in the app is sent to the account a moment later.
   useEffect(() => {
@@ -137,10 +159,19 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     return onStoredChange((key) => {
       if (!(SYNC_KEYS as string[]).includes(key) || inDemo()) return;
       if (key === STORAGE.user) void upsertProfile(userId, publicName(null));
+      setUnsynced(userId, [...new Set([...unsynced(userId), key])]);
       if (timer.current) window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => void push(userId), 1200);
+      timer.current = window.setTimeout(() => void sync(userId), 1200);
     });
-  }, [userId, push]);
+  }, [userId, sync]);
+
+  // Back online: send what is still waiting.
+  useEffect(() => {
+    if (!userId) return;
+    const again = () => void sync(userId);
+    window.addEventListener("online", again);
+    return () => window.removeEventListener("online", again);
+  }, [userId, sync]);
 
   const signUp = useCallback(async (name: string, email: string, password: string): Promise<Result> => {
     const sb = supabase();
@@ -164,11 +195,12 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     const sb = supabase();
     if (!sb) return;
     if (timer.current) window.clearTimeout(timer.current);
-    if (userId && !(await push(userId)) && !window.confirm(tr("accountMenu.logOutAnyway"))) return;
+    if (inDemo()) leaveDemo(); // the student's own data is waiting in the demo's backup copy
+    if (userId && !(await sync(userId)) && !window.confirm(tr("accountMenu.logOutAnyway"))) return;
     await sb.auth.signOut();
     writeRaw(Object.fromEntries([...SYNC_KEYS, ...DEVICE_KEYS].map((k) => [k, null])));
     setStatus("idle");
-  }, [userId, push]);
+  }, [userId, sync]);
 
   // Removes the account and everything saved in it for good (supabase/safety.sql), then clears this device.
   const deleteAccount = useCallback(async (): Promise<boolean> => {
@@ -177,6 +209,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     if (timer.current) window.clearTimeout(timer.current);
     const { error } = await sb.rpc("delete_my_account");
     if (error) return false;
+    if (inDemo()) leaveDemo();
     await sb.auth.signOut({ scope: "local" });
     writeRaw(Object.fromEntries([...SYNC_KEYS, ...DEVICE_KEYS].map((k) => [k, null])));
     setStatus("idle");
