@@ -9,9 +9,9 @@ import type { Profile } from "@/lib/types";
 
 const bodySchema = z.object({
   lang: langSchema,
-  programId: z.string(),
+  programId: z.string().max(160),
   status: z.enum(["ok", "warn", "no"]),
-  reasons: z.array(z.string()).max(12),
+  reasons: z.array(z.string().max(500)).max(12),
   profile: profileSchema,
 });
 

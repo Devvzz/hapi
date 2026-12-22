@@ -1,6 +1,7 @@
 "use client";
 
 import { storeApp } from "@/lib/in-app";
+import { COUNTRIES } from "@/lib/countries";
 import { formatDay } from "@/lib/dates";
 import { tr } from "@/lib/i18n";
 import { useEffect, useState } from "react";
@@ -63,7 +64,9 @@ export function LiveStats() {
   }, []);
 
   const s = stats === "loading" ? null : stats;
-  const countries = s?.countries ?? [];
+  // Anyone can send an event to the counter, so only real country names and known types are shown.
+  const countries = (s?.countries ?? []).filter((c) => (COUNTRIES as readonly string[]).includes(c.country));
+  const saveTypes = (s?.saveTypes ?? []).filter((t) => t.type in TYPE_LABEL);
   const top = countries.slice(0, 6);
   const rest = countries.slice(6).reduce((t, c) => t + c.n, 0);
   const survey = (s?.surveyYes ?? 0) + (s?.surveyNo ?? 0);
@@ -104,11 +107,11 @@ export function LiveStats() {
           <Tile n={s?.findMore ?? "–"} label={tr("liveStats.searchesWithFindMoreWithAi")} />
           <Tile n={s?.chats ?? "–"} label={tr("liveStats.questionsToTheAskHapiChat")} />
         </div>
-        {s && s.saveTypes.length > 0 && (
+        {s && saveTypes.length > 0 && (
           <div className="space-y-3 rounded-2xl border border-slate-200 bg-panel p-5">
             <p className="text-sm font-medium text-slate-600">{tr("liveStats.mostSavedTypes")}</p>
-            {s.saveTypes.slice(0, 6).map((t) => (
-              <Bar key={t.type} label={TYPE_LABEL[t.type] ?? t.type} n={t.n} total={s.saves} tone="from-cyan-400 to-emerald-400" />
+            {saveTypes.slice(0, 6).map((t) => (
+              <Bar key={t.type} label={TYPE_LABEL[t.type]} n={t.n} total={s.saves} tone="from-cyan-400 to-emerald-400" />
             ))}
           </div>
         )}

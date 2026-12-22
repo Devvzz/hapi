@@ -8,7 +8,7 @@ import type { Profile } from "@/lib/types";
 
 const bodySchema = z.object({
   lang: langSchema,
-  ids: z.array(z.string()).max(8),
+  ids: z.array(z.string().max(80)).max(8),
   profile: profileSchema,
 });
 

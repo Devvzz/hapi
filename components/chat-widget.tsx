@@ -20,7 +20,7 @@ const STARTERS = () => [tr("chatWidget.whatCanIApplyToThis"), tr("chatWidget.whi
 function Rich({ text: raw }: { text: string }) {
   const text = raw.replace(/^\s*[*-]\s+/gm, "• ").replace(/^#{1,4}\s+/gm, "");
   const parts: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s]+)\)|\*\*([^*]+)\*\*/g;
+  const re = /\[([^\]]+)\]\(((?:\/(?!\/)|https:\/\/)[^)\s]+)\)|\*\*([^*]+)\*\*/g;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {

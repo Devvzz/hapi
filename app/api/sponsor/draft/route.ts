@@ -7,7 +7,7 @@ const bodySchema = z.object({
   lang: langSchema,
   command: z.string().min(3).max(500),
   rows: z
-    .array(z.object({ id: z.string(), item: z.string(), amount: z.number(), currency: z.string(), status: z.string() }))
+    .array(z.object({ id: z.string().max(160), item: z.string().max(400), amount: z.number(), currency: z.string().max(5), status: z.string().max(20) }))
     .max(100),
 });
 
