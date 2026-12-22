@@ -1,23 +1,38 @@
-# Hapi on phones
+# Hapi in Google Play and the App Store
 
-There are three ways, and all of them show the same website, so a new version of the site is in the app at once.
+Both apps show the website, so a new version of the site is in the apps at once. Inside the apps the site hides prices, PayPal and "Get Premium" (`lib/in-app.ts`), because the stores do not allow other payment systems for digital things.
 
-| | How | State |
+| | How | Extra |
 |---|---|---|
-| Any phone or computer | "Get the app" in the footer, or "Add to Home Screen" in Safari | Works, also offline |
-| Android app (`android/`) | A small app that opens Hapi full screen in Chrome's app mode | Builds; `app-debug.apk` can be installed for testing |
-| iPhone app (`ios/`) | A Swift app around the website | Built on a Mac by `.github/workflows/ios.yml`; not signed |
+| Android (`android/`) | Trusted Web Activity: Hapi full screen in Chrome | Chrome's downloads, sharing and notifications |
+| iPhone (`ios/`) | Swift app around the website | Own tab bar, reminders planned on the phone, files, "no internet" message |
 
-The address is `hapiHost` in `android/gradle.properties` and `HapiURL` in `ios/project.yml`.
+The website address is `hapiHost` in `android/gradle.properties` and `HapiURL` in `ios/project.yml`.
 
-## Android
+## Before the first upload
 
-In `mobile/android`, with Android Studio installed (set `JAVA_HOME` to its `jbr` folder and `ANDROID_HOME` to the SDK):
+1. The website version with `lib/in-app.ts` must be live.
+2. Run `supabase/safety.sql` in the Supabase SQL Editor (delete account, reports).
+3. Set up a contact for the store pages. Both stores show it.
 
-- Test build: `gradlew assembleDebug`. The file is `app/build/outputs/apk/debug/app-debug.apk`.
-- For Google Play: open the folder in Android Studio, Build > Generate Signed App Bundle, and create your own key there. Keep the key and its password safe and never commit them.
-- Until the website confirms the app, Chrome shows a small address bar on top. To remove it, put the key's SHA-256 fingerprint in `public/.well-known/assetlinks.json` (Play Console shows the finished file under App integrity).
+## Google Play
 
-## iPhone
+1. Create the signing key once, in `mobile/android`. It asks for a password. Keep the file and the password safe, outside this repository:
+   `keytool -genkeypair -v -keystore hapi-upload.jks -alias hapi -keyalg RSA -keysize 2048 -validity 10000`
+   (`keytool` is in Android Studio's `jbr/bin` folder.)
+2. Write `mobile/android/keystore.properties` with three lines: `storeFile=hapi-upload.jks`, `storePassword=...`, `keyAlias=hapi`. Git ignores both files.
+3. `gradlew bundleRelease` makes `app/build/outputs/bundle/release/app-release.aab`. Upload it in Play Console.
+4. Play Console shows the SHA-256 fingerprint of the app signing key (App integrity). Put it in Vercel as `ANDROID_CERT_SHA256` and redeploy. This removes the address bar in the app.
+5. For each new upload, raise `versionCode` in `app/build.gradle`.
 
-On a Mac with Xcode: `brew install xcodegen`, run `xcodegen` in `mobile/ios`, open `Hapi.xcodeproj`, choose your team and run it. Installing on a real iPhone through TestFlight or the App Store needs a paid Apple Developer account. Apple can refuse apps that are only a website, so the first review may ask for changes.
+## App Store
+
+No Mac is needed. `.github/workflows/ios-store.yml` signs and uploads the app.
+
+1. In App Store Connect, create the app with the bundle ID `io.github.devvzz.hapi`.
+2. Under Users and Access > Integrations, create an API key with the role Admin.
+3. In GitHub, Settings > Secrets and variables > Actions, add `APPLE_TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_KEY_P8` (the whole text of the key file).
+4. Actions > "iPhone app to App Store Connect" > Run workflow. It shows up there once the file is on `master`.
+5. The build appears in TestFlight. Test it on an iPhone, then send it for review.
+
+`.github/workflows/ios.yml` only checks on every change that the app still builds.

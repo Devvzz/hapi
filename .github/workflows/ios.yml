@@ -21,6 +21,18 @@ jobs:
       - run: brew install xcodegen
       - run: xcodegen
       - run: xcodebuild -project Hapi.xcodeproj -scheme Hapi -sdk iphonesimulator -destination "generic/platform=iOS Simulator" -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Open the app on a simulator and take a picture
+        run: |
+          DEVICE=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print(next(x['udid'] for r,l in json.load(sys.stdin)['devices'].items() if 'iOS' in r for x in l if 'iPhone' in x['name']))")
+          xcrun simctl bootstatus "$DEVICE" -b
+          xcrun simctl install "$DEVICE" build/Build/Products/Debug-iphonesimulator/Hapi.app
+          xcrun simctl launch "$DEVICE" io.github.devvzz.hapi
+          sleep 40
+          xcrun simctl io "$DEVICE" screenshot hapi.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Hapi-iPhone-picture
+          path: mobile/ios/hapi.png
       - uses: actions/upload-artifact@v4
         with:
           name: Hapi-iPhone-simulator

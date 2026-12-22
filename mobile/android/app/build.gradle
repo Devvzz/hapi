@@ -1,17 +1,33 @@
 plugins { id "com.android.application" }
 
+// The store version is signed with Devis's own key. keystore.properties is never committed (see mobile/README.md).
+def keyFile = rootProject.file("keystore.properties")
+def key = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { key.load(it) }
+
 android {
     namespace = "io.github.devvzz.hapi"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "io.github.devvzz.hapi"
         minSdk = 23
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
         manifestPlaceholders = [hapiHost: hapiHost]
         resValue "string", "asset_statements", "[{ \\\"relation\\\": [\\\"delegate_permission/common.handle_all_urls\\\"], \\\"target\\\": { \\\"namespace\\\": \\\"web\\\", \\\"site\\\": \\\"https://${hapiHost}\\\" } }]"
+    }
+    if (keyFile.exists()) {
+        signingConfigs {
+            release {
+                storeFile = rootProject.file(key["storeFile"])
+                storePassword = key["storePassword"]
+                keyAlias = key["keyAlias"]
+                keyPassword = key["storePassword"]
+            }
+        }
+        buildTypes { release { signingConfig = signingConfigs.release } }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
