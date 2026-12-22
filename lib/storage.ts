@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useSyncExternalStore } from "react";
+import { cleanStored } from "./clean-stored";
 
 // Small localStorage store: the profile, plan and activity log live in the browser only.
 const listeners = new Set<() => void>();
@@ -51,7 +52,8 @@ function read<T>(key: string, fallback: T): T {
   let value: T = fallback;
   if (raw) {
     try {
-      value = (JSON.parse(raw) as T | null) ?? fallback;
+      const parsed: unknown = JSON.parse(raw);
+      value = parsed === null ? fallback : cleanStored(key, parsed, fallback);
     } catch {
       value = fallback;
     }

@@ -1,7 +1,7 @@
 import { isStudent, migrateEducation } from "./education";
 import { SUBJECTS } from "./fields";
 import { resolveCountry } from "./countries";
-import type { ActivityEntry, PlanRow, Profile } from "./types";
+import type { ActivityEntry, LanguageSkill, PlanRow, Profile } from "./types";
 
 export const EMPTY_PROFILE: Profile = {
   nationality: "",
@@ -24,7 +24,12 @@ function migrateSubjects(list: string[] | undefined): string[] {
   return [...new Set((list ?? []).map((v) => OLD_SUBJECTS[v] ?? v).filter((v) => known.has(v)))];
 }
 
-export function normalizeProfile(p: Profile): Profile {
+const amount = (v: unknown) => (typeof v === "number" && v >= 0 ? v : null);
+const strings = (v: unknown) => (Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []);
+
+export function normalizeProfile(stored: Profile): Profile {
+  const languages = Array.isArray(stored.languages) ? stored.languages.filter((l): l is LanguageSkill => typeof l?.language === "string" && LEVELS.includes(l.level)) : EMPTY_PROFILE.languages;
+  const p: Profile = { ...stored, languages, nationality: typeof stored.nationality === "string" ? stored.nationality : "", age: amount(stored.age), budgetPerYear: amount(stored.budgetPerYear), interests: strings(stored.interests), studyFields: strings(stored.studyFields), studyText: typeof stored.studyText === "string" ? stored.studyText : undefined };
   const schoolType = migrateEducation(p.schoolType);
   const nationality = p.nationality ? (resolveCountry(p.nationality) ?? p.nationality) : "";
   const diploma = p.diploma ?? (p.austrianSchool || p.schoolType === "austrian-school-abroad" ? "austrian-matura" : "national");
@@ -35,7 +40,7 @@ export function normalizeProfile(p: Profile): Profile {
     schoolType,
     diploma,
     austrianSchool: diploma === "austrian-matura",
-    opportunityBudget: p.opportunityBudget ?? null,
+    opportunityBudget: amount(p.opportunityBudget),
     student: isStudent(schoolType),
     studyFields: migrateSubjects(p.studyFields),
   };
