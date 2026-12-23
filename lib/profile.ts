@@ -86,17 +86,30 @@ export const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
 // Interests the user can pick, and the tags or types they map to in the data.
 export const INTERESTS: { label: string; tags: string[]; types?: string[] }[] = [
   { label: "AI", tags: ["ai", "machine-learning", "llm", "agents", "data-science"] },
-  { label: "Coding", tags: ["programming", "software", "web", "python", "javascript", "open-source", "full-stack"] },
+  { label: "Coding", tags: ["programming", "software", "web", "python", "javascript", "open-source", "full-stack", "coding", "algorithms", "apps", "mobile", "games", "blockchain"], types: ["hackathon"] },
   { label: "Study abroad", tags: ["study-abroad", "bachelor", "masters", "study-in-italy", "study-in-germany", "study-in-austria"], types: ["scholarship"] },
   { label: "Free travel", tags: ["travel"] },
   { label: "Certificates", tags: ["exam", "certificate"], types: ["certificate"] },
-  { label: "Languages", tags: ["language-test", "english", "german", "italian"] },
+  { label: "Languages", tags: ["language-test", "languages", "linguistics", "english", "german", "italian"] },
   { label: "Networking", tags: ["networking", "community", "leadership"], types: ["conference"] },
   { label: "Startups", tags: ["startup", "entrepreneurship"], types: ["startup-program"] },
-  { label: "Research", tags: ["research", "science", "physics", "maths"] },
+  { label: "Research", tags: ["research", "science", "physics", "maths", "math", "mathematics", "biology", "genetics", "astronomy", "stem"] },
   { label: "Cybersecurity", tags: ["security", "cybersecurity", "ctf"] },
+  { label: "Health", tags: ["health", "public-health", "medicine", "healthcare", "nursing", "pharmacy", "mental-health", "hospital", "psychology", "neuroscience"] },
+  { label: "Sport", tags: ["sport", "football", "sport-science", "sport-management", "coaching", "olympic-movement"] },
+  { label: "Arts", tags: ["arts", "art", "design", "music", "film", "photography", "theatre", "writing", "poetry", "journalism", "architecture", "fashion", "animation", "dance"] },
+  { label: "Law & politics", tags: ["law", "politics", "policy", "human-rights", "diplomacy", "democracy", "parliament", "un", "united-nations", "peace", "debate", "model-un"] },
+  { label: "Volunteering", tags: ["volunteering", "humanitarian", "workcamp"] },
+  { label: "Environment", tags: ["environment", "climate", "sustainability", "conservation", "ecology", "biodiversity", "ocean", "wildlife", "nature", "agriculture", "energy"] },
+  { label: "Business", tags: ["business", "economics", "finance", "trading", "marketing", "trade"] },
+  { label: "Engineering", tags: ["engineering", "robotics", "space", "embedded", "iot"] },
   { label: "Paid work", tags: ["paid", "job"], types: ["internship", "job"] },
 ];
+
+// The interests an opportunity belongs to by its tags; the tags are English, so the Albanian search looks through these names too.
+export function topicsOf(tags: string[]): string[] {
+  return INTERESTS.filter((i) => i.tags.some((t) => tags.includes(t))).map((i) => i.label);
+}
 
 // Newest first, at most 200 entries.
 export function addLog(log: ActivityEntry[], action: string, detail: string): ActivityEntry[] {

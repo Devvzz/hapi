@@ -6,7 +6,8 @@ import type { Opportunity } from "./types";
 const NOT_A_TOPIC = new Set([
   "paid", "free", "funded", "cash-prize", "credits", "merit", "need-based", "full-scholarship", "financial-aid", "scholarship", "grant", "fellowship",
   "online", "remote", "summer", "teams", "closed", "exam", "hackathon", "exchange",
-  "beginner", "youth", "high-school", "pre-college", "university", "bachelor", "master", "masters", "phd", "study-abroad", "albania", "europe", "eu",
+  "fully-funded", "prize-money", "prize", "award", "competition", "internship", "certificate", "monthly-support", "international", "online-course",
+  "beginner", "youth", "teens", "under-18", "school", "high-school", "pre-college", "university", "bachelor", "master", "masters", "phd", "study-abroad", "albania", "kosovo", "europe", "eu",
 ]);
 const PER_TAG = 5;
 const PER_TYPE = 3;

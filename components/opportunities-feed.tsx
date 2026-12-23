@@ -3,14 +3,14 @@
 import { aiAllowed } from "@/lib/ai-consent";
 import { getLang, tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
-import { typeLabel } from "@/lib/i18n";
+import { interestLabel, typeLabel } from "@/lib/i18n";
 import { useMemo, useState } from "react";
 import { track } from "@/lib/track";
 import Link from "next/link";
 import { opportunities } from "@/lib/data";
 import { formatDate, formatEventDates } from "@/lib/dates";
 import { compareMatches, costOf, matchOpportunity, type Match, type SortKey } from "@/lib/match";
-import { EMPTY_HIDDEN, EMPTY_LOG, EMPTY_PLAN, EMPTY_SAVED, STORAGE, addLog, profileIsSet } from "@/lib/profile";
+import { EMPTY_HIDDEN, EMPTY_LOG, EMPTY_PLAN, EMPTY_SAVED, STORAGE, addLog, profileIsSet, topicsOf } from "@/lib/profile";
 import { useNow, useStored } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 import { useStats } from "@/lib/social";
@@ -108,7 +108,7 @@ export function OpportunitiesFeed() {
         if (onlineOnly && o.mode !== "online") return false;
         if (soonOnly && (m.daysLeft === null || m.closed || m.daysLeft > 30)) return false;
         if (words.length === 0) return true;
-        const text = plain(`${o.title} ${o.provider} ${o.tags.join(" ")} ${o.location ?? ""} ${o.type} ${typeLabel(o.type)}`);
+        const text = plain(`${o.title} ${o.provider} ${o.tags.join(" ")} ${getLang() === "en" ? "" : topicsOf(o.tags).map(interestLabel).join(" ")} ${o.location ?? ""} ${o.type} ${typeLabel(o.type)}`);
         return words.every((w) => text.includes(w));
       })
       .sort((a, b) => compareMatches(a, b, sortKey));
