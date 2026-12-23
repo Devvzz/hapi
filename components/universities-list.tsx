@@ -144,7 +144,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
       if (countries.length > 0 && !countries.includes(p.country)) continue;
       if (wanting && studyScore(p, fields, wish) === 0) continue;
       if (q && !`${p.university} ${p.program ?? ""} ${p.fields ?? ""} ${p.city ?? ""}`.toLowerCase().includes(q)) continue;
-      const e = checkProgram(p, profile);
+      const e = checkProgram(p, profile, today);
       if (status === "ok" && e.status !== "ok") continue;
       if (status === "warn" && e.status === "no") continue;
       if (status === "mine" && marks[p.id] !== "apply") continue;
@@ -178,7 +178,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
         studyScore(b.rows[0].p, fields, wish) - studyScore(a.rows[0].p, fields, wish) || RANK[a.best] - RANK[b.best] || (a.cheapest ?? 1e9) - (b.cheapest ?? 1e9)
       );
     });
-  }, [profile, countries, fields, wish, degree, status, sort, query, withScholarships, marks]);
+  }, [profile, today, countries, fields, wish, degree, status, sort, query, withScholarships, marks]);
 
   function mark(p: Program, value: UniMark) {
     const next = { ...marks };

@@ -45,10 +45,11 @@ function day(value: string | null | undefined): string | null {
 }
 
 // First day of a free-text event period such as "2027-06-14 to 2027-06-18" or "14–18 Jun 2027".
-function firstDay(text: string | null): string | null {
+// With several dates ("Next: 2026-12-10, 2027-01-20") it is the next one that has not started yet.
+function firstDay(text: string | null, today: string): string | null {
   if (!text) return null;
-  const iso = text.match(/\d{4}-\d{2}-\d{2}/);
-  if (iso) return iso[0];
+  const starts = [...text.matchAll(/(\d{4}-\d{2}-\d{2})(?:\s*(?:\/|to)\s*\d{4}-\d{2}(?:-\d{2})?)?/g)].map((x) => x[1]).sort();
+  if (starts.length) return starts.find((d) => d >= today) ?? starts[starts.length - 1];
   const m = text.match(/(\d{1,2})\s*(?:[–-]\s*\d{1,2}\s*)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(20\d\d)/i);
   if (!m) return null;
   return `${m[3]}-${String(MONTHS[m[2].toLowerCase()]).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
@@ -68,7 +69,7 @@ export function buildEvents(saved: string[], marks: Record<string, UniMark>, pla
       add("opens", day(o.applyOpens));
       add("deadline", day(o.deadline));
     }
-    add("event", firstDay(o.eventDates));
+    add("event", firstDay(o.eventDates, isoDay(new Date())));
     add("results", day(o.resultsDate));
     if (at === "todo" && !day(o.deadline)) undated.push({ id: o.id, title: o.title, why: o.deadline ? tr("calendar.deadlineDeadline", { deadline: o.deadline }) : tr("calendar.deadlineNotPublishedYet"), link: o.sourceUrl });
   }

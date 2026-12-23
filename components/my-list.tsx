@@ -5,6 +5,7 @@ import { trx } from "./rich-text";
 import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
 import { opportunities, programs } from "@/lib/data";
+import { isoDay } from "@/lib/calendar";
 import { daysUntil, formatDate, parseDeadline } from "@/lib/dates";
 import { checkProgram } from "@/lib/eligibility";
 import { formatPrice } from "@/lib/price";
@@ -113,15 +114,15 @@ export function MyList() {
         </ul>
       )}
 
-      {comparing && mine.length > 1 && <Compare list={mine} />}
+      {comparing && mine.length > 1 && <Compare list={mine} today={isoDay(now)} />}
     </section>
   );
 }
 
 // The programmes on the list next to each other, with the price this student would pay.
-function Compare({ list }: { list: Program[] }) {
+function Compare({ list, today }: { list: Program[]; today: string }) {
   const [profile] = useProfile();
-  const checked = list.map((p) => ({ p, e: checkProgram(p, profile) }));
+  const checked = list.map((p) => ({ p, e: checkProgram(p, profile, today) }));
   const none = tr("common.checkYourself");
   const rows: [string, (x: (typeof checked)[number]) => ReactNode][] = [
     [tr("myList.canYouApply"), ({ e }) => <StatusPill status={e.status} />],

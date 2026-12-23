@@ -4,6 +4,7 @@ import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useMemo } from "react";
 import { opportunities, programs } from "@/lib/data";
+import { isoDay } from "@/lib/calendar";
 import { EDUCATION, diplomaLabel } from "@/lib/education";
 import { checkProgram } from "@/lib/eligibility";
 import { degreeFor, degreeOf } from "@/lib/fields";
@@ -34,7 +35,7 @@ export function ProfilePass() {
     if (!now) return null;
     // The same bachelor or master choice as on the Universities page, so both show the same programmes.
     const degree = degreeFor(profile);
-    const progs = programs.filter((p) => degreeOf(p) === degree && checkProgram(p, profile).status === "ok").length;
+    const progs = programs.filter((p) => degreeOf(p) === degree && checkProgram(p, profile, isoDay(now)).status === "ok").length;
     const opps = opportunities.filter((o) => matchOpportunity(o, profile, now).verdict === "fits").length;
     return { progs, opps };
   }, [profile, now]);

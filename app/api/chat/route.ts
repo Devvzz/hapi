@@ -62,7 +62,7 @@ export async function POST(request: Request) {
     }));
 
   const progs = programs
-    .map((p) => ({ p, e: checkProgram(p, profile) }))
+    .map((p) => ({ p, e: checkProgram(p, profile, today) }))
     .filter(({ p, e }) => (e.status === "ok" && degreeOf(p) === degreeFor(profile)) || starredIds.includes(p.id))
     .sort((a, b) => Number(starredIds.includes(b.p.id)) - Number(starredIds.includes(a.p.id)) || (a.e.price.min ?? 1e9) - (b.e.price.min ?? 1e9))
     .slice(0, 40)

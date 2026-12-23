@@ -34,7 +34,8 @@ export function requiredLanguages(text: string): { anyOf: boolean; needs: { lang
   return { anyOf: !extra && !/^mixed/i.test(text) && /\/|\bor\b/i.test(main), needs };
 }
 
-export function checkProgram(p: Program, profile: Profile): Eligibility {
+// today (ISO day) also checks whether the application date is over.
+export function checkProgram(p: Program, profile: Profile, today?: string | null): Eligibility {
   const reasons: string[] = [];
   let status: Eligibility["status"] = "ok";
   const worsen = (to: "warn" | "no") => {
@@ -100,7 +101,10 @@ export function checkProgram(p: Program, profile: Profile): Eligibility {
     worsen("warn");
     reasons.push(tr("eligibility.feeIsNotConfirmedByThe"));
   }
-  if (p.deadlineCycle) {
+  if (today && p.applyBy && p.applyBy < today) {
+    worsen("warn");
+    reasons.push(tr("eligibility.applicationDatePassed"));
+  } else if (p.deadlineCycle) {
     worsen("warn");
     reasons.push(tr("eligibility.deadlineIsFromThePreviousCycle"));
   }

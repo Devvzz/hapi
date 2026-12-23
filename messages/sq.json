@@ -944,6 +944,7 @@
     "graduates": "të diplomuar"
   },
   "eligibility": {
+    "applicationDatePassed": "Data e aplikimit ka kaluar: pyet universitetin për një raund tjetër ose për vitin e ardhshëm",
     "masterNeedsABachelor": "Për një master duhet të kesh mbaruar një bachelor",
     "masterAfterYourBachelor": "Për një master bachelor-i yt duhet të jetë mbaruar para fillimit; shumë universitete të lejojnë të aplikosh në vitin e fundit",
     "masterOnlyWithABachelor": "E mundur vetëm nëse ke një diplomë bachelor",

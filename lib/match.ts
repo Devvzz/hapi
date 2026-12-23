@@ -2,7 +2,7 @@ import { tr } from "./i18n";
 import { interestLabel } from "./i18n";
 import { EU, EU_CANDIDATES, EU_FEE_COUNTRIES, EUROPE, SOUTHEAST_EUROPE, WESTERN_BALKANS } from "./countries";
 import { toEur } from "./currency";
-import { daysUntil, parseDeadline } from "./dates";
+import { daysUntil, eventIsOver, parseDeadline } from "./dates";
 import { GROUP_LABEL, groupOf } from "./education";
 import { INTERESTS } from "./profile";
 import type { NationalityRule, Opportunity, Profile } from "./types";
@@ -132,7 +132,8 @@ export function matchOpportunity(o: Opportunity, p: Profile, now: Date): Match {
 
   const deadline = parseDeadline(o.deadline);
   const daysLeft = deadline ? daysUntil(deadline, now) : null;
-  const closed = deadline !== null && deadline < now;
+  // Without a published deadline, an edition whose dates are all over is closed too.
+  const closed = deadline !== null ? deadline < now : eventIsOver(o.eventDates, now);
 
   // Hard rules first: age, nationality, education level, student status.
   const { minAge, maxAge, students } = o.eligibility;

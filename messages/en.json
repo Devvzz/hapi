@@ -944,6 +944,7 @@
     "graduates": "graduates"
   },
   "eligibility": {
+    "applicationDatePassed": "The application date has passed: ask the university about a later round or the next year",
     "masterNeedsABachelor": "For a master you need a finished bachelor's degree",
     "masterAfterYourBachelor": "For a master your bachelor's degree must be finished before the start; many universities let you apply in your last year",
     "masterOnlyWithABachelor": "Only possible if you have a bachelor's degree",

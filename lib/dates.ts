@@ -11,6 +11,12 @@ export function parseDeadline(value: string | null): Date | null {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
+// True when every date in a free-text event period is over ("2026-04-24/2026-04-26"); false when it names no date.
+export function eventIsOver(eventDates: string | null, now: Date): boolean {
+  const days = (eventDates?.match(/\d{4}-\d{2}(?:-\d{2})?(?!\d)/g) ?? []).map(parseDeadline);
+  return days.length > 0 && days.every((d) => d !== null && d < now);
+}
+
 // Whole calendar days: 0 is today, 1 is tomorrow, whatever the hour.
 export function daysUntil(date: Date, now = new Date()): number {
   const midnight = (x: Date) => Date.UTC(x.getFullYear(), x.getMonth(), x.getDate());
