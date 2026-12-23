@@ -5,6 +5,7 @@ import { getLang, tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import { interestLabel, typeLabel } from "@/lib/i18n";
 import { useMemo, useState } from "react";
+import { plain } from "@/lib/clean-text";
 import { track } from "@/lib/track";
 import Link from "next/link";
 import { opportunities } from "@/lib/data";
@@ -44,9 +45,6 @@ const lastFilters = () => last;
 function remember(next: Filters) {
   last = next;
 }
-
-// "Studim në Vjenë" finds "vjene": no accents, any order of words.
-const plain = (text: string) => text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 function costLabel(o: Opportunity): string {
   if (o.costType === null) return tr("opportunitiesFeed.costCheckYourself");

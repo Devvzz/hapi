@@ -2,6 +2,7 @@
 
 import { aiAllowed } from "@/lib/ai-consent";
 import { countryName } from "@/lib/countries";
+import { plain } from "@/lib/clean-text";
 import { countryLabel, getLang, tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import Link from "next/link";
@@ -11,7 +12,7 @@ import { checkProgram, type Eligibility } from "@/lib/eligibility";
 import { formatPrice } from "@/lib/price";
 import { formatDate } from "@/lib/dates";
 import { diplomaLabel } from "@/lib/education";
-import { degreeFor, degreeOf, studyScore, subjectLabel, wantsSomething } from "@/lib/fields";
+import { degreeFor, degreeOf, studyScore, subjectLabel, subjectsOf, wantsSomething } from "@/lib/fields";
 import { EMPTY_LOG, EMPTY_MARKS, EMPTY_PLAN, STORAGE, addLog, profileIsSet, type UniMark } from "@/lib/profile";
 import { isoDay } from "@/lib/calendar";
 import { useNow, useStored } from "@/lib/storage";
@@ -31,6 +32,12 @@ type Explanation = { summary: string; nextSteps: string[] };
 function hasScholarships(note: string | null): boolean {
   const t = (note ?? "").trim();
   return t !== "" && !/^(none|almost none|no|check)\b/i.test(t) && !/^erasmus\+?\.?$/i.test(t);
+}
+// Cities the data writes in the local or the English way; the search finds both.
+const CITY_NAMES = ["Vienna Wien Vjenë", "Munich München Mynih", "Cologne Köln", "Nuremberg Nürnberg", "Milan Milano", "Rome Roma Romë", "Turin Torino", "Florence Firenze", "Venice Venezia", "Naples Napoli", "Padua Padova", "Prague Praha", "Lisbon Lisboa", "Geneva Genève", "Zurich Zürich"];
+function cityNames(city: string | undefined): string {
+  const words = plain(city ?? "").split(/[^a-z]+/);
+  return CITY_NAMES.filter((names) => plain(names).split(" ").some((n) => words.includes(n))).join(" ");
 }
 type Row = { p: Program; e: Eligibility };
 type Uni = { id: string; name: string; city?: string; country: string; type?: string; rows: Row[]; best: Eligibility["status"]; cheapest: number | null; cheapestLabel: string | null; scholarships: string | null; feeRule: string | null };
@@ -137,14 +144,17 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
   const [explained, setExplained] = useState<Record<string, Explanation | "loading" | "error">>({});
 
   const unis = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const words = plain(query).split(/\s+/).filter(Boolean);
     const groups = new Map<string, Row[]>();
     const wanting = wantsSomething(fields, wish);
     for (const p of programs) {
       if (status !== "mine" && degreeOf(p) !== degree) continue; // the student's own list shows both, like its count
       if (countries.length > 0 && !countries.includes(countryName(p.country))) continue;
       if (wanting && studyScore(p, fields, wish) === 0) continue;
-      if (q && !`${p.university} ${p.program ?? ""} ${p.fields ?? ""} ${p.city ?? ""}`.toLowerCase().includes(q)) continue;
+      if (words.length > 0) {
+        const text = plain(`${p.university} ${p.program ?? ""} ${p.officialName ?? ""} ${p.fields ?? ""} ${p.city ?? ""} ${cityNames(p.city)} ${p.country} ${countryName(p.country)} ${countryLabel(p.country)} ${subjectsOf(p).map(subjectLabel).join(" ")}`);
+        if (!words.every((w) => text.includes(w))) continue;
+      }
       const e = checkProgram(p, profile, today);
       if (status === "ok" && e.status !== "ok") continue;
       if (status === "warn" && e.status === "no") continue;
@@ -251,7 +261,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
           <option value="price">{tr("universitiesList.sortCheapestForMe")}</option>
           <option value="name">{tr("universitiesList.sortName")}</option>
         </select>
-        <input className="min-w-48 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5" placeholder={tr("universitiesList.searchUniversityProgrammeFieldCity")} value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input className="flex-[1_1_14rem] rounded-lg border border-slate-300 bg-white px-3 py-1.5" placeholder={tr("universitiesList.searchUniversityProgrammeFieldCity")} value={query} onChange={(e) => setQuery(e.target.value)} />
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={withScholarships} onChange={(e) => setWithScholarships(e.target.checked)} />
           {tr("universitiesList.offersScholarships")}

@@ -60,9 +60,9 @@ export const SUBJECT_GROUPS: SubjectGroup[] = [
       { value: "medicine", get label() { return tr("fields.medicine"); }, re: /\bmedicine\b|humanmedizin|medicina|\bmd\b/i },
       { value: "dentistry", get label() { return tr("fields.dentistry"); }, re: /dent|zahnmedizin|odontoiatria/i },
       { value: "pharmacy", get label() { return tr("fields.pharmacy"); }, re: /pharma|farmacia/i },
-      { value: "nursing", get label() { return tr("fields.nursingCare"); }, re: /nursing|pflege|infermieristica/i },
+      { value: "nursing", get label() { return tr("fields.nursingCare"); }, re: /nursing|pflege|infermieristica|physiotherap|midwi/i },
       { value: "nutrition", get label() { return tr("fields.nutritionFoodScience"); }, re: /nutrition|ernährung|food|lebensmittel|alimentazione/i },
-      { value: "sport", get label() { return tr("fields.sportScience"); }, re: /sport|beweg|scienze motorie/i },
+      { value: "sport", get label() { return tr("fields.sportScience"); }, re: /\bsport|beweg|scienze motorie/i },
     ],
   },
   {
@@ -97,7 +97,7 @@ export const SUBJECT_GROUPS: SubjectGroup[] = [
   {
     get label() { return tr("fields.artsDesign"); },
     subjects: [
-      { value: "design", get label() { return tr("fields.designFashion"); }, re: /fashion|(graphic|industrial|product|interior|communication|visual|game) design|^design/i },
+      { value: "design", get label() { return tr("fields.designFashion"); }, re: /fashion|(graphic|industrial|product|interior|communication|visual|game|interaction|digital) design|^design/i },
       { value: "fine-arts", get label() { return tr("fields.fineArts"); }, re: /fine art|bildende kunst|belle arti|\bart\b/i },
       { value: "music", get label() { return tr("fields.music"); }, re: /music|musik|musica/i },
       { value: "film", get label() { return tr("fields.filmMediaProduction"); }, re: /\bfilm\b|media production|cinema(?!.*engineer)/i },
