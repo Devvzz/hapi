@@ -109,6 +109,15 @@ export function resolveCountry(input: string): string | null {
   return first ?? null;
 }
 
+// The data writes some countries in more than one way ("USA", "UK", "Czech Republic"); this gives the one full name.
+const FULL_NAMES = new Map<string, string>([...COUNTRIES.map((c): [string, string] => [c, c]), ["USA", "United States"], ["UK", "United Kingdom"], ["UAE", "United Arab Emirates"], ["Czech Republic", "Czechia"], ["Türkiye", "Turkey"]]);
+export function countryName(name: string): string {
+  return FULL_NAMES.get(name) ?? name;
+}
+export function isCountry(name: string): boolean {
+  return FULL_NAMES.has(name);
+}
+
 export function paysEuFees(nationality: string): boolean {
   return EU_FEE_COUNTRIES.includes(nationality);
 }

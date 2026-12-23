@@ -1,7 +1,8 @@
 "use client";
 
 import { aiAllowed } from "@/lib/ai-consent";
-import { getLang, tr } from "@/lib/i18n";
+import { countryName } from "@/lib/countries";
+import { countryLabel, getLang, tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -22,7 +23,7 @@ import { StudyPicker } from "./study-picker";
 
 const RANK: Record<Eligibility["status"], number> = { ok: 0, warn: 1, no: 2 };
 const HAS_MASTERS = programs.some((p) => degreeOf(p) === "master");
-const OTHER_COUNTRIES = [...new Set(programs.map((p) => p.country))].filter((c) => !FOCUS_COUNTRIES.includes(c)).sort();
+const OTHER_COUNTRIES = [...new Set(programs.map((p) => countryName(p.country)))].filter((c) => !FOCUS_COUNTRIES.includes(c)).sort();
 
 type Explanation = { summary: string; nextSteps: string[] };
 
@@ -43,7 +44,7 @@ const chip = (on: boolean) =>
 function CountryPicker({ value, onChange }: { value: string[]; onChange: (v: string[]) => void }) {
   const toggle = (c: string) => onChange(value.includes(c) ? value.filter((x) => x !== c) : [...value, c]);
   const extra = value.filter((c) => !FOCUS_COUNTRIES.includes(c));
-  const left = OTHER_COUNTRIES.filter((c) => !value.includes(c));
+  const left = OTHER_COUNTRIES.filter((c) => !value.includes(c)).sort((a, b) => countryLabel(a).localeCompare(countryLabel(b)));
   return (
     <div className="space-y-2 rounded-2xl border border-slate-200 bg-panel p-4">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300">{tr("universitiesList.whereDoYouWantToStudy")}</p>
@@ -53,7 +54,7 @@ function CountryPicker({ value, onChange }: { value: string[]; onChange: (v: str
         </button>
         {[...FOCUS_COUNTRIES, ...extra].map((c) => (
           <button key={c} onClick={() => toggle(c)} className={chip(value.includes(c))} aria-pressed={value.includes(c)}>
-            {c}
+            {countryLabel(c)}
             {value.includes(c) && <span className="ml-1.5 opacity-80">×</span>}
           </button>
         ))}
@@ -66,7 +67,7 @@ function CountryPicker({ value, onChange }: { value: string[]; onChange: (v: str
           >
             <option value="">{tr("universitiesList.moreCountries")}</option>
             {left.map((c) => (
-              <option key={c}>{c}</option>
+              <option key={c} value={c}>{countryLabel(c)}</option>
             ))}
           </select>
         )}
@@ -109,7 +110,7 @@ export function UniversitiesList() {
         </p>
       ) : (
       <p className="text-xs text-slate-500">
-        {tr("universitiesList.pricesAreForYouExtra", { extra: profile.nationality ? tr("universitiesList.nationalityPassport", { nationality: profile.nationality }) : tr("universitiesList.addYourNationality") })}
+        {tr("universitiesList.pricesAreForYouExtra", { extra: profile.nationality ? tr("universitiesList.nationalityPassport", { nationality: countryLabel(profile.nationality) }) : tr("universitiesList.addYourNationality") })}
         {profile.diploma && profile.diploma !== "national" ? `, ${diplomaLabel(profile.diploma).split(" (")[0]}` : ""}
         {profile.budgetPerYear !== null ? tr("universitiesList.budgetValueYear", { value: profile.budgetPerYear.toLocaleString("en-GB") }) : ""}.
       </p>
@@ -141,7 +142,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
     const wanting = wantsSomething(fields, wish);
     for (const p of programs) {
       if (status !== "mine" && degreeOf(p) !== degree) continue; // the student's own list shows both, like its count
-      if (countries.length > 0 && !countries.includes(p.country)) continue;
+      if (countries.length > 0 && !countries.includes(countryName(p.country))) continue;
       if (wanting && studyScore(p, fields, wish) === 0) continue;
       if (q && !`${p.university} ${p.program ?? ""} ${p.fields ?? ""} ${p.city ?? ""}`.toLowerCase().includes(q)) continue;
       const e = checkProgram(p, profile, today);
@@ -284,7 +285,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
                     {known && <StatusPill status={u.best} />}
                   </div>
                   <p className="text-sm text-slate-600">
-                    {[u.city, u.country, u.type].filter(Boolean).join(" · ")} · {known ? tr("universitiesList.okcountOfCountProgrammesOpenTo", { okCount, count: u.rows.length }) : `${u.rows.length} ${u.rows.length === 1 ? tr("universitiesList.programme") : tr("universitiesList.programmes")}`}
+                    {[u.city, countryLabel(u.country), u.type].filter(Boolean).join(" · ")} · {known ? tr("universitiesList.okcountOfCountProgrammesOpenTo", { okCount, count: u.rows.length }) : `${u.rows.length} ${u.rows.length === 1 ? tr("universitiesList.programme") : tr("universitiesList.programmes")}`}
                     {u.rows.some((r) => marks[r.p.id] === "apply") ? tr("universitiesList.countOnYourList", { count: u.rows.filter((r) => marks[r.p.id] === "apply").length }) : ""}
                   </p>
                 </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { tr, typeLabel } from "@/lib/i18n";
+import { countryLabel, tr, typeLabel } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
@@ -36,7 +36,7 @@ export function MyList() {
   const items = useMemo(() => {
     const list: Item[] = [
       ...opportunities.filter((o) => saved.includes(o.id)).map((o) => ({ id: o.id, kind: `${typeLabel(o.type)} · ${o.provider}`, title: o.title, href: `/opportunities/${o.id}`, deadline: o.deadline, program: false })),
-      ...mine.map((p) => ({ id: p.id, kind: `${p.university} · ${p.city ?? p.country}`, title: p.program ?? p.university, href: p.sources[0] ?? "/universities", deadline: p.applyBy ?? null, program: true })),
+      ...mine.map((p) => ({ id: p.id, kind: `${p.university} · ${p.city ?? countryLabel(p.country)}`, title: p.program ?? p.university, href: p.sources[0] ?? "/universities", deadline: p.applyBy ?? null, program: true })),
     ];
     const step = (i: Item) => STEPS.findIndex((s) => s.value === (status[i.id] ?? "todo"));
     const at = (i: Item) => parseDeadline(i.deadline)?.getTime() ?? Infinity;
@@ -127,7 +127,7 @@ function Compare({ list, today }: { list: Program[]; today: string }) {
   const rows: [string, (x: (typeof checked)[number]) => ReactNode][] = [
     [tr("myList.canYouApply"), ({ e }) => <StatusPill status={e.status} />],
     [tr("myList.feeAYear"), ({ e }) => <span className="font-semibold text-slate-900">{e.price.confirmed ? "" : "≈ "}{formatPrice(e.price)}</span>],
-    [tr("myList.where"), ({ p }) => [p.city, p.country].filter(Boolean).join(", ")],
+    [tr("myList.where"), ({ p }) => [p.city, countryLabel(p.country)].filter(Boolean).join(", ")],
     [tr("common.applyBy"), ({ p }) => (p.applyBy ? formatDate(p.applyBy) : none)],
     [tr("universitiesList.entryTest"), ({ p }) => (p.entryTest === "yes" ? tr("common.yes") : p.entryTest === "no" ? tr("universitiesList.no") : none)],
     [tr("universitiesList.applicationFee"), ({ p }) => p.applicationFeeShort ?? none],

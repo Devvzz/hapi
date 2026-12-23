@@ -1,6 +1,6 @@
 "use client";
 
-import { tr } from "@/lib/i18n";
+import { countryLabel, tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -88,7 +88,7 @@ export function Roadmap() {
             <div>
               <p className="mb-4 text-sm text-slate-500">
                 {current.university}
-                {current.program ? ` · ${current.program}` : ""} · {current.country}
+                {current.program ? ` · ${current.program}` : ""} · {countryLabel(current.country)}
               </p>
               <ol>
                 {buildRoadmap(current, profile).map((s, i, all) => (

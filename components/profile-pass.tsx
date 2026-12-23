@@ -1,6 +1,6 @@
 "use client";
 
-import { tr } from "@/lib/i18n";
+import { countryLabel, tr } from "@/lib/i18n";
 import Link from "next/link";
 import { useMemo } from "react";
 import { opportunities, programs } from "@/lib/data";
@@ -56,7 +56,7 @@ export function ProfilePass() {
             <p className="font-display text-2xl font-extrabold leading-tight text-[#0e1b2e]">{capitalizeName(user.name) || tr("profilePass.you")}</p>
           </div>
           <div className="grid grid-cols-2 gap-x-4 gap-y-3">
-            <Field label={tr("profilePass.passport")} value={profile.nationality} />
+            <Field label={tr("profilePass.passport")} value={countryLabel(profile.nationality)} />
             <Field label={tr("common.age")} value={profile.age ? String(profile.age) : ""} />
             <Field label={tr("profilePass.now")} value={school} />
             <Field label={tr("profilePass.diploma")} value={profile.diploma ? diplomaLabel(profile.diploma) : ""} />

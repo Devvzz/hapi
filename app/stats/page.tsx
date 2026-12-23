@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { StatsContent } from "@/components/stats-content";
+import { countryName } from "@/lib/countries";
 import { opportunities, programs } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Hapi in numbers", description: "How many students use Hapi, from where, what they save, and what the weekly AI job found." };
@@ -15,7 +16,7 @@ export default function StatsPage() {
     }, {}),
   ).sort((a, b) => b[1] - a[1]);
   const universities = new Set(programs.map((p) => p.universityId)).size;
-  const countries = new Set(programs.map((p) => p.country)).size;
+  const countries = new Set(programs.map((p) => countryName(p.country))).size;
   const nationalityChecked = opportunities.filter((o) => o.eligibility.nationality).length;
 
   return (

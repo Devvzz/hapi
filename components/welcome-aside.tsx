@@ -1,9 +1,10 @@
 import { tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
+import { countryName } from "@/lib/countries";
 import { opportunities, programs } from "@/lib/data";
 import { HapiMark, Wordmark } from "./logo";
 
-const COUNTRIES = new Set(programs.map((p) => p.country)).size;
+const COUNTRIES = new Set(programs.map((p) => countryName(p.country))).size;
 
 const POINTS = [
   {

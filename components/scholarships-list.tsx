@@ -1,6 +1,7 @@
 "use client";
 
-import { tr } from "@/lib/i18n";
+import { countryName, isCountry } from "@/lib/countries";
+import { countryLabel, tr } from "@/lib/i18n";
 import { useMemo, useState } from "react";
 import { opportunities, programs } from "@/lib/data";
 import { formatDate } from "@/lib/dates";
@@ -10,22 +11,11 @@ import { useNow } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 import type { Opportunity } from "@/lib/types";
 
-// Where each scholarship lets you study: from its tags, plus ids whose tags do not name a country.
-const TAG_COUNTRY: Record<string, string> = {
-  get italy() { return tr("scholarshipsList.italy"); }, get "study-in-italy"() { return tr("scholarshipsList.italy"); }, get austria() { return tr("scholarshipsList.austria"); }, get "study-in-austria"() { return tr("scholarshipsList.austria"); }, get germany() { return tr("scholarshipsList.germany"); },
-  get "study-in-germany"() { return tr("scholarshipsList.germany"); }, get netherlands() { return tr("scholarshipsList.netherlands"); }, get switzerland() { return tr("scholarshipsList.switzerland"); }, get france() { return tr("scholarshipsList.france"); }, get "study-in-france"() { return tr("scholarshipsList.france"); },
-  uk: "United Kingdom", get ireland() { return tr("scholarshipsList.ireland"); }, get japan() { return tr("scholarshipsList.japan"); }, get usa() { return tr("scholarshipsList.unitedStates"); },
-};
-const ID_COUNTRIES: Record<string, string[]> = {
-  "stipendium-hungaricum": ["Hungary"], "turkiye-burslari": ["Turkey"], "czech-albania": ["Czechia"], "slovak-gov": ["Slovakia"],
-  "slovak-nsp": ["Slovakia"], "nawa-banach": ["Poland"], "romania-gov": ["Romania"], "csc-china": ["China"],
-  "visegrad-scholarship": ["Czechia", "Hungary", "Poland", "Slovakia"], "mext-albania": ["Japan"], "fulbright-al": ["United States"],
-  "erasmus-mundus": ["many"],
-};
-
+// Where each scholarship lets you study, read from its place ("Milan, Italy"). "many" stands for all of Europe or the world.
 function countriesOf(o: Opportunity): string[] {
-  const fromTags = o.tags.map((t) => TAG_COUNTRY[t]).filter(Boolean);
-  return [...new Set([...fromTags, ...(ID_COUNTRIES[o.id] ?? [])])];
+  const named = (o.location ?? "").split(/,| and /).map((c) => c.trim()).filter(isCountry).map(countryName);
+  if (named.length === 0 && (!o.location || /worldwide|europe|abroad/i.test(o.location))) return ["many"];
+  return [...new Set(named)];
 }
 
 const VERDICT = { fits: "bg-emerald-100 text-emerald-800", check: "bg-amber-100 text-amber-800", "not-eligible": "bg-rose-100 text-rose-800" } as const;
@@ -50,7 +40,7 @@ export function ScholarshipsList({ countries }: { countries: string[] }) {
   const universityNotes = useMemo(() => {
     const seen = new Map<string, { university: string; city?: string; note: string; source: string | undefined }>();
     for (const p of programs) {
-      if (countries.length > 0 && !countries.includes(p.country)) continue;
+      if (countries.length > 0 && !countries.includes(countryName(p.country))) continue;
       if (!p.scholarships || seen.has(p.universityId)) continue;
       if (/^(none|almost none|no )/i.test(p.scholarships.trim())) continue;
       seen.set(p.universityId, { university: p.university, city: p.city, note: p.scholarships, source: p.sources[0] });
@@ -61,7 +51,7 @@ export function ScholarshipsList({ countries }: { countries: string[] }) {
   return (
     <div className="space-y-6">
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">{tr("scholarshipsList.scholarshipsYouApplyToDirectlyExtra", { extra: countries.length > 0 ? ` (${countries.join(", ")})` : "" })}</h2>
+        <h2 className="text-lg font-semibold">{tr("scholarshipsList.scholarshipsYouApplyToDirectlyExtra", { extra: countries.length > 0 ? ` (${countries.map(countryLabel).join(", ")})` : "" })}</h2>
         {national.length === 0 && <p className="text-sm text-slate-600">{tr("scholarshipsList.noScholarshipHereThatYouCan")}</p>}
         {all.length > sure.length && (
           <p className="text-xs text-slate-500">
@@ -82,7 +72,7 @@ export function ScholarshipsList({ countries }: { countries: string[] }) {
                 <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${VERDICT[m.verdict]}`}>{VERDICT_TEXT[m.verdict]}</span>
               </div>
               <p className="text-xs text-slate-600">
-                {tr("scholarshipsList.studyInExtra", { extra: where.includes("many") ? tr("scholarshipsList.manyCountries") : where.join(", ") || tr("scholarshipsList.seePage") })}
+                {tr("scholarshipsList.studyInExtra", { extra: where.includes("many") ? tr("scholarshipsList.manyCountries") : where.map(countryLabel).join(", ") || tr("scholarshipsList.seePage") })}
                 {o.eligibility.levels ? tr("scholarshipsList.forValue", { value: o.eligibility.levels.map((l) => GROUP_LABEL[l]).join(", ") }) : ""}
               </p>
               <p className="text-xs text-slate-600">

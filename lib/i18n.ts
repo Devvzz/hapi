@@ -1,5 +1,6 @@
 import en from "@/messages/en.json";
 import sq from "@/messages/sq.json";
+import { countryName } from "./countries";
 import { loadApp, storeApp } from "./in-app";
 import type { OpportunityType } from "./types";
 
@@ -74,6 +75,12 @@ export function tr(key: Key, values: Values = {}): string {
 
 export function typeLabel(type: OpportunityType): string {
   return tr(`types.${type}`);
+}
+
+// Countries are stored under their English name, so only the shown name is translated. The rarer ones stay in English.
+export function countryLabel(name: string): string {
+  const full = countryName(name);
+  return full in en.countries ? tr(`countries.${full as keyof typeof en.countries}`) : name;
 }
 
 // Interests are saved in the profile under their English name, so only the shown name is translated.

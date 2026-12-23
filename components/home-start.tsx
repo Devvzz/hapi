@@ -1,6 +1,6 @@
 "use client";
 
-import { tr } from "@/lib/i18n";
+import { countryLabel, tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import Link from "next/link";
 import type { MouseEvent, ReactNode } from "react";
@@ -108,7 +108,7 @@ export function HomeStart() {
       <div className="flex flex-wrap items-end justify-between gap-2">
         <h2 className="text-2xl font-bold">{user.name ? tr("homeStart.nameWhatAreYouLookingFor", { name: user.name }) : tr("common.whatAreYouLookingFor")}</h2>
         <p className="text-xs text-slate-500">
-          {profile.nationality} · {profile.age} · {stage.toLowerCase()} ·{" "}
+          {countryLabel(profile.nationality)} · {profile.age} · {stage.toLowerCase()} ·{" "}
           <Link href="/profile" className="text-violet-300 underline underline-offset-2 hover:text-teal-800">
             {tr("homeStart.editProfile")}
           </Link>

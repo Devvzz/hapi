@@ -1,6 +1,7 @@
 "use client";
 
-import { tr } from "@/lib/i18n";
+import { countryName } from "@/lib/countries";
+import { countryLabel, tr } from "@/lib/i18n";
 import Link from "next/link";
 import { programs } from "@/lib/data";
 
@@ -14,7 +15,7 @@ const STYLE = [
 // Ink stamps for the countries with the most universities in Hapi, with a caption so they explain themselves.
 export function PassportStamps() {
   const count = new Map<string, Set<string>>();
-  for (const p of programs) count.set(p.country, (count.get(p.country) ?? new Set()).add(p.universityId));
+  for (const p of programs) count.set(countryName(p.country), (count.get(countryName(p.country)) ?? new Set()).add(p.universityId));
   const top = [...count.entries()].sort((a, b) => b[1].size - a[1].size).slice(0, 4);
   return (
     <div className="space-y-2">
@@ -23,7 +24,7 @@ export function PassportStamps() {
           <div key={country} className={`stamp absolute ${STYLE[i].pos} ${STYLE[i].rot}`} style={{ animationDelay: `${200 + i * 180}ms` }}>
             <div className={`flex h-28 w-28 flex-col items-center justify-center rounded-full border-[3px] border-double ${STYLE[i].ring} bg-white text-center`}>
               <span className="text-[9px] font-bold uppercase tracking-[0.2em] ">{tr("passportStamps.studyIn")}</span>
-              <span className="font-display text-sm font-extrabold uppercase leading-tight">{country}</span>
+              <span className="font-display text-sm font-extrabold uppercase leading-tight">{countryLabel(country)}</span>
               <span className="text-[10px] font-semibold">{tr("passportStamps.sizeUniversities", { size: set.size })}</span>
             </div>
           </div>
