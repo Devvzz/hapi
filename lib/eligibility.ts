@@ -64,7 +64,7 @@ export function checkProgram(p: Program, profile: Profile): Eligibility {
   const price = priceFor(p, profile);
   const label = formatPrice(price);
   if (price.min !== null) {
-    if (profile.budgetPerYear !== null && price.min > profile.budgetPerYear) {
+    if (profile.budgetPerYear !== null && price.min > profile.budgetPerYear && !price.euFeeUnknown) {
       worsen("no");
       reasons.push(tr("eligibility.yourFeeBasisLabelYearIs", { basis: price.basis, label }));
     } else if (profile.budgetPerYear !== null && (price.max ?? price.min) > profile.budgetPerYear) {
@@ -78,6 +78,7 @@ export function checkProgram(p: Program, profile: Profile): Eligibility {
     reasons.push(tr("eligibility.tuitionCheckYourself"));
   }
 
+  if (price.euFeeUnknown) worsen("warn");
   const confidence = p.tuitionNonEuPerYear?.confidence;
   if (confidence === "estimate" || confidence === "needs-check") {
     worsen("warn");

@@ -1073,6 +1073,8 @@
     "deadlineTomorrow": "Afati është nesër"
   },
   "price": {
+    "nonEuFeeYoursMayBeLower": "tarifa jashtë BE-së; tarifa për BE-në nuk jepet dhe shpesh është më e ulët",
+    "convertedFromCurrency": "Tarifa është kthyer në euro nga {currency}; shuma e saktë është në faqen zyrtare.",
     "euEeaFee": "tarifë BE/ZEE",
     "nonEuFee": "tarifë jashtë BE-së",
     "nonEuFeeAddYourNationality": "tarifë jashtë BE-së (shto shtetësinë tënde)",

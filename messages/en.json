@@ -1073,6 +1073,8 @@
     "deadlineTomorrow": "Deadline is tomorrow"
   },
   "price": {
+    "nonEuFeeYoursMayBeLower": "non-EU fee; the EU fee is not listed and is often lower",
+    "convertedFromCurrency": "The fee is converted to euro from {currency}; the exact amount is on the official page.",
     "euEeaFee": "EU/EEA fee",
     "nonEuFee": "non-EU fee",
     "nonEuFeeAddYourNationality": "non-EU fee (add your nationality)",

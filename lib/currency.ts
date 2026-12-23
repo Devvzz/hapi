@@ -12,6 +12,7 @@ const TO_EUR: Record<string, number> = {
   SEK: 0.087,
   NOK: 0.085,
   DKK: 0.134,
+  ISK: 0.0068,
   RON: 0.2,
   BGN: 0.51,
   RSD: 0.0085,
