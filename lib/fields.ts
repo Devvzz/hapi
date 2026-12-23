@@ -1,5 +1,6 @@
+import { groupOf } from "./education";
 import { tr } from "./i18n";
-import type { Program } from "./types";
+import type { Profile, Program } from "./types";
 
 // Every subject a student might want to study, in groups. A programme belongs to a subject when the
 // subject's words appear in its name or field notes (English, German and Italian names are covered).
@@ -148,8 +149,17 @@ export function studyScore(p: Program, picked: string[], wish = ""): number {
   return score;
 }
 
-export function degreeOf(p: Program): "bachelor" | "master" {
+export type Degree = "bachelor" | "master";
+
+export function degreeOf(p: Program): Degree {
   return p.degree ?? "bachelor";
+}
+
+// Someone at school looks for a bachelor; anyone further along looks for a master.
+export function degreeFor(profile: Profile): Degree {
+  if (profile.degree) return profile.degree;
+  const g = groupOf(profile.schoolType);
+  return g === "school" || g === null ? "bachelor" : "master";
 }
 
 export function wantsSomething(picked: string[], wish = ""): boolean {

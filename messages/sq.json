@@ -944,6 +944,9 @@
     "graduates": "të diplomuar"
   },
   "eligibility": {
+    "masterNeedsABachelor": "Për një master duhet të kesh mbaruar një bachelor",
+    "masterAfterYourBachelor": "Për një master bachelor-i yt duhet të jetë mbaruar para fillimit; shumë universitete të lejojnë të aplikosh në vitin e fundit",
+    "masterOnlyWithABachelor": "E mundur vetëm nëse ke një diplomë bachelor",
     "teachingLanguageLanguageCheckTheLevel": "Gjuha e mësimit: {language} (kontrollo nivelin që kërkohet)",
     "languageOkTaughtInLanguage": "Gjuha në rregull: mësimi është në {language}",
     "youHaveMine": " (ti ke {mine})",

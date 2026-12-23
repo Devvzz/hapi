@@ -944,6 +944,9 @@
     "graduates": "graduates"
   },
   "eligibility": {
+    "masterNeedsABachelor": "For a master you need a finished bachelor's degree",
+    "masterAfterYourBachelor": "For a master your bachelor's degree must be finished before the start; many universities let you apply in your last year",
+    "masterOnlyWithABachelor": "Only possible if you have a bachelor's degree",
     "teachingLanguageLanguageCheckTheLevel": "Teaching language: {language} (check the level needed)",
     "languageOkTaughtInLanguage": "Language OK: taught in {language}",
     "youHaveMine": " (you have {mine})",

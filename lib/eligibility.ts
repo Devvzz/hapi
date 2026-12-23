@@ -1,3 +1,5 @@
+import { groupOf } from "./education";
+import { degreeOf } from "./fields";
 import { tr } from "./i18n";
 import { formatPrice, priceFor, type Price } from "./price";
 import { LEVELS } from "./profile";
@@ -38,6 +40,20 @@ export function checkProgram(p: Program, profile: Profile): Eligibility {
   const worsen = (to: "warn" | "no") => {
     if (to === "no" || status === "ok") status = to;
   };
+
+  // A master needs a finished bachelor first.
+  if (degreeOf(p) === "master") {
+    const group = groupOf(profile.schoolType);
+    if (group === "school") {
+      worsen("no");
+      reasons.push(tr("eligibility.masterNeedsABachelor"));
+    } else if (group === "bachelor") {
+      reasons.push(tr("eligibility.masterAfterYourBachelor"));
+    } else if (group === null || profile.schoolType === "working") {
+      worsen("warn"); // the profile does not say whether there is a degree
+      reasons.push(tr("eligibility.masterOnlyWithABachelor"));
+    }
+  }
 
   // Language
   if (p.language) {

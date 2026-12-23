@@ -10,7 +10,7 @@ import { checkProgram, type Eligibility } from "@/lib/eligibility";
 import { formatPrice } from "@/lib/price";
 import { formatDate } from "@/lib/dates";
 import { diplomaLabel } from "@/lib/education";
-import { degreeOf, studyScore, subjectLabel, wantsSomething } from "@/lib/fields";
+import { degreeFor, degreeOf, studyScore, subjectLabel, wantsSomething } from "@/lib/fields";
 import { EMPTY_LOG, EMPTY_MARKS, EMPTY_PLAN, STORAGE, addLog, profileIsSet, type UniMark } from "@/lib/profile";
 import { isoDay } from "@/lib/calendar";
 import { useNow, useStored } from "@/lib/storage";
@@ -18,7 +18,7 @@ import { useProfile } from "@/lib/use-profile";
 import type { PlanRow, Program } from "@/lib/types";
 import { ScholarshipsList } from "./scholarships-list";
 import { STATUS, StatusPill } from "./status-pill";
-import { StudyPicker, degreeFor } from "./study-picker";
+import { StudyPicker } from "./study-picker";
 
 const RANK: Record<Eligibility["status"], number> = { ok: 0, warn: 1, no: 2 };
 const HAS_MASTERS = programs.some((p) => degreeOf(p) === "master");
@@ -140,7 +140,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
     const groups = new Map<string, Row[]>();
     const wanting = wantsSomething(fields, wish);
     for (const p of programs) {
-      if (degreeOf(p) !== degree) continue;
+      if (status !== "mine" && degreeOf(p) !== degree) continue; // the student's own list shows both, like its count
       if (countries.length > 0 && !countries.includes(p.country)) continue;
       if (wanting && studyScore(p, fields, wish) === 0) continue;
       if (q && !`${p.university} ${p.program ?? ""} ${p.fields ?? ""} ${p.city ?? ""}`.toLowerCase().includes(q)) continue;

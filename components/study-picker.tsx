@@ -3,18 +3,8 @@
 import { tr } from "@/lib/i18n";
 import { useState } from "react";
 import { programs } from "@/lib/data";
-import { groupOf } from "@/lib/education";
-import { SUBJECT_GROUPS, degreeOf, subjectLabel, subjectsFromText, subjectsOf } from "@/lib/fields";
+import { SUBJECT_GROUPS, degreeFor, degreeOf, type Degree, subjectLabel, subjectsFromText, subjectsOf } from "@/lib/fields";
 import type { Profile } from "@/lib/types";
-
-export type Degree = "bachelor" | "master";
-
-// Someone at school looks for a bachelor; someone with or during a bachelor looks for a master.
-export function degreeFor(profile: Profile): Degree {
-  if (profile.degree) return profile.degree;
-  const g = groupOf(profile.schoolType);
-  return g === "bachelor" || g === "graduate" || g === "master" ? "master" : "bachelor";
-}
 
 // Programmes per subject, separately for bachelor and master.
 const COUNTS: Record<Degree, Record<string, number>> = (() => {

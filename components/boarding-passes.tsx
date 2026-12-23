@@ -48,7 +48,7 @@ function pick(now: Date): Pass[] {
       sub: p.program ?? "",
       date: p.applyBy!,
       label: tr("common.applyBy"),
-      extra: p.applicationFeeShort ? tr("boardingPasses.feeApplicationfeeshort", { applicationFeeShort: p.applicationFeeShort }) : p.entryTest === "no" ? tr("boardingPasses.noEntryTest") : tr("common.bachelor"),
+      extra: p.applicationFeeShort ? tr("boardingPasses.feeApplicationfeeshort", { applicationFeeShort: p.applicationFeeShort }) : p.entryTest === "no" ? tr("boardingPasses.noEntryTest") : p.degree === "master" ? tr("studyPicker.master") : tr("common.bachelor"),
       tone: "",
     });
   }

@@ -4,6 +4,7 @@ import { RULES, answerIn, withModel } from "@/lib/ai";
 import { opportunities, programs } from "@/lib/data";
 import { checkProgram } from "@/lib/eligibility";
 import { diplomaLabel } from "@/lib/education";
+import { degreeFor, degreeOf } from "@/lib/fields";
 import { formatPrice } from "@/lib/price";
 import { matchOpportunity } from "@/lib/match";
 import { requirePremium, subscriptionIdSchema } from "@/lib/premium";
@@ -62,12 +63,13 @@ export async function POST(request: Request) {
 
   const progs = programs
     .map((p) => ({ p, e: checkProgram(p, profile) }))
-    .filter(({ p, e }) => e.status === "ok" || starredIds.includes(p.id))
+    .filter(({ p, e }) => (e.status === "ok" && degreeOf(p) === degreeFor(profile)) || starredIds.includes(p.id))
     .sort((a, b) => Number(starredIds.includes(b.p.id)) - Number(starredIds.includes(a.p.id)) || (a.e.price.min ?? 1e9) - (b.e.price.min ?? 1e9))
     .slice(0, 40)
     .map(({ p, e }) => ({
       university: p.university,
       programme: p.program,
+      degree: degreeOf(p),
       country: p.country,
       city: p.city,
       language: p.language,
@@ -84,7 +86,7 @@ export async function POST(request: Request) {
   const context = `Today is ${today}.
 Student profile: ${JSON.stringify({ ...profile, diploma: diplomaLabel(profile.diploma), nationality: profile.nationality || "unknown" })}
 Opportunities this student can apply to (and ones they saved): ${JSON.stringify(fitting)}
-Bachelor programmes open to this student, cheapest first (and ones they starred): ${JSON.stringify(progs)}
+Programmes open to this student, cheapest first (and ones they starred): ${JSON.stringify(progs)}
 Hapi has ${opportunities.length} opportunities and ${programs.length} programmes in total; only the ones above fit this student.`;
 
   try {

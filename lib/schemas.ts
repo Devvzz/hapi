@@ -15,4 +15,5 @@ export const profileSchema = z.object({
   diploma: z.string().max(40).optional(),
   opportunityBudget: z.number().nullable().optional(),
   interests: z.array(z.string().max(40)).max(20),
+  degree: z.enum(["bachelor", "master"]).optional(),
 });
