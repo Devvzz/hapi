@@ -6,6 +6,7 @@ import { ChatWidget } from "@/components/chat-widget";
 import { UsageCounter } from "@/components/usage-counter";
 import { Ambient } from "@/components/ambient";
 import { DemoBanner } from "@/components/demo-banner";
+import { FeedbackButton } from "@/components/feedback-button";
 import { Footer } from "@/components/footer";
 import { LangRoot } from "@/components/lang-root";
 import { Nav } from "@/components/nav";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 print:max-w-none print:p-0">{children}</main>
         <Footer />
+        <FeedbackButton />
         <ChatWidget />
         <UsageCounter />
         <PhoneBridge />

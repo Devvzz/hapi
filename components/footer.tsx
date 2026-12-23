@@ -19,7 +19,7 @@ const FOOTER_NOTES = () => [tr("footer.everyFactLinksToItsOfficial"), tr("footer
 export function Footer() {
   return (
     <footer className="mt-16 border-t border-slate-200 bg-white/60 print:hidden">
-      <div className="mx-auto max-w-6xl px-4 pb-24 pt-8 sm:pb-8 sm:pr-24">
+      <div className="mx-auto max-w-6xl px-4 pb-24 pt-8 sm:pr-24">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <HapiMark size={28} />

@@ -1270,6 +1270,7 @@
     "savedAccount": "With an account, the same things, your email and an encrypted password are also saved in our database, so you can use them on every device. Other students cannot see them.",
     "savedPublic": "Your first name, likes, reviews and comments are public.",
     "savedCount": "For the statistics, Hapi counts the actions listed below, without your name, email or account.",
+    "savedFeedback": "If you send feedback, Hapi saves your answer, the page, the language and the time, without your name, email or account.",
     "othersTitle": "Who else receives data",
     "othersSupabase": "Supabase stores the accounts and Vercel runs the website. Like every website, they see technical data such as your IP address.",
     "othersGemini": "When you use an AI function, what it needs (for example your profile, saved items or the text you typed) goes to Google Gemini. Hapi asks you before the first time.",
@@ -1298,5 +1299,20 @@
     "survey": "The quick question was answered: yes or no",
     "accounts": "The number of accounts",
     "never": "Never counted: names, emails, what you write, or which account did it. Nothing is counted in demo mode."
+  },
+  "feedback": {
+    "button": "Feedback",
+    "title": "How is Hapi for you?",
+    "good": "Good",
+    "ok": "OK",
+    "bad": "Not good",
+    "question": "What was unclear, missing or wrong? (optional)",
+    "anonymous": "Anonymous: only your answer, this page, the language and the time are saved. Please do not write names or contact details.",
+    "send": "Send",
+    "sending": "Sending…",
+    "thanks": "Thank you!",
+    "sent": "Your feedback helps make Hapi better.",
+    "failed": "It could not be sent. Your text is still here, try again.",
+    "close": "Close"
   }
 }

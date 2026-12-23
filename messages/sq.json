@@ -1270,6 +1270,7 @@
     "savedAccount": "Me llogari, të njëjtat gjëra, emaili dhe fjalëkalimi i koduar ruhen edhe në bazën tonë të të dhënave, që t'i përdorësh në çdo pajisje. Studentët e tjerë nuk i shohin dot.",
     "savedPublic": "Emri yt, pëlqimet, vlerësimet dhe komentet janë publike.",
     "savedCount": "Për statistikat, Hapi numëron veprimet e listuara më poshtë, pa emrin, emailin ose llogarinë tënde.",
+    "savedFeedback": "Nëse na dërgon mendimin tënd, Hapi ruan përgjigjen, faqen, gjuhën dhe kohën, pa emrin, emailin ose llogarinë tënde.",
     "othersTitle": "Kush tjetër merr të dhëna",
     "othersSupabase": "Supabase ruan llogaritë dhe Vercel mban faqen. Si çdo faqe interneti, ato shohin të dhëna teknike si adresa IP.",
     "othersGemini": "Kur përdor një funksion me AI, ajo që i duhet (për shembull profili, gjërat e ruajtura ose teksti që shkrove) shkon te Google Gemini. Hapi të pyet para herës së parë.",
@@ -1298,5 +1299,20 @@
     "survey": "Iu dha përgjigje pyetjes së shpejtë: po ose jo",
     "accounts": "Numri i llogarive",
     "never": "Nuk numërohen kurrë: emrat, emailet, çfarë shkruan ose cila llogari e bëri. Në modalitetin demo nuk numërohet asgjë."
+  },
+  "feedback": {
+    "button": "Mendimi yt",
+    "title": "Si të duket Hapi?",
+    "good": "Mirë",
+    "ok": "Disi",
+    "bad": "Jo mirë",
+    "question": "Çfarë ishte e paqartë, mungonte ose ishte gabim? (jo e detyrueshme)",
+    "anonymous": "Anonim: ruhen vetëm përgjigjja, kjo faqe, gjuha dhe koha. Të lutem mos shkruaj emra ose të dhëna kontakti.",
+    "send": "Dërgo",
+    "sending": "Po dërgohet…",
+    "thanks": "Faleminderit!",
+    "sent": "Mendimi yt ndihmon që Hapi të bëhet më i mirë.",
+    "failed": "Nuk u dërgua dot. Teksti yt është ende këtu, provo përsëri.",
+    "close": "Mbyll"
   }
 }

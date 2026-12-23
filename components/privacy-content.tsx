@@ -11,7 +11,7 @@ import { PageHero } from "./ui";
 const CONTACT = "https://github.com/Devvzz/hapi/issues";
 
 const SECTIONS: { id: string; title: Key; items: Key[] }[] = [
-  { id: "saved", title: "privacy.savedTitle", items: ["privacy.savedDevice", "privacy.savedAccount", "privacy.savedPublic", "privacy.savedCount"] },
+  { id: "saved", title: "privacy.savedTitle", items: ["privacy.savedDevice", "privacy.savedAccount", "privacy.savedPublic", "privacy.savedCount", "privacy.savedFeedback"] },
   { id: "others", title: "privacy.othersTitle", items: ["privacy.othersSupabase", "privacy.othersGemini", "privacy.othersPaypal", "privacy.othersNoAds"] },
   { id: "delete", title: "privacy.deleteTitle", items: ["privacy.deleteHow", "privacy.deleteWhat", "privacy.deleteDevice"] },
   { id: "rules", title: "privacy.rulesTitle", items: ["privacy.rulesKind", "privacy.rulesHonest", "privacy.rulesReport"] },
