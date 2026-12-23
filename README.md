@@ -11,10 +11,10 @@ PayPal runs in **sandbox mode**. No real money moves.
 | Feature | What it does |
 |---|---|
 | Profile first | Nationality (with spelling help, so "Alllbaniii" or "shqiperi" becomes Albania), age, 13 education stages from middle school and HTL to PhD and working, Austrian school abroad, languages with CEFR levels, a university budget and a budget per opportunity. Then the student chooses universities or opportunities. |
-| Opportunities feed | 210 checked opportunities, each with its source link, every known date and the real price. Unknown dates show "TBA". Sort by best match, deadline or price; filters for type, free or paid, within my budget, travel paid, certificate, online and closing soon. |
+| Opportunities feed | 460 opportunities, each with its source link, every known date and the real price. Unknown dates show "TBA". Sort by best match, deadline or price; filters for type, free or paid, within my budget, travel paid, certificate, online and closing soon. |
 | Matching | Code first applies the hard rules: age, nationality (worldwide, EU, Western Balkans, single-country and other rules) and who can apply (school pupils, bachelor, master, PhD, graduates). Items above the student's budget are flagged. Only then does it score interests and deadlines, so what the student can apply to always comes first. Gemini writes one "why this fits you" line from those facts only. |
 | Find more with AI | Gemini with Google Search suggests more. Each result must point to one of the search sources, and stays marked "unverified". |
-| Universities | 596 bachelor programmes at 142 universities in 35 countries, mostly in Austria, Germany and Italy, grouped by university. Each shows the fee this student would pay: EU or non-EU by nationality, equal status for Austrian schools abroad, income-based fees in Italy. Code checks language level and that fee against the budget, and flags data that still needs checking. |
+| Universities | 832 programmes (780 bachelor, 52 master) at 242 universities in 43 countries, most of them in Germany, Italy and Austria, grouped by university. Each shows the fee this student would pay: EU or non-EU by nationality, equal status for Austrian schools abroad, income-based fees in Italy. Code checks language level and that fee against the budget, and flags data that still needs checking. |
 | Scholarships | A separate view per country: scholarships the student applies to directly, checked against their profile, plus the scholarship notes for each university. |
 | Cost plan | An editable AG Grid table with totals per currency and a sponsored progress bar. A paid opportunity, or a university's one-off fees, can be added with one click. |
 | Family sponsorship | The student describes the request in their own words. Gemini drafts a PayPal invoice, and an approval card shows exactly what will be sent. Only the Approve button sends it. The status (sent, paid) can be refreshed. |
@@ -109,10 +109,10 @@ To approve a Premium subscription in the sandbox you need a sandbox **personal**
 
 ## Data
 
-The data was researched and checked by hand before the build (31 Oct – 6 Nov 2026), with a source link and a `lastChecked` date on every item.
+The first dataset was researched before the build (31 Oct – 6 Nov 2026). On 22–23 December 2026 AI agents added 172 opportunities and 236 programmes and refreshed 38 dates: they read the official pages, or search extracts from the official sites, and a second pass rechecked a large part. This part was not checked by hand. Every item has a source link and a `lastChecked` date, and open facts are marked "check yourself".
 
-- `data/opportunities.json`: 210 opportunities. Each says who can apply by education level, and 78 have a nationality rule read from the official page, with a quote as evidence. Pages that set no nationality limit count as open to everyone. By default the app shows only what a student can apply to; the rest is listed as "does not apply to you" and can be shown on request.
-- `data/programs.json`: 596 bachelor programmes in 35 countries (10 checked in detail, the rest from an earlier atlas plus 41 newly researched programmes, cleaned, with a confidence level for tuition)
+- `data/opportunities.json`: 460 opportunities. Each says who can apply by education level, and 158 have a nationality rule read from the official page, with a quote as evidence. Pages that set no nationality limit count as open to everyone. By default the app shows only what a student can apply to; the rest is listed as "does not apply to you" and can be shown on request.
+- `data/programs.json`: 832 programmes in 43 countries (10 checked in detail, the rest from an earlier atlas and later research, with a confidence level for tuition)
 - `data/costs.json`: 22 official fees and costs
 
 The data is for all students. Without an account, nothing about the student is stored on a server: everything stays in the browser. With an account, the same data is saved in one private row per user in Supabase (EU), protected by row-level security so only that user can read it.
@@ -130,7 +130,7 @@ The data is for all students. Without an account, nothing about the student is s
 Code built 7–12 Nov 2026; dataset researched before the event (31 Oct – 6 Nov); assisted by AI in coding.
 
 - **Inside the app:** Google Gemini through the Vercel AI SDK (matching lines, Find more, invoice drafts, the coach, reading pages in the Saturday job).
-- **While building:** an AI coding assistant, used to save time: drafting code, rechecking dates and prices in the data, and researching event rules. It assisted; it didn't build Hapi on its own.
+- **While building:** an AI coding assistant, used to save time: drafting code, researching and rechecking part of the data (see Data), and researching event rules. It assisted; it didn't build Hapi on its own.
 - **What I did myself:** the idea, every product decision (audience, countries, features, PayPal sponsorship with approval, "rules first, AI second", pricing, data staying in the browser), the original data, and the review. I read through all of the code, found logic mistakes and fixed them, and checked the data and the app myself.
 
 ## License
