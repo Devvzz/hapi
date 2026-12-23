@@ -122,9 +122,16 @@ export function subjectLabel(value: string): string {
 
 const textOf = (p: Program) => `${p.program ?? ""} ${p.fields ?? ""}`;
 
+// The programmes never change while the app runs, so each one is read once; sorting asks for this thousands of times.
+const FOUND = new WeakMap<Program, string[]>();
 export function subjectsOf(p: Program): string[] {
-  const text = textOf(p);
-  return SUBJECTS.filter((s) => s.re.test(text)).map((s) => s.value);
+  let found = FOUND.get(p);
+  if (!found) {
+    const text = textOf(p);
+    found = SUBJECTS.filter((s) => s.re.test(text)).map((s) => s.value);
+    FOUND.set(p, found);
+  }
+  return found;
 }
 
 // Subjects a typed wish points to, e.g. "english lit" -> English, Literature.

@@ -147,10 +147,16 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
     const words = plain(query).split(/\s+/).filter(Boolean);
     const groups = new Map<string, Row[]>();
     const wanting = wantsSomething(fields, wish);
+    // Each programme's score once, not again for every comparison while sorting.
+    const scores = new Map<Program, number>();
+    const score = (p: Program) => scores.get(p) ?? 0;
     for (const p of programs) {
       if (status !== "mine" && degreeOf(p) !== degree) continue; // the student's own list shows both, like its count
       if (countries.length > 0 && !countries.includes(countryName(p.country))) continue;
-      if (wanting && studyScore(p, fields, wish) === 0) continue;
+      if (wanting) {
+        scores.set(p, studyScore(p, fields, wish));
+        if (score(p) === 0) continue;
+      }
       if (words.length > 0) {
         const text = plain(`${p.university} ${p.program ?? ""} ${p.officialName ?? ""} ${p.fields ?? ""} ${p.city ?? ""} ${cityNames(p.city)} ${p.country} ${countryName(p.country)} ${countryLabel(p.country)} ${subjectsOf(p).map(subjectLabel).join(" ")}`);
         if (!words.every((w) => text.includes(w))) continue;
@@ -165,7 +171,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
       groups.set(p.universityId, list);
     }
     const out: Uni[] = [...groups.entries()].map(([id, rows]) => {
-      rows.sort((a, b) => studyScore(b.p, fields, wish) - studyScore(a.p, fields, wish) || RANK[a.e.status] - RANK[b.e.status] || (a.e.price.min ?? 1e9) - (b.e.price.min ?? 1e9));
+      rows.sort((a, b) => score(b.p) - score(a.p) || (known ? RANK[a.e.status] - RANK[b.e.status] : 0) || (a.e.price.min ?? 1e9) - (b.e.price.min ?? 1e9));
       const first = rows[0].p;
       const priced = rows.filter((r) => r.e.price.min !== null).sort((a, b) => a.e.price.min! - b.e.price.min!);
       return {
@@ -186,10 +192,10 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
       if (sort === "price") return (a.cheapest ?? 1e9) - (b.cheapest ?? 1e9);
       if (sort === "name") return a.name.localeCompare(b.name);
       return (
-        studyScore(b.rows[0].p, fields, wish) - studyScore(a.rows[0].p, fields, wish) || RANK[a.best] - RANK[b.best] || (a.cheapest ?? 1e9) - (b.cheapest ?? 1e9)
+        score(b.rows[0].p) - score(a.rows[0].p) || (known ? RANK[a.best] - RANK[b.best] : 0) || (a.cheapest ?? 1e9) - (b.cheapest ?? 1e9)
       );
     });
-  }, [profile, today, countries, fields, wish, degree, status, sort, query, withScholarships, marks]);
+  }, [profile, known, today, countries, fields, wish, degree, status, sort, query, withScholarships, marks]);
 
   function mark(p: Program, value: UniMark) {
     const next = { ...marks };
@@ -258,7 +264,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
         </select>
         <select aria-label={tr("universitiesList.sortUniversities")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
           <option value="fit">{known ? tr("universitiesList.sortBestFit") : tr("universitiesList.sortCheapestFirst")}</option>
-          <option value="price">{tr("universitiesList.sortCheapestForMe")}</option>
+          {known && <option value="price">{tr("universitiesList.sortCheapestForMe")}</option>}
           <option value="name">{tr("universitiesList.sortName")}</option>
         </select>
         <input className="flex-[1_1_14rem] rounded-lg border border-slate-300 bg-white px-3 py-1.5" placeholder={tr("universitiesList.searchUniversityProgrammeFieldCity")} value={query} onChange={(e) => setQuery(e.target.value)} />
