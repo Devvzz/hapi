@@ -1,6 +1,6 @@
 import { tr } from "./i18n";
 import { interestLabel } from "./i18n";
-import { EU, EU_CANDIDATES, EU_FEE_COUNTRIES, EUROPE, SOUTHEAST_EUROPE, WESTERN_BALKANS } from "./countries";
+import { COUNTRIES, EU, EU_CANDIDATES, EU_FEE_COUNTRIES, EUROPE, SOUTHEAST_EUROPE, WESTERN_BALKANS } from "./countries";
 import { toEur } from "./currency";
 import { daysUntil, eventIsOver, parseDeadline } from "./dates";
 import { GROUP_LABEL, groupOf } from "./education";
@@ -29,9 +29,11 @@ function countryRule(text: string, nat: string, austrianSchool: boolean): Check 
     list.includes(nat) ? { ok: true, reason: tr("match.openToLabel", { label }) } : { ok: false, reason: tr("match.onlyForLabel", { label }) };
 
   if (/^(all|all nationalities|anyone, anywhere|all except standard exceptions)$/.test(t)) return { ok: true, reason: tr("match.openWorldwide") };
-  if (t.startsWith("all except")) return t.includes(n) ? { ok: false, reason: tr("match.natIsExcluded", { nat }) } : { ok: true, reason: tr("match.openWorldwideWithAFewExceptions") };
+  if (/^all (nationalities )?except/.test(t)) return t.includes(n) ? { ok: false, reason: tr("match.natIsExcluded", { nat }) } : { ok: true, reason: tr("match.openWorldwideWithAFewExceptions") };
   if (t === "some countries excluded") return { ok: null, reason: tr("match.someCountriesAreExcludedCheckThe") };
   if (t.includes("austrian schools")) return austrianSchool ? { ok: true, reason: tr("match.openToAustrianSchoolsAbroad") } : { ok: false, reason: tr("match.onlyForPupilsAtAustrianSchools") };
+  if (/^non-eu\/eea|outside the eu\/eea/.test(t)) return EU_FEE_COUNTRIES.includes(nat) && (nat !== "Switzerland" || /swiss|switzerland/.test(t)) ? { ok: false, reason: tr("match.onlyForNonEeaCitizens") } : { ok: true, reason: tr("match.openToNonEeaCitizens") };
+  if (t.startsWith("non-chinese")) return nat === "China" ? { ok: false, reason: tr("match.natIsExcluded", { nat }) } : { ok: true, reason: tr("match.openToAllNationalitiesWithA") };
   if (t.startsWith("non-eu")) return EU.includes(nat) ? { ok: false, reason: tr("match.onlyForNonEuCitizens") } : { ok: true, reason: tr("match.openToNonEuCitizens") };
   if (t.startsWith("non-eea")) return EU_FEE_COUNTRIES.includes(nat) ? { ok: false, reason: tr("match.onlyForNonEeaCitizens") } : { ok: true, reason: tr("match.openToNonEeaCitizens") };
   if (t.includes("oecd dac")) return NOT_DAC.includes(nat) ? { ok: false, reason: tr("match.onlyForCountriesOnTheOecd") } : { ok: null, reason: tr("match.checkThatYourCountryIsOn") };
@@ -40,10 +42,12 @@ function countryRule(text: string, nat: string, austrianSchool: boolean): Check 
   if (t.includes("candidate countries")) return inList([...EU, ...EU_CANDIDATES, "United Kingdom"], tr("match.theEuCandidateCountriesAndThe"));
   if (t.startsWith("eu, norway, iceland")) return inList([...EU, "Norway", "Iceland"], tr("match.theEuNorwayAndIceland"));
   if (t.includes("ripe ncc")) return EUROPE.includes(nat) ? { ok: true, reason: tr("match.openToTheRipeNccRegion") } : { ok: null, reason: tr("match.checkThatYouLiveInThe") };
+  if (t.includes("council of europe") && !COUNCIL_OF_EUROPE.includes(nat)) return { ok: false, reason: tr("match.onlyForEurope") };
   if (t.includes("europe")) return EUROPE.includes(nat) ? { ok: true, reason: tr("match.openToEuropeCheckIfIt") } : { ok: false, reason: tr("match.onlyForEurope") };
   if (t.includes("eligible to work")) return { ok: true, reason: tr("match.youMustBeAllowedToWork") };
   if (t.includes("albania")) {
-    if (nat !== "Albania") return { ok: t.includes("among eligible") ? null : false, reason: t.includes("among eligible") ? tr("match.albaniaIsListedCheckIfYour") : tr("match.onlyForAlbania") };
+    const oneOfMany = /among eligible|albania included/.test(t);
+    if (nat !== "Albania") return { ok: oneOfMany ? null : false, reason: oneOfMany ? tr("match.albaniaIsListedCheckIfYour") : tr("match.onlyForAlbania") };
     return { ok: true, reason: t.includes("resident") ? tr("match.openToAlbaniansLivingInAlbania") : tr("match.openToAlbania") };
   }
   if (n && t.includes(n)) return { ok: true, reason: tr("match.openToNat", { nat }) };
@@ -81,7 +85,9 @@ function pageRule(r: NationalityRule, nat: string): Check {
     return { ok: true, reason: tr("match.openToAllNationalitiesWithA") };
   }
   if (r.countries.includes(nat)) return { ok: by ? null : true, reason: by ?? tr("match.openToNat", { nat }) };
-  const regionHits = r.regions.map((g) => inRegion(g, nat));
+  // "WTO members" stands among the countries on some pages: a group, so the student has to check it.
+  const groups = r.countries.filter((c) => /\b(members?|countries)\b/i.test(c)).map(() => null);
+  const regionHits = [...r.regions.map((g) => inRegion(g, nat)), ...groups];
   if (regionHits.includes(true)) return { ok: by ? null : true, reason: by ?? tr("match.openToValue", { value: where(r) }) };
   if (regionHits.includes(null)) return { ok: null, reason: tr("match.checkThatNatIsInValue", { nat, value: where(r) }) };
   return { ok: false, reason: tr("match.onlyForValue", { value: where(r) }) };
@@ -95,6 +101,10 @@ function countryCheck(o: Opportunity, p: Profile): Check {
   // No nationality limit found on the page: treat it as open to everyone.
   if (!list || list.length === 0) return { ok: true, reason: null };
   if (!p.nationality) return { ok: null, reason: tr("match.limitedToValue", { value: list.join("; ") }) };
+  // A plain list of countries leaves nothing to check: the student's country is on it or not.
+  const names = list.map((c) => (c === "Czech Republic" ? "Czechia" : c));
+  if (names.every((c) => (COUNTRIES as readonly string[]).includes(c)))
+    return names.includes(p.nationality) ? { ok: true, reason: tr("match.openToNat", { nat: p.nationality }) } : { ok: false, reason: tr("match.onlyForValue", { value: list.join(", ") }) };
   const results = list.map((text) => countryRule(text, p.nationality, p.austrianSchool ?? false));
   return results.find((r) => r.ok === true) ?? results.find((r) => r.ok === null) ?? results[0];
 }
