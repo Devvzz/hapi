@@ -66,7 +66,7 @@
   },
   "aboutContent": {
     "checkedWithSources": "Të kontrolluara, me burime",
-    "everyOpportunityAndProgrammeWasResearched": "Çdo mundësi dhe program është kërkuar me dorë dhe ka lidhjen e faqes zyrtare. Ajo që nuk është e konfirmuar thotë “kontrolloje vetë”, kurrë një hamendësim.",
+    "everyOpportunityAndProgrammeWasResearched": "Çdo mundësi dhe program ka lidhjen e faqes nga vijnë të dhënat. Shumë prej tyre u kërkuan me ndihmën e agjentëve AI, prandaj konfirmoji aty faktet e rëndësishme. Ajo që nuk është e konfirmuar thotë “kontrolloje vetë”, kurrë një hamendësim.",
     "rulesFirstAiSecond": "Së pari rregullat, pastaj AI",
     "codeDecidesWhoCanApplyWhat": "Kodi vendos kush mund të aplikojë, sa kushton dhe kur mbyllet. AI vetëm shpjegon dhe të ndihmon të shkruash. Nuk shpik kurrë një afat apo një çmim.",
     "yourNationalityAgeSchoolAndBudget": "Shtetësia, mosha, shkolla dhe buxheti yt filtrojnë gjithçka që në fillim, kështu nuk të shfaqen mundësi ku nuk mund të aplikoje kurrë.",
@@ -88,7 +88,7 @@
     "whatMakesItDifferent": "Çfarë e bën ndryshe",
     "fourPromises": "Katër <b>premtime</b>",
     "howItIsBuilt": "Si është ndërtuar",
-    "theDataWasResearchedBeforeThe": "Të dhënat u kërkuan para ndërtimit dhe u kontrolluan me faqet zyrtare. Aplikacioni u ndërtua në nëntor 2026, nga një person i vetëm, me ndihmën e AI në kodim. I gjithë kodi është i hapur në GitHub me licencën MIT.",
+    "theDataWasResearchedBeforeThe": "Të dhënat e para u mblodhën para ndërtimit. Në dhjetor 2026 agjentë AI shtuan të tjera nga faqet zyrtare; jo të gjitha u kontrolluan nga një njeri. Aplikacioni u ndërtua në nëntor 2026, nga një person i vetëm, me ndihmën e AI në kodim. I gjithë kodi është i hapur në GitHub me licencën MIT.",
     "yourData": "Të dhënat e tua",
     "withoutAnAccountEverythingStaysIn": "Pa llogari, gjithçka mbetet në shfletuesin tënd.",
     "withAnAccountYourDataIs": "Me llogari, të dhënat e tua ruhen në një rresht privat që mund ta lexosh vetëm ti.",

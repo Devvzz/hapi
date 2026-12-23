@@ -66,7 +66,7 @@
   },
   "aboutContent": {
     "checkedWithSources": "Checked, with sources",
-    "everyOpportunityAndProgrammeWasResearched": "Every opportunity and programme was researched by hand and links to its official page. What is not confirmed says “check yourself”, never a guess.",
+    "everyOpportunityAndProgrammeWasResearched": "Every opportunity and programme links to the page its facts come from. AI agents helped research many of them, so confirm the important facts there. What is not confirmed says “check yourself”, never a guess.",
     "rulesFirstAiSecond": "Rules first, AI second",
     "codeDecidesWhoCanApplyWhat": "Code decides who can apply, what it costs and when it closes. The AI only explains and helps you write. It never invents a deadline or a price.",
     "yourNationalityAgeSchoolAndBudget": "Your nationality, age, school and budget filter everything first, so you are not shown chances that were never open to you.",
@@ -88,7 +88,7 @@
     "whatMakesItDifferent": "What makes it different",
     "fourPromises": "Four <b>promises</b>",
     "howItIsBuilt": "How it is built",
-    "theDataWasResearchedBeforeThe": "The data was researched before the build and checked against official pages. The app was built in November 2026, solo, assisted by AI in coding. All code is open source on GitHub under the MIT license.",
+    "theDataWasResearchedBeforeThe": "The first data was researched before the build. In December 2026 AI agents added more from official sites; not all of it was checked by a person. The app was built in November 2026, solo, assisted by AI in coding. All code is open source on GitHub under the MIT license.",
     "yourData": "Your data",
     "withoutAnAccountEverythingStaysIn": "Without an account, everything stays in your browser.",
     "withAnAccountYourDataIs": "With an account, your data is saved in one private row that only you can read.",
