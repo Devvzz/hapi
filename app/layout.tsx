@@ -21,6 +21,9 @@ const sora = Sora({ variable: "--font-sora", subsets: ["latin"], weight: ["400",
 export const metadata: Metadata = {
   title: "Hapi – your next step abroad",
   description: "Built by a student, for students. Find opportunities you can really apply to, check universities, plan the real cost and let family sponsor it with PayPal.",
+  // What WhatsApp, Instagram and others show for a shared link; the picture is app/opengraph-image.png.
+  openGraph: { type: "website", siteName: "Hapi", description: "Scholarships, internships, hackathons, exchanges and universities you can really apply to, with their dates and the real cost. Free for students." },
+  twitter: { card: "summary_large_image" },
   appleWebApp: { capable: true, title: "Hapi", statusBarStyle: "default" },
 };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { tr } from "@/lib/i18n";
+import { getLang, tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import { typeLabel } from "@/lib/i18n";
 import { capitalizeName } from "@/lib/user";
@@ -14,6 +14,7 @@ import { matchOpportunity } from "@/lib/match";
 import { EMPTY_LOG, EMPTY_SAVED, STORAGE, addLog, profileIsSet } from "@/lib/profile";
 import { addComment, deleteComment, deleteReview, fetchComments, fetchReviews, myLikes, saveReview, setLike, timeAgo, useStats, type Comment, type Review } from "@/lib/social";
 import { useNow, useStored } from "@/lib/storage";
+import { shareLink } from "@/lib/share";
 import { tasteFrom } from "@/lib/taste";
 import { useProfile } from "@/lib/use-profile";
 import type { Opportunity } from "@/lib/types";
@@ -104,16 +105,8 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
       .slice(0, 3);
   }, [o, now, profile]);
 
-  // The phone's own share menu, or a copied link where there is none.
   async function share() {
-    const url = `${window.location.origin}/opportunities/${o.id}`;
-    try {
-      if (navigator.share) return await navigator.share({ title: o.title, url });
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-    } catch {
-      // closed the share menu, or copying is not allowed
-    }
+    setCopied(await shareLink(`/opportunities/${o.id}`, o.title, getLang()));
   }
 
   async function toggleLike() {

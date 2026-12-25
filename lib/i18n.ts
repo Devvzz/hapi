@@ -45,6 +45,15 @@ export function setLang(lang: Lang) {
 export function loadLang() {
   let lang: Lang = "en";
   try {
+    // A shared link can choose the language ("?lang=sq"). It counts once, then the address is clean again.
+    const url = new URL(window.location.href);
+    const wanted = url.searchParams.get("lang");
+    if (wanted !== null) {
+      if (wanted === "sq" || wanted === "en") window.localStorage.setItem(LANG_KEY, wanted);
+      url.searchParams.delete("lang");
+      window.history.replaceState(window.history.state, "", url);
+      if (wanted === "sq") lang = "sq";
+    }
     if (window.localStorage.getItem(LANG_KEY) === "sq") lang = "sq";
   } catch {
     // storage blocked: stay in English

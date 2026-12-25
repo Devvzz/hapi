@@ -1,18 +1,24 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DetailLoading } from "@/components/detail-loading";
 import { OpportunityDetail } from "@/components/opportunity-detail";
 import { opportunities } from "@/lib/data";
+import { formatDate } from "@/lib/dates";
+import { typeLabel } from "@/lib/i18n";
 
 export function generateStaticParams() {
   return opportunities.map((o) => ({ id: o.id }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/opportunities/[id]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/opportunities/[id]">, parent: ResolvingMetadata): Promise<Metadata> {
   const { id } = await params;
   const o = opportunities.find((x) => x.id === id);
-  return { title: o ? `${o.title} – Hapi` : "Hapi" };
+  if (!o) return { title: "Hapi" };
+  const cost = o.costType === "free" ? "Free" : o.price ? `${o.price.amount.toLocaleString("en-GB")} ${o.price.currency}` : null;
+  const facts = [typeLabel(o.type), o.provider, o.deadline && `Deadline ${formatDate(o.deadline, false)}`, cost].filter(Boolean).join(" · ").replace(/^./, (c) => c.toUpperCase());
+  const images = (await parent).openGraph?.images; // the picture of the whole site
+  return { title: `${o.title} – Hapi`, description: facts, openGraph: { type: "website", siteName: "Hapi", description: facts, images } };
 }
 
 async function Detail({ params }: { params: PageProps<"/opportunities/[id]">["params"] }) {

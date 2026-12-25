@@ -6,6 +6,7 @@ import { trx } from "./rich-text";
 import Link from "next/link";
 import { GetApp } from "./get-app";
 import { HapiMark } from "./logo";
+import { ShareHapi } from "./share-hapi";
 
 const FOOTER_LINKS = [
   { href: "/about", get label() { return tr("footer.aboutHapi"); } },
@@ -37,6 +38,7 @@ export function Footer() {
                 {l.label}
               </Link>
             ))}
+            <ShareHapi className="font-medium text-slate-700 hover:text-teal-800" />
           </nav>
         </div>
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-200 pt-4 text-xs text-slate-500">

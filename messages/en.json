@@ -1314,5 +1314,9 @@
     "sent": "Your feedback helps make Hapi better.",
     "failed": "It could not be sent. Your text is still here, try again.",
     "close": "Close"
+  },
+  "shareHapi": {
+    "button": "Share Hapi",
+    "text": "Hapi shows which scholarships, internships, hackathons and universities you can really apply to, and what they cost. Free for students."
   }
 }

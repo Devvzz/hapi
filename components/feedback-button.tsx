@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FEEDBACK_MAX, feedbackEnabled, sendFeedback, type Rating } from "@/lib/feedback";
 import { getLang, tr } from "@/lib/i18n";
+import { ShareHapi } from "./share-hapi";
 
 const RATINGS = (): { value: Rating; label: string }[] => [
   { value: "good", label: tr("feedback.good") },
@@ -57,7 +58,10 @@ export function FeedbackButton() {
             </button>
           </div>
           {sent ? (
-            <p role="status" className="text-slate-700">{tr("feedback.sent")}</p>
+            <>
+              <p role="status" className="text-slate-700">{tr("feedback.sent")}</p>
+              <ShareHapi className="w-full rounded-full border border-slate-200 px-4 py-2 font-medium text-slate-800 hover:text-teal-800" />
+            </>
           ) : (
             <>
               <div className="flex gap-2" role="group" aria-labelledby="feedback-title">

@@ -1314,5 +1314,9 @@
     "sent": "Mendimi yt ndihmon që Hapi të bëhet më i mirë.",
     "failed": "Nuk u dërgua dot. Teksti yt është ende këtu, provo përsëri.",
     "close": "Mbyll"
+  },
+  "shareHapi": {
+    "button": "Ndaje Hapin",
+    "text": "Hapi të tregon për cilat bursa, praktika, hackathone dhe universitete mund të aplikosh vërtet dhe sa kushtojnë. Falas për studentët."
   }
 }
