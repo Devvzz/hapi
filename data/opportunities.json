@@ -1288,15 +1288,15 @@
       ]
     },
     "applyOpens": null,
-    "deadline": "2027-01-15T14:00+01:00",
+    "deadline": "2027-02-01T14:00+01:00",
     "eventDates": null,
     "resultsDate": null,
     "tags": [
       "study-abroad"
     ],
-    "sourceUrl": "https://stipendiumhungaricum.hu/apply/",
-    "lastChecked": "2026-12-23",
-    "note": "The 2027/28 call is open until 15 January 2027 at 14:00, for bachelor, master, one-tier master and PhD studies. Albania and Kosovo are both on the list of partner countries for full degrees, but you must also apply to your own ministry of education, which has to nominate you. You pay no tuition, get about EUR 120 a month (more for PhD) and a free dorm place or about EUR 110 a month towards rent. This does not cover all living costs, and travel is not paid. You must be 18 by 31 August 2027. Final results come from the end of June 2027, in June or July."
+    "sourceUrl": "https://apply.stipendiumhungaricum.hu/news/new/142-application-deadline-extended-1-february-2027-important-updates-applicants",
+    "lastChecked": "2026-12-25",
+    "note": "The 2027/28 deadline was moved from 15 January to 1 February 2027 at 14:00 (Hungarian time). The call is for bachelor, master, one-tier master and PhD studies. Albania and Kosovo are both on the list of partner countries for full degrees, but you must also apply to your own ministry of education, which has to nominate you. That ministry sets its own date, which can be earlier: check it yourself. You pay no tuition, get about EUR 120 a month (more for PhD) and a free dorm place or about EUR 110 a month towards rent. This does not cover all living costs, and travel is not paid. You must be 18 by 31 August 2027. Final results come from the end of June 2027, in June or July."
   },
   {
     "id": "turkiye-burslari",
@@ -2046,9 +2046,9 @@
       "paid",
       "austria"
     ],
-    "sourceUrl": "https://www.dynatrace.com/careers/jobs/1446702400/",
-    "lastChecked": "2026-11-16",
-    "note": "The Graz posting has been taken down. Summer Internships 2027 postings are still open for Vienna and Klagenfurt. Full-time 38.5 h a week, minimum 4 weeks for HTL or 6 weeks for university. Pay EUR 2,139 a month gross for HTL and EUR 2,632 for university students. First feedback by end of November. Austrian work permit rules apply to non-EU students."
+    "sourceUrl": "https://www.dynatrace.com/careers/jobs/",
+    "lastChecked": "2026-12-25",
+    "note": "The 2027 summer postings we knew are no longer online, so places may be filled: look at the careers page yourself. The last posting said: full-time 38.5 h a week, minimum 4 weeks for HTL or 6 weeks for university, EUR 2,139 a month gross for HTL and EUR 2,632 for university students. Austrian work permit rules apply to non-EU students."
   },
   {
     "id": "axians-summer",
@@ -3397,7 +3397,8 @@
       "minAge": null,
       "maxAge": null,
       "countries": [
-        "Albania"
+        "Kosovo",
+        "North Macedonia"
       ],
       "students": true,
       "levels": [
@@ -3413,9 +3414,9 @@
       "exchange",
       "usa"
     ],
-    "sourceUrl": "https://www.yesprograms.org/countries/albania",
-    "lastChecked": "2026-11-16",
-    "note": "Albania is no longer listed as a YES country on the official site and its country page is gone. Neighbours Kosovo and North Macedonia are still listed."
+    "sourceUrl": "https://www.yesprograms.org/countries",
+    "lastChecked": "2026-12-25",
+    "note": "A school year or semester at a high school in the United States. In our region the official site lists Kosovo and North Macedonia; Albania is no longer listed. The site says recruitment for 2026/27 is paused, and new dates are not announced."
   },
   {
     "id": "esc-volunteering",
@@ -4406,7 +4407,7 @@
       "italy",
       "engineering"
     ],
-    "sourceUrl": "https://international.polito.it/financial_aid/politecnico_international_scholarships",
+    "sourceUrl": "https://www.polito.it/en/education/international-students/financial-aid",
     "lastChecked": "2026-11-16",
     "note": "Last call found was 2023/24 (deadline 14 July, GRE needed). 2027/28 call not published. Cost: check yourself."
   },
@@ -12463,7 +12464,7 @@
       "culture",
       "grant"
     ],
-    "sourceUrl": "https://westernbalkansfund.org/wbf-move-grants-now-open-to-individual-applicants/",
+    "sourceUrl": "https://westernbalkansfund.org/",
     "lastChecked": "2026-12-23",
     "note": "A grant of up to EUR 3,000 for one person to go to another Western Balkan country for a learning, culture or work project. You must be a citizen of one of the six countries. You write your own project plan and budget and apply on the Fund's online system. Calls come about once a year in autumn: the sixth call was open from 10 October to 9 November 2025, and the seventh closed on 5 October 2026. The next date is not announced. The 2026 call was reported to be for people aged 18 or over, so check the rules of the new call yourself."
   },
@@ -13841,8 +13842,8 @@
       "invention",
       "prize-money"
     ],
-    "sourceUrl": "https://jamesdysonaward.org/the-brief",
-    "lastChecked": "2026-12-23",
+    "sourceUrl": "https://www.jamesdysonaward.org/en-us/how-to-enter/",
+    "lastChecked": "2026-12-25",
     "note": "For inventions that solve a real problem, by students of engineering or product design and people who graduated in the last four years. You must have studied in one of 28 countries, for example Austria, Germany, Italy or Turkey. Albania and Kosovo are not on the list, but it is the place of study that counts. In 2026 national winners got 5,000 GBP and global winners 30,000 GBP. The 2027 dates are not out yet; the 2026 round was open from 11 March to 15 July."
   },
   {

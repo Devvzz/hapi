@@ -375,7 +375,6 @@
     "notes": "Business informatics: IT + business processes, data, management",
     "fixes": null,
     "sources": [
-      "https://www.tuwien.at/studium/studienangebot/bachelorstudien/informatik-und-wirtschaftsinformatik/faq",
       "https://www.tuwien.at/studium/studienangebot/bachelorstudien/informatik-und-wirtschaftsinformatik/faq"
     ],
     "dataset": "bachelor-atlas",
@@ -744,7 +743,6 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.uibk.ac.at/de/fakultaeten-servicestelle/aufnahmeverfahren/ba-sportwissenschaft/",
       "https://www.uibk.ac.at/de/fakultaeten-servicestelle/aufnahmeverfahren/ba-sportwissenschaft/"
     ],
     "dataset": "bachelor-atlas",
@@ -1014,7 +1012,7 @@
     "notes": "AI theory + AI-Labs with company data; electives in economics, ethics",
     "fixes": null,
     "sources": [
-      "https://www.plus.ac.at/studium/studienangebot/bachelor-und-diplomstudien/bachelors-degree-programmes/artificial-intelligence/?lang=en",
+      "https://www.plus.ac.at/studium/studienangebot/",
       "https://www.plus.ac.at/wp-content/uploads/2025/01/5.2-USI_Programm_SS2025.pdf",
       "https://www.plus.ac.at/studium/important-dates-and-deadlines/?lang=en"
     ],
@@ -1068,7 +1066,6 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.plus.ac.at/wp-content/uploads/2026/01/Informationen_Zulassungspruefung-Sport-und-Bewegungswissenschaft_Vers-2026.pdf",
       "https://www.plus.ac.at/wp-content/uploads/2026/01/Informationen_Zulassungspruefung-Sport-und-Bewegungswissenschaft_Vers-2026.pdf",
       "https://www.plus.ac.at/studium/important-dates-and-deadlines/?lang=en"
     ],
@@ -1175,7 +1172,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://studieren.univie.ac.at/en/admission/bachelordiploma-programmes/sport-science/non-eueea-with-german",
+      "https://studieren.univie.ac.at/en/applying-for-a-programme",
       "https://aufnahmeverfahren.univie.ac.at/kostenbeitrag/",
       "https://studieren.univie.ac.at/en/applying-for-a-programme/deadlines"
     ],
@@ -1440,7 +1437,6 @@
     "fixes": null,
     "sources": [
       "https://feb.kuleuven.be/eng/prospective-students/bachelor-of-business-engineering",
-      "https://feb.kuleuven.be/eng/prospective-students/bachelor-of-business-engineering",
       "https://www.uclouvain.be/en/tuition-fee-reform"
     ],
     "dataset": "bachelor-atlas",
@@ -1495,7 +1491,7 @@
       "KU Leuven amount not confirmed"
     ],
     "sources": [
-      "https://feb.kuleuven.be/eng/prospective-students/bachelors-programmes",
+      "https://feb.kuleuven.be/eng/prospective-students/",
       "https://www.kuleuven.be/english/apply"
     ],
     "dataset": "bachelor-atlas",
@@ -1757,7 +1753,7 @@
     "fixes": null,
     "sources": [
       "https://admissions.vse.cz/?p=7114",
-      "https://econ.vse.cz/?p=91"
+      "https://econ.vse.cz/"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": null,
@@ -1858,8 +1854,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.dshs-koeln.de/web/d1/studsek/pdf/faq_bewerbung_bachelor.pdf;",
-      "https://www.dshs-koeln.de/fileadmin/redaktion/Aktuelles/Amtliche_Mitteilungen/AM_2025-07-Eignungsfeststellungsordnung-2025-a.pdf",
+      "https://www.dshs-koeln.de/web/d1/studsek/pdf/faq_bewerbung_bachelor.pdf",
       "https://www.dshs-koeln.de/studium/studieneinstieg/bachelor/bewerbung/",
       "https://www.dshs-koeln.de/studium/studienorganisation/formulare/rueckmeldungsemesterbeitrag/"
     ],
@@ -2242,7 +2237,7 @@
     "fixes": null,
     "sources": [
       "https://www.mygermanuniversity.com/de/universities/Freie-Universitaet-Berlin/application-deadlines",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.fu-berlin.de/studium/bewerbung/bewerbungsfristen/index.html",
       "https://www.fu-berlin.de/studium/studieren/studienorganisation/gebuehren/index.html"
     ],
@@ -2299,7 +2294,7 @@
     "fixes": null,
     "sources": [
       "https://www.mygermanuniversity.com/de/universities/Freie-Universitaet-Berlin/application-deadlines",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.fu-berlin.de/studium/bewerbung/bewerbungsfristen/index.html",
       "https://www.fu-berlin.de/studium/studieren/studienorganisation/gebuehren/index.html"
     ],
@@ -2355,8 +2350,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://uni-frankfurt.de/94080993/Flyer_Bachelor_Sportwissenschaft.pdf;",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.uni-frankfurt.de/en/studium/studienorganisation/studierendenservice/studium-weiterfuehren-beenden"
     ],
     "dataset": "bachelor-atlas",
@@ -2411,7 +2405,7 @@
     "fixes": null,
     "sources": [
       "https://www.uni-frankfurt.de/61321486/Non_EU_applicants",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.uni-frankfurt.de/en/studium/studienorganisation/studierendenservice/studium-weiterfuehren-beenden"
     ],
     "dataset": "bachelor-atlas",
@@ -2466,7 +2460,7 @@
     "fixes": null,
     "sources": [
       "https://wiwi.hu-berlin.de/en/study/sb/bewerbung",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/"
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": null,
@@ -2520,7 +2514,7 @@
     "fixes": null,
     "sources": [
       "https://www.hu-berlin.de/fileadmin/Dokumentenpool/Studium/202504_WiSe2025-26_zzr/2.1.1.54.-2026-Sportwissenschaft.pdf",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/"
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": null,
@@ -2574,7 +2568,7 @@
     "fixes": null,
     "sources": [
       "https://wiwi.hu-berlin.de/en/study/sb/bewerbung",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/"
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": null,
@@ -2628,7 +2622,7 @@
     "fixes": null,
     "sources": [
       "https://www.gradgermany.com/programmes/kunstliche-intelligenz-und-data-science-bsc-julius-maximilians-universitat",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.uni-wuerzburg.de/en/studying-at-jmu/studienangelegenheiten/application-and-enrolment/international-degree-seeking-students/faqs/"
     ],
     "dataset": "bachelor-atlas",
@@ -3218,7 +3212,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.econ.lmu.de/de/studium/bachelor-volkswirtschaftslehre/studienplatz/",
+      "https://www.econ.lmu.de/de/studium/bachelor-volkswirtschaftslehre/",
       "https://www.lmu.de/en/workspace-for-students/student-life/sport/index.html",
       "https://www.lmu.de/de/studium/internationale-vollzeit-studierende/fristen-und-termine/"
     ],
@@ -3437,8 +3431,8 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.uni-saarland.de/en/study/programmes/bachelor.html;",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-saarland.de/en/study/programmes/bachelor.html",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.uni-saarland.de/en/studies/international/undergraduate-degree/no-eu-eea-applicants/without-entry-restrictions.html"
     ],
     "dataset": "bachelor-atlas",
@@ -3492,8 +3486,8 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.uni-saarland.de/en/study/programmes/bachelor.html;",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-saarland.de/en/study/programmes/bachelor.html",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.uni-saarland.de/en/studies/international/undergraduate-degree/no-eu-eea-applicants/without-entry-restrictions.html"
     ],
     "dataset": "bachelor-atlas",
@@ -3547,8 +3541,8 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.uni-saarland.de/en/study/programmes/bachelor.html;",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-saarland.de/en/study/programmes/bachelor.html",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.uni-saarland.de/en/studies/international/undergraduate-degree/no-eu-eea-applicants/without-entry-restrictions.html"
     ],
     "dataset": "bachelor-atlas",
@@ -3602,8 +3596,8 @@
     "notes": "Home of DFKI + Max Planck CS institutes",
     "fixes": null,
     "sources": [
-      "https://www.uni-saarland.de/en/study/programmes/bachelor.html;",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-saarland.de/en/study/programmes/bachelor.html",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.uni-saarland.de/en/studies/international/undergraduate-degree/no-eu-eea-applicants/without-entry-restrictions.html"
     ],
     "dataset": "bachelor-atlas",
@@ -3657,8 +3651,8 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.uni-saarland.de/en/study/programmes/bachelor.html;",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-saarland.de/en/study/programmes/bachelor.html",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.uni-saarland.de/en/studies/international/undergraduate-degree/no-eu-eea-applicants/restricted-entry.html"
     ],
     "dataset": "bachelor-atlas",
@@ -3713,7 +3707,7 @@
     "fixes": null,
     "sources": [
       "https://www.tu.berlin/en/studierendensekretariat/dates-deadlines-for-application-and-enrollment-at-tu-berlin",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.tu.berlin/en/studierendensekretariat/topics-a-z/semester-fees"
     ],
     "dataset": "bachelor-atlas",
@@ -3767,7 +3761,7 @@
     "fixes": null,
     "sources": [
       "https://www.tu.berlin/en/studierendensekretariat/dates-deadlines-for-application-and-enrollment-at-tu-berlin",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.tu.berlin/en/studierendensekretariat/topics-a-z/semester-fees"
     ],
     "dataset": "bachelor-atlas",
@@ -3821,7 +3815,7 @@
     "fixes": null,
     "sources": [
       "https://www.tu.berlin/en/studierendensekretariat/dates-deadlines-for-application-and-enrollment-at-tu-berlin",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.tu.berlin/en/studierendensekretariat/topics-a-z/semester-fees"
     ],
     "dataset": "bachelor-atlas",
@@ -3875,7 +3869,7 @@
     "fixes": null,
     "sources": [
       "https://www.tu.berlin/en/studierendensekretariat/dates-deadlines-for-application-and-enrollment-at-tu-berlin",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.tu.berlin/en/studierendensekretariat/topics-a-z/semester-fees"
     ],
     "dataset": "bachelor-atlas",
@@ -4409,7 +4403,6 @@
     "fixes": null,
     "sources": [
       "https://www.uni-corvinus.hu/main-page/hello-corvinus/fees-and-payments/?lang=en",
-      "https://www.uni-corvinus.hu/main-page/hello-corvinus/fees-and-payments/?lang=en",
       "https://www.uni-corvinus.hu/post/landing-page/application/application-information/?lang=en"
     ],
     "dataset": "bachelor-atlas",
@@ -4519,7 +4512,6 @@
     "fixes": null,
     "sources": [
       "https://www.uni-corvinus.hu/main-page/hello-corvinus/fees-and-payments/?lang=en",
-      "https://www.uni-corvinus.hu/main-page/hello-corvinus/fees-and-payments/?lang=en",
       "https://www.uni-corvinus.hu/post/landing-page/application/application-information/?lang=en"
     ],
     "dataset": "bachelor-atlas",
@@ -4574,7 +4566,6 @@
     "fixes": null,
     "sources": [
       "https://www.uni-corvinus.hu/main-page/hello-corvinus/fees-and-payments/?lang=en",
-      "https://www.uni-corvinus.hu/main-page/hello-corvinus/fees-and-payments/?lang=en",
       "https://www.uni-corvinus.hu/post/landing-page/application/application-information/?lang=en"
     ],
     "dataset": "bachelor-atlas",
@@ -4627,7 +4618,6 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://apply.stipendiumhungaricum.hu/courses/course/3091-ba-physical-training",
       "https://apply.stipendiumhungaricum.hu/courses/course/3091-ba-physical-training"
     ],
     "dataset": "bachelor-atlas",
@@ -4680,7 +4670,6 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://apply.tf.hu/courses/course/16",
       "https://apply.tf.hu/courses/course/16"
     ],
     "dataset": "bachelor-atlas",
@@ -4787,7 +4776,6 @@
     "notes": "Interdisciplinary AI joint degree of 3 universities",
     "fixes": null,
     "sources": [
-      "https://en.unipv.it/sites/sten/files/2026-05/Artificial%20Intelligence%202026-2027_ENG_def.pdf",
       "https://en.unipv.it/sites/sten/files/2026-05/Artificial%20Intelligence%202026-2027_ENG_def.pdf"
     ],
     "dataset": "bachelor-atlas",
@@ -4840,7 +4828,6 @@
     "notes": "Automation & control, robotics electives",
     "fixes": null,
     "sources": [
-      "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/Engineering_BSc_call_for_admission_2026-27__English_.pdf",
       "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/Engineering_BSc_call_for_admission_2026-27__English_.pdf"
     ],
     "dataset": "bachelor-atlas",
@@ -4893,7 +4880,6 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/Engineering_BSc_call_for_admission_2026-27__English_.pdf",
       "https://www.polimi.it/fileadmin/user_upload/futuri_studenti/Engineering_BSc_call_for_admission_2026-27__English_.pdf"
     ],
     "dataset": "bachelor-atlas",
@@ -5212,7 +5198,7 @@
     "fixes": null,
     "sources": [
       "https://www.iseg.ulisboa.pt/?p=437",
-      "https://www.iseg.ulisboa.pt/secretaria/en/applications/degrees/international-students/",
+      "https://www.iseg.ulisboa.pt/secretaria/en/applications/",
       "https://www.iseg.ulisboa.pt/secretaria/en/applications/crediting/international-students/"
     ],
     "dataset": "bachelor-atlas",
@@ -5264,7 +5250,7 @@
     "fixes": null,
     "sources": [
       "https://www.bachelorsportal.com/studies/503167/finance.html",
-      "https://www.iseg.ulisboa.pt/secretaria/en/applications/degrees/international-students/",
+      "https://www.iseg.ulisboa.pt/secretaria/en/applications/",
       "https://www.iseg.ulisboa.pt/secretaria/en/applications/crediting/international-students/"
     ],
     "dataset": "bachelor-atlas",
@@ -5370,7 +5356,6 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://novaims.unl.pt/media/egnembpj/publicnotice_2026_2027_en_lgi_lsti_lcd_1call.pdf",
       "https://novaims.unl.pt/media/egnembpj/publicnotice_2026_2027_en_lgi_lsti_lcd_1call.pdf",
       "https://www.novaims.unl.pt/en/education/programs/bachelor-s-degrees/international-students/international-students-access/"
     ],
@@ -8211,7 +8196,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://plus.ac.at/wp-content/uploads/2024/07/PLUS_Bachelor_2024-07-11.pdf",
+      "https://www.plus.ac.at/studium/studienangebot/",
       "https://www.plus.ac.at/studium/important-dates-and-deadlines/?lang=en"
     ],
     "dataset": "bachelor-atlas",
@@ -8262,7 +8247,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://plus.ac.at/wp-content/uploads/2024/07/PLUS_Bachelor_2024-07-11.pdf",
+      "https://www.plus.ac.at/studium/studienangebot/",
       "https://www.plus.ac.at/studium/important-dates-and-deadlines/?lang=en"
     ],
     "dataset": "bachelor-atlas",
@@ -8313,7 +8298,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://plus.ac.at/wp-content/uploads/2024/07/PLUS_Bachelor_2024-07-11.pdf",
+      "https://www.plus.ac.at/studium/studienangebot/",
       "https://www.plus.ac.at/studium/important-dates-and-deadlines/?lang=en"
     ],
     "dataset": "bachelor-atlas",
@@ -8364,7 +8349,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://plus.ac.at/wp-content/uploads/2024/07/PLUS_Bachelor_2024-07-11.pdf",
+      "https://www.plus.ac.at/studium/studienangebot/",
       "https://www.plus.ac.at/studium/important-dates-and-deadlines/?lang=en"
     ],
     "dataset": "bachelor-atlas",
@@ -8783,7 +8768,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.cvut.cz/en/bachelor-programmes"
+      "https://www.cvut.cz/en/"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": null,
@@ -8886,7 +8871,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.cvut.cz/en/bachelor-programmes"
+      "https://www.cvut.cz/en/"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": null,
@@ -8991,7 +8976,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.econ.muni.cz/en/admissions/bachelor-studies/practical-information",
+      "https://www.econ.muni.cz/en/admissions/bachelor-studies",
       "https://www.muni.cz/en/bachelors-and-masters-study-programmes/26521-economics-and-public-policy"
     ],
     "dataset": "bachelor-atlas",
@@ -9198,7 +9183,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.aalto.fi/en/study-at-aalto/bachelors-programmes",
+      "https://www.aalto.fi/en/admission-services/bachelors-programmes-in-english",
       "https://www.aalto.fi/en/admission-services/english-taught-bachelors-programmes-in-science-and-technology-or-business-and-economics-admission"
     ],
     "dataset": "bachelor-atlas",
@@ -9251,7 +9236,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.aalto.fi/en/study-at-aalto/bachelors-programmes",
+      "https://www.aalto.fi/en/admission-services/bachelors-programmes-in-english",
       "https://www.aalto.fi/en/admission-services/english-taught-bachelors-programmes-in-science-and-technology-or-business-and-economics-admission"
     ],
     "dataset": "bachelor-atlas",
@@ -9304,7 +9289,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.aalto.fi/en/study-at-aalto/bachelors-programmes",
+      "https://www.aalto.fi/en/admission-services/bachelors-programmes-in-english",
       "https://www.aalto.fi/en/admission-services/english-taught-bachelors-programmes-in-science-and-technology-or-business-and-economics-admission"
     ],
     "dataset": "bachelor-atlas",
@@ -9795,7 +9780,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.fau.de/education/study-programmes/",
+      "https://www.fau.eu/studying/degree-programs/",
       "https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/prospective-international-students-applying-for-undergraduate-programs/"
     ],
     "dataset": "bachelor-atlas",
@@ -9848,7 +9833,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.fau.de/education/study-programmes/",
+      "https://www.fau.eu/studying/degree-programs/",
       "https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/prospective-international-students-applying-for-undergraduate-programs/"
     ],
     "dataset": "bachelor-atlas",
@@ -9901,7 +9886,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.fau.de/education/study-programmes/",
+      "https://www.fau.eu/studying/degree-programs/",
       "https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/prospective-international-students-applying-for-undergraduate-programs/"
     ],
     "dataset": "bachelor-atlas",
@@ -9954,7 +9939,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.fau.de/education/study-programmes/",
+      "https://www.fau.eu/studying/degree-programs/",
       "https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/prospective-international-students-applying-for-undergraduate-programs/"
     ],
     "dataset": "bachelor-atlas",
@@ -10007,7 +9992,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.fau.de/education/study-programmes/",
+      "https://www.fau.eu/studying/degree-programs/",
       "https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/prospective-international-students-applying-for-undergraduate-programs/"
     ],
     "dataset": "bachelor-atlas",
@@ -10060,7 +10045,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.fau.de/education/study-programmes/",
+      "https://www.fau.eu/studying/degree-programs/",
       "https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/prospective-international-students-applying-for-undergraduate-programs/"
     ],
     "dataset": "bachelor-atlas",
@@ -10113,7 +10098,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.fau.de/education/study-programmes/",
+      "https://www.fau.eu/studying/degree-programs/",
       "https://www.fau.eu/studying/international-students/application-and-enrollment-for-international-applicants/prospective-international-students-applying-for-undergraduate-programs/"
     ],
     "dataset": "bachelor-atlas",
@@ -11954,8 +11939,8 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.uni-saarland.de/en/study/programmes/bachelor.html;",
-      "https://www.uni-assist.de/bewerben/kosten-zahlen/bearbeitungskosten/",
+      "https://www.uni-saarland.de/en/study/programmes/bachelor.html",
+      "https://www.uni-assist.de/en/how-to-apply/apply-online/pay-submit/",
       "https://www.uni-saarland.de/en/studies/international/undergraduate-degree/no-eu-eea-applicants/without-entry-restrictions.html"
     ],
     "dataset": "bachelor-atlas",
@@ -15896,7 +15881,7 @@
     "fixes": null,
     "sources": [
       "https://www.gradgermany.com/blog/germany-tuition-fees-by-state-2026",
-      "https://www.uni-leipzig.de/studium/studienangebot/bewerbung"
+      "https://www.uni-leipzig.de/studium/vor-dem-studium/bewerbung"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": "2026-11-08",
@@ -15950,7 +15935,7 @@
     "fixes": null,
     "sources": [
       "https://www.gradgermany.com/blog/germany-tuition-fees-by-state-2026",
-      "https://www.uni-leipzig.de/studium/studienangebot/bewerbung"
+      "https://www.uni-leipzig.de/studium/vor-dem-studium/bewerbung"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": "2026-11-08",
@@ -17219,7 +17204,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.uni-osnabrueck.de/studieren/studienangebot/",
+      "https://www.uni-osnabrueck.de/studieren/unsere-studienangebote",
       "https://www.uni-osnabrueck.de/fb8/en/ikw/studies/prospective-students/bachelor"
     ],
     "dataset": "bachelor-atlas",
@@ -17272,7 +17257,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.uni-osnabrueck.de/studieren/studienangebot/",
+      "https://www.uni-osnabrueck.de/studieren/unsere-studienangebote",
       "https://www.uni-osnabrueck.de/fb8/en/ikw/studies/prospective-students/bachelor"
     ],
     "dataset": "bachelor-atlas",
@@ -17325,7 +17310,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.uni-osnabrueck.de/studieren/studienangebot/",
+      "https://www.uni-osnabrueck.de/studieren/unsere-studienangebote",
       "https://www.uni-osnabrueck.de/fb8/en/ikw/studies/prospective-students/bachelor"
     ],
     "dataset": "bachelor-atlas",
@@ -17378,7 +17363,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.uni-osnabrueck.de/studieren/studienangebot/",
+      "https://www.uni-osnabrueck.de/studieren/unsere-studienangebote",
       "https://www.uni-osnabrueck.de/fb8/en/ikw/studies/prospective-students/bachelor"
     ],
     "dataset": "bachelor-atlas",
@@ -17431,7 +17416,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://studyingreece.edu.gr/wp-content/uploads/2026/06/International-Programs-Catalog-2026-2027.pdf",
+      "https://studyingreece.edu.gr/",
       "https://ibt.aueb.gr/faq/"
     ],
     "dataset": "bachelor-atlas",
@@ -17485,7 +17470,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://studyingreece.edu.gr/wp-content/uploads/2026/06/International-Programs-Catalog-2026-2027.pdf",
+      "https://studyingreece.edu.gr/",
       "https://apply.studyingreece.edu.gr/en/programmes/bsc/1729/details/sport-and-exercise-sciences-for-health-and-performance"
     ],
     "dataset": "bachelor-atlas",
@@ -17539,7 +17524,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://studyingreece.edu.gr/wp-content/uploads/2026/06/International-Programs-Catalog-2026-2027.pdf",
+      "https://studyingreece.edu.gr/",
       "https://accfinbsc.com/application-process/",
       "https://accfinbsc.com/fees/"
     ],
@@ -17646,7 +17631,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.bme.hu/education/bachelor-programmes",
+      "https://www.bme.hu/en",
       "https://stipendiumhungaricum.hu/about/",
       "https://xplore.bme.hu/admission"
     ],
@@ -17700,7 +17685,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.bme.hu/education/bachelor-programmes",
+      "https://www.bme.hu/en",
       "https://stipendiumhungaricum.hu/about/",
       "https://xplore.bme.hu/admission"
     ],
@@ -17805,7 +17790,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.bme.hu/education/bachelor-programmes",
+      "https://www.bme.hu/en",
       "https://stipendiumhungaricum.hu/about/",
       "https://xplore.bme.hu/admission"
     ],
@@ -17859,7 +17844,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.bme.hu/education/bachelor-programmes",
+      "https://www.bme.hu/en",
       "https://stipendiumhungaricum.hu/about/",
       "https://xplore.bme.hu/admission"
     ],
@@ -17913,7 +17898,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.bme.hu/education/bachelor-programmes",
+      "https://www.bme.hu/en",
       "https://stipendiumhungaricum.hu/about/",
       "https://xplore.bme.hu/admission"
     ],
@@ -17967,7 +17952,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.bme.hu/education/bachelor-programmes",
+      "https://www.bme.hu/en",
       "https://stipendiumhungaricum.hu/about/",
       "https://xplore.bme.hu/admission"
     ],
@@ -18021,7 +18006,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.bme.hu/education/bachelor-programmes",
+      "https://www.bme.hu/en",
       "https://stipendiumhungaricum.hu/about/",
       "https://xplore.bme.hu/admission"
     ],
@@ -18238,7 +18223,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.elte.hu/en/bachelor",
+      "https://www.elte.hu/en",
       "https://stipendiumhungaricum.hu/about/",
       "https://apply.elte.hu/courses/course/149-bsc-computer-science"
     ],
@@ -18614,7 +18599,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.unibocconi.it/en/programs/bachelor-science",
+      "https://www.unibocconi.it/en/programs/bachelor-science-programs",
       "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions/admissions",
       "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/fees"
     ],
@@ -18669,7 +18654,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.unibocconi.it/en/programs/bachelor-science",
+      "https://www.unibocconi.it/en/programs/bachelor-science-programs",
       "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions/admissions",
       "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/fees"
     ],
@@ -18778,7 +18763,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.unibocconi.it/en/programs/bachelor-science",
+      "https://www.unibocconi.it/en/programs/bachelor-science-programs",
       "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions/admissions",
       "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/fees"
     ],
@@ -18833,7 +18818,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.unibocconi.it/en/programs/bachelor-science",
+      "https://www.unibocconi.it/en/programs/bachelor-science-programs",
       "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/application-and-admissions/admissions",
       "https://www.unibocconi.it/en/applying-bocconi/bachelor-and-law-programs/fees"
     ],
@@ -24028,7 +24013,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://unili.opencampus.com/en/studies/application-and-admission",
+      "https://www.uni.li/en",
       "https://www.uni.li/en/studies/application-and-admission",
       "https://www.uni.li/en/studies/plan-your-studies/study-costs-und-funding"
     ],
@@ -24517,7 +24502,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.eur.nl/en/education/bachelor",
+      "https://www.eur.nl/en/education/bachelor-programmes",
       "https://www.eur.nl/en/bachelor/international-bachelor-econometrics-and-operations-research/application"
     ],
     "dataset": "bachelor-atlas",
@@ -24621,7 +24606,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.eur.nl/en/education/bachelor",
+      "https://www.eur.nl/en/education/bachelor-programmes",
       "https://www.rsm.nl/education/bachelor/bsc-international-business-administration-iba/admission-application/"
     ],
     "dataset": "bachelor-atlas",
@@ -26797,7 +26782,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.ie.edu/university/studies/bachelor-degrees/",
+      "https://www.ie.edu/university/studies/academic-programs/",
       "https://www.ie.edu/university/admission/admission-process/admissions-rounds/",
       "https://www.ie.edu/university/admission/payment-methods/"
     ],
@@ -26907,7 +26892,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.ie.edu/university/studies/bachelor-degrees/",
+      "https://www.ie.edu/university/studies/academic-programs/",
       "https://www.ie.edu/university/admission/admission-process/admissions-rounds/",
       "https://www.ie.edu/university/admission/payment-methods/"
     ],
@@ -26962,7 +26947,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.ie.edu/university/studies/bachelor-degrees/",
+      "https://www.ie.edu/university/studies/academic-programs/",
       "https://www.ie.edu/university/admission/admission-process/admissions-rounds/",
       "https://www.ie.edu/university/admission/payment-methods/"
     ],
@@ -28327,7 +28312,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.unibe.ch/unibe/portal/content/e1006/e251033/e589879/Info_Anmeldebroschuere_A5_20251110_DE_WEB_ger.pdf",
+      "https://www.unibe.ch/unibe/portal/content/e1006/e251033/e589879/20260914_Info_Anmeldebroschuere_A5_DE_WEB_ger.pdf",
       "https://www.unibe.ch/studium/studieninteressierte/online_anmeldung_zum_studium/index_ger.html",
       "https://www.unibe.ch/studies/organizational_matters/renewal_of_semester_registration/fees/index_eng.html"
     ],
@@ -28383,7 +28368,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.unibe.ch/unibe/portal/content/e1006/e251033/e589879/Info_Anmeldebroschuere_A5_20251110_DE_WEB_ger.pdf",
+      "https://www.unibe.ch/unibe/portal/content/e1006/e251033/e589879/20260914_Info_Anmeldebroschuere_A5_DE_WEB_ger.pdf",
       "https://www.unibe.ch/studium/studieninteressierte/online_anmeldung_zum_studium/index_ger.html",
       "https://www.unibe.ch/studies/organizational_matters/renewal_of_semester_registration/fees/index_eng.html"
     ],
@@ -28439,7 +28424,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://www.unibe.ch/unibe/portal/content/e1006/e251033/e589879/Info_Anmeldebroschuere_A5_20251110_DE_WEB_ger.pdf",
+      "https://www.unibe.ch/unibe/portal/content/e1006/e251033/e589879/20260914_Info_Anmeldebroschuere_A5_DE_WEB_ger.pdf",
       "https://www.unibe.ch/studium/studieninteressierte/online_anmeldung_zum_studium/index_ger.html",
       "https://www.unibe.ch/studies/organizational_matters/renewal_of_semester_registration/fees/index_eng.html"
     ],
@@ -28814,7 +28799,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://nyuad.nyu.edu/en/academics/undergraduate-majors-and-minors.html",
+      "https://nyuad.nyu.edu/en/academics/undergraduate/majors-and-minors.html",
       "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html"
     ],
     "dataset": "bachelor-atlas",
@@ -28867,7 +28852,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://nyuad.nyu.edu/en/academics/undergraduate-majors-and-minors.html",
+      "https://nyuad.nyu.edu/en/academics/undergraduate/majors-and-minors.html",
       "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html"
     ],
     "dataset": "bachelor-atlas",
@@ -28920,7 +28905,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://nyuad.nyu.edu/en/academics/undergraduate-majors-and-minors.html",
+      "https://nyuad.nyu.edu/en/academics/undergraduate/majors-and-minors.html",
       "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html"
     ],
     "dataset": "bachelor-atlas",
@@ -29024,7 +29009,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://nyuad.nyu.edu/en/academics/undergraduate-majors-and-minors.html",
+      "https://nyuad.nyu.edu/en/academics/undergraduate/majors-and-minors.html",
       "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html"
     ],
     "dataset": "bachelor-atlas",
@@ -29077,7 +29062,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://nyuad.nyu.edu/en/academics/undergraduate-majors-and-minors.html",
+      "https://nyuad.nyu.edu/en/academics/undergraduate/majors-and-minors.html",
       "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html"
     ],
     "dataset": "bachelor-atlas",
@@ -29130,7 +29115,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://nyuad.nyu.edu/en/academics/undergraduate-majors-and-minors.html",
+      "https://nyuad.nyu.edu/en/academics/undergraduate/majors-and-minors.html",
       "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html"
     ],
     "dataset": "bachelor-atlas",
@@ -29183,7 +29168,7 @@
     "notes": null,
     "fixes": null,
     "sources": [
-      "https://nyuad.nyu.edu/en/academics/undergraduate-majors-and-minors.html",
+      "https://nyuad.nyu.edu/en/academics/undergraduate/majors-and-minors.html",
       "https://nyuad.nyu.edu/en/apply/undergraduate/apply/key-dates-and-deadlines.html"
     ],
     "dataset": "bachelor-atlas",
@@ -30619,7 +30604,7 @@
     "applyBy": "2027-03-01",
     "scholarships": "BI scholarships listed on a separate page",
     "sources": [
-      "https://bi.no/en/programmes-and-individual-courses/bachelor-programmes/Data-Science-for-Business",
+      "https://www.bi.no/en/programmes-and-individual-courses/bachelor-programmes/",
       "https://www.bi.no/en/programmes-and-individual-courses/admissions/tuition-fees/tuition-fee-bachelor-of-business-administration/"
     ],
     "dataset": "bachelor-atlas",
@@ -31048,8 +31033,7 @@
     "scholarships": null,
     "sources": [
       "https://ftn.uns.ac.rs/wp-content/uploads/2026/05/OAS-OSS_2026-27.pdf",
-      "https://ftn.uns.ac.rs/konkurs-za-upis-u-i-godinu-svih-stepena-studija-2026/",
-      "https://www.uns.ac.rs/index.php/en/international-cooperation/students-exchange/study-programs-in-english-language"
+      "https://ftn.uns.ac.rs/"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": "2026-11-09",
@@ -31097,7 +31081,7 @@
     "scholarships": null,
     "sources": [
       "https://ftn.uns.ac.rs/wp-content/uploads/2026/05/OAS-OSS_2026-27.pdf",
-      "https://ftn.uns.ac.rs/konkurs-za-upis-u-i-godinu-svih-stepena-studija-2026/"
+      "https://ftn.uns.ac.rs/"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": "2026-11-09",
@@ -32438,7 +32422,7 @@
     "fixes": null,
     "sources": [
       "https://uamd.edu.al/programe-bachelor/",
-      "https://uamd.edu.al/menaxhim-turizmi-kulturor/",
+      "https://uamd.edu.al/",
       "https://uamd.edu.al/vendime-te-senatit-akademik/",
       "https://umed.edu.al/wp-content/uploads/2026/03/Udhezim-nr.12-date-30.06.2023-Per-procedurat-e-aplikimit-dhe-regjistrimit-ne-institucionet-e-Arsimit-te-Larte-i-ndryshuar-2026.pdf",
       "https://umed.edu.al/wp-content/uploads/2026/03/Data-te-rendesishme-UMT-Pranimet-2026-2027-WEB-per-publikim.pdf"
@@ -33145,7 +33129,7 @@
     "sources": [
       "https://univet.hu/en/education/admission/fees-and-costs/",
       "https://univet.hu/en/education/admission/application-and-admission-requirements/",
-      "https://become-a-vet.univet.hu/"
+      "https://univet.hu/en/education/"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": "2026-12-23",
@@ -34350,7 +34334,7 @@
     "fixes": null,
     "sources": [
       "https://www.uni-weimar.de/en/studies/degree-programmes/visuelle-kommunikation-visual-communication/",
-      "https://www.uni-weimar.de/de/kunst-und-gestaltung/studium/informationen-fuer-studienbewerberinnen/bewerbung/bewerbung-in-den-studiengaengen-visuelle-kommunikation/bewerbung-ba-visuelle-kommunikation/"
+      "https://www.uni-weimar.de/de/universitaet/fakultaeten/kunst-und-gestaltung/studium/"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": "2026-12-23",
@@ -38014,7 +37998,7 @@
     "fixes": null,
     "sources": [
       "https://www.wu.ac.at/en/programs/application-and-admission/deadlines-rolling-admission",
-      "https://wu.ac.at/en/programs/masters-programs/masters-program-economics/overview/?amp=&amp="
+      "https://www.wu.ac.at/en/programs/masters-programs/masters-program-economics/overview"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": "2026-12-23",
@@ -38454,7 +38438,7 @@
     "sources": [
       "https://www.uni-mannheim.de/en/academics/before-your-studies/programs/masters-program-in-economics/",
       "https://www.vwl.uni-mannheim.de/en/academics/prospective-students-msc/admission-requirements/",
-      "https://vwl.uni-mannheim.de/studium/masterinteressierte/faq"
+      "https://www.vwl.uni-mannheim.de/studium/masterinteressierte/faq"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": "2026-12-23",
@@ -43446,9 +43430,8 @@
     "notes": "This is not a law degree. You cannot become a lawyer with it.",
     "fixes": null,
     "sources": [
-      "https://edu.mau.se/en/program/sgmre",
-      "https://mau.se/en/education/tuition-fees/",
-      "https://mau.se/en/study-education/programme/sgmre/"
+      "https://mau.se/en/study-education/programme/sgmre/",
+      "https://mau.se/en/education/tuition-fees/"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": "2026-12-23",

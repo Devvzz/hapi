@@ -113,6 +113,7 @@ The first dataset was researched before the build (31 Oct – 6 Nov 2026). On 22
 
 - `data/opportunities.json`: 460 opportunities. Each says who can apply by education level, and 158 have a nationality rule read from the official page, with a quote as evidence. Pages that set no nationality limit count as open to everyone. By default the app shows only what a student can apply to; the rest is listed as "does not apply to you" and can be shown on request.
 - `data/programs.json`: 832 programmes in 43 countries (10 checked in detail, the rest from an earlier atlas and later research, with a confidence level for tuition)
+- `npm run check:links` opens every source link and lists the pages that are gone; last run 25 Dec 2026
 - `data/costs.json`: 22 official fees and costs
 
 The data is for all students. Without an account, nothing about the student is stored on a server: everything stays in the browser. With an account, the same data is saved in one private row per user in Supabase (EU), protected by row-level security so only that user can read it.
