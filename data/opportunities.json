@@ -19769,5 +19769,513 @@
     "sourceUrl": "https://uamd.edu.al/hapet-aplikimi-per-bursa-shkembimi-erasmus-international-credit-mobility-ne-universitetin-kutahya-dumlupinar-turqi-per-studente-te-nivelit-te-pare-dhe-te-dyte-te-studimeve-bachelor-master/",
     "lastChecked": "2026-12-27",
     "note": "One semester in Türkiye, 15 February to 30 June 2027, only for bachelor and master students of the university in Durrës. The money is 800 euros a month plus 309 euros for travel. There is only 1 place, for business, politics, public administration, education or social sciences. You need an average of at least 8, English at B1, a CV, a motivation letter and your grades in English."
+  },
+  {
+    "id": "unishk-granada-social-work-2027",
+    "type": "exchange",
+    "title": "One week in Granada for social work students (University of Shkodra)",
+    "provider": "University of Shkodra \"Luigj Gurakuqi\" and Universidad de Granada",
+    "mode": "onsite",
+    "location": "Granada, Spain (for students in Shkodër)",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": null,
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": true,
+      "levels": [
+        "bachelor",
+        "master"
+      ]
+    },
+    "applyOpens": "2026-12-21",
+    "deadline": "2026-12-31",
+    "eventDates": "2027-02-22 to 2027-02-26",
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "erasmus",
+      "social work",
+      "spain",
+      "scholarship"
+    ],
+    "sourceUrl": "https://unishk.edu.al/njoftime/njoftimi-i-plote/scholarships-offered-by-universidad-de-granada-spain",
+    "lastChecked": "2026-12-27",
+    "note": "Five Erasmus+ scholarships for a one-week programme in Granada from 22 to 26 February 2027, about social work and human rights. Only for full-time bachelor and master students of the University of Shkodra in social work, and bachelor students must have finished the first year. You need an English certificate at level B1, a CV, your grades and a letter in English, all in one PDF. The page does not say how much money you get, so ask the university."
+  },
+  {
+    "id": "unishk-messina-semester-2027",
+    "type": "exchange",
+    "title": "Erasmus+ semester in Messina, Italy (University of Shkodra)",
+    "provider": "University of Shkodra \"Luigj Gurakuqi\" and University of Messina",
+    "mode": "onsite",
+    "location": "Messina, Italy (for students in Shkodër)",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": null,
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": true,
+      "levels": [
+        "bachelor",
+        "master"
+      ]
+    },
+    "applyOpens": "2026-12-15",
+    "deadline": "2026-12-31",
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "erasmus",
+      "semester abroad",
+      "italy",
+      "law",
+      "education",
+      "scholarship"
+    ],
+    "sourceUrl": "https://unishk.edu.al/njoftime/njoftimi-i-plote/scholarships-offered-by-university-of-messina-italy-2026",
+    "lastChecked": "2026-12-27",
+    "note": "Three Erasmus+ scholarships for a semester in Messina in education, law or natural sciences. Only for full-time students of the University of Shkodra. Bachelor students must have finished the first year and master students the first semester. You need a certificate of English or Italian and a list of the courses you want to take. The page names the summer semester in one place and the winter semester in another, so ask the university which one it is and how much money you get."
+  },
+  {
+    "id": "unishk-phd-sustainable-tourism-2027",
+    "type": "course",
+    "title": "PhD in Economics and Sustainable Tourism in Shkodër",
+    "provider": "University of Shkodra \"Luigj Gurakuqi\", Faculty of Economics",
+    "mode": "onsite",
+    "location": "Shkodër, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": [
+        "graduate"
+      ]
+    },
+    "applyOpens": "2026-12-07",
+    "deadline": "2027-01-11",
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "phd",
+      "economics",
+      "tourism"
+    ],
+    "sourceUrl": "https://unishk.edu.al/njoftime/njoftimi-i-plote/njoftim-per-hapjen-e-thirrjes-per-aplikime-ne-programin-e-studimit-doktorate-ne-ekonomi-dhe-turizem-i-qendrueshem-viti-akademik-2026-2027",
+    "lastChecked": "2026-12-27",
+    "note": "Ten places for a doctorate at the Faculty of Economics. Applications are open from 7 December 2026 to 11 January 2027. You hand in the papers at the faculty on working days between 10:00 and 12:00. The rules, the research topics and the list of papers are in the order on the page. The yearly fee: check yourself."
+  },
+  {
+    "id": "unishk-foscolo-seminar-2027",
+    "type": "conference",
+    "title": "Seminar on Ugo Foscolo and travel (call for papers, in Italian)",
+    "provider": "University of Shkodra \"Luigj Gurakuqi\" and CISVA",
+    "mode": "onsite",
+    "location": "Shkodër, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": null,
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": [
+        "graduate"
+      ]
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-31",
+    "eventDates": "2027-07-01",
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "literature",
+      "italian",
+      "research"
+    ],
+    "sourceUrl": "https://unishk.edu.al/njoftime/njoftimi-i-plote/call-for-papers-ciclo-internazionale-di-seminari-foscoliani-2027-foscolo-e-il-viaggio-luoghi-scritture-costumi",
+    "lastChecked": "2026-12-27",
+    "note": "A seminar in Shkodër on 1 July 2027 about the Italian poet Ugo Foscolo, part of a series in many countries. It is for researchers, doctoral students and young researchers in literature, translation or cultural history. Send a proposal in Italian by 31 January 2027 with a title, a summary of at most 200 words, 4 or 5 keywords and a short profile. The page does not mention a fee."
+  },
+  {
+    "id": "unishk-albanian-language-courses",
+    "type": "course",
+    "title": "Albanian language courses and certificate in Shkodër or online",
+    "provider": "University of Shkodra \"Luigj Gurakuqi\"",
+    "mode": "hybrid",
+    "location": "Shkodër, Albania or online",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": true,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "albanian",
+      "language",
+      "diaspora"
+    ],
+    "sourceUrl": "https://unishk.edu.al/universiteti-luigj-gurakuqi/fakultetet/fakulteti-i-shkencave-te-shoqerore/kurset-e-gjuhes-shqipe",
+    "lastChecked": "2026-12-27",
+    "note": "Courses from A1 to C2 for foreigners and for Albanians who live outside Albania, in the classroom or online. At the end of each level you get an official certificate of the university. If you already speak Albanian, you can apply only for the certificate exam. Good for people from the diaspora who want proof of their Albanian. The page gives no start date and we did not find the fee in the text, so ask before you sign up."
+  },
+  {
+    "id": "qfp-shkoder-all-courses",
+    "type": "course",
+    "title": "Short vocational courses in Shkodër (28 courses)",
+    "provider": "Public Vocational Training Centre Shkodër (AKPA)",
+    "mode": "onsite",
+    "location": "Shkodër, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": true,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "vocational",
+      "training",
+      "work"
+    ],
+    "sourceUrl": "https://aftesi.puna.gov.al/formation-centers-45.html",
+    "lastChecked": "2026-12-27",
+    "note": "The public training centre in Shkodër has 28 short courses with a certificate, for all ages. Examples: electrician, plumber, solar panels, car service, barber, hairdresser, receptionist, bar and restaurant, sewing, weaving and handmade soap. Most of the lessons are practice. Free if you are registered as unemployed at the job office. For everyone else the page gives no price, so ask the centre. You apply on e-Albania. The page gives no start date."
+  },
+  {
+    "id": "qfp-shkoder-graphic-design",
+    "type": "course",
+    "title": "Graphic design course in Shkodër",
+    "provider": "Public Vocational Training Centre Shkodër (AKPA)",
+    "mode": "onsite",
+    "location": "Shkodër, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": true,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "design",
+      "it",
+      "creative"
+    ],
+    "sourceUrl": "https://aftesi.puna.gov.al/drejtime-59.html",
+    "lastChecked": "2026-12-27",
+    "note": "You learn to make logos, posters, brochures and other designs with professional computer programs. The course has 360 lessons of 45 minutes, 4 a day on 5 days a week, and about 80% is practice. It is also offered in Tirana, Durrës, Elbasan and Korçë. Free if you are registered as unemployed at the job office. For everyone else the page gives no price, so ask the centre. You apply on e-Albania. The page gives no start date."
+  },
+  {
+    "id": "qfp-shkoder-network-technician",
+    "type": "course",
+    "title": "Computer network technician course in Shkodër",
+    "provider": "Public Vocational Training Centre Shkodër (AKPA)",
+    "mode": "onsite",
+    "location": "Shkodër, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": true,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "it",
+      "networks",
+      "technology"
+    ],
+    "sourceUrl": "https://aftesi.puna.gov.al/drejtime-85.html",
+    "lastChecked": "2026-12-27",
+    "note": "You learn how computer networks work and how to set up routers, servers and other devices. The course has 200 lessons of 45 minutes, 4 a day on 5 days a week, and about 80% is practice. You need basic computer skills. In Albania it is only offered in Shkodër and Tirana. Free if you are registered as unemployed at the job office. For everyone else the page gives no price, so ask the centre. You apply on e-Albania. The page gives no start date."
+  },
+  {
+    "id": "qfp-shkoder-digital-skills",
+    "type": "course",
+    "title": "Digital skills course in Shkodër (basic and intermediate)",
+    "provider": "Public Vocational Training Centre Shkodër (AKPA)",
+    "mode": "onsite",
+    "location": "Shkodër, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": true,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "it",
+      "digital skills",
+      "beginner"
+    ],
+    "sourceUrl": "https://aftesi.puna.gov.al/drejtime-109.html",
+    "lastChecked": "2026-12-27",
+    "note": "A course for using computers and the internet with confidence, based on the EU list of digital skills. The basic level has 66 lessons and the intermediate level 72, and a short test shows which level fits you. The public training centres in other cities offer it too. Free if you are registered as unemployed at the job office. For everyone else the page gives no price, so ask the centre. You apply on e-Albania. The page gives no start date."
+  },
+  {
+    "id": "qfp-shkoder-business-plan",
+    "type": "course",
+    "title": "Start and run a small business: course in Shkodër",
+    "provider": "Public Vocational Training Centre Shkodër (AKPA)",
+    "mode": "onsite",
+    "location": "Shkodër, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": true,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "startup",
+      "business",
+      "entrepreneurship"
+    ],
+    "sourceUrl": "https://aftesi.puna.gov.al/drejtime-92.html",
+    "lastChecked": "2026-12-27",
+    "note": "You learn the basics of running a small business: the business plan, marketing, money, staff and quality. The course has 250 lessons of 45 minutes, 4 a day on 5 days a week. The centre also has a second course only about the business plan. Useful before you apply for a startup grant. Free if you are registered as unemployed at the job office. For everyone else the page gives no price, so ask the centre. You apply on e-Albania. The page gives no start date."
+  },
+  {
+    "id": "qfp-shkoder-german",
+    "type": "course",
+    "title": "German course in Shkodër, A1 to B2",
+    "provider": "Public Vocational Training Centre Shkodër (AKPA)",
+    "mode": "onsite",
+    "location": "Shkodër, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": true,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "german",
+      "language"
+    ],
+    "sourceUrl": "https://aftesi.puna.gov.al/drejtime-99.html",
+    "lastChecked": "2026-12-27",
+    "note": "German at the public training centre, from A1 to B2. Each level has about 90 lessons of 45 minutes, 3 to 5 times a week. It can help you prepare for studies in Germany or Austria, but universities usually ask for a recognised exam such as Goethe or ÖSD on top. Language courses are the one kind that is not free for registered unemployed people, and the page gives no price, so ask the centre. You apply on e-Albania. The page gives no start date."
+  },
+  {
+    "id": "qfp-shkoder-english",
+    "type": "course",
+    "title": "English course in Shkodër, 4 levels",
+    "provider": "Public Vocational Training Centre Shkodër (AKPA)",
+    "mode": "onsite",
+    "location": "Shkodër, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": true,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "english",
+      "language"
+    ],
+    "sourceUrl": "https://aftesi.puna.gov.al/drejtime-98.html",
+    "lastChecked": "2026-12-27",
+    "note": "English at the public training centre in 4 levels. Each level has 90 lessons, 3 to 5 times a week, with the Headway books. You practise writing and speaking. For a university abroad you usually still need an exam such as IELTS or Cambridge. Language courses are the one kind that is not free for registered unemployed people, and the page gives no price, so ask the centre. You apply on e-Albania. The page gives no start date."
+  },
+  {
+    "id": "hamdi-bushati-hotel-management-dual",
+    "type": "course",
+    "title": "Hotel management in Shkodër: one year after high school, with paid work",
+    "provider": "Vocational school \"Hamdi Bushati\", Shkodër",
+    "mode": "onsite",
+    "location": "Shkodër, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": true,
+    "eligibility": {
+      "minAge": 16,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "tourism",
+      "hotel",
+      "paid work",
+      "vocational"
+    ],
+    "sourceUrl": "https://aftesi.puna.gov.al/drejtime-163.html",
+    "lastChecked": "2026-12-27",
+    "note": "A one-year programme after high school where you learn at school and work in a hotel or restaurant at the same time. In this kind of training the employer pays you at least 30% of the national minimum wage, and you must be 16 or older. At the end you get a professional certificate at level 5 of the Albanian framework. In Albania only this school and one in Korçë offer it. The page gives no start date or fee, so ask the school."
+  },
+  {
+    "id": "bashkia-shkoder-innovative-business-grant",
+    "type": "grant",
+    "title": "Shkodër city grant for innovative businesses (2027 call not out yet)",
+    "provider": "Bashkia Shkodër",
+    "mode": "onsite",
+    "location": "Shkodër, Albania",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null,
+      "nationality": {
+        "rule": "only",
+        "basis": "nationality",
+        "countries": [
+          "Albania"
+        ],
+        "regions": [],
+        "evidence": "shtetas shqiptarë mbi moshën 18 vjeç, banues në Bashkinë Shkodër",
+        "checked": "2026-12-27"
+      }
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "shkoder",
+      "albania",
+      "startup",
+      "grant",
+      "business"
+    ],
+    "sourceUrl": "https://bashkiashkoder.gov.al/wp-content/uploads/Aneksi-1-Thirrje-e-hapur.pdf",
+    "lastChecked": "2026-12-27",
+    "note": "Not open now. The city gave grants in 2026 for new business ideas and small businesses, and the first step closed on 22 May 2026. We found no 2027 call yet, but the city plans money for this call in its yearly budget, so check its website from April. In 2026 you had to be an Albanian citizen over 18 who lives in the municipality of Shkodër, with one idea, for example in IT, AI, tourism, environment or crafts. You had to add your own money: 20% of the grant."
   }
 ]
