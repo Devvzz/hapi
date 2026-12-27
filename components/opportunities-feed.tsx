@@ -19,7 +19,7 @@ import { tasteFrom } from "@/lib/taste";
 import { useOpportunityTexts } from "@/lib/opportunity-texts";
 import type { Opportunity, OpportunityType } from "@/lib/types";
 import { FindMore } from "./find-more";
-import { CalendarIcon, HeartIcon, Stars } from "./ui";
+import { ChatIcon, CalendarIcon, HeartIcon, Stars } from "./ui";
 
 const MODE = { get online() { return tr("common.online"); }, get onsite() { return tr("common.onSite"); }, get hybrid() { return tr("common.hybrid"); } } as const;
 
@@ -187,6 +187,10 @@ export function OpportunitiesFeed() {
         </p>
       )}
 
+      <p className="text-sm text-slate-600">
+        {trx("submit.cta", { link: (c) => <Link href="/submit" className="font-medium text-teal-700 underline">{c}</Link> })}
+      </p>
+
       <div className="grid gap-3 rounded-xl border border-slate-200 bg-panel p-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
         <input className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" placeholder={tr("opportunitiesFeed.searchEGAiViennaScholarship")} value={query} onChange={(e) => set({ query: e.target.value })} />
         <select aria-label={tr("opportunitiesFeed.typeOfOpportunity")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={type} onChange={(e) => set({ type: e.target.value })}>
@@ -306,6 +310,9 @@ export function OpportunitiesFeed() {
                     </>
                   ) : null}
                   <span className="text-violet-300">{tr("opportunitiesFeed.reviewsDetails")}</span>
+                </Link>
+                <Link href={`/opportunities/${o.id}#questions`} className="inline-flex items-center gap-1.5 rounded border border-slate-200 px-2 py-1 text-xs text-slate-700 hover:text-teal-800">
+                  <ChatIcon size={13} /> {tr("opportunitiesFeed.askOrComment")}
                 </Link>
                 <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="ml-auto text-xs text-teal-700 underline">
                   {tr("opportunitiesFeed.sourceCheckedLastchecked", { lastChecked: o.lastChecked })}

@@ -10,6 +10,7 @@ import { ShareHapi } from "./share-hapi";
 
 const FOOTER_LINKS = [
   { href: "/about", get label() { return tr("footer.aboutHapi"); } },
+  { href: "/submit", get label() { return tr("submit.footer"); } },
   { href: "/stats", get label() { return tr("common.hapiInNumbers"); } },
   { href: "/premium", get label() { return tr("common.premium"); } },
   { href: "/privacy", get label() { return tr("privacy.link"); } },

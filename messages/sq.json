@@ -454,7 +454,8 @@
     "likeWhatYouSaved": "E ngjashme me ato që ke ruajtur",
     "clearFilters": "Hiqi filtrat",
     "nothingFound": "Nuk u gjet asgjë me këta filtra. Hiqi ose provo një fjalë tjetër.",
-    "moreAreClosed": "{hidden} të tjera janë mbyllur tashmë."
+    "moreAreClosed": "{hidden} të tjera janë mbyllur tashmë.",
+    "askOrComment": "Pyet ose komento"
   },
   "opportunityDetail": {
     "checkFirst": "Kontrollo më parë",
@@ -1172,7 +1173,7 @@
     "profileTitle": "Profili",
     "profileHighlight": "yt",
     "profileSubtitle": "Hapi e kontrollon çdo mundësi dhe universitet sipas këtij profili. Ai mbetet në shfletuesin tënd, ose në llogarinë tënde nëse ke një.",
-    "universitiesKicker": "Studime jashtë vendit",
+    "universitiesKicker": "Studime afër shtëpisë ose jashtë",
     "universitiesTitle": "Universitete",
     "universitiesHighlight": "që të përshtaten",
     "universitiesSubtitle": "Çdo program me tarifën që do të paguaje, provimin e pranimit, tarifën e aplikimit dhe datat. Rregullat kontrollojnë së pari gjuhën dhe buxhetin; AI vetëm shpjegon.",
@@ -1247,7 +1248,8 @@
     "rulesReport": "Përdor \"Raporto\" për postime që shkelin rregullat dhe \"Blloko\" për të mos e parë më një person. Çdo raportim e shohim.",
     "ageTitle": "Nxënës të rinj",
     "ageText": "Nëse je nën 16 vjeç, pyet një prind para se të krijosh një llogari.",
-    "contact": "Pyetje, ose nuk hyn dot më në llogari? <link>Na shkruaj këtu</link>. Ajo faqe është publike, prandaj mos shkruaj të dhëna private."
+    "contact": "Pyetje, ose nuk hyn dot më në llogari? <link>Na shkruaj këtu</link>. Ajo faqe është publike, prandaj mos shkruaj të dhëna private.",
+    "savedSubmission": "Nëse shton një mundësi, Hapi ruan atë që shkruan në formular, gjuhën dhe kohën, pa emrin, email-in ose llogarinë tënde."
   },
   "counted": {
     "title": "Çfarë numëron Hapi",
@@ -1285,5 +1287,47 @@
     "notNow": "Jo tani",
     "cancel": "Anulo",
     "ok": "Në rregull"
+  },
+  "submit": {
+    "kicker": "Për kompani, universitete dhe studentë",
+    "heroTitle": "Shto një",
+    "heroHighlight": "mundësi",
+    "subtitle": "Ofron një praktikë, një bursë, një aktivitet ose një program studimi? Tregoju studentëve këtu. Është falas.",
+    "whoAreYou": "Kush je?",
+    "sender_company": "Kompani",
+    "sender_university": "Universitet ose shkollë",
+    "sender_organisation": "Organizatë tjetër",
+    "sender_student": "Student",
+    "whatIsIt": "Çfarë do të shtosh?",
+    "kind_opportunity": "Një mundësi",
+    "kind_event": "Një aktivitet lokal",
+    "kind_programme": "Një program studimi",
+    "kind_correction": "Një korrigjim",
+    "organisation": "Emri i organizatës",
+    "organisationHint": "Ajo që e ofron, për shembull kompania ose universiteti.",
+    "organisationMissing": "Të lutem shkruaj emrin e organizatës.",
+    "title": "Titulli",
+    "titleHint": "Për shembull: Praktikë verore në marketing, Tiranë",
+    "titleMissing": "Të lutem shkruaj një titull.",
+    "link": "Faqja zyrtare",
+    "linkHint": "Faqja ku studentët mund të lexojnë gjithçka dhe të aplikojnë.",
+    "linkMissing": "Të lutem shto adresën e plotë të faqes zyrtare.",
+    "deadline": "Dita e fundit për të aplikuar (nëse ka)",
+    "details": "Çfarë duhet të dinë studentët? (jo e detyrueshme)",
+    "detailsHint": "Kush mund të aplikojë, sa kushton ose sa paguhet, ku dhe kur. Të lutem mos shkruaj numra telefoni ose email-e private.",
+    "send": "Dërgo",
+    "failed": "Nuk u dërgua dot. Teksti yt është ende këtu, provo përsëri më vonë.",
+    "thanks": "Faleminderit!",
+    "sent": "Nuk shfaqet menjëherë. Më parë krahasohet me faqen zyrtare dhe shtohet nëse gjithçka përputhet.",
+    "another": "Shto edhe një",
+    "toOpportunities": "Shiko mundësitë",
+    "howItWorks": "Si funksionon",
+    "step1": "Ti e dërgon bashkë me linkun e faqes zyrtare.",
+    "step2": "Kontrollohet me dorë: data, çmimi dhe kush mund të aplikojë.",
+    "step3": "Nëse përputhet, studentët e shohin dhe mund të bëjnë pyetje e të shkruajnë vlerësime poshtë saj.",
+    "fair": "Askush nuk mund të paguajë për një vend më të mirë. Renditja varet vetëm nga ajo që i përshtatet studentit.",
+    "privacy": "Ruhet vetëm ajo që shkruan këtu, bashkë me gjuhën dhe kohën. Nuk duhet llogari.",
+    "cta": "Di një mundësi që mungon? <link>Shtoje këtu</link>.",
+    "footer": "Shto një mundësi"
   }
 }

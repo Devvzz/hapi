@@ -364,7 +364,7 @@ function Comments({ o, uid, comments, reload }: { o: Opportunity; uid: string | 
   }
 
   return (
-    <section className="space-y-4">
+    <section id="questions" className="scroll-mt-24 space-y-4">
       <div>
         <p className="text-xs font-medium uppercase tracking-[0.3em] text-violet-300">{tr("opportunityDetail.askAndAnswer")}</p>
         <h2 className="flex items-center gap-2 text-3xl font-extrabold">

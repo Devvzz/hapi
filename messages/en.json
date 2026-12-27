@@ -454,7 +454,8 @@
     "likeWhatYouSaved": "More like what you saved",
     "clearFilters": "Clear filters",
     "nothingFound": "Nothing found with these filters. Clear them or try another word.",
-    "moreAreClosed": "{hidden} more are already closed."
+    "moreAreClosed": "{hidden} more are already closed.",
+    "askOrComment": "Ask or comment"
   },
   "opportunityDetail": {
     "checkFirst": "Check first",
@@ -1172,7 +1173,7 @@
     "profileTitle": "Your",
     "profileHighlight": "profile",
     "profileSubtitle": "Hapi checks every opportunity and university against this. It stays in your browser, or in your account if you have one.",
-    "universitiesKicker": "Study abroad",
+    "universitiesKicker": "Study near home or abroad",
     "universitiesTitle": "Universities",
     "universitiesHighlight": "that fit you",
     "universitiesSubtitle": "Every programme with the fee you would pay, entry test, application fee and dates. Rules check language and budget first; the AI only explains.",
@@ -1247,7 +1248,8 @@
     "rulesReport": "Use \"Report\" for posts that break the rules and \"Block\" to stop seeing a person. We look at every report.",
     "ageTitle": "Young students",
     "ageText": "If you are under 16, ask a parent before you create an account.",
-    "contact": "Questions, or no access to your account any more? <link>Write to us here</link>. This page is public, so leave out private details."
+    "contact": "Questions, or no access to your account any more? <link>Write to us here</link>. This page is public, so leave out private details.",
+    "savedSubmission": "If you add an opportunity, Hapi saves what you write in the form, the language and the time, without your name, email or account."
   },
   "counted": {
     "title": "What Hapi counts",
@@ -1285,5 +1287,47 @@
     "notNow": "Not now",
     "cancel": "Cancel",
     "ok": "OK"
+  },
+  "submit": {
+    "kicker": "For companies, universities and students",
+    "heroTitle": "Add an",
+    "heroHighlight": "opportunity",
+    "subtitle": "Do you offer an internship, a scholarship, an event or a degree? Tell students about it here. It is free.",
+    "whoAreYou": "Who are you?",
+    "sender_company": "A company",
+    "sender_university": "A university or school",
+    "sender_organisation": "Another organisation",
+    "sender_student": "A student",
+    "whatIsIt": "What do you want to add?",
+    "kind_opportunity": "An opportunity",
+    "kind_event": "A local event",
+    "kind_programme": "A degree programme",
+    "kind_correction": "A correction",
+    "organisation": "Name of the organisation",
+    "organisationHint": "The one that offers it, for example the company or university.",
+    "organisationMissing": "Please write the name of the organisation.",
+    "title": "Title",
+    "titleHint": "For example: Summer internship in marketing, Tirana",
+    "titleMissing": "Please write a title.",
+    "link": "Official page",
+    "linkHint": "The page where students can read everything and apply.",
+    "linkMissing": "Please add the full web address of the official page.",
+    "deadline": "Last day to apply (if there is one)",
+    "details": "What should students know? (optional)",
+    "detailsHint": "Who can apply, what it costs or pays, where and when. Please do not write private phone numbers or emails.",
+    "send": "Send",
+    "failed": "That could not be sent. Your text is still here, please try again later.",
+    "thanks": "Thank you!",
+    "sent": "It does not appear at once. It is first compared with the official page, and added if everything fits.",
+    "another": "Add another one",
+    "toOpportunities": "See the opportunities",
+    "howItWorks": "How it works",
+    "step1": "You send the entry with a link to the official page.",
+    "step2": "It is checked by hand: date, price and who can apply.",
+    "step3": "If it fits, students see it, and can ask questions and write reviews under it.",
+    "fair": "Nobody can pay for a better place. The order only depends on what fits the student.",
+    "privacy": "Only what you write here is saved, with the language and the time. No account needed.",
+    "cta": "Do you know an opportunity that is missing? <link>Add it here</link>.",
+    "footer": "Add an opportunity"
   }
 }
