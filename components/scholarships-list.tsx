@@ -6,7 +6,8 @@ import { useMemo, useState } from "react";
 import { opportunities, programs } from "@/lib/data";
 import { formatDate } from "@/lib/dates";
 import { GROUP_LABEL } from "@/lib/education";
-import { compareMatches, matchOpportunity } from "@/lib/match";
+import { compareMatches, daysLeftLabel, matchOpportunity } from "@/lib/match";
+import { useOpportunityTexts } from "@/lib/opportunity-texts";
 import { useNow } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 import type { Opportunity } from "@/lib/types";
@@ -24,6 +25,7 @@ const VERDICT_TEXT = { get fits() { return tr("common.youCanApply"); }, get chec
 export function ScholarshipsList({ countries }: { countries: string[] }) {
   const [profile] = useProfile();
   const now = useNow();
+  const textsOf = useOpportunityTexts();
   const [showAll, setShowAll] = useState(false);
 
   const all = useMemo(() => {
@@ -76,11 +78,11 @@ export function ScholarshipsList({ countries }: { countries: string[] }) {
                 {o.eligibility.levels ? tr("scholarshipsList.forValue", { value: o.eligibility.levels.map((l) => GROUP_LABEL[l]).join(", ") }) : ""}
               </p>
               <p className="text-xs text-slate-600">
-                {tr("common.deadlineDate", { date: formatDate(o.deadline) })}
+                {tr("common.deadlineDate", { date: formatDate(o.deadline) })}{daysLeftLabel(m) && <strong className="font-medium text-rose-700"> ({daysLeftLabel(m)})</strong>}
                 {o.applyOpens ? tr("scholarshipsList.opensDate", { date: formatDate(o.applyOpens) }) : ""}
               </p>
               {m.reasons.length > 0 && <p className="text-xs text-slate-600">{m.reasons.join(" · ")}</p>}
-              {o.note && <p className="text-xs text-slate-500">{o.note}</p>}
+              {o.note && <p className="text-xs text-slate-500">{textsOf(o).note}</p>}
               <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-xs text-teal-700 underline">
                 {tr("common.officialPage")}
               </a>

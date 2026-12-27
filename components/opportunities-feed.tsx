@@ -3,19 +3,20 @@
 import { aiAllowed } from "@/lib/ai-consent";
 import { getLang, tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
-import { interestLabel, typeLabel } from "@/lib/i18n";
+import { interestLabel, placeLabel, typeLabel } from "@/lib/i18n";
 import { useMemo, useState } from "react";
 import { plain } from "@/lib/clean-text";
 import { track } from "@/lib/track";
 import Link from "next/link";
 import { opportunities } from "@/lib/data";
 import { formatDate, formatEventDates } from "@/lib/dates";
-import { compareMatches, costOf, matchOpportunity, type Match, type SortKey } from "@/lib/match";
+import { compareMatches, costOf, daysLeftLabel, isLocal, matchOpportunity, type Match, type SortKey } from "@/lib/match";
 import { EMPTY_HIDDEN, EMPTY_LOG, EMPTY_PLAN, EMPTY_SAVED, STORAGE, addLog, profileIsSet, topicsOf } from "@/lib/profile";
 import { useNow, useStored } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 import { useStats } from "@/lib/social";
 import { tasteFrom } from "@/lib/taste";
+import { useOpportunityTexts } from "@/lib/opportunity-texts";
 import type { Opportunity, OpportunityType } from "@/lib/types";
 import { FindMore } from "./find-more";
 import { CalendarIcon, HeartIcon, Stars } from "./ui";
@@ -24,7 +25,7 @@ const MODE = { get online() { return tr("common.online"); }, get onsite() { retu
 
 const TYPES: OpportunityType[] = [
   "hackathon", "competition", "certificate", "course", "summer-school", "internship", "job",
-  "scholarship", "grant", "conference", "exchange", "startup-program",
+  "scholarship", "grant", "conference", "exchange", "startup-program", "event",
 ];
 
 const PRICE_LIMITS = [0, 50, 100, 300]; // euro
@@ -36,8 +37,8 @@ const VERDICT_STYLE: Record<Match["verdict"], string> = {
 };
 const VERDICT_TEXT: Record<Match["verdict"], string> = { get fits() { return tr("opportunitiesFeed.fitsYou"); }, get check() { return tr("common.check"); }, get "not-eligible"() { return tr("opportunitiesFeed.notEligible"); } };
 
-type Filters = { type: string; maxPrice: number | null; sortKey: SortKey; travelOnly: boolean; certOnly: boolean; onlineOnly: boolean; soonOnly: boolean; showAll: boolean; query: string; limit: number };
-const START: Filters = { type: "all", maxPrice: null, sortKey: "match", travelOnly: false, certOnly: false, onlineOnly: false, soonOnly: false, showAll: false, query: "", limit: 30 };
+type Filters = { type: string; maxPrice: number | null; sortKey: SortKey; travelOnly: boolean; certOnly: boolean; onlineOnly: boolean; soonOnly: boolean; localOnly: boolean; showAll: boolean; query: string; limit: number };
+const START: Filters = { type: "all", maxPrice: null, sortKey: "match", travelOnly: false, certOnly: false, onlineOnly: false, soonOnly: false, localOnly: false, showAll: false, query: "", limit: 30 };
 
 // The filters stay as they were when the student opens an item and comes back.
 let last: Filters = START;
@@ -68,7 +69,7 @@ export function OpportunitiesFeed() {
   const [, setLog] = useStored(STORAGE.log, EMPTY_LOG);
 
   const [f, setF] = useState(lastFilters);
-  const { type, maxPrice, sortKey, travelOnly, certOnly, onlineOnly, soonOnly, showAll, query, limit } = f;
+  const { type, maxPrice, sortKey, travelOnly, certOnly, onlineOnly, soonOnly, localOnly, showAll, query, limit } = f;
   // Every change starts the list from the top again, unless it only shows more of it.
   const set = (patch: Partial<Filters>) => {
     const next = { ...f, limit: START.limit, ...patch };
@@ -78,9 +79,11 @@ export function OpportunitiesFeed() {
   const filtered = (Object.keys(START) as (keyof Filters)[]).some((k) => k !== "limit" && k !== "sortKey" && k !== "showAll" && f[k] !== START[k]);
   const [viewHidden, setViewHidden] = useState(false);
   const [why, setWhy] = useState<Record<string, string>>({});
+  const [explained, setExplained] = useState("");
   const [whyState, setWhyState] = useState<"idle" | "loading" | "error">("idle");
   const now = useNow();
   const stats = useStats();
+  const textsOf = useOpportunityTexts();
 
   // An item saved after it was hidden counts as saved.
   const hiddenItems = useMemo(() => opportunities.filter((o) => hiddenIds.includes(o.id) && !saved.includes(o.id)), [hiddenIds, saved]);
@@ -103,6 +106,7 @@ export function OpportunitiesFeed() {
         if (maxPrice !== null && (costOf(o) ?? (maxPrice === 0 ? 1 : 0)) > maxPrice) return false;
         if (travelOnly && o.travelPaid !== "full" && o.travelPaid !== "partial") return false;
         if (certOnly && !o.certificateIncluded) return false;
+        if (localOnly && !isLocal(o)) return false;
         if (onlineOnly && o.mode !== "online") return false;
         if (soonOnly && (m.daysLeft === null || m.closed || m.daysLeft > 30)) return false;
         if (words.length === 0) return true;
@@ -113,12 +117,16 @@ export function OpportunitiesFeed() {
     // Without a profile Hapi cannot say what fits, so everything still open is shown without labels.
     const sure = matching.filter(({ m }) => (profileIsSet(profile) ? m.verdict === "fits" : !m.closed));
     return { ranked: showAll ? matching : sure, hidden: matching.length - sure.length };
-  }, [now, profile, type, maxPrice, sortKey, showAll, travelOnly, certOnly, onlineOnly, soonOnly, query, viewHidden, hiddenItems, taste]);
+  }, [now, profile, type, maxPrice, sortKey, showAll, travelOnly, certOnly, onlineOnly, soonOnly, localOnly, query, viewHidden, hiddenItems, taste]);
 
   const budget = profile.opportunityBudget ?? null;
   const priceLimits = budget === null || PRICE_LIMITS.includes(budget) ? PRICE_LIMITS : [...PRICE_LIMITS, budget].sort((a, b) => a - b);
 
   const visible = ranked.slice(0, limit);
+  // Only these have a real reason to explain: the student can apply and it is about something they like.
+  const topFits = visible.filter(({ m }) => m.verdict === "fits" && m.hits.length > 0).slice(0, 8);
+  const topKey = `${getLang()} ${topFits.map(({ o }) => o.id).join(" ")}`; // the button comes back when the list, the profile or the language changes
+  const profileKey = JSON.stringify(profile);
   const known = profileIsSet(profile);
   const profileEmpty = !profile.nationality && profile.age === null && profile.interests.length === 0;
 
@@ -160,11 +168,12 @@ export function OpportunitiesFeed() {
       const res = await fetch("/api/why", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lang: getLang(), profile, ids: visible.slice(0, 8).map(({ o }) => o.id) }),
+        body: JSON.stringify({ lang: getLang(), profile, ids: topFits.map(({ o }) => o.id) }),
       });
       if (!res.ok) throw new Error(await res.text());
       const data = (await res.json()) as { lines: { id: string; line: string }[] };
       setWhy((w) => ({ ...w, ...Object.fromEntries(data.lines.map((l) => [l.id, l.line])) }));
+      setExplained(topKey + profileKey);
       setWhyState("idle");
     } catch {
       setWhyState("error");
@@ -199,6 +208,7 @@ export function OpportunitiesFeed() {
           <option value="cost">{tr("opportunitiesFeed.sortCheapest")}</option>
         </select>
         {([
+          ["localOnly", tr("opportunitiesFeed.nearYou")],
           ["travelOnly", tr("common.travelPaid")],
           ["certOnly", tr("opportunitiesFeed.certificateIncluded")],
           ["onlineOnly", tr("common.online")],
@@ -230,7 +240,7 @@ export function OpportunitiesFeed() {
             {tr("opportunitiesFeed.clearFilters")}
           </button>
         )}
-        {known && !viewHidden && <button onClick={explainTop} disabled={whyState === "loading" || visible.length === 0} className="rounded bg-teal-700 px-3 py-1.5 text-white disabled:opacity-50">
+        {known && !viewHidden && topFits.length > 0 && explained !== topKey + profileKey && <button onClick={explainTop} disabled={whyState === "loading"} className="rounded bg-teal-700 px-3 py-1.5 text-white disabled:opacity-50">
           {whyState === "loading" ? tr("opportunitiesFeed.writing") : tr("opportunitiesFeed.whyDoMyTopMatchesFit")}
         </button>}
         {whyState === "error" && <span className="text-rose-700">{tr("opportunitiesFeed.aiIsBusyTheRuleBased")}</span>}
@@ -254,11 +264,11 @@ export function OpportunitiesFeed() {
                     </Link>
                   </h2>
                 </div>
-                {known && <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${VERDICT_STYLE[m.verdict]}`}>{VERDICT_TEXT[m.verdict]}</span>}
+                {known && <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${VERDICT_STYLE[m.verdict]}`}>{m.verdict === "fits" && m.hits.length === 0 ? tr("opportunitiesFeed.youCanApply") : VERDICT_TEXT[m.verdict]}</span>}
               </div>
               <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-600">
                 {o.applyOpens && <div><dt className="inline font-medium">{tr("opportunitiesFeed.opens")} </dt><dd className="inline">{formatDate(o.applyOpens)}</dd></div>}
-                <div><dt className="inline font-medium">{tr("opportunitiesFeed.deadline")} </dt><dd className="inline">{formatDate(o.deadline)}</dd></div>
+                <div><dt className="inline font-medium">{tr("opportunitiesFeed.deadline")} </dt><dd className="inline">{formatDate(o.deadline)}{daysLeftLabel(m) && <strong className="font-medium text-rose-700"> · {daysLeftLabel(m)}</strong>}</dd></div>
                 {o.eventDates && <div><dt className="inline font-medium">{tr("opportunitiesFeed.event")} </dt><dd className="inline">{formatEventDates(o.eventDates)}</dd></div>}
                 {o.resultsDate && <div><dt className="inline font-medium">{tr("opportunitiesFeed.results")} </dt><dd className="inline">{formatDate(o.resultsDate)}</dd></div>}
               </dl>
@@ -266,13 +276,13 @@ export function OpportunitiesFeed() {
                 <span className="rounded bg-slate-100 px-2 py-0.5">{costLabel(o)}</span>
                 {travel && <span className="rounded bg-slate-100 px-2 py-0.5">{travel}</span>}
                 {o.certificateIncluded && <span className="rounded bg-slate-100 px-2 py-0.5">{tr("opportunitiesFeed.certificate")}</span>}
-                <span className="rounded bg-slate-100 px-2 py-0.5">{o.mode ? MODE[o.mode] : tr("opportunitiesFeed.formatTba")}{o.location ? ` · ${o.location}` : ""}</span>
+                <span className="rounded bg-slate-100 px-2 py-0.5">{o.mode ? MODE[o.mode] : tr("opportunitiesFeed.formatTba")}{o.location ? ` · ${placeLabel(o.location)}` : ""}</span>
               </div>
               {why[o.id] && <p className="rounded bg-teal-50 p-2 text-sm text-teal-900">{why[o.id]}</p>}
               {known && m.reasons.length > 0 && <p className="text-xs text-slate-600">{m.reasons.join(" · ")}</p>}
               {!viewHidden && taste(o).sameTopic && <p className="text-xs font-medium text-teal-800">{tr("opportunitiesFeed.likeWhatYouSaved")}</p>}
-              {o.discountNote && <p className="text-xs text-slate-600">{o.discountNote}</p>}
-              {o.note && <p className="text-xs text-slate-500">{o.note}</p>}
+              {o.discountNote && <p className="text-xs text-slate-600">{textsOf(o).discountNote}</p>}
+              {o.note && <p className="text-xs text-slate-500">{textsOf(o).note}</p>}
               <div className="mt-auto flex flex-wrap items-center gap-2 pt-2 text-sm">
                 <button onClick={() => toggleSaved(o)} className="rounded border border-teal-700 px-2 py-1 text-teal-800">
                   <span className="inline-flex items-center gap-1.5">

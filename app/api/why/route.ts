@@ -26,9 +26,11 @@ export async function POST(request: Request) {
     .filter((o) => o !== undefined)
     .map((o) => {
       const m = matchOpportunity(o, profile, new Date());
-      return { id: o.id, title: o.title, type: o.type, cost: o.costType, travel: o.travelPaid, deadline: o.deadline, tags: o.tags, ruleReasons: m.reasons };
+      return { id: o.id, title: o.title, type: o.type, about: o.note, tags: o.tags, matchingInterests: m.hits };
     });
-  if (items.length === 0) return Response.json({ lines: [] });
+  // Without a shared interest there is nothing honest to explain.
+  const explainable = items.filter((i) => i.matchingInterests.length > 0);
+  if (explainable.length === 0) return Response.json({ lines: [] });
 
   try {
     const result = await withModel((call) =>
@@ -37,11 +39,11 @@ export async function POST(request: Request) {
         system: RULES + answerIn(parsed.data.lang),
         output: Output.object({ schema: outputSchema }),
         prompt: `Student profile: ${JSON.stringify({ ...profile, nationality: profile.nationality || "unknown" })}
-Opportunities (with rule-based reasons already checked by code): ${JSON.stringify(items)}
-For each opportunity id, write one line "why this fits you". Base it only on the profile, the tags and the rule reasons. Never write an id. Do not add new facts.`,
+Opportunities (the code already checked that the student can apply): ${JSON.stringify(explainable)}
+For each opportunity id, write one line that tells the student what they would do or get there and how that connects to one of the matching interests. Be concrete and use only the facts in "about" and the title. A deadline, a date, a nationality, an age or "open to everyone" is not a reason why something fits, so never mention those. Do not start every line the same way. Never write an id. Do not add new facts.`,
       }),
     );
-    const lines = (result.output?.lines ?? []).filter((l) => items.some((i) => i.id === l.id));
+    const lines = (result.output?.lines ?? []).filter((l) => explainable.some((i) => i.id === l.id) && !/deadline|\bafat/i.test(l.line));
     return Response.json({ lines });
   } catch {
     return Response.json({ error: "AI unavailable" }, { status: 503 });

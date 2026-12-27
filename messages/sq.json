@@ -349,6 +349,7 @@
     "thenPlanTheMoneyInYour": "Pastaj planifiko paratë në <link>planin e kostove</link> dhe mbaji të gjitha datat në <link2>kalendar</link2>"
   },
   "liveStats": {
+    "events": "Aktivitete",
     "hackathons": "Hackathone",
     "competitions": "Gara",
     "certificates": "Certifikata",
@@ -401,6 +402,8 @@
     "language": "Gjuha"
   },
   "opportunitiesFeed": {
+    "youCanApply": "Mund të aplikosh",
+    "nearYou": "Në Shqipëri dhe Kosovë",
     "fitsYou": "Të përshtatet",
     "notEligible": "Nuk i plotëson kushtet",
     "costCheckYourself": "Kostoja: kontrolloje vetë",
@@ -1075,6 +1078,9 @@
     "veterinaryMedicine": "Mjekësi veterinare"
   },
   "match": {
+    "today": "sot",
+    "tomorrow": "nesër",
+    "inDays": "pas {days} ditësh",
     "openToLabel": "E hapur për {label}",
     "onlyForLabel": "Vetëm për {label}",
     "openWorldwide": "E hapur për të gjithë botën",
@@ -1121,10 +1127,7 @@
     "costsAboutCostAboveYourLimit": "Kushton rreth €{cost}, mbi kufirin tënd prej €{limit}",
     "costUnknownCheckItFitsYour": "Kosto e panjohur: kontrollo nëse e përballon buxheti yt",
     "matchesYourInterestInValue": "Përputhet me interesin tënd për {value}",
-    "deadlineInDaysleftDays": "Afati pas {daysLeft} ditësh",
-    "thisRoundIsClosed": "Ky raund është mbyllur",
-    "deadlineToday": "Afati është sot",
-    "deadlineTomorrow": "Afati është nesër"
+    "thisRoundIsClosed": "Ky raund është mbyllur"
   },
   "price": {
     "nonEuFeeYoursMayBeLower": "tarifa jashtë BE-së; tarifa për BE-në nuk jepet dhe shpesh është më e ulët",
@@ -1148,6 +1151,7 @@
     "dDaysAgo": "{d} ditë më parë"
   },
   "types": {
+    "event": "aktivitet",
     "hackathon": "hackathon",
     "competition": "garë",
     "certificate": "certifikatë",

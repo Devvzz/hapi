@@ -2,7 +2,7 @@
 
 import { getLang, tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
-import { typeLabel } from "@/lib/i18n";
+import { placeLabel, typeLabel } from "@/lib/i18n";
 import { capitalizeName } from "@/lib/user";
 import { track } from "@/lib/track";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -10,7 +10,8 @@ import Link from "next/link";
 import { formatDate, formatEventDates } from "@/lib/dates";
 import { opportunities } from "@/lib/data";
 import { GROUP_LABEL } from "@/lib/education";
-import { matchOpportunity } from "@/lib/match";
+import { daysLeftLabel, matchOpportunity } from "@/lib/match";
+import { useOpportunityTexts } from "@/lib/opportunity-texts";
 import { EMPTY_LOG, EMPTY_SAVED, STORAGE, addLog, profileIsSet } from "@/lib/profile";
 import { addComment, deleteComment, deleteReview, fetchComments, fetchReviews, myLikes, saveReview, setLike, timeAgo, useStats, type Comment, type Review } from "@/lib/social";
 import { useNow, useStored } from "@/lib/storage";
@@ -53,6 +54,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
   const account = useAccount();
   const [profile] = useProfile();
   const now = useNow();
+  const textsOf = useOpportunityTexts();
   const stats = useStats().get(o.id);
   const [saved, setSaved] = useStored(STORAGE.saved, EMPTY_SAVED);
   const [, setLog] = useStored(STORAGE.log, EMPTY_LOG);
@@ -124,18 +126,18 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
 
   const facts: [string, string][] = [
     [tr("common.applicationsOpen"), formatDate(o.applyOpens, now !== null)],
-    [tr("common.deadline"), formatDate(o.deadline, now !== null)],
+    [tr("common.deadline"), [formatDate(o.deadline, now !== null), m && daysLeftLabel(m)].filter(Boolean).join(" · ")],
     [tr("common.event"), formatEventDates(o.eventDates)],
     [tr("common.results"), formatDate(o.resultsDate, now !== null)],
     [tr("common.cost"), cost(o)],
     [tr("opportunityDetail.travel"), o.travelPaid === "full" ? tr("opportunityDetail.paidByOrganiser") : o.travelPaid === "partial" ? tr("opportunityDetail.partlyPaid") : o.travelPaid === "none" ? tr("opportunityDetail.notCovered") : tr("opportunityDetail.checkYourself")],
-    [tr("opportunityDetail.format"), [o.mode ? MODE[o.mode] : tr("common.tba"), o.location].filter(Boolean).join(" · ")],
+    [tr("opportunityDetail.format"), [o.mode ? MODE[o.mode] : tr("common.tba"), o.location && placeLabel(o.location)].filter(Boolean).join(" · ")],
     [tr("opportunityDetail.whoCanApply"), o.eligibility.levels ? sentence(o.eligibility.levels.map((l) => GROUP_LABEL[l]).join(", ")) : tr("opportunityDetail.notLimitedByEducationLevel")],
   ];
 
   return (
     <div className="space-y-10">
-      <PageHero kicker={`${typeLabel(o.type)} · ${o.provider}`} title={o.title} subtitle={o.note}>
+      <PageHero kicker={`${typeLabel(o.type)} · ${o.provider}`} title={o.title} subtitle={textsOf(o).note}>
         <div className="flex flex-col items-end gap-2">
           {m && <span className={`rounded-full border px-3 py-1 text-sm ${VERDICT()[m.verdict][1]}`}>{VERDICT()[m.verdict][0]}</span>}
           {stats && stats.reviews > 0 && (

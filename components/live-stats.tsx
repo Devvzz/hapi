@@ -19,6 +19,7 @@ const TYPE_LABEL: Record<string, string> = {
   get scholarship() { return tr("common.scholarships"); },
   get grant() { return tr("liveStats.grants"); },
   get conference() { return tr("liveStats.conferences"); },
+  get event() { return tr("liveStats.events"); },
   get exchange() { return tr("liveStats.exchanges"); },
   get "startup-program"() { return tr("liveStats.startupProgrammes"); },
 };

@@ -349,6 +349,7 @@
     "thenPlanTheMoneyInYour": "Then plan the money in your <link>cost plan</link> and keep every date in your <link2>calendar</link2>"
   },
   "liveStats": {
+    "events": "Events",
     "hackathons": "Hackathons",
     "competitions": "Competitions",
     "certificates": "Certificates",
@@ -401,6 +402,8 @@
     "language": "Language"
   },
   "opportunitiesFeed": {
+    "youCanApply": "You can apply",
+    "nearYou": "In Albania and Kosovo",
     "fitsYou": "Fits you",
     "notEligible": "Not eligible",
     "costCheckYourself": "Cost: check yourself",
@@ -1075,6 +1078,9 @@
     "veterinaryMedicine": "Veterinary medicine"
   },
   "match": {
+    "today": "today",
+    "tomorrow": "tomorrow",
+    "inDays": "in {days} days",
     "openToLabel": "Open to {label}",
     "onlyForLabel": "Only for {label}",
     "openWorldwide": "Open worldwide",
@@ -1121,10 +1127,7 @@
     "costsAboutCostAboveYourLimit": "Costs about €{cost}, above your limit of €{limit}",
     "costUnknownCheckItFitsYour": "Cost unknown: check it fits your budget",
     "matchesYourInterestInValue": "Matches your interest in {value}",
-    "deadlineInDaysleftDays": "Deadline in {daysLeft} days",
-    "thisRoundIsClosed": "This round is closed",
-    "deadlineToday": "Deadline is today",
-    "deadlineTomorrow": "Deadline is tomorrow"
+    "thisRoundIsClosed": "This round is closed"
   },
   "price": {
     "nonEuFeeYoursMayBeLower": "non-EU fee; the EU fee is not listed and is often lower",
@@ -1148,6 +1151,7 @@
     "dDaysAgo": "{d} days ago"
   },
   "types": {
+    "event": "event",
     "hackathon": "hackathon",
     "competition": "competition",
     "certificate": "certificate",
