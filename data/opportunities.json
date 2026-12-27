@@ -19730,5 +19730,44 @@
     "sourceUrl": "https://www.salto-youth.net/tools/european-training-calendar/training/ladder-to-inclusion-create-safer-international-mobilities-for-highly-vulnerable-young-people-online-course.15005/",
     "lastChecked": "2026-12-27",
     "note": "A free online course about safe trips abroad for young people who are in a difficult situation. You can start at any time. This is for people who work with young people or are active in a youth organisation. People from the Western Balkans can apply."
+  },
+  {
+    "id": "uamd-kutahya-erasmus-spring-2027",
+    "type": "exchange",
+    "title": "Erasmus+ semester in Kütahya, Türkiye, for Durrës students",
+    "provider": "Aleksandër Moisiu University of Durrës",
+    "mode": "onsite",
+    "location": "Kütahya, Türkiye",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "partial",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": true,
+      "levels": [
+        "bachelor",
+        "master"
+      ]
+    },
+    "applyOpens": "2026-12-21",
+    "deadline": "2027-01-19",
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "erasmus",
+      "business",
+      "education",
+      "albania"
+    ],
+    "sourceUrl": "https://uamd.edu.al/hapet-aplikimi-per-bursa-shkembimi-erasmus-international-credit-mobility-ne-universitetin-kutahya-dumlupinar-turqi-per-studente-te-nivelit-te-pare-dhe-te-dyte-te-studimeve-bachelor-master/",
+    "lastChecked": "2026-12-27",
+    "note": "One semester in Türkiye, 15 February to 30 June 2027, only for bachelor and master students of the university in Durrës. The money is 800 euros a month plus 309 euros for travel. There is only 1 place, for business, politics, public administration, education or social sciences. You need an average of at least 8, English at B1, a CV, a motivation letter and your grades in English."
   }
 ]
