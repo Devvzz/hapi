@@ -95,7 +95,7 @@ export const INTERESTS: { label: string; tags: string[]; types?: string[] }[] = 
   { label: "Startups", tags: ["startup", "entrepreneurship"], types: ["startup-program"] },
   { label: "Research", tags: ["research", "science", "physics", "maths", "math", "mathematics", "biology", "genetics", "astronomy", "stem"] },
   { label: "Cybersecurity", tags: ["security", "cybersecurity", "ctf"] },
-  { label: "Health", tags: ["health", "public-health", "medicine", "healthcare", "nursing", "pharmacy", "mental-health", "hospital", "psychology", "neuroscience"] },
+  { label: "Health", tags: ["health", "public-health", "medicine", "healthcare", "nursing", "pharmacy", "mental-health", "hospital", "psychology", "neuroscience", "veterinary", "dental", "first-aid"] },
   { label: "Sport", tags: ["sport", "football", "sport-science", "sport-management", "coaching", "olympic-movement"] },
   { label: "Arts", tags: ["arts", "art", "design", "music", "film", "photography", "theatre", "writing", "poetry", "journalism", "architecture", "fashion", "animation", "dance"] },
   { label: "Law & politics", tags: ["law", "politics", "policy", "human-rights", "diplomacy", "democracy", "parliament", "un", "united-nations", "peace", "debate", "model-un"] },
