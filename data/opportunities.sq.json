@@ -130,5 +130,1650 @@
  "salto-ladder-to-inclusion": {
   "of": "l6k674",
   "note": "Kurs falas online për udhëtime të sigurta jashtë vendit për të rinj në situatë të vështirë. Mund të fillosh kur të duash. Është për njerëz që punojnë me të rinj ose janë aktivë në një organizatë rinore. Mund të aplikojnë edhe njerëz nga Ballkani Perëndimor."
+ },
+ "code-humanity": {
+  "of": "1eldy1o",
+  "note": "Duhet të jesh në moshë madhore."
+ },
+ "start-hack-2027": {
+  "of": "5t3sis",
+  "note": "START Hack mbahet nga 17 deri më 19 mars 2027 në St. Gallen, Zvicër. Aplikimet janë të hapura deri më 28 shkurt 2027 dhe përgjigjet vijnë mes janarit dhe marsit. Çmimi kryesor është CHF 10,000. Në 2025 ishte falas, me ushqim, vend për të fjetur në ambientin e aktivitetit, ekipe me 2 deri 4 veta (mund të vije edhe vetëm) dhe rimbursim të pjesshëm të udhëtimit. Faqja e 2027 nuk thotë nëse kjo vlen ende, prandaj kontrolloje vetë."
+ },
+ "hackupc": {
+  "of": "1ekf8d6",
+  "note": "Edicioni 2026 (24 deri 26 prill) ka mbaruar. Datat për 2027 nuk janë shpallur ende. Rregulli i 2026 mbulonte gjysmën e udhëtimit, deri në EUR 120 nga Evropa.",
+  "discountNote": "Falas për pjesëmarrësit e pranuar."
+ },
+ "discover-citadel": {
+  "of": "1bf94sn",
+  "note": "Vetëm për studentë bachelor që diplomohen mes dhjetorit 2028 dhe qershorit 2030. Nuk është e hapur para universitetit."
+ },
+ "imagine-cup-2027": {
+  "of": "mearpc",
+  "note": "Aplikimet janë të hapura tani në Award Force. Afati është 28 shkurt 2027, ora 11:59 PM CST (mëngjesi i 1 marsit në Shqipëri). Duhet të jesh themelues ose drejtues i një startup-i studentor. Data e finales nuk është publikuar. Nuk përmendet asnjë tarifë."
+ },
+ "hult-prize": {
+  "of": "e216zh",
+  "note": "Garë startup-esh në ekip për studentë universiteti, ku fituesi merr 1M USD financim fillestar. Regjistrimet online për ciklin 2026/27 mbyllen më 28 shkurt 2027 në 23:59 GMT, pra në 00:59 të 1 marsit në Shqipëri. Ekipet kanë 2 deri 4 anëtarë, të gjithë të regjistruar në universitet dhe të paktën 18 vjeç deri më 28 shkurt 2027. Dërgon një video prezantimi 4-minutëshe në anglisht dhe një prezantim në PDF për një biznes që mbështet një objektiv të OKB-së. Raundet kombëtare janë nga marsi në maj dhe finalja është në shtator. Kostoja e pjesëmarrjes dhe mbulimi i udhëtimit nuk tregohen, prandaj kontrolloji vetë."
+ },
+ "cs50-cert": {
+  "of": "3dk4kj",
+  "note": "Certifikatë CS50 falas me 70% ose më shumë në të gjitha detyrat dhe në projektin përfundimtar. Periudha aktuale zgjat deri më 30 qershor 2027; puna nga 2026 bartet nëse zgjatet. Certifikata e verifikuar e edX është me pagesë dhe e veçantë.",
+  "discountNote": "Certifikatë CS50 falas me 70% ose më shumë. Certifikata e verifikuar e edX është e veçantë."
+ },
+ "cisco-intro-cyber": {
+  "of": "1dhnvg6",
+  "note": "Kurs falas me ritmin tënd. Nuk është konfirmuar nëse përfshihet një certifikatë."
+ },
+ "az-900": {
+  "of": "zyccap",
+  "discountNote": "Çmimi ndryshon sipas shtetit ku jepet provimi. Studentët e caktojnë përmes Certiport."
+ },
+ "cern-summer": {
+  "of": "3cmkh3",
+  "note": "Thirrja 2027 është e hapur deri më 21 janar 2027, ora 23:59 e Gjenevës, dhe titulli thotë se është për shtetet anëtare dhe jo anëtare. Fillimi ideal është 14 qershor 2027 dhe kontrata zgjat rreth 2 muaj. Duhet të jesh student bachelor ose master me të paktën 6 semestra universiteti të përfunduar deri në fillim, dhe jo student doktorature. Merr 94 CHF në ditë dhe prej tyre duhet të paguash sigurimin shëndetësor. Ndihma për udhëtimin varet nga situata jote. Të duhen CV, letër reference akademike, vërtetim studenti dhe lista e notave, në anglisht ose frëngjisht.",
+  "discountNote": "Me pagesë për ty: 94 CHF në ditë plus sigurim shëndetësor."
+ },
+ "jetbrains-intern": {
+  "of": "1m1hspx",
+  "note": "Praktika me pagesë për studentë dhe të sapodiplomuar. Projektet publikohen dy herë në vit dhe mund të aplikosh për deri në pesë. Punon nga shtëpia ose në zyrë në Evropë, sipas projektit. JetBrains merr kryesisht praktikantë që jetojnë në BE, Mbretëri të Bashkuar, Serbi ose Armeni, dhe duhet të kesh të drejtë pune aty ku jeton. Datat e 2027 nuk shfaqen ende.",
+  "discountNote": "Praktikë me pagesë."
+ },
+ "iaeste": {
+  "of": "18tnouq",
+  "note": "Faqja e rendit Shqipërinë, me 0 praktika kur e kontrolluam. Kostoja: kontrolloje vetë.",
+  "discountNote": "Praktika me pagesë, sipas IAESTE."
+ },
+ "czech-albania": {
+  "of": "1dxta6t",
+  "note": "Rezultatet i shpall partneri shqiptar në fund të prillit 2027. Dokumentet e aplikimit duhen në çekisht."
+ },
+ "erasmus-mundus": {
+  "of": "1ujmw3g",
+  "note": "Çdo master cakton afatin e vet. Bursa të plota për kandidatët më të mirë."
+ },
+ "stipendium-hungaricum": {
+  "of": "ciynoe",
+  "note": "Afati për 2027/28 u shty nga 15 janari në 1 shkurt 2027, ora 14:00 (ora hungareze). Thirrja është për bachelor, master, master të integruar dhe doktoraturë. Shqipëria dhe Kosova janë të dyja në listën e shteteve partnere për studime të plota, por duhet të aplikosh edhe te ministria jote e arsimit, e cila duhet të të propozojë. Ajo ministri cakton datën e vet, që mund të jetë më herët: kontrolloje vetë. Nuk paguan shkollim, merr rreth EUR 120 në muaj (më shumë për doktoraturë) dhe një vend falas në konvikt ose rreth EUR 110 në muaj për qiranë. Kjo nuk i mbulon të gjitha kostot e jetesës dhe udhëtimi nuk paguhet. Duhet të jesh 18 vjeç deri më 31 gusht 2027. Rezultatet përfundimtare vijnë nga fundi i qershorit 2027, në qershor ose korrik."
+ },
+ "turkiye-burslari": {
+  "of": "7l5xr2",
+  "note": "Aplikim online falas. Datat e 2027 nuk janë konfirmuar."
+ },
+ "eye-2027": {
+  "of": "icenow",
+  "note": "Regjistrimi për pjesëmarrësit hapet në shkurt 2027. Hyrja është falas, por udhëtimin dhe qëndrimin në Strasburg i paguan vetë. Thirrja që grupet të marrin ndihmë financiare u mbyll më 13 nëntor 2026. Dy thirrje janë ende të hapura: organizatat rinore mund të ofrojnë një aktivitet në EYE Village deri më 6 janar 2027, dhe grupet e reja muzikore mund të hyjnë në konkursin e muzikës deri më 15 shkurt 2027."
+ },
+ "alpbach-2027": {
+  "of": "px58o6",
+  "note": "Aplikimet për bursë janë nga 1 deri më 31 mars 2027. Bursa mbulon tarifën dhe akomodimin, jo ushqimin ose udhëtimin, por mund të kërkosh ndihmë shtesë nëse ka fonde. Për moshat 18 deri 30 vjeç në kohën e forumit (deri 35 për shtetasit e Jugut Global), me anglishte B2, dhe vetëm për ata që marrin bursën për herë të parë. Duhet të qëndrosh gjatë gjithë aktivitetit.",
+  "discountNote": "Rreth 350 bursa në vit për ata që marrin pjesë për herë të parë."
+ },
+ "web-summit-2026": {
+  "of": "1vq8qkz",
+  "note": "Edicioni 2026 ka mbaruar. I radhës është nga 8 deri më 11 nëntor 2027 në MEO Arena në Lisbonë. Faqja e biletave ofron tani dy bileta 2027 me çmimin e një bilete, por nuk tregon as çmim, as datë mbarimi. Oferta e mëparshme prej EUR 950 për dy bileta vlente deri më 20 nëntor 2026. Nuk shfaqet biletë për studentë.",
+  "discountNote": "Pa taksën e shitjes."
+ },
+ "copernicus-food": {
+  "of": "19u6pqr",
+  "note": "Faqja përshkruan një edicion të kaluar (19-20 shtator 2019, Leicester). Nuk është shpallur edicion i ri. Pjesëmarrësit ishin nga BE-ja, Norvegjia dhe Islanda, prandaj studentët shqiptarë mund të mos pranohen."
+ },
+ "sheffield-quantum": {
+  "of": "15xfu8b",
+  "note": "Tarifa për studentë tani është GBP 330 (tarifa normale që nga 15 dhjetori 2026). Të tjerët paguajnë GBP 420. Regjistrimi mbyllet më 15 janar 2027. Akomodimi nuk përfshihet.",
+  "discountNote": "Tarifa shumë e hershme për studentë vlente deri më 18 nëntor 2026."
+ },
+ "uva-summer": {
+  "of": "14pdjob",
+  "note": "Datat janë për kursin Urban Studies (3 javë). Kurset e tjera verore të UvA kanë datat e veta. Afati i hershëm është 7 shkurt 2027 (vendimi deri më 5 mars), afati normal 21 mars 2027 (vendimi deri më 12 prill). Tarifa për studentë EUR 1850, banimi sipas dëshirës EUR 1250, plus EUR 25 tarifë aplikimi. Detajet e 2027 janë të përkohshme deri më 1 dhjetor 2026. Kujt i duhet vizë, i thuhet të përdorë afatin e hershëm.",
+  "discountNote": "Ka bursa verore dhe dimërore; kontrollo nëse i plotëson kushtet."
+ },
+ "utrecht-summer": {
+  "of": "npnejy",
+  "note": "Kurset e 2027 publikohen pak nga pak dhe secili ka datat, tarifën dhe afatin e vet. Për shembull, Data Science: Programming with Python është nga 5 deri më 9 korrik 2027 për EUR 1,095, dhe Game Design and Development nga 12 deri më 16 korrik për EUR 650. Banimi për studentë paguhet veçmas, EUR 325 në javë, dhe është i mundur nga 10 korriku deri më 27 gusht 2027. Disa kurse nuk kanë bursa, prandaj kontrollo kursin që do."
+ },
+ "yeys-2027": {
+  "of": "6sgimn",
+  "note": "Thirrja 2027 nuk është publikuar ende. Të gjitha kushtet këtu janë nga edicioni 2026: udhëtimi dhe hoteli mbulohen, një shkollë për shtet me një nxënës 16 deri 18 vjeç dhe një mësues, plus 43 vende për të rinj 18 deri 25 vjeç që aplikojnë vetë ose përmes një grupi rinor. Duhet të jetosh në BE, në një vend kandidat si Shqipëria, ose në Mbretërinë e Bashkuar. Thirrja 2026 u mbyll më 30 nëntor 2025 dhe aktiviteti u mbajt nga 19 deri më 20 mars 2026. Kontrolloje vetë së shpejti."
+ },
+ "youthdig-2027": {
+  "of": "1uxlclu",
+  "note": "Aplikimet për 2027 hapen në janar në këtë faqe. Në 2026 periudha ishte nga 26 janari deri më 16 shkurt. YOUthDIG mbahet pak para EuroDIG, i cili është nga 12 deri më 14 maj 2027 në Bernë, Zvicër. Ditët e sakta të YOUthDIG nuk janë publikuar ende.",
+  "discountNote": "I financuar plotësisht sipas EuroDIG. Për grantin duhen përfunduar të gjitha pjesët."
+ },
+ "isoc-youth-2027": {
+  "of": "1i4tleo",
+  "note": "Cikli 2027 nuk u gjet. Faqja zyrtare tregonte 18 nëntor 2025 për ciklin e fundit; faqe të tjera thonë 2 dhjetor. Kandidatët duhet të mund të udhëtojnë, por nuk munda të konfirmoj që udhëtimi financohet. Kontrolloje vetë. Kostoja: kontrolloje vetë."
+ },
+ "junctionx-tirana": {
+  "of": "1etx29a",
+  "note": "Edicioni 2026 u mbajt nga 19 deri më 21 qershor 2026. Në faqet që kontrolluam nuk është shpallur edicion për 2027."
+ },
+ "coe-democracy-hack": {
+  "of": "1ojpxop",
+  "note": "Edicioni 2026 ka mbaruar. Nuk është shpallur edicion për 2027. I hapur për banorët e 46 shteteve anëtare të Këshillit të Evropës (edhe Shqipëria)."
+ },
+ "oyw-tokyo-2027": {
+  "of": "1d2i64k",
+  "note": "Kontrollo vetë datat e bursave dhe tarifën.",
+  "discountNote": "Priten bursa, por kushtet e 2027 dhe tarifa e delegatëve nuk janë publikuar."
+ },
+ "see-15": {
+  "of": "n2kpgt",
+  "note": "Detajet vijnë së shpejti. Kostoja nuk është publikuar. SEE 5 në 2016 ishte falas, por kjo nuk është konfirmuar këtu. Ekziston një faqe SEE Fellowship. Kontrolloje vetë. Kostoja: kontrolloje vetë."
+ },
+ "dynatrace-2027": {
+  "of": "1mzv6bs",
+  "note": "Shpalljet verore 2027 që njihnim nuk janë më online, prandaj vendet mund të jenë zënë: shiko vetë faqen e punësimit. Shpallja e fundit thoshte: kohë e plotë 38.5 orë në javë, të paktën 4 javë për HTL ose 6 javë për universitet, EUR 2,139 bruto në muaj për HTL dhe EUR 2,632 për studentë universiteti. Për studentët jashtë BE-së vlejnë rregullat austriake të lejes së punës.",
+  "discountNote": "Me pagesë për ty: EUR 2,139 bruto në muaj për nxënës HTL."
+ },
+ "axians-summer": {
+  "of": "qcklo0",
+  "note": "Aplikimet për Sommerpraktikum 2027 hapen në dhjetor 2026 (gabimi i mëparshëm është ndrequr). Praktika është në korrik ose gusht. Aplikimet e vonuara nuk pranohen. Paga, vendet dhe afati nuk tregohen."
+ },
+ "energie-ag-2027": {
+  "of": "1l4sy7g",
+  "note": "Kjo shpallje është për degët tregtare, dhe shpallje të tjera mbulojnë fusha të tjera. Mosha 16 vjeç deri më 1 korrik. Burimi është një faqe pune, jo Energie AG.",
+  "discountNote": "Me pagesë për ty: nga EUR 1,518 në muaj."
+ },
+ "frequentis": {
+  "of": "mtq4xh",
+  "note": "Ofertë e përgjithshme për studentë me një rrjet talentesh. Nuk u gjet shpallje për verën 2027. Paga dhe datat nuk janë konfirmuar. Kontrolloje vetë."
+ },
+ "gsoc": {
+  "of": "1wqfbwi",
+  "note": "Aplikimet e kontribuesve për 2027 janë nga 15 deri më 30 mars, ora 18:00 UTC. Projektet e pranuara shpallen më 29 prill dhe programimi fillon më 24 maj. Duhet të jesh 18 vjeç ose më shumë kur regjistrohesh, dhe është menduar për fillestarë në open source. Punon online me një mentor dhe paguhesh vetëm nëse kalon vlerësimet. Fillo të flasësh me organizatat para marsit.",
+  "discountNote": "Pagesë për ty; shuma varet nga shteti dhe madhësia e projektit."
+ },
+ "outreachy": {
+  "of": "oq4wdy",
+  "note": "Për njerëz që në teknologji janë të nënpërfaqësuar ose të diskriminuar aty ku jetojnë. Outreachy po kërkon sponsorë për një raund në maj 2027, por datat e aplikimit nuk janë publikuar. Vitin e kaluar periudha ishte vetëm një javë, nga 6 deri më 13 shkurt 2026, prandaj kontrollo faqen nga fundi i janarit dhe regjistrohu në listën e email-eve. Raundi i dhjetorit 2026 ka filluar tashmë, deri në fillim të marsit 2027.",
+  "discountNote": "Me pagesë për ty: USD 7,000 gjithsej."
+ },
+ "mlh-fellowship": {
+  "of": "1yij8oj",
+  "note": "Program 12-javor nga shtëpia ku punon në projekte të vërteta softueri, rreth 20 orë në javë. Grupi i pranverës 2027 është nga 25 janari deri më 16 prill dhe aplikimet mbyllen më 4 janar 2027. Lexohen sipas radhës që vijnë, prandaj apliko herët. Duhet të jesh mbi 18 vjeç dhe online gjatë orarit të punës në një zonë orare të SHBA-së, Mbretërisë së Bashkuar ose Indisë. Vetëm disa programe paguajnë dhe shuma nuk tregohet. Grupe të reja fillojnë çdo disa muaj.",
+  "discountNote": "Pagesë për mësimin."
+ },
+ "lfx-mentorship": {
+  "of": "102wg5",
+  "note": "Mentorim nga shtëpia në projekte open source, me tre periudha në vit. Projektet e pranverës 2027 dalin në faqe rreth mesit të janarit dhe aplikimet qëndrojnë të hapura rreth 4 javë. Çdo projekt cakton datat e veta. Për shembull, RISC-V pranon aplikime nga 8 janari deri më 7 shkurt 2027 (fundi i ditës kudo në botë) për një periudhë nga 1 marsi deri më 31 maj. Deri në tre aplikime për periudhë. Jo çdo projekt paguan, prandaj kontrollo para se të aplikosh.",
+  "discountNote": "Shumë programe paguajnë."
+ },
+ "thiel-fellowship": {
+  "of": "exew5c",
+  "note": "Grant prej USD 250,000 për dy vjet për njerëz që ndërtojnë diçka në vend që të ndjekin universitetin. Duhet të jesh 22 vjeç ose më i ri, pa diplomë universiteti. Aplikimet pranohen gjithë vitin, pa afat. Nuk tregohet kufizim shtetësie.",
+  "discountNote": "USD 250,000 për dy vjet."
+ },
+ "emergent-ventures": {
+  "of": "1dzvk3f",
+  "note": "Grante për projekte ambicioze. Kandidatët duhet të jenë të paktën 13 vjeç. I hapur për gjithë botën, pa kufizim shtetësie të treguar. Pa afate, dhe madhësia e grantit nuk është publikuar."
+ },
+ "diamond-challenge": {
+  "of": "1iczoq5",
+  "note": "Edicioni 2027. Ekipe me 2 deri 4 nxënës shkolle të mesme 14 deri 18 vjeç plus një këshilltar i rritur (21+). Punimet dorëzohen deri më 14 janar 2027, ora 5 PM EST. Ekipet që kalojnë njoftohen më 10 shkurt 2027, finalistët më 9 mars 2027. Çmimet janë USD 12,000, 8,000 dhe 4,500. Nuk përmendet tarifë. I hapur për gjithë botën."
+ },
+ "conrad-challenge": {
+  "of": "47z7f7",
+  "note": "Mosha 13 deri 18 vjeç, ekipe me 2 deri 5 veta. Faza Activation u mbyll më 29 tetor 2026; tarifa për fazën Innovation është USD 499. I hapur për ekipe nga të gjitha vendet.",
+  "discountNote": "USD 499 për ekip në fazën Innovation; ka ndihmë financiare. Fazat e mëparshme janë falas."
+ },
+ "breakthrough-junior": {
+  "of": "v7pq6l",
+  "note": "Dorëzimet e 2026 u mbyllën më 15 shtator 2026. Finalistët dhe fituesit rajonalë u shpallën më 10 dhjetor 2026, data e fituesit ende nuk dihet. Edicioni 2027 nuk është shpallur. Nuk përmendet tarifë."
+ },
+ "bl4s-2027": {
+  "of": "1j7ptnc",
+  "note": "Falas, pa tarifa regjistrimi. Ekipe nxënësish të shkollave të mesme nga gjithë bota. Propozimet nga dhjetori 2026 deri më 12 mars 2027 (23:59 CET). Fituesit shpallen në verën 2027, puna me rrezen e grimcave është në fund të shtatorit 2027 në CERN, DESY ose ELSA."
+ },
+ "ggj-2027": {
+  "of": "1v49axz",
+  "note": "Ndërto një lojë për pak ditë me njerëz të tjerë në një vend afër teje, nga 25 deri më 31 janar 2027. Regjistrimi për pjesëmarrës është i hapur që nga 1 dhjetori 2026 dhe fillestarët janë të mirëpritur. Zgjidh një vend në hartën zyrtare, sepse secili cakton ditët, moshën dhe koston e vet. Disa vende janë falas dhe disa pranojnë vetëm mbi 18 vjeç. GGJ Next është një version i veçantë për moshat 10 deri 18."
+ },
+ "advent-of-code-2026": {
+  "of": "1dqrb5e",
+  "note": "Gjëegjëzat hapen nga 1 dhjetori në mesnatë EST. Faqja nuk tregon sa ditë zgjat ose kur mbaron. Falas."
+ },
+ "climatelaunchpad": {
+  "of": "874jox",
+  "note": "Edicioni 2026 ka mbaruar (finalja botërore 14 tetor 2026, Singapor). Shqipëria nuk është në listën e shteteve pjesëmarrëse. Edicioni 2027 nuk është shpallur."
+ },
+ "eit-jumpstarter": {
+  "of": "1sv0nbs",
+  "note": "Edicioni i radhës hapet për aplikime në fillim të 2027, ende pa datë të saktë. Mund të lësh email-in në faqe që të të njoftojnë. Shqipëria pranohet si vend i asociuar në Horizon Europe. Nuk ka tarifa dhe çmimet ishin EUR 2,500 deri 10,000. Afati i 2026 ishte 17 maj."
+ },
+ "ioi-2027": {
+  "of": "1ty714q",
+  "note": "Hyrja bëhet vetëm përmes përzgjedhjes së ekipit kombëtar. Kostoja: kontrolloje vetë."
+ },
+ "ioai-2027": {
+  "of": "1lfsh1y",
+  "note": "Hyrja bëhet përmes përzgjedhjes kombëtare. Ekipi i Shqipërisë vjen nga Olimpiada Kombëtare e Inteligjencës Artificiale (STEM Hub Albania), sipas faqes së shteteve të IOAI. Kostoja: kontrolloje vetë."
+ },
+ "huawei-ict-2027": {
+  "of": "pzypvp",
+  "note": "Faqja burim është vetëm për Uzbekistanin (rajoni Lindja e Mesme dhe Azia Qendrore). Aty regjistrimi për drejtimin Practice u mbyll më 31 tetor 2026; regjistrimi për drejtimin Innovation është i hapur deri më 31 dhjetor 2026; finalja botërore është në Kinë nga maji në qershor 2027. Nuk u gjet informacion regjistrimi 2026-2027 për Shqipërinë ose Evropën. Pyet Huawei ICT Academy të universitetit tënd."
+ },
+ "github-foundations": {
+  "of": "109rsbq",
+  "note": "Tarifa e provimit hiqet për studentët e verifikuar përmes GitHub Education; kuponi vlen kur paguan te PSI. Jepe provimin brenda 60 ditëve nga regjistrimi.",
+  "discountNote": "Tarifa e provimit hiqet për studentët e verifikuar përmes GitHub Education."
+ },
+ "oracle-oci-foundations": {
+  "of": "x8zs79",
+  "discountNote": "Oracle thotë se të gjitha kurset dhe certifikatat Foundations mbeten falas."
+ },
+ "cisco-ccst": {
+  "of": "xdrfhf",
+  "discountNote": "Çmimi ndryshon sipas rajonit."
+ },
+ "duolingo-english": {
+  "of": "1atfoz3",
+  "note": "Çmimi është nga burime dytësore që nga shkurti 2025. Konfirmoje kur paguan."
+ },
+ "ielts-albania": {
+  "of": "1eyabke",
+  "note": "Tarifa zyrtare është €235 që nga 4 marsi 2026 (Academic dhe General Training). Jepet në kompjuter në qendrën e testimit të British Council në Tiranë, me data gjatë gjithë vitit; zgjidh një në sistemin e rezervimit të British Council. Nën 18 vjeç duhet formulari i pëlqimit të prindit."
+ },
+ "toefl-ibt": {
+  "of": "dj3p50",
+  "note": "Tarifa për Shqipërinë është US$260 (faqja zyrtare e tarifave të ETS). Rezervimi brenda 7 ditëve para testit kushton US$49 më shumë; ndryshimi i datës US$69. Ka data gjatë gjithë vitit në qendra testimi ose në shtëpi."
+ },
+ "aws-educate": {
+  "of": "153n3b7",
+  "discountNote": "Falas, vetëm me email, pa kartë krediti."
+ },
+ "coursera-aid": {
+  "of": "i9fxa9",
+  "discountNote": "Ndihma financiare mund t'i bëjë falas certifikatat me pagesë; apliko për çdo kurs, shqyrtimi zgjat deri në rreth 15 ditë."
+ },
+ "visegrad-scholarship": {
+  "of": "1r1klfv",
+  "note": "Master dhe pas masterit, deri në dy semestra. Thirrja hapet më 1 janar 2027 dhe mbyllet më 15 prill 2027 në mesditë. Shtetasit shqiptarë mund të aplikojnë (duhet diplomë bachelor ose master; vendi pritës duhet të jetë tjetër nga ai i shtetësisë). Granti është EUR 3,500 për semestër për studentin plus EUR 2,000 për institucionin pritës."
+ },
+ "eiffel-2027": {
+  "of": "1ql5uvu",
+  "note": "Master (nën 30 vjeç) dhe doktoraturë (nën 36 vjeç). Vetëm universitetet franceze mund të dorëzojnë aplikime për studentët, prandaj kontaktoje universitetin herët. Afati është konfirmuar në Campus France. Kostoja: kontrolloje vetë."
+ },
+ "yygs-2027": {
+  "of": "1itxtph",
+  "note": "Afati normal është 6 janar 2027 në 23:59, ora lindore e SHBA-së; raundi i hershëm u mbyll më 15 tetor 2026. Tarifa e aplikimit është USD 100, mund të hiqet për nevojë. Tre seanca nga 2 javë, nga qershori në korrik 2027. Shkollimi është USD 7,500 për seancë dhe mbulon banimin dhe ushqimin, por jo udhëtimin. Për ndihmë sipas nevojës, plotëso pjesën e ndihmës në aplikim deri në të njëjtën datë.",
+  "discountNote": "Ndihmë sipas nevojës deri në shkollimin e plotë për studentë ndërkombëtarë. Tarifa e aplikimit mund të hiqet."
+ },
+ "yes-program": {
+  "of": "ibd6yx",
+  "note": "Një vit shkollor ose semestër në një shkollë të mesme në Shtetet e Bashkuara. Në rajonin tonë faqja zyrtare rendit Kosovën dhe Maqedoninë e Veriut; Shqipëria nuk është më në listë. Faqja thotë se përzgjedhja për 2026/27 është ndërprerë dhe datat e reja nuk janë shpallur."
+ },
+ "esc-volunteering": {
+  "of": "43dnfp",
+  "note": "Mosha 18 deri 30 vjeç (ndihma humanitare deri 35). Shqipëria është vend jo i asociuar, prandaj vetëm disa projekte pranojnë banorë të Shqipërisë; çdo projekt cakton kushtet dhe afatin. Shpalljet zakonisht mbulojnë banimin, ushqimin, para xhepi dhe udhëtimin."
+ },
+ "cern-openlab": {
+  "of": "z6gyve",
+  "note": "Thirrja 2027 është e hapur tani; mbyllet më 21 janar 2027 në 23:59, ora e Gjenevës. Studentë bachelor ose master me të paktën 3 vjet studime universitare me kohë të plotë deri në verën 2027, në IT ose informatikë. Paguhet 94 CHF neto në ditë plus udhëtimi."
+ },
+ "eu-blue-book": {
+  "of": "1nrhqu3",
+  "note": "Sesioni i tetorit 2027: aplikimet nga 15 shkurti deri më 12 mars 2027 (mbyllet në 10:00, ora e Brukselit), praktika nga 1 tetori 2027 deri më 29 shkurt 2028. Duhet diplomë bachelor. Vende të kufizuara për shtetas jashtë BE-së.",
+  "discountNote": "Praktikë me pagesë për ty."
+ },
+ "fosdem-2027": {
+  "of": "a9jq0k",
+  "discountNote": "Falas, pa regjistrim."
+ },
+ "wearedevelopers-2027": {
+  "of": "16jbt5v",
+  "note": "Bileta për studentë është EUR 120 për studentë me kohë të plotë, e konfirmuar në faqen zyrtare. Çmimet rriten kur afrohet aktiviteti."
+ },
+ "cambridge-c2": {
+  "of": "h6rt75",
+  "note": "6 data me letër në 2027; provimi digjital jepet gjatë gjithë vitit. Pranohet nga shumica e universiteteve britanike. Çdo qendër e autorizuar cakton tarifën, datën e Speaking dhe afatin e regjistrimit."
+ },
+ "cambridge-b2-first": {
+  "of": "e1s7ir",
+  "note": "Niveli B2 që kërkojnë shumica e programeve bachelor. 13 data me letër në 2027 (versioni për shkolla ka më shumë); provimi digjital jepet gjatë gjithë vitit. Çdo qendër e autorizuar cakton tarifën dhe afatin e regjistrimit."
+ },
+ "cambridge-c1": {
+  "of": "kq2mna",
+  "note": "22 data me letër në 2027; provimi digjital jepet gjatë gjithë vitit. Çdo qendër e autorizuar zgjedh cilat data ofron dhe cakton datën e Speaking, tarifën dhe afatin e regjistrimit, prandaj regjistrohu përmes një qendre në Tiranë."
+ },
+ "plida": {
+  "of": "1r4himq",
+  "note": "Sesioni i radhës është 19 nëntor 2026 (B2, C1, C2); regjistrimi në shumicën e qendrave mbyllet javë më parë, prandaj tani ka të ngjarë të jetë vonë. Në 2026 B2 dhe C1 u mbajtën më 18 mars, 10 qershor dhe 19 nëntor, dhe C2 më 20 maj dhe 19 nëntor. Kalendari i 2027 nuk është publikuar ende. Regjistrohu përmes një qendre PLIDA; çdo qendër cakton çmimin e vet."
+ },
+ "cils-2027": {
+  "of": "8l3x5p",
+  "note": "Afati i 18 janarit ishte për sesionin e 18 shkurtit, që nuk ka B2 ose C1. Sesioni i parë B2 është 8 prill 2027 (regjistrohu deri më 8 mars); C1 atë ditë është vetëm për specializantë të mjekësisë. B2, C1 dhe C2 të përgjithshme më 10 qershor (regjistrohu deri më 1 maj) dhe 2 dhjetor (regjistrohu deri më 23 tetor). Çmimi: kontrolloje vetë."
+ },
+ "celi-2027": {
+  "of": "o07tx",
+  "note": "CELI 4 (C1) dhe CELI 5 (C2) mbahen vetëm më 11 qershor dhe 16 nëntor 2027. Regjistrohu deri më 11 maj ose 16 tetor 2027; qendrat mund të mbyllin më herët. Afati i 9 shkurtit 2027 është për sesionin e marsit, që nuk ka C1/C2.",
+  "discountNote": "EUR 120 është tarifa e Perugias për CELI standard; qendrat e tjera caktojnë të tyren."
+ },
+ "testdaf": {
+  "of": "1fbyphu",
+  "note": "E njohur nga të gjitha universitetet gjermane, nuk skadon. Datat e radhës në testdaf.de: 10 dhjetor 2026, 20 janar 2027, 2 shkurt 2027. Tarifat ndryshojnë sipas qendrës. Rezultatet digjitale zgjasin rreth 3 javë, ato me letër rreth 6 javë.",
+  "discountNote": "EUR 210 në një qendër në Berlin; çmimet ndryshojnë sipas shtetit."
+ },
+ "osd-c1": {
+  "of": "yk1nn",
+  "note": "Pranohet nga Universiteti i Vjenës si provë e C1 nëse është më pak se 3 vjet e vjetër. Provime katër herë në vit. Qendrat e testimit në Shqipëri nuk janë konfirmuar.",
+  "discountNote": "Në qendrën e Universitetit të Vjenës: EUR 175 me shkrim + EUR 85 me gojë (2026)."
+ },
+ "goethe-c1": {
+  "of": "c1ui3k",
+  "note": "Çmimet dhe datat për Tiranën nuk u gjetën. Pyet institutin vendas.",
+  "discountNote": "Çmimi i 2026 në Gjermani; vendet e tjera ndryshojnë."
+ },
+ "goethe-b2": {
+  "of": "kpo9vf",
+  "discountNote": "Çmimi i 2026 në Gjermani; vendet e tjera ndryshojnë."
+ },
+ "dalf-c1": {
+  "of": "zi03js",
+  "note": "DELF B2 ose DALF C1 të liron nga testi i veçantë i frëngjishtes për aplikimet në vitin e parë të universitetit. Disa programe kërkojnë C1. Çmimi: kontrolloje vetë."
+ },
+ "pte-academic": {
+  "of": "19d5ayf",
+  "note": "Pearson thotë se pothuajse të gjitha universitetet britanike e pranojnë. Për vizat britanike përdor PTE Academic UKVI. Çmimi sipas qendrës. Çmimi: kontrolloje vetë."
+ },
+ "dele-2027": {
+  "of": "yvwj3r",
+  "note": "Regjistrimi mbyllet rreth 6 deri 8 javë para çdo date. Çmimi sipas qendrës. Çmimi: kontrolloje vetë."
+ },
+ "google-cdl": {
+  "of": "onv7c0",
+  "discountNote": "Plus taksë ku vlen."
+ },
+ "comptia-security-plus": {
+  "of": "ykiqno",
+  "note": "V8 pritet rreth 17 nëntorit 2026; çmimi mund të ndryshojë.",
+  "discountNote": "Çmimi në janar 2025; ka çmim për studentë."
+ },
+ "comptia-a-plus": {
+  "of": "1c4cknh",
+  "discountNote": "Për provim, në shkurt 2024; duhen dy provime."
+ },
+ "kaggle-learn": {
+  "of": "1yut3dy",
+  "note": "Kurse të shkurtra falas; sipas vlerësimeve jep certifikatë përfundimi për çdo kurs. Duhet llogari. Kostoja: kontrolloje vetë."
+ },
+ "hf-agents-course": {
+  "of": "1xcy9nz",
+  "note": "Dy nivele certifikate; pa afat. Kostoja: kontrolloje vetë.",
+  "discountNote": "Hugging Face thotë se certifikimi është plotësisht falas."
+ },
+ "code-in-place": {
+  "of": "hq6cxc",
+  "note": "Kurs falas 6-javor për Python. Afati i 2026 për nxënës ishte 8 prill; datat e 2027 nuk janë publikuar. Kostoja: kontrolloje vetë."
+ },
+ "polito-topolito": {
+  "of": "17taxes",
+  "note": "Thirrja e fundit që u gjet ishte 2023/24 (afati 14 korrik, duhej GRE). Thirrja 2027/28 nuk është publikuar. Kostoja: kontrolloje vetë.",
+  "discountNote": "EUR 8,000 në vit."
+ },
+ "unibo-talents": {
+  "of": "anxxxk",
+  "note": "Niveli master. Thirrja 2025/26 u mbyll më 30 maj 2025, duhej GRE. Thirrja 2027/28 nuk u gjet. Kostoja: kontrolloje vetë.",
+  "discountNote": "2025/26: 30 grante nga EUR 6,500 në vit."
+ },
+ "maeci-italy": {
+  "of": "1mfu9h4",
+  "note": "Thirrja 2026/27 u mbyll më 26 mars 2026; aplikohet përmes Study in Italy. Nuk është konfirmuar nëse Shqipëria është në listë. Thirrja 2027/28 pritet në fillim të 2027. Kostoja: kontrolloje vetë."
+ },
+ "eth-amgen": {
+  "of": "y68zjd",
+  "note": "Kërkim shkencor veror për 10 deri 12 studentë bachelor nga gjithë Evropa. Mbyllet më 1 shkurt 2027 në mesditë. Datat e programit dhe pagesa nuk tregohen në faqe."
+ },
+ "oist-internship": {
+  "of": "1qpghyk",
+  "note": "Dy vitet e fundit të bachelorit, çdo vit i masterit, ose të diplomuar. Raundi i pranverës 2027 u mbyll më 15 tetor 2026. Rezultatet për vjeshtën 2027 dalin në mes të qershorit 2027. Tarifa 5,000 JPY, nuk kthehet dhe nuk hiqet.",
+  "discountNote": "JPY 5,000 tarifë aplikimi. JPY 2,400 për ditë pune plus banim në kampus."
+ },
+ "kaust-vsrp": {
+  "of": "p205ah",
+  "note": "Aplikime gjithë vitin, fillim fleksibël. Studentë bachelor nga viti i 3-të e lart ose master, GPA 3.5 ose e barasvlershme, provë e anglishtes. 2 deri 6 muaj. Pa tarifë aplikimi; financim i plotë me USD 1,000 në muaj, banim dhe fluturime. Nuk tregohen kufizime shtetësie.",
+  "discountNote": "Rreth USD 1,000 në muaj, banim dhe fluturim vajtje-ardhje. Pa tarifë aplikimi."
+ },
+ "weizmann-kupcinet": {
+  "of": "1du177i",
+  "note": "Tetë javë kërkim shkencor veror në Izrael për studentë bachelor dhe master (jo doktoraturë) në fizikë, kimi, shkenca të jetës, matematikë ose informatikë. Mund të aplikojnë edhe të sapodiplomuarit bachelor. Merr 1,100 USD dhe deri në 400 USD për fluturimin. Të duhet GPA 3.6 nga 4.0 ose e barasvlershme dhe anglishte e rrjedhshme. Pa tarifa aplikimi, regjistrimi ose shkollimi. Rezultatet vijnë në mars 2027."
+ },
+ "ista-internships": {
+  "of": "175f4jp",
+  "note": "Praktika gjatë gjithë vitit duke kontaktuar profesorët. Programi veror ISTernship është ndërprerë për ciklin 2027. Kostoja: kontrolloje vetë."
+ },
+ "slovak-gov": {
+  "of": "1ca7x1w",
+  "note": "Afati ishte 25 maj në raundet e fundit. Duhet sllovakishte B2, ose një vit gjuhe prej 10 muajsh më parë. Kostoja: kontrolloje vetë."
+ },
+ "slovak-nsp": {
+  "of": "pvnk4t",
+  "note": "Një ose dy semestra. Raundi i 31 tetorit 2026 (semestri veror 2026/27) u mbyll. Afati i radhës është 30 prill 2027 për qëndrime në vitin akademik 2027/28, konfirmuar nga SAIA."
+ },
+ "nawa-banach": {
+  "of": "10q75ek",
+  "note": "Studime master pa tarifë shkollimi dhe me pagesë mujore. Afatet e kaluara ishin në fund të qershorit. Thirrja 2027 nuk është publikuar. Kostoja: kontrolloje vetë."
+ },
+ "romania-gov": {
+  "of": "1w39v4s",
+  "note": "2026/27 u mbyll më 31 mars 2026. 2027/28 pritet nga shkurti në mars 2027, e pakonfirmuar. Kostoja: kontrolloje vetë."
+ },
+ "csc-china": {
+  "of": "1gyiazm",
+  "note": "Studentë bachelor nën 25 vjeç në ditën e afatit; për bachelor duhet testi CSCA. Raundi 2027/28 është i hapur: disa ambasada kineze i kanë publikuar thirrjet (Indonezia: apliko deri më 14 shkurt 2027). Çdo ambasadë cakton afatin e vet; ai i Shqipërisë nuk u gjet, prandaj pyet tani ambasadën në Tiranë. Kostoja: kontrolloje vetë."
+ },
+ "goi-ies": {
+  "of": "g0v5mc",
+  "note": "Organizatori thotë se detajet e thirrjes 2027 do të publikohen në këtë faqe, por ende nuk jep datë. Thirrja 2026 u mbyll më 12 mars 2026. Kostoja: kontrolloje vetë."
+ },
+ "nl-scholarship": {
+  "of": "2r43lr",
+  "note": "Periudha e aplikimit për 2027-2028 është e hapur tani. Çdo universitet holandez cakton afatin dhe rregullat e veta, prandaj kontrollo faqen e atij që do. Merr EUR 5,000 një herë, në vitin e parë, që nuk e mbulon shkollimin e plotë. Për studentë jashtë EEA që fillojnë bachelor ose master me kohë të plotë dhe nuk kanë tashmë një diplomë holandeze.",
+  "discountNote": "EUR 5,000 në vitin e parë; jo shkollimi i plotë."
+ },
+ "reach-oxford": {
+  "of": "ifosbm",
+  "note": "Bachelor, çdo lëndë përveç mjekësisë. Duhet të kesh tashmë një ofertë nga Oxford para se të merresh parasysh. Shqipëria, Kosova, Serbia, Bosnja dhe Hercegovina, Maqedonia e Veriut dhe Mali i Zi janë në listën e shteteve. Paguan tarifat e studimit, jetesën dhe një fluturim vajtje-ardhje në vit. Vetëm rreth 2 deri 3 bursa në vit. Formulari për hyrjen 2027 del online në janar 2027; rezultatet vijnë deri në fund të majit.",
+  "discountNote": "Tarifat e studimit, jetesa dhe një fluturim vajtje-ardhje në vit."
+ },
+ "ucl-gus": {
+  "of": "1bu63oo",
+  "note": "Për studentë ndërkombëtarë nga familje me të ardhura të ulëta që paguajnë tarifat për të huaj. Afati i 2026 ishte 27 prill 2026; ai i 2027 nuk është publikuar. Kostoja: kontrolloje vetë."
+ },
+ "emile-boutmy": {
+  "of": "a9g50u",
+  "note": "Kandidatë jashtë BE-së (edhe Shqipëria) për studimet në Sciences Po. Bachelor: heqje e plotë e tarifës ose 9,500 EUR. Master: 18,500 EUR në vit (afatet 18 tetor ose 29 nëntor). Apliko te pjesa Financial information e formularit të pranimit."
+ },
+ "ceu-vienna-aid": {
+  "of": "mt216j",
+  "note": "Partial Tuition Award: deri në 50% e shkollimit, më së shumti 4,000 EUR në vit, sipas meritës, pak bursa. Shëno ndihmën financiare te pjesa Funding e aplikimit. Për ndihmën e CEU merren parasysh vetëm kandidatët e Raundit 1 (15 tetor 2026, ka kaluar) dhe Raundit 2 (2 shkurt 2027). Tarifa e aplikimit 30 EUR.",
+  "discountNote": "Sipas meritës, deri në 50% e shkollimit (deri në EUR 4,000 në vit)."
+ },
+ "gates-cambridge": {
+  "of": "1ojunpk",
+  "note": "Pas bachelorit. Afati varet nga kursi: disa kurse u mbyllën më 8 dhjetor 2026, të tjera mbyllen më 6 janar 2027 në 23:59, ora britanike. Kontrollo më parë kursin tënd në University Course Directory. Lajmi për listën e ngushtë vjen deri më 8 mars 2027, intervistat janë më 22 dhe 23 mars, dhe ofertat dalin deri në fillim të prillit. Kostoja: kontrolloje vetë."
+ },
+ "boell-scholarship": {
+  "of": "oii2zv",
+  "note": "Periudhat janë 15 janar deri 1 mars dhe 15 korrik deri 1 shtator 2027. Duhet gjermanishte B2. Nuk është e qartë nëse pranohen kandidatë ndërkombëtarë për bachelor. Kostoja: kontrolloje vetë."
+ },
+ "rise-global": {
+  "of": "16c24se",
+  "note": "Afati i 2027 nuk u gjet; afatet e kaluara ishin nga dhjetori në janar. Kostoja: kontrolloje vetë.",
+  "discountNote": "Bursa sipas nevojës, mentorim dhe një takim i financuar me akomodim."
+ },
+ "promys-europe": {
+  "of": "fkuwh0",
+  "note": "Gjashtë javë matematikë në Oxford, nga 11 korriku deri më 21 gusht 2027. Aplikimet për studentët e vitit të parë hapen më 6 janar dhe mbyllen më 8 mars 2027 në 12:00 GMT (13:00 në Shqipëri), pa pranime të vonuara. Përgjigjet vijnë mes 14 dhe 22 prillit. Duhet të jesh 16 vjeç deri në fillim të programit, ende para universitetit, dhe të jetosh në Evropë ose në një vend të Mesdheut. Tarifa është 4,500 GBP, me ndihmë të plotë ose të pjesshme sipas nevojës për familjet që janë rezidente tatimore atje. Zgjidh një set të vështirë problemash dhe të duhet rekomandim nga një mësues, prandaj fillo herët.",
+  "discountNote": "Pranimi nuk varet nga paratë; ndihmë e plotë ose e pjesshme, edhe për udhëtimin, për rezidentët tatimorë evropianë."
+ },
+ "ceu-summer": {
+  "of": "81ocde",
+  "note": "Dy kurse të 2027 kanë data deri tani: Democratic Resilience for Practitioners dhe From Constitution Building to Constitutional Governance in Africa. Kontrollo vetë tarifat në faqen Fees. Apliko deri më 1 mars 2027 nëse do bursë, heqje tarife ose të duhet vizë. Të gjithë të tjerët kanë kohë deri më 15 prill. Ndihma mund të jetë gjysma ose e gjithë tarifa, dhe disa bursa ndihmojnë edhe me udhëtimin dhe jetesën. Kryesisht për studentë master dhe doktorature, kërkues dhe profesionistë, por mund të aplikojnë edhe studentë bachelor të avancuar."
+ },
+ "picoctf-2027": {
+  "of": "1llc4vl",
+  "note": "picoCTF është bërë Security Academy e CyLab të CMU (platformë falas). Datat e garës 2027 nuk janë shpallur ende; garat e kaluara ishin në pranverë (2026: mars). Llogaritë e vjetra picoCTF punojnë ende."
+ },
+ "ecsc-2027": {
+  "of": "1bds2ju",
+  "note": "ENISA konfirmon se Danimarka e pret edicionin 2027. Qyteti dhe datat nuk janë publikuar ende. Ekipet kombëtare kanë 10 anëtarë 14 deri 25 vjeç, të zgjedhur në gara kombëtare; një ekip shqiptar nuk është konfirmuar. Kostoja: kontrolloje vetë."
+ },
+ "icc-2027": {
+  "of": "lgnf6t",
+  "note": "Mbahet në Irlandë në tetor 2027. Cyber Ireland thotë se qyteti pritës është Dublini; ditët e sakta nuk janë publikuar. Nuk mund të hysh vetëm: zgjidhen ekipe rajonale (Team Europe përmes ECSC). Kostoja: kontrolloje vetë."
+ },
+ "genius-olympiad-2027": {
+  "of": "u40qrg",
+  "note": "Klasat 8 deri 12 nga gjithë bota. Aplikimet hapen në dhjetor 2026; afati është 1 mars, 9:00 AM, ora lindore e SHBA-së (afati për panairet 16 prill). Aktiviteti është nga 7 deri më 12 qershor 2027 në Rochester, NY. Tarifa e aplikimit 75 USD për projekt, plus 695 USD tarifë pjesëmarrjeje për person deri më 5 maj nëse pranohesh.",
+  "discountNote": "USD 75 për projekt për të aplikuar; USD 695 për person nëse zgjidhesh."
+ },
+ "isef-2027": {
+  "of": "ltwix3",
+  "note": "Los Angeles, Kaliforni, nga 8 deri më 14 maj 2027. Hyrja vetëm përmes një panairi të lidhur me Society (panairi i fundit deri më 12 prill 2027). Tarifa e regjistrimit për finalistë ishte 400 USD në 2026."
+ },
+ "sjwp": {
+  "of": "1ddydd9",
+  "note": "Hyrja përmes garave kombëtare. Pjesëmarrja e Shqipërisë nuk është konfirmuar. Kostoja: kontrolloje vetë."
+ },
+ "eucys-2027": {
+  "of": "jvkhba",
+  "note": "EUCYS 2027 është në Gjenova, Itali, në Palazzo Ducale. Qyteti i Gjenovës thotë 21 deri 25 shtator 2027; organizatori kombëtar italian shkruan 21 deri 26 shtator. Mosha 14 deri 20 vjeç. Mund të hysh vetëm si fitues i çmimit të parë në një garë kombëtare pjesëmarrëse. BE-ja paguan kostot e pjesëmarrjes."
+ },
+ "imo-2027": {
+  "of": "30lpq8",
+  "note": "Përzgjedhje e ekipit kombëtar. Kostoja: kontrolloje vetë."
+ },
+ "microsoft-internships": {
+  "of": "lnc14",
+  "note": "Praktika universitare në mbarë botën, plus programet Discovery dhe Explore për studentët e viteve të para. Vendet dhe datat ndryshojnë. Kostoja: kontrolloje vetë."
+ },
+ "bending-spoons-intern": {
+  "of": "vadxnd",
+  "note": "Tani nuk ka praktika në listë. Praktikat për inxhinierë softueri në verën 2027 (qershor deri shtator 2027, Milano) ishin vetëm për studentë që jetojnë në Itali, Spanjë dhe Poloni, dhe janë mbyllur. E re për rajonin tonë: First Ascent Poland and Southeast Europe, një aktivitet në Milano nga 10 deri më 13 qershor 2027 për studentë informatike dhe inxhinierie. Aplikimet hapen më 11 janar 2027. Faqja nuk tregon cilat vende llogariten si Evropa Juglindore, prandaj kontrolloje vetë."
+ },
+ "jane-street-programs": {
+  "of": "xxve2j",
+  "note": "Programe njëditore dhe disaditore për studentë të vitit të parë dhe të dytë. Datat nuk i kemi. Kostoja: kontrolloje vetë."
+ },
+ "gdg-tirana": {
+  "of": "1ceukoe",
+  "note": "Takime komuniteti, punëtori dhe DevFest. Rifilloi në 2026. Aktivitetet zakonisht janë falas; kontrollo secilin. Kostoja: kontrolloje vetë."
+ },
+ "eyp": {
+  "of": "4kqn3m",
+  "note": "EYP Albania është komitet kombëtar, prandaj nxënësit në Shqipëri mund të hyjnë përmes tij. Sesionet e radhës ndërkombëtare: Frankfurt 2027 dhe Porto 2027, datat dhe tarifat nuk janë publikuar ende."
+ },
+ "yea-wb": {
+  "of": "lzpvou",
+  "note": "WeBalkans e rendit YEA si thirrje të hapur që nga 19 qershori 2026, pa afat të publikuar. Duhet të jesh 18 deri 30 vjeç dhe të jetosh në një vend të Ballkanit Perëndimor, edhe Shqipëria. Apliko me CV dhe një video të shkurtër. Falas."
+ },
+ "mlh-ghw-builders": {
+  "of": "1c8r56h",
+  "note": "Builders Week nga 6 deri më 12 nëntor 2026 ka mbaruar. Builders Week i radhës nuk është shpallur; MLH mban çdo muaj një Global Hack Week falas, i radhës është Open Source Week nga 4 deri më 10 dhjetor."
+ },
+ "mlh-ghw-open-source": {
+  "of": "15xx9s3",
+  "note": "Falas."
+ },
+ "amd-ai-league": {
+  "of": "11y4k2",
+  "note": "Gjashtë ndeshje, një renditje. Rregullat e faqes lablab kërkojnë 18+. Çmimet nuk i kemi. Kostoja: kontrolloje vetë."
+ },
+ "kaggle-competitions": {
+  "of": "1b00lmk",
+  "note": "Gara të vazhdueshme me çmime në para, plus raunde falas Playground dhe Getting Started. Çdo garë ka rregullat dhe afatin e vet. Kostoja: kontrolloje vetë."
+ },
+ "full-stack-open": {
+  "of": "1fxj68a",
+  "note": "Kurs falas i Universitetit të Helsinkit. Mundësitë për certifikatë ose kredite nuk i kemi."
+ },
+ "mooc-fi": {
+  "of": "1t6dn7w",
+  "note": "Kurse të hapura për të gjithë (p.sh. Java, Python, inteligjencë artificiale)."
+ },
+ "odin-project": {
+  "of": "xe82ju",
+  "note": "Program mësimi falas dhe open source për zhvillim full-stack."
+ },
+ "deeplearning-ai-short": {
+  "of": "s5efe5",
+  "note": "Kurse të shkurtra për inteligjencën artificiale; shumica janë falas. Kontrollo çdo kurs. Kostoja: kontrolloje vetë."
+ },
+ "google-ml-crash-course": {
+  "of": "dl4ijo",
+  "note": "Module falas me video dhe ushtrime."
+ },
+ "mit-ocw": {
+  "of": "fpgxdd",
+  "note": "Shënime leksionesh, provime dhe video falas nga MIT. Pa certifikatë."
+ },
+ "yc-startup-school": {
+  "of": "5ky4za",
+  "note": "Kurs falas online për të nisur një startup, me përparim javor dhe gjetje bashkëthemeluesi."
+ },
+ "aws-activate": {
+  "of": "28enjo",
+  "note": "Niveli Founders për startup-e në fillim; rregullat janë në faqe. Kostoja: kontrolloje vetë.",
+  "discountNote": "Deri në USD 200,000 kredite AWS për startup-et që plotësojnë kushtet."
+ },
+ "startup-albania-grant": {
+  "of": "17zjeax",
+  "note": "Ministri tha më 19 nëntor 2026 se thirrja 2027 do të hapej në dhjetor, me EUR 6 milionë për rreth 170 ide. Më 23 dhjetor nuk e gjetëm ende të hapur, prandaj kontrollo shpesh faqet e Startup Albania dhe të Ministrisë së Ekonomisë. Të paktën 30% e parave janë planifikuar për të rinj që kanë një ide por ende jo kompani. Raundi i fundit, në 2026, kishte gjithashtu EUR 6 milionë, mori 1,219 aplikime dhe u përqendrua te idetë e gjelbra dhe digjitale. Kostoja: kontrolloje vetë."
+ },
+ "susi-student-leaders": {
+  "of": "1mvhx3b",
+  "note": "Programe akademike pesë- deri gjashtëjavore për studentë bachelor, të propozuar nga ambasadat. Thirrjet e kaluara për Shqipërinë mbylleshin në nëntor. Thirrja 2027 për Shqipërinë nuk u gjet. Kostoja: kontrolloje vetë."
+ },
+ "summer-work-travel": {
+  "of": "1pj33fx",
+  "note": "Studentët punojnë deri në 3 muaj dhe udhëtojnë një muaj. Apliko përmes një sponsori të autorizuar dhe një partneri vendas; tarifat ndryshojnë. Partnerët aktualë në Shqipëri nuk janë konfirmuar."
+ },
+ "aadf-mip": {
+  "of": "1deh777",
+  "note": "Praktika profesionale gjashtëmujore në SHBA për profesionistë të rinj shqiptarë; grupet janë planifikuar për 2026 deri 2028. Faqja e aplikimit thotë se është e hapur (grupi i vjeshtës 2026), pa afat të treguar. Drejtimi master i MIP nuk pranon më aplikime të reja. Kostoja: kontrolloje vetë."
+ },
+ "undp-albania-interns": {
+  "of": "11uthcx",
+  "note": "Praktikantët merren herë pas here; shpalljet që u gjetën ishin mbyllur ose pa datë. Kontrollo portalin e punëve të UNDP. Kostoja: kontrolloje vetë."
+ },
+ "slush-volunteer": {
+  "of": "p6ywhf",
+  "note": "Slush 2026 mbahet nga 18 deri më 19 nëntor 2026 në Helsinki me rreth 1,800 vullnetarë. Aplikimet për drejtues ekipi janë mbyllur; për vullnetarët nuk tregohet afat, prandaj vendet e 2026 mund të jenë zënë. Përfitimet dhe udhëtimi nuk tregohen."
+ },
+ "first-global-2027": {
+  "of": "18x5v27",
+  "note": "Një ekip kombëtar për shtet, deri në 5 nxënës. Ekipi i Shqipërisë nuk është konfirmuar. Kostoja: kontrolloje vetë."
+ },
+ "ipho-2027": {
+  "of": "1t9xb2t",
+  "note": "IPhO e 57-të në Arabinë Saudite (thuhet Riad), nga 4 deri më 12 korrik 2027 sipas një organizatori kombëtar. Nxënësit marrin pjesë vetëm përmes përzgjedhjes kombëtare të shtetit të tyre; pjesëmarrja e Shqipërisë nuk është konfirmuar. Kostoja: kontrolloje vetë."
+ },
+ "gre-general": {
+  "of": "nkluoh",
+  "note": "Duhet për disa programe master dhe bursa (p.sh. TOPoliTO).",
+  "discountNote": "Tarifa standarde; Kina dhe disa vende ndryshojnë."
+ },
+ "gks-undergraduate-2027": {
+  "of": "1f6dufi",
+  "note": "Rruga përmes ambasadës për 2027 u mbyll në shtator; rruga përmes universitetit (edhe UIC për shkencë/inxhinieri) zgjat deri rreth fundit të nëntorit 2026 me afate për çdo universitet, prandaj kontrollo shpejt ose planifiko për raundin 2028 që hapet në shtator 2027. Lista e vendeve për 2027 nuk u konfirmua në faqen zyrtare; kontrolloje para se të aplikosh.",
+  "discountNote": "Shkollimi, 1 vit kurs koreanishteje, bileta vajtje-ardhje, pagesë mujore (rreth 1.2 milion KRW)"
+ },
+ "aubg-albanian-scholarship": {
+  "of": "1mgdpdq",
+  "note": "Shëno ndihmën sipas nevojës në aplikimin e AUBG dhe dorëzo formularin e ndihmës financiare; AUBG ka edhe bursa merite deri në shkollimin e plotë, për të cilat merresh parasysh automatikisht.",
+  "discountNote": "Deri në 10 bursa nga 4,000 EUR për vitin e parë, sipas nevojës"
+ },
+ "tcd-global-excellence": {
+  "of": "1an5snc",
+  "note": "Jepet vazhdimisht sapo të kesh një ofertë nga Trinity; afati i raundit të fundit për shumicën e rajoneve ishte në mes të qershorit, dhe disa kurse (mjekësi, inxhinieri, informatikë) nuk përfshihen.",
+  "discountNote": "2,000 deri 5,000 EUR më pak në shkollimin e vitit të parë"
+ },
+ "constructor-talent": {
+  "of": "1ivrgbl",
+  "note": "Kushdo që pranohet kontrollohet për bursën automatike sipas GPA; bursat Talent me shkollim të plotë kërkojnë Global Talent Examination (termini i provimit 2027 u mbyll më 29 tetor 2026). Kostot e jetesës nuk mbulohen.",
+  "discountNote": "Bursë merite automatike deri në 11,000 EUR/vit; bursa Talent deri në shkollimin e plotë"
+ },
+ "brunei-bdgs": {
+  "of": "17xeqla",
+  "note": "Mosha më së shumti 25 për bachelor dhe 35 për master më 1 korrik të vitit të fillimit; raundi i fundit u mbyll më 15 shkurt, prandaj prit thirrjen 2027/2028 rreth dhjetorit deri në shkurt.",
+  "discountNote": "Shkollimi, akomodimi, pagesë mujore, libra, sigurim dhe fluturim vajtje-ardhje"
+ },
+ "nyuad-need-aid": {
+  "of": "2z1epq",
+  "note": "Dorëzo CSS Profile bashkë me aplikimin (afatet e ndihmës: 10 janar për Early Decision II, 1 shkurt për Regular Decision); ndihma varet nga nevoja e familjes, jo nga notat.",
+  "discountNote": "Grante sipas nevojës që mund të mbulojnë deri në koston e plotë"
+ },
+ "kaist-undergrad": {
+  "of": "sh5qbx",
+  "note": "Hyrja në vjeshtë 2027: raundi i hershëm u mbyll më 22 tetor 2026. Raundi normal është i hapur nga 10 nëntori 2026 deri më 14 janar 2027, 6 pm KST (10:00 ora e Shqipërisë), rezultatet më 25 mars 2027. Shëno 'KAIST scholarship' në aplikim; nuk ka formular të veçantë.",
+  "discountNote": "Shkollim i plotë për 8 semestra, 350,000 KRW në muaj dhe sigurim shëndetësor"
+ },
+ "deutschlandstipendium": {
+  "of": "1cvc81j",
+  "note": "Aplikon përmes universitetit tënd gjerman (zakonisht menjëherë pas pranimit, shpesh në pranverë ose verë); vlejnë notat, vullnetarizmi dhe kapërcimi i pengesave.",
+  "discountNote": "300 EUR në muaj, të paktën dy semestra"
+ },
+ "ergo-dsu-scholarship": {
+  "of": "1nudovl",
+  "note": "Për studentë në universitetet e Bolonjës, Modenës, Parmës ose Ferrarës; thirrja hapet rreth qershorit dhe vitin e kaluar u mbyll më 24 gusht, dhe të duhen dokumente të të ardhurave të familjes të legalizuara nga ambasada italiane.",
+  "discountNote": "Grant në para sipas nevojës plus ndihmë për ushqim/banim dhe heqje e tarifës"
+ },
+ "edisu-piemonte": {
+  "of": "afe5f6",
+  "note": "Për studentë në universitetet e Torinos dhe Piemontes (p.sh. PoliTo, UniTo); thirrja e fundit ishte nga 22 korriku deri më 4 shtator, dhe duhen dokumente konsullore të të ardhurave.",
+  "discountNote": "Grant në para sipas nevojës, banim dhe heqje e tarifës; 6 milionë EUR të lëna për studentë jashtë BE-së"
+ },
+ "laziodisco": {
+  "of": "1erw9yx",
+  "note": "Për studentë në universitetet e Romës (p.sh. Sapienza, Tor Vergata); thirrja zakonisht hapet në qershor me afatin e parë në korrik, prandaj përgatiti herët dokumentet e të ardhurave.",
+  "discountNote": "Grant në para sipas nevojës, banim dhe ushqim për studentë në Romë dhe Lazio"
+ },
+ "uoft-pearson": {
+  "of": "1sv5twd",
+  "note": "Shkolla jote duhet të të propozojë (një nxënës për shkollë); raundi 2027 u mbyll më 6 nëntor 2026, prandaj nxënësit që tani janë në vitin e parafundit duhet të përgatiten për propozimin rreth fillimit të tetorit 2027.",
+  "discountNote": "Shkollimi, librat, tarifat shtesë dhe banimi i plotë për katër vjet"
+ },
+ "slovenia-western-balkans-master": {
+  "of": "1uoz06a",
+  "note": "Shqipëria nuk është në listë; thirrja e fundit (Nr. 380) u mbyll më 2 shtator 2026, prandaj prite tjetrën në verën 2027 për një vend masteri në Slloveni.",
+  "discountNote": "9,600 EUR në vit për jetesën"
+ },
+ "harvard-college-aid": {
+  "of": "1l1b20h",
+  "note": "Pranimi nuk varet nga paratë as për studentët ndërkombëtarë. Restrictive Early Action (1 nëntor) ka kaluar dhe Regular Decision është deri më 1 janar 2027. Dorëzo CSS Profile bashkë me aplikimin.",
+  "discountNote": "Mbulon 100% të nevojës së provuar me grante (pa kredi), deri në koston e plotë"
+ },
+ "azerbaijan-heydar-aliyev-grant": {
+  "of": "v4lj77",
+  "note": "Shqiptarët aplikojnë përmes Ministrisë shqiptare të Arsimit (raundi i fundit 16 shkurt deri 15 prill 2026); mosha më së shumti 35 për bachelor, prandaj prite thirrjen tjetër në pranverën 2027.",
+  "discountNote": "Shkollimi, akomodimi, ushqimi/pagesa, sigurimi shëndetësor dhe një fluturim kthimi"
+ },
+ "lund-global-scholarship": {
+  "of": "13ado9c",
+  "note": "Kryesisht për programe master (bachelor vetëm në pak fusha); apliko më parë për programin deri më 15 janar 2027, pastaj formulari i bursës zakonisht hapet në fillim të shkurtit.",
+  "discountNote": "Një pjesë ose e gjithë tarifa e shkollimit (pa kosto jetese)"
+ },
+ "technovation-2027": {
+  "of": "ytm2z8",
+  "note": "Sezon botëror ku ekipe të rinjsh 8 deri 18 vjeç ndërtojnë një aplikacion ose projekt me inteligjencë artificiale për një problem të vërtetë dhe bëjnë një video prezantimi. Ekipet vendosen në grupin Girls ose Co-ed sipas anëtarëve. Kategoritë: Beginner 8 deri 12, Junior 13 deri 15, Senior 16 deri 18, sipas moshës së anëtarit më të madh më 1 gusht 2027. Regjistroje ekipin deri më 11 mars 2027 në 23:59 UTC. Projektet dorëzohen deri më 5 maj 2027 në 5pm PDT (6 maj, 02:00 ora e Shqipërisë). Kostoja nuk tregohet në faqet zyrtare."
+ },
+ "swift-student-challenge-2027": {
+  "of": "15ulc7f",
+  "note": "Dërgo një aplikacion për çfarëdo platforme të Apple (e re për 2027). Dërgimet janë të hapura nga 8 deri më 28 shkurt 2027. Për Shqipërinë vlen mosha minimale e zakonshme prej 13 vjeç. Duhet të jesh i regjistruar në shkollë, universitet ose program STEM (ose i sapodiplomuar), i regjistruar falas si zhvillues i Apple, dhe jo i punësuar me kohë të plotë si zhvillues. Të gjithë fituesit marrin një vit Apple Developer Program dhe një dhuratë; Distinguished Winners ftohen në Cupertino."
+ },
+ "developerweek-hackathon-2027": {
+  "of": "1bxtrhz",
+  "note": "Hackathon hibrid që zhvillohet online nga 25 janari deri më 11 shkurt 2027, me ditë me praninë fizike në Santa Clara Convention Center nga 10 deri më 11 shkurt. Mund të marrësh pjesë plotësisht online. Pjesëmarrësit duhet të jenë 18+; lejohet çdo shtet; ekipe me 1 deri 5 veta. Regjistrohu paraprakisht në Devpost. Dorëzimi përfundimtar deri më 11 shkurt 2027 në 10:00 PT. Çmimet përfshijnë para dhe bileta për konferencën."
+ },
+ "open-agentic-web-2027": {
+  "of": "rwbfhd",
+  "note": "Hackathon online për të ndërtuar një faqe të hapur \"agentic\" sipas specifikimit të hapur të Cognizant AI Lab. Duhet mosha madhore (18 në Shqipëri); përjashtohen vetëm vendet nën sanksione të SHBA-së dhe disa rajone në listë. Çmimi i parë 5,000 USD plus 1,500 USD kredite Mozilla Otari. Afati 11 janar 2027 në 8am PT. Fituesit shpallen rreth 19 janarit."
+ },
+ "hackout-2027": {
+  "of": "18i4clc",
+  "note": "Hackathon falas online Technology for Good për nxënës shkolle të mesme 13 deri 18 vjeç (klasat 9 deri 12) nga çdo shtet përveç atyre nën sanksione të SHBA-së. Vetëm ekipe me 2 deri 4 veta; kush nuk ka ekip, mund të kërkojë t'i gjendet. Për të miturit duhet pëlqimi i prindit. Regjistrimi mbyllet më 1 janar 2027 në 00:00 EST; ndërtimi zgjat nga 1 deri më 31 janar dhe dorëzimet mbyllen më 31 janar në 23:59 EST. Rreth 3,000 USD në çmime."
+ },
+ "codecup-2027": {
+  "of": "1569lb3",
+  "note": "Garë online programimi për inteligjencën artificiale në lojëra: shkruan një bot që luan Tumbleweed. Mund të marrë pjesë kushdo, pa kufi moshe, gjithmonë pa tarifë. Gara prove çdo tri javë; e radhës më 28 nëntor 2026. Data e garës përfundimtare nuk është publikuar në faqe."
+ },
+ "usaco-2027": {
+  "of": "1skcukk",
+  "note": "Gara falas online programimi me algoritme nga Bronze deri në Platinum, të hapura për studentë nga gjithë bota; pikët e certifikuara dhe përzgjedhja e ekipit janë vetëm për studentët në SHBA. Datat e garave 2026-27 nuk ishin publikuar në faqen zyrtare deri më 16 nëntor 2026; sezonin e kaluar kishte tri gara online duke nisur nga janari, pastaj një US Open."
+ },
+ "ethglobal-cannes-2027": {
+  "of": "n5v1kc",
+  "note": "Hackathon me praninë fizike për Ethereum dhe web3 në Kanë, Francë, në faqen zyrtare të aktiviteteve të ETHGlobal me aplikime të hapura (Apply to Attend). Afati, tarifat dhe kushtet nuk janë publikuar. Kush ka pasaportë shqiptare mund ta vizitojë zonën Schengen pa vizë për qëndrime të shkurtra."
+ },
+ "bmo-2027": {
+  "of": "q94pd2",
+  "note": "BMO e 44-t, e organizuar nga AMA në Korçë. Shqipëria dërgon 6 nxënës deri në klasën 12. Vetëm nxënësit më të mirë nga faza III e olimpiadës kombëtare të matematikës 2026-27 mund ta japin testin përzgjedhës të AMA-s; data e tij nuk është publikuar ende."
+ },
+ "emo-2027": {
+  "of": "12eftik",
+  "note": "Edicioni i dytë, për nxënës të shkollave të mesme nga vendet evropiane; 8 probleme në dy ditë. Shqipëria dërgon 6 nxënës, të zgjedhur me një test të AMA-s të hapur për nxënësit më të mirë nga faza III e olimpiadës kombëtare të matematikës 2026-27."
+ },
+ "egmo-2027": {
+  "of": "uk1t80",
+  "note": "EGMO e 16-të, për vajza nën 20 vjeç; 6 probleme në dy ditë. Kjo është pjesëmarrja e 13-të e Shqipërisë. Shqipëria dërgon 4 vajza, të zgjedhura me një test EGMO të hapur për vajzat më të mira nga faza III e olimpiadës kombëtare të matematikës 2026-27."
+ },
+ "emc-2026": {
+  "of": "18gjmfv",
+  "note": "Garë falas 4-orëshe me 4 probleme, si në olimpiadë. Kategoria junior është për nxënës nën 17 vjeç ditën e garës që s'kanë marrë kurrë pjesë në IMO; senior për të tjerët. Çdo organizator vendas zgjedh datën brenda periudhës. Nëse në Shqipëri nuk ka organizator, një mësues ose klub matematike mund t'i shkruajë EMC për ta mbajtur."
+ },
+ "purple-comet-2027": {
+  "of": "1uvvrz2",
+  "note": "Garë falas ndërkombëtare online matematike në ekip (1 deri 6 nxënës për ekip; ekipin e regjistron një i rritur). Niveli i shkollës së mesme: 30 probleme në 90 minuta, fillo kur të duash brenda periudhës."
+ },
+ "fyziklani-2027": {
+  "of": "1r6hd10",
+  "note": "Garë ndërkombëtare fizike për ekipe me deri në 5 nxënës shkolle të mesme; edicioni i fundit kishte ekipe nga mbi 10 vende. Regjistrohu deri më 5 shkurt 2027 në 23:59 CET. Tarifa nuk tregohet në faqe; udhëtimin e paguan vetë."
+ },
+ "earth-prize-2027": {
+  "of": "x4kqzg",
+  "note": "Garë botërore falas për mjedisin, për moshat 13 deri 19 vjeç, vetëm ose në ekipe me deri në 5 veta. Regjistrohu deri më 2027-01-10, dorëzo deri më 2027-01-31. Shtatë fitues rajonalë marrin nga USD 10,000; ceremonia e çmimeve është më 2027-05-28."
+ },
+ "blue-planet-2027": {
+  "of": "6litlm",
+  "note": "Konkurs botëror për moshat 11 deri 18 vjeç (jo për ata që kanë nisur universitetin) me temën Nature of Truth: Environmentalism in an Age of Disinformation. Dërgo art, shkrim, poezi, film, muzikë ose multimedia; duhet një i rritur si mbështetës. Afati 7 qershor 2027, 11:59 PM EDT (05:59 e 8 qershorit në Shqipëri). Çmime në para deri në USD 1,000 dhe certifikatë pjesëmarrjeje. Tarifa nuk tregohet në faqe."
+ },
+ "horizon-essay-2027": {
+  "of": "1q6d682",
+  "note": "Çmim eseje për nxënës nga çdo vend që më 31 maj 2027 janë në shkollë të mesme. Regjistrimi falas deri më 17 janar 2027 në 23:59 ET, pastaj regjistrim i vonuar me USD 5 deri më 24 janar, që është edhe afati i esesë. Pesë tema për inteligjencën artificiale, robotikën, klimën, shëndetin dhe gjeopolitikën; çmimet kryesore janë para plus bursa për programe Horizon."
+ },
+ "concord-review": {
+  "of": "1qtmj6o",
+  "note": "Revistë me punime historie të nxënësve të shkollave të mesme, e hapur për nxënës ndërkombëtarë ende jo në universitet. Një autor, në anglisht. Katër afate në vit (1 shkurt, 1 maj, 1 gusht, 1 nëntor). Paketa e autorit USD 90 me eBook (tarifa USD 70) ose USD 150 me version të shtypur ndërkombëtar. Autorët e botuar mund të fitojnë Emerson Prize (USD 1,000)."
+ },
+ "jei-journal": {
+  "of": "1q6876n",
+  "note": "Revistë shkencore me recensentë për kërkime të nxënësve, në anglisht, e hapur edhe për autorë jashtë SHBA-së. Një mentor i rritur duhet ta dorëzojë për ty. USD 49 kur dorëzon, pa tarifë botimi; mund të kërkosh heqjen e tarifës. Pa afat të caktuar."
+ },
+ "cubes-in-space-2027": {
+  "of": "1n50fvs",
+  "note": "Projekto një eksperiment të vogël që e çon lart NASA. Aplikimi është falas; nëse zgjidhesh, USD 80 (pa energji) ose USD 125 (me energji) plus gjithë dërgesën vajtje-ardhje. Shtetasit jo amerikanë mund të marrin pjesë vetëm në misionin me balonë (fundi i verës 2027). Një mësues regjistrohet dhe dorëzon për nxënësit. Programi hapet më 8 janar 2027; afati i propozimit nuk është publikuar."
+ },
+ "ssp-2027": {
+  "of": "ftg5f7",
+  "note": "Program kërkimor pesëjavor me banim në SHBA (astrofizikë, gjenomikë bakteriale, biokimi, biologji qelizore) për nxënës të vitit të parafundit të shkollës së mesme (brezi 2028), të paktën 15 dhe nën 19 vjeç. Mund të aplikojnë nxënës ndërkombëtarë dhe duhet të dërgojnë pikë të anglishtes. Vetë aplikimi është falas. Pranimi nuk varet nga paratë dhe ndihma mund ta mbulojë biletën vajtje-ardhje; tarifa e 2026 ishte 11,800 USD dhe ato të 2027 publikohen në dhjetor 2026. Aplikimet hapen më 4 janar 2027, 10 AM ET; afatet shpallen në fillim të dhjetorit 2026. Vendimet për ndërkombëtarët vijnë me email në mes të marsit."
+ },
+ "promys-2027": {
+  "of": "e1l0i3",
+  "note": "Program gjashtëjavor për teorinë e numrave në Boston University, nga 27 qershori deri më 7 gusht 2027, për moshat 14 deri 18 vjeç që kanë mbaruar klasën e 9 dhe nuk janë studentë me kohë të plotë. Kostoja e 2026 ishte deri në 8,000 USD; ndihma sipas nevojës mund të mbulojë gjithë koston, dhe për ndërkombëtarët vendoset rast pas rasti. Afati tregohet si fundi i shkurtit 2027 (për t'u konfirmuar) dhe vendimet në fund të prillit 2027 (për t'u konfirmuar); datat e sakta nuk janë publikuar."
+ },
+ "mathcamp-2027": {
+  "of": "w0ilgq",
+  "note": "Kamp veror matematike për moshat 13 deri 18 vjeç nga gjithë bota, plotësisht në anglisht (pa TOEFL). Pa tarifë aplikimi dhe me aplikim për bursë sipas dëshirës. Datat dhe vendi i 2027 shpallen në dhjetor 2026; në 2026 aplikimet ishin nga 12 janari deri më 23 shkurt."
+ },
+ "sumac-2027": {
+  "of": "xvpc9q",
+  "note": "Matematikë e avancuar për nxënës që tani janë në klasat 10 deri 11, e hapur për nxënës nga gjithë bota. Seancë me banim në Stanford nga 20 qershori deri më 16 korrik 2027, ose seanca online nga 14 qershori deri më 2 korrik dhe nga 5 deri më 23 korrik 2027. Aplikimi hapet së shpejti; afati, tarifa dhe ndihma për 2027 nuk janë publikuar ende."
+ },
+ "launchx-2027": {
+  "of": "1fvhme5",
+  "note": "Program startup-esh për nxënës të shkollës së mesme 14 deri 18 vjeç; kanë marrë pjesë nxënës nga 100+ vende. 4 javë në Ann Arbor (13,495 USD) ose 5 javë online (7,495 USD). Afati për ndihmë financiare 4 mars 2027, afati i hershëm 21 janar 2027, i fundit 31 mars 2027. Datat e sakta nuk janë publikuar."
+ },
+ "sfi-ucr-2027": {
+  "of": "7shaxi",
+  "note": "Program kërkimor dhjetëjavor i financuar, me praninë fizike, për studentë bachelor në shkenca fizike, natyrore e shoqërore dhe matematikë, nga 30 maji deri më 7 gusht 2027. 7,000 USD pagesë, banim dhe ushqim falas, ndihmë për udhëtimin në Santa Fe. Rregullat për ndërkombëtarët janë te pjesa Applying; për vizën pyet education@santafe.edu. Afati 13 janar 2027, 4 PM MST."
+ },
+ "sfi-csss-2027": {
+  "of": "alpcu5",
+  "note": "Shkollë me banim për studentë pas bachelorit, postdoktorë, pedagogë dhe profesionistë, nga 8 qershori deri më 1 korrik 2027. Tarifa 4,500 USD për akademikët (6,000 USD për kompanitë) mbulon kursin, banimin dhe ushqimin; udhëtimi nuk përfshihet. Ulje të pjesshme sipas nevojës pas pranimit. Duhet të mund të udhëtosh në SHBA. Afati 3 shkurt 2027, 4 PM MST."
+ },
+ "neuromatch-2027": {
+  "of": "1xjucki",
+  "note": "Kurse verore online në Computational Neuroscience dhe Deep Learning (5 deri 23 korrik) dhe NeuroAI dhe Computational Behaviour (12 deri 23 korrik 2027). Aplikimi falas; tarifa përshtatet me koston e jetesës aty ku jeton, me heqje dhe ulje për vështirësi. Duhen bazat e Python dhe të matematikës. Aplikimet nga 10 shkurti deri më 17 mars 2027 (mesnatë, ora vendase), vendimet më 7 prill. Certifikatë pas përfundimit."
+ },
+ "technion-summer-research-2027": {
+  "of": "14zj21h",
+  "note": "Projekt kërkimor njëmujor në laborator në Haifa, nga 1 deri më 31 korrik 2027, për studentë bachelor me të paktën dy vjet studime dhe GPA 80% (3.0/4.0) ose më lart. Të pranuarit marrin bursë që mbulon banimin; fluturimin dhe shumicën e ushqimit e paguan vetë. Regjistrimi hapet së shpejti; afati i 2027 nuk është publikuar ende (ai i 2026 ishte 21 shkurt)."
+ },
+ "hokkaido-summer-institute-2027": {
+  "of": "1j6nvfo",
+  "note": "Kurse të shkurtra me kredite, 1 deri 2 javë, në Sapporo, nga qershori në tetor, të hapura për studentë të universiteteve në Japoni dhe jashtë (të diplomuarit mund të aplikojnë si jo studentë). Tarifa 14,800 JPY për kredit për studentë plus 1,500 JPY kur aplikon. Periudhat e aplikimit 2027 nuk janë publikuar; në 2026 ishin në mars, prill dhe maj."
+ },
+ "kth-scholarship-2027": {
+  "of": "i3opf1",
+  "note": "Mbulon gjithë tarifën e shkollimit të një masteri një- ose dyvjeçar në KTH (jo jetesën). KTH duhet të jetë zgjedhja jote e parë në universityadmissions.se si student që paguan tarifë. Dokumentet deri më 1 shkurt 2027."
+ },
+ "uppsala-global-2027": {
+  "of": "xdd6eb",
+  "note": "Shkollim i plotë për një master ndërkombëtar (jo jetesa). Programi i Uppsalës duhet të jetë i pari në universityadmissions.se dhe ai aplikim të dorëzohet në kohë. Rreth 2% e kandidatëve për bursë në Uppsala e marrin."
+ },
+ "master-mind-antwerp-2027": {
+  "of": "1hygpn",
+  "note": "Grant njëherësh prej 5,375 EUR, dhe studentët jashtë EEA paguajnë vetëm tarifën e EEA (1,181.40 EUR në vit). Diploma e mëparshme duhet të jetë nga jashtë Flandrës. Skema po rishikohet shumë, me kushte të reja që priten në dhjetor 2026, prandaj detajet mund të ndryshojnë."
+ },
+ "uva-llams-2027": {
+  "of": "1p3mwpy",
+  "note": "Katër bursa shkollimi nga 23,500 EUR dhe një bursë e plotë prej 40,000 EUR për mastera në shkenca humane. Duhet të jesh për herë të parë student në arsimin e lartë holandez. Dorëzo aplikimin master në SIS deri më 15 janar 2027, 23:59 CET; të pranuarit me kusht marrin formularin e bursës në mes të shkurtit. Përgjigjja deri në mes të majit 2027."
+ },
+ "utwente-uts-2027": {
+  "of": "4t8yvy",
+  "note": "3,000 deri 22,000 EUR për një vit (viti i dytë i mundur me rezultate të mira) për 5 deri 10% studentët më të mirë të pranuar (përkohësisht) në një master të UT. Formulari mbyllet më 1 prill 2027 në 16:00 CET; rezultatet në javën e parë të majit. Masterat e ITC nuk përfshihen."
+ },
+ "aalto-excellence-2027": {
+  "of": "ewynk6",
+  "note": "Heqje e tarifës së shkollimit (tarifat 15,000 deri 20,000 EUR në vit), shumë e kufizuar. Përgjigju po te pyetja e bursës në aplikimin master. Çmimi është tarifa e aplikimit 100 EUR për jashtë BE-së (nuk hiqet); dokumentet deri më 12 janar 2027."
+ },
+ "helsinki-waiver-2027": {
+  "of": "14yqbx7",
+  "note": "Periudha e aplikimit për mastera ndërkombëtarë është nga 5 deri më 19 janar 2027. Çmimi është tarifa e aplikimit 100 EUR për jashtë BE-së (nuk hiqet). Përqindjet e uljes dhe mënyra e aplikimit nuk ishin në këtë faqe; kontrollo faqen e bursave të universitetit para se të aplikosh."
+ },
+ "kaust-ms-fellowship-2027": {
+  "of": "9j9jvy",
+  "note": "Shkollim i plotë, 20,000 USD në vit pagesë, banim në kampus, mbulim shëndetësor dhe kostot e vizës, zhvendosjes dhe udhëtimit për vajtje e kthim. Vendimet për Raundin 2 vijnë deri më 17 mars 2027. Të gjitha datat janë shënuar si të përkohshme. Disa studentë me sponsor tjetër mund të mos e marrin."
+ },
+ "mit-need-aid": {
+  "of": "130l4vn",
+  "note": "MIT mbulon 100% të nevojës së provuar për studentët ndërkombëtarë. Aplikimi Regular Action deri më 4 janar; dokumentet e ndihmës (CSS Profile, dokumentet tatimore përmes IDOC) deri më 15 shkurt; vendimet në mes të marsit. Tarifa e aplikimit 75 USD ose heqje e saj. MIT thotë se sistemet CSS Profile dhe IDOC kanë pasur ndërprerje dhe askush nuk dënohet për një aplikim të vonuar për ndihmë; mbaroje kur të punojnë përsëri."
+ },
+ "yale-college-aid": {
+  "of": "15vf37v",
+  "note": "Pranimi nuk varet nga paratë as për ndërkombëtarët dhe mbulon 100% të nevojës së provuar. Aplikimi Regular Decision deri më 2 janar."
+ },
+ "princeton-aid": {
+  "of": "ro36o6",
+  "note": "Ndihmë sipas nevojës për studentët e pranuar, edhe ndërkombëtarë. Aplikimi Regular Decision deri më 1 janar; Princeton Financial Aid Application deri më 1 shkurt; vendimet në fund të marsit."
+ },
+ "hlf-2027": {
+  "of": "94pq0d",
+  "note": "Një javë me fitues të çmimeve Abel, Turing dhe të tjera në matematikë dhe informatikë. Për studentë matematike ose informatike (bachelor, master, doktoraturë) dhe postdoktorë brenda 5 vjetëve nga doktorata. Hoteli, ushqimi, letra për vizë, sigurimi shëndetësor i udhëtimit dhe transporti nga aeroporti i Frankfurtit mbulohen. Udhëtimi zakonisht nuk paguhet; të zgjedhurit mund të kërkojnë grant udhëtimi (3 maj deri 23 qershor 2027) nëse universiteti nuk mund të paguajë. Rezultatet në fund të prillit 2027."
+ },
+ "st-gallen-gic-2027": {
+  "of": "pd7n87",
+  "note": "Më parë Global Essay Competition. 100 më të mirët bëhen Leaders of Tomorrow dhe marrin pjesë në simpozium me udhëtim, ushqim dhe banim të paguar; 3 fitues ndajnë CHF 20,000. Vetëm studentë të nivelit master ose më lart, të lindur në 1997 ose më vonë (bachelor vetëm me konfirmim me shkrim të universitetit se viti i tyre është i barabartë me nivelin master). Afati është 1 shkurt 2027, 23:59 UTC-12. Tarifat e vizës nuk mbulohen. Rezultatet deri në mes të marsit. Faqja e jep simpoziumin si 27 deri 29 dhe si 28 deri 29 prill 2027."
+ },
+ "icann90-fellowship": {
+  "of": "1fw16sx",
+  "note": "Bursë për të marrë pjesë në takimin vjetor ICANN90, me ndihmë për udhëtimin dhe trajnim. Ata që aplikojnë për herë të parë mund të aplikojnë për këtë raund AGM (raundi aktual ICANN89 është vetëm për ish-pjesëmarrës). Duhet të jesh 21 vjeç ose më shumë dhe të përfundosh kurset e kërkuara ICANN Learn. Mbyllet më 22 prill 2027 në 23:59 UTC. Të zgjedhurit shpallen më 28 qershor 2027."
+ },
+ "ceepus-2027-28": {
+  "of": "dj0x6u",
+  "note": "Shqipëria është anëtare. Bursë për qëndrim semestral (3 deri 10 muaj), për tezën, ose për shkollë të shkurtër verore/dimërore në një universitet të një vendi tjetër CEEPUS. Apliko përmes një rrjeti ku bën pjesë universiteti yt: 1 qershor për semestrin e dimrit, 1 nëntor për semestrin e verës; freemover 1 korrik dhe 1 nëntor ku vlen. Duhet të kesh përfunduar dy semestra (nuk duhet për kurset intensive). Rimbursimi i udhëtimit varet nga vendi yt."
+ },
+ "worldmun-2027": {
+  "of": "slslf1",
+  "note": "Konferencë e madhe universitare Model UN. Apliko përmes Gavelling deri më 14 shkurt 2027. Duhet të jesh student ose 18 deri 25 vjeç kur fillon konferenca. USD 100 tarifë delegacioni plus një tarifë për delegat që nuk është publikuar dhe rritet kur afrohet aktiviteti. Ndihma financiare mund të mbulojë regjistrimin dhe tarifat e delegatit. Letrat për vizën letoneze jepen pasi të paguhen të gjitha tarifat."
+ },
+ "un-gsp-2027": {
+  "of": "18it40z",
+  "note": "Program në Palais des Nations për studentë pas bachelorit 22 deri 32 vjeç, me diplomë bachelor, anglishte të rrjedhshme dhe që nuk punojnë me kohë të plotë. Pjesëmarrja falas, por udhëtimin, vizën, banimin dhe ushqimin i paguan vetë; OKB-ja nuk jep bursa. Detajet dhe afati i 2027 publikohen në mes të dhjetorit 2026."
+ },
+ "ips-bundestag-2028": {
+  "of": "whuuc1",
+  "note": "Pesë muaj (nga fillimi i marsit deri në fund të korrikut) në Berlin duke punuar në zyrën e një deputeti. Shqipëria është vend pjesëmarrës. Duhen diplomë bachelor, gjermanishte B2 ose më mirë, dhe të jesh nën 30 vjeç në fillim. EUR 700 në muaj, banim falas, udhëtim vajtje-ardhje në Berlin dhe sigurim. Afati i 2028 dhe mënyra e aplikimit nuk janë publikuar ende në faqen zyrtare."
+ },
+ "liysf-2027": {
+  "of": "skvlz9",
+  "note": "Forum shkencor 14-ditor me banim, me leksione dhe vizita në laboratorë, për moshat 16 deri 21 vjeç. Tarifa GBP 3,450 (paradhënie GBP 950 brenda 14 ditëve nga pranimi, pjesa tjetër GBP 2,500 deri më 4 qershor). Fluturimet nuk përfshihen. Apliko deri më 30 maj 2027, kush vjen i pari. Nuk ka bursa zyrtare në listë."
+ },
+ "falling-walls-lab-2027": {
+  "of": "4rrb7x",
+  "note": "Prezantim triminutësh i kërkimit ose idesë sate në një Lab vendas; fituesit shkojnë në finalen botërore në Berlin në nëntor me udhëtim dhe akomodim të mbuluar (udhëtimi te Lab-et vendase jo). Falas. Duhet të jesh 18+ dhe student ose i sapodiplomuar (bachelor brenda 10 vjetëve, master brenda 7, doktoraturë brenda 5). Pa kufizim shtetësie. Sezoni 2027 hapet më 1 shkurt 2027; kontrollo hartën për një Lab dhe afatin e tij."
+ },
+ "vbc-summer-school-2027": {
+  "of": "wyf8vv",
+  "note": "Praktikë kërkimore nëntëjavore me pagesë në shkenca të jetës ose fusha kompjuterike të lidhura, për studentë bachelor dhe në fillim të masterit nga çdo vend. Merr rreth 820 EUR neto në muaj, banim falas, udhëtimin në Vjenë dhe kostot e vizës e të sigurimit mjekësor. Duhen dy vite të plota universiteti deri më 30 qershor 2027, të paktën 3 muaj përvojë laboratori ose kërkimi, dhe të mbetesh i regjistruar gjatë gjithë programit. Dërgo formularin online dhe PDF-në Part 2 deri më 11 janar 2027, 23:00. Një drejtim tjetër, Talents for Future, fillon më 1 qershor dhe nuk kërkon përvojë laboratori, por pranon vetëm studentë në vështirësi nga vendet në listë, prandaj kontrollo listën."
+ },
+ "iiasa-yssp-2027": {
+  "of": "bkuci",
+  "note": "Qëndrim kërkimor tremujor në Laxenburg pranë Vjenës për doktorantë, mundësisht një deri dy vjet para përfundimit. Financimi vjen kryesisht përmes vendeve anëtare të IIASA, prandaj kontrollo çfarë ndihme ka për kandidatët shqiptarë. Faqja zyrtare nuk u hap gjatë këtij kontrolli, prandaj afati dhe datat e 2027 nuk u konfirmuan. Kontrollo drejtpërdrejt faqen e IIASA."
+ },
+ "ictp-diploma-2027": {
+  "of": "6o4laq",
+  "note": "Diplomë njëvjeçare e nivelit kërkimor në Trieste në fizikë, matematikë dhe fusha të lidhura, nga 1 shtatori deri më 31 gusht. Për të diplomuar nga vendet anëtare të OKB-së, UNESCO-s ose IAEA-s, zakonisht nën 28 vjeç, me master ose një bachelor të jashtëzakonshëm, dhe anglishte të rrjedhshme. Pa tarifa kursi. Ka bursa me grant udhëtimi për kandidatë nga vendet në zhvillim. Faqja tregon ende vitin akademik 2026-2027 pranë afatit të 2027."
+ },
+ "eso-studentship": {
+  "of": "1v54scv",
+  "note": "Një deri dy vjet kërkim doktorature në astronomi në ESO në Garching, Gjermani, ose Santiago, Kili. Duhet të jesh i regjistruar në një program doktorature në një universitet. Për Garching preferohen universitetet e vendeve anëtare të ESO, por mund të aplikojnë edhe të tjerë. Vendet në Santiago janë kryesisht për studentë të universiteteve kiliane. Ka dy afate në vit, 20 prill dhe 20 tetor."
+ },
+ "ep-schuman-oct-2027": {
+  "of": "1julqv4",
+  "note": "Praktikë pesëmujore me pagesë për ty nga 1 tetori 2027 deri në fund të shkurtit 2028. E hapur për shtetas të BE-së dhe të vendeve kandidate, ku bën pjesë Shqipëria. Duhet diplomë e plotë universiteti e nivelit EQF 6 (bachelor). Aplikon mes 1 dhe 31 majit. Shuma mujore është në një PDF zyrtare të veçantë."
+ },
+ "desy-summer-2027": {
+  "of": "1ek2ut2",
+  "note": "Kërkim shkencor veror 7.5-javor me pagesë për studentë bachelor në fizikë dhe fusha të lidhura si informatikë ose inxhinieri, në Hamburg ose Zeuthen. 28.50 EUR në ditë, hostel DESY falas dhe të paktën një pjesë e udhëtimit e paguar. Edicioni 2027 është ende në përgatitje dhe nuk ka data ose afat të publikuar."
+ },
+ "ceepus-freemover": {
+  "of": "f6oxjx",
+  "note": "Grante për qëndrime studimi ose kërkimi në një vend tjetër të Evropës Qendrore. Shqipëria është anëtare e CEEPUS. Studentët plotësojnë kushtet pas dy semestrave të plotë në një universitet CEEPUS, ose një semestri për kurset intensive. Kandidatët freemover kanë nevojë për letër pranimi nga pritësi dhe dy letra rekomandimi, dhe disa vende i pranojnë vetëm për semestrin e verës. Afatet nuk janë në këtë faqe; pyet National CEEPUS Office."
+ },
+ "nlnet-ngi-zero": {
+  "of": "1r1ml77",
+  "note": "Grante 5,000 deri 50,000 EUR për një projekt të parë teknologjik open source. Mund të aplikojnë individë, edhe studentë. Kandidatët zakonisht duhet të jenë nga vende të pranuara në Horizon Europe, dhe Shqipëria është një prej tyre. Propozimet duhet t'i shkruajnë njerëzit dhe çdo përdorim i inteligjencës artificiale gjeneruese duhet deklaruar. Thirrja e radhës mbyllet në 12:00 CET."
+ },
+ "wikimedia-rapid-fund": {
+  "of": "1x26i5",
+  "note": "Grante 500 deri 5,000 USD për projekte Wikimedia që zgjasin 1 deri 12 muaj. Mund të aplikojnë individë që kanë kontribuar më parë në projektet Wikimedia. Ciklet e radhës mbyllen më 1 shkurt dhe 1 prill 2027. Kandidatët në Evropën Qendrore dhe Lindore kalojnë përmes CEE Hub Rapid Fund, përveç nëse projekti është zhvillim softueri."
+ },
+ "rufford-small-grants": {
+  "of": "1n7h3jt",
+  "note": "Grante për mbrojtjen e natyrës për njerëz në fillim të karrierës, kryesisht studentë master ose doktorature dhe ata që janë diplomuar në 3 vitet e fundit. Granti i parë deri në 7,000 GBP, vetëm për kostot e punës në terren. Projektet duhet të jenë në një vend të pranuar, dhe Shqipëria është në listë. Studentët bachelor nuk financohen. Pa afat, prandaj mund të aplikosh kur të duash."
+ },
+ "z-fellows": {
+  "of": "66d39n",
+  "note": "Program njëjavor, kryesisht online, për njerëz teknikë me projekte personale ose startup-e. Studentët janë të mirëpritur, nuk ka kufi moshe dhe mund të jesh kudo. Investimi prej 10,000 USD është sipas dëshirës sate. Dita e fundit është me praninë fizike në San Francisco ose New York. Aplikimet shqyrtohen vazhdimisht."
+ },
+ "pycon-de-2027-aid": {
+  "of": "1drqw1q",
+  "note": "Grant për njerëz që ndryshe nuk do të mund të merrnin pjesë: biletë, hotel dhe deri në 250 EUR udhëtim nga Evropa dhe vendet fqinje (Shqipëria është në listë), deri në 650 EUR nga kontinente të tjera. Dita Masterclasses (19 prill) nuk përfshihet. Studentët inkurajohen të aplikojnë. Përgjigjja vjen më 20 janar 2027 dhe duhet të përgjigjesh brenda shtatë ditëve."
+ },
+ "pycon-italia-2027-grants": {
+  "of": "jkipva",
+  "note": "Biletë hyrjeje plus ndihmë për udhëtimin dhe akomodimin, deri në 500 EUR për ata që vijnë nga Evropa. Paratë paguhen pas aktivitetit, me fatura dhe provë pjesëmarrjeje, prandaj në fillim paguan vetë. Për njerëz me vështirësi financiare, grupe të nënpërfaqësuara në teknologji dhe folës. Mbyllet më 19 janar 2027, fundi i ditës kudo në botë."
+ },
+ "pycon-us-2027-grants": {
+  "of": "addtrm",
+  "note": "Kandidatët ndërkombëtarë mund të kërkojnë deri në 2,000 USD për fluturime ekonomike dhe hotel (deri në 350 USD për natë). Ushqimi, sigurimi dhe taksitë nuk mbulohen. Përparësi kanë folësit, stafi dhe disa grupe komuniteti. Vetëm një raund; mbyllet më 19 shkurt 2027 në 23:59, ora lindore e SHBA-së. Kontrollo nëse të duhet vizë amerikane."
+ },
+ "eag-london-2027": {
+  "of": "1uj7fs6",
+  "note": "Konferencë me përzgjedhje për njerëz që punojnë ose duan të punojnë për problemet më të mëdha të botës. Bileta e zakonshme është 500 USD, por studentët dhe ata që kërkojnë punë mund të kërkojnë biletë falas në aplikim. Ndihma për udhëtimin është e kufizuar dhe jo gjithmonë miratohet; po e kërkove, nuk të ulen shanset. Duhet të jesh 18 vjeç ose më shumë në aktivitet. Mbyllet më 9 maj 2027 në 23:59, ora britanike.",
+  "discountNote": "Studentët dhe ata që kërkojnë punë mund të kërkojnë biletë falas."
+ },
+ "espr-2027": {
+  "of": "a4zuh7",
+  "note": "Kamp falas për nxënës të talentuar në matematikë 16 deri 19 vjeç nga gjithë bota: mësimi, dhoma dhe ushqimi mbulohen dhe ka bursa udhëtimi. Aplikimet janë të hapura dhe mbyllen më 18 janar 2027, fundi i ditës kudo në botë. I njëjti formular vlen edhe për PAIR."
+ },
+ "pair-2027": {
+  "of": "11mxjfk",
+  "note": "Kamp falas për mënyrën si punojnë sistemet e sotme të inteligjencës artificiale dhe mendja e njeriut, për moshat 16 deri 21 vjeç. Mësimi, dhoma dhe ushqimi mbulohen, dhe ka bursa udhëtimi. Duhen bazat e programimit. Aplikimet janë të hapura dhe mbyllen më 18 janar 2027, fundi i ditës kudo në botë. I njëjti formular vlen edhe për ESPR."
+ },
+ "spar-spring-2027": {
+  "of": "lyzfxn",
+  "note": "Projekt kërkimor tremujor nga shtëpia me një mentor për sigurinë ose politikat e inteligjencës artificiale, 5 deri 40 orë në javë. Pa pagesë, por kostot e projektit, si llogaritjet kompjuterike, mbulohen. Nuk duhet diplomë; mund të marrësh pjesë nga çdo vend, përveç atyre me sanksione të SHBA-së. Aplikimi duhet shkruar pa ndihmën e AI. Mbyllet më 13 janar 2027, fundi i ditës kudo në botë."
+ },
+ "united-hacks-v8": {
+  "of": "1tkzdyp",
+  "note": "Hackathon falas online treditor për këdo 13 vjeç ose më shumë, kudo. Vetëm ose në ekipe me deri në 4 veta. Mbi 25,000 USD në çmime gjithsej, pjesërisht nga sponsorët. Dorëzimet deri më 10 janar 2027 në 12:00, ora lindore e SHBA-së."
+ },
+ "checkpoint-01-games": {
+  "of": "yusyp2",
+  "note": "Game jam falas online 48-orëshe për nxënës 13 deri 18 vjeç. Ndërto një lojë që bën diçka të mirë; nuk duhet përvojë. Çmimi i parë 4,998 USD. Çdo pjesëmarrësi i duhet leja e prindit ose kujdestarit. Dorëzimet mbyllen më 10 janar 2027 në 12:00 UTC."
+ },
+ "syntax-hacks-2026": {
+  "of": "yltbe8",
+  "note": "Hackathon falas online për nxënës 13 vjeç ose më shumë. Çmimet në listë nuk janë para; organizatorët thonë se çmimet në para nuk janë konfirmuar ende. Mbyllet më 17 janar 2027 në 17:00, ora lindore e SHBA-së."
+ },
+ "cosmo-hacks-2026": {
+  "of": "189kemy",
+  "note": "Hackathon falas online për teknologji për jetën studentore dhe komunitetin, për nxënës 13 vjeç ose më shumë. Vetëm ose në ekipe me deri në 4 veta, me çmime të veçanta për shkollat dhe për universitetin. 1,700 USD çmime në para gjithsej. Mbyllet më 18 janar 2027 në 16:00, ora qendrore e SHBA-së."
+ },
+ "twilio-voice-ai-2027": {
+  "of": "1qcsz51",
+  "note": "Ndërto një agjent zanor me inteligjencë artificiale që bën një telefonatë të vërtetë. 30,000 USD në para: 7,500 USD për vendin e parë në secilin nga dy drejtimet, plus vende të dyta dhe gjashtë çmime nderi. Duhet të jesh madhor në vendin ku jeton; rregullat përjashtojnë disa vende, prandaj lexoji më parë. Mbyllet më 25 janar 2027 në 17:00, ora e Paqësorit në SHBA."
+ },
+ "teens-in-ai-devpost-2027": {
+  "of": "jrj2a3",
+  "note": "Hackathon online për inteligjencën artificiale për nxënës 13 vjeç ose më shumë, vetëm ose në ekipe me deri në 5 veta. Çmimet nuk janë para (domene, kredite dhe kurse). Për të marrë çmime duhet të regjistrohesh edhe përmes formularit në faqe. Mbyllet më 15 shkurt 2027 në 13:45, ora lindore e SHBA-së."
+ },
+ "hack-nation-8": {
+  "of": "ujmx2q",
+  "note": "Hackathon falas 24-orësh për inteligjencën artificiale, me mundësi online nga kudo. Ekipe me deri në 4 veta; ekipin mund ta gjesh edhe aty. Mbi 30,000 USD në çmime. Duhet të aplikosh: aplikimet shqyrtohen në grupe, prandaj apliko herët. Finalja më 6 mars 2027. Nuk tregohet kufi moshe; kontrolloje vetë."
+ },
+ "blue-ocean-2027": {
+  "of": "1o091at",
+  "note": "Garë biznesi online për nxënës të shkollës së mesme: video prezantim 5-minutësh, vetëm ose në ekip me deri në pesë veta. Çmime në para; shumat dhe tarifa e mundshme nuk janë në faqen kryesore. Kontrolloje vetë."
+ },
+ "csc-kosova-albania-2027": {
+  "of": "1807dxy",
+  "note": "Garë Capture-the-flag për të rinj 16 deri 25 vjeç nga Shqipëria dhe Kosova, në ekipe me deri në katër veta. Kualifikimi online më 27 shkurt 2027, 10:00 deri 22:00; 20 ekipet më të mira shkojnë në finalen në Prishtinë më 12 mars. Regjistrimi është i hapur. Udhëtimi në finale: nuk tregohet, kontrolloje vetë."
+ },
+ "wikimedia-hackathon-2027": {
+  "of": "1ip2aq0",
+  "note": "Takim ndërkombëtar i njerëzve që ndërtojnë softuerin pas Wikipedia-s, në Tiranë. Regjistrimi i përgjithshëm kushton 2 USD dhe hapet në mes të janarit 2027. Raundi i bursave për udhëtim dhe hotel është mbyllur tashmë."
+ },
+ "eeml-2027": {
+  "of": "1yzy3ck",
+  "note": "Deri tani janë publikuar vetëm datat dhe qyteti. Aplikimet, tarifa dhe ndihma për udhëtimin nuk janë shpallur ende."
+ },
+ "essai-2027": {
+  "of": "twl438",
+  "note": "Për doktorantë dhe kërkues të rinj në inteligjencën artificiale. Regjistrimi, tarifa dhe grantet për pjesëmarrësit nuk janë publikuar ende."
+ },
+ "cmu-qatar-qf-grant-2027": {
+  "of": "1uy1y46",
+  "note": "Për maturantë të pranuar në bachelor në kampusin e Carnegie Mellon në Doha. Granti varet nga të ardhurat e familjes dhe mund të mbulojë deri në koston e plotë; nuk e kthen mbrapsht. Apliko për pranim deri më 15 janar 2027 (Regular Decision), pastaj dërgo formularin e grantit deri më 1 shkurt 2027. Mos përdor Early Decision nëse jeton jashtë Katarit dhe të duhen para, sepse në atë raund nuk jepet ndihmë. Duhet të ngarkosh shumë dokumente për të ardhurat, prandaj fillo herët."
+ },
+ "georgetown-qatar-aid-2027": {
+  "of": "5i2ji4",
+  "note": "Për maturantë që duan një bachelor të Georgetown në kampusin në Doha. Pranimi nuk shikon nëse mund të paguash. Familja paguan aq sa mundet dhe universiteti thotë se mbulon nevojën që mbetet, ku mund të hyjnë shkollimi, banimi dhe kosto të tjera. Dërgo aplikimin dhe CSS Profile (formularin e parave) deri më 15 janar 2027. Mësimi fillon në mes të gushtit 2027. Faqja nuk përmend tarifë aplikimi, prandaj kontrolloje vetë."
+ },
+ "koc-undergraduate-scholarship-2027": {
+  "of": "vv7as5",
+  "note": "Për maturantë ndërkombëtarë që aplikojnë për bachelor në këtë universitet privat në Stamboll. Studentët e fortë marrin 25%, 50%, 75% ose 100% ulje të shkollimit. Nuk ka formular shtesë: kontrollohet kushdo që aplikon. Mjekësia nuk përfshihet dhe bursa paguan vetëm shkollimin, jo konviktin ose ushqimin. Raundi i hershëm mbyllet më 15 shkurt 2027, ai normal më 30 prill dhe ai i vonuar më 30 qershor. Duhet një provim i pranuar si SAT, ACT, IB ose A-levels, prandaj kontrollo nëse vlen diploma jote."
+ },
+ "bilkent-undergraduate-scholarship-2027": {
+  "of": "owidkc",
+  "note": "Për maturantë ndërkombëtarë që aplikojnë në Bilkent, universitet privat në Ankara. Bursat ulin 20%, 40%, 60%, 80% ose 100% të shkollimit, sipas notave dhe pikëve të provimeve. Pak studentë me bursën e plotë mund të marrin edhe akomodim falas. Aplikimet janë të hapura nga 1 shkurti deri më 16 korrik 2027. Duhet të mbash mesatare vjetore të paktën 2.00 nga 4.00, përndryshe bursa ulet. Kush ka ose ka pasur shtetësi turke, nuk mund ta marrë."
+ },
+ "kfupm-undergraduate-scholarship-2027": {
+  "of": "vae31t",
+  "note": "Për maturantë që jetojnë jashtë Arabisë Saudite dhe kanë ndjekur drejtim shkencor. Shkollimi është falas dhe merr edhe banim falas në kampus, libra hua, pagesë mujore dhe kujdes mjekësor. Duhet SAT 1350 ose më shumë, të mbarosh shkollën këtë vit ose vitin e kaluar, dhe pastaj të japësh testin e matematikës të universitetit. Faqet që lexuam nuk tregojnë datat e 2027, shumën mujore ose ndihmën për udhëtimin, prandaj shkruaj te admissions@kfupm.edu.sa."
+ },
+ "hkust-admissions-scholarships-2027": {
+  "of": "s9i2ds",
+  "note": "Për maturantë jashtë Hong Kongut që aplikojnë për bachelor në HKUST. Kandidatët më të mirë mund të marrin shkollim të plotë, dhe bursat më të larta shtojnë HK$65,000 në vit për jetesën; shumë bursa janë më të vogla. Për bursat e meritës nuk duhet formular shtesë, sepse kontrollohet çdo kandidat. Shkolla e inxhinierisë pranon aplikime deri më 30 qershor 2027, por ofertat dalin vazhdimisht nga dhjetori, prandaj apliko herët. Future Leaders Award, sipas nevojës, është mbyllur tashmë për 2027."
+ },
+ "dsu-toscana-scholarship-2027": {
+  "of": "kzaqdr",
+  "note": "Për studentë të universiteteve në Toskanë me të ardhura të ulëta familjare, edhe të vitit të parë dhe të huaj. Fituesit marrin para, ushqim falas në mensë dhe, nëse jetojnë larg dhe ka dhoma, një dhomë falas. Thirrja e fundit ishte nga 20 korriku deri më 7 shtator 2026, me kufi të ardhurash (ISEE) 27,000 euro; thirrja 2027/28 nuk ka dalë ende. Familjeve jashtë BE-së u duhen dokumente zyrtare të të ardhurave, të legalizuara dhe të përkthyera në italisht, prandaj fillo në pranverë. Studentët e vitit të parë duhet të kalojnë 20 kredite deri në gushtin tjetër për të marrë gjysmën e dytë. Në universitet aplikon veçmas."
+ },
+ "padova-regional-scholarship-2027": {
+  "of": "t46dsk",
+  "note": "Për studentë të Universitetit të Padovës me të ardhura të ulëta familjare, edhe ndërkombëtarë. Kjo është e ndarë nga bursa e ekselencës së Padovës, që jepet sipas meritës. Afati i fundit ishte 30 shtator 2026, me kufij ISEE 26,306.25 euro dhe ISPE 43,125.94 euro. Thirrja 2027/28 nuk ka dalë ende. Duhet ta kërkosh në Uniweb, të marrësh certifikatën e të ardhurave për studentë të huaj (ISEE Parificato) dhe të paguash në kohë këstin e parë. Faqja nuk tregon shumën, prandaj lexo thirrjen."
+ },
+ "pavia-edisu-scholarship-2027": {
+  "of": "857ou0",
+  "note": "Për studentë të Universitetit të Pavias që plotësojnë rregullat e të ardhurave dhe meritës. Studentët nga larg mund të marrin një dhomë në kolegj, një vakt në ditë në mensë dhe deri në 4,479 euro, ose pa dhomë, por një vakt në ditë dhe deri në 7,419 euro. Në 2026 afati ishte 4 gusht për variantin me dhomë dhe 15 shtator për atë pa dhomë. Thirrjet 2027/28 duhet të dalin në qershor ose korrik 2027. Kontrollo me EDiSU rregullat për dokumentet e huaja të të ardhurave para se të aplikosh."
+ },
+ "trento-ceils-non-eu-scholarship-2027": {
+  "of": "19v6rwe",
+  "note": "Për maturantë jashtë BE-së që jetojnë jashtë Italisë dhe aplikojnë për bachelorin në anglisht Comparative, European and International Legal Studies. Kandidatët më të mirë me të paktën 70 nga 100 në testin e pranimit mund të marrin shkollim falas dhe para për jetesën. Një faqe e UniTrento jep 7,200 euro në vit, por kontrollo vetë nëse shuma vlen ende. Nuk ka formular shtesë, dhe herën e fundit vetëm 10 vende ishin për studentë jashtë BE-së. Për 2026 aplikimi u mbyll më 6 mars dhe kushtoi 35 euro, me test online më 23 mars. Linku është thirrja e vitit të kaluar, prandaj kërko tani atë të 2027/28."
+ },
+ "scuola-normale-superiore-2027": {
+  "of": "1ial2dn",
+  "note": "Për maturantë shumë të fortë në shkenca humane ose shkenca. Studion njëkohësisht në Normale dhe në një universitet partner. Kush fiton, merr dhomë dhe ushqim falas plus një bursë vjetore sipas të ardhurave të familjes. Hyrja bëhet vetëm me një konkurs të vështirë me dy provime me shkrim dhe dy me gojë, nga fundi i gushtit deri në mes të shtatorit. Thirrja del në pranverë dhe aplikimet hapen në korrik; datat e 2027 nuk kanë dalë ende. Kandidatët e shkencave duhet të japin më parë një test TOLC. Kontrollo vetë cilat gjuhë lejohen në provime."
+ },
+ "santanna-pisa-honours-2027": {
+  "of": "ue26kv",
+  "note": "Për maturantë të fortë në ekonomi, drejtësi, politikë, inxhinieri, bujqësi ose mjekësi. Regjistrohesh njëkohësisht në Universitetin e Pizës dhe në Sant'Anna. Shkolla nuk merr tarifë dhe jep dhomë e ushqim falas gjatë studimeve. Hyrja bëhet me konkurs: test parapërzgjedhës, provime me shkrim dhe një provim me gojë. Thirrja e fundit u mbyll më 30 korrik 2026 dhe regjistrimi u hap në prill; datat e 2027 nuk kanë dalë ende. Kontrollo vetë sa italisht të duhet."
+ },
+ "college-of-europe-tirana-2027": {
+  "of": "1pmk0ah",
+  "note": "Master njëvjeçar në studime evropiane (European Transformation and Integration) në kampusin e Tiranës. Çmimi i plotë është EUR 27,000 dhe përfshin shkollimin, dhomë private dhe të gjitha vaktet. Qeveria shqiptare dhe Bashkia e Tiranës u japin bursa studentëve shqiptarë, dhe Kolegji thotë se ka disa skema bursash për studentë nga Shqipëria, Kosova, Bosnja dhe Hercegovina, Mali i Zi, Maqedonia e Veriut dhe Serbia në këtë kampus. Apliko online në coleurope.eu nga 14 tetori 2026 deri më 13 janar 2027; letrat e referencës duhet të vijnë deri më 20 janar. Bursa nuk është e sigurt, prandaj shiko në udhëzimet si ta kërkosh.",
+  "discountNote": "Bursa të plota ose të pjesshme mund të mbulojnë tarifën EUR 27,000"
+ },
+ "dbu-cee-fellowship-2027": {
+  "of": "syxmpf",
+  "note": "Për njerëz me një master të mirë nga pesë vitet e fundit dhe për doktorantë, nga Ballkani dhe Evropa Qendrore e Lindore. Punon 6 deri 12 muaj në një universitet, zyrë ose kompani gjermane për një temë praktike mjedisore. Mund të aplikojnë të gjitha fushat e studimit. Merr EUR 1,450 në muaj dhe një kurs gjermanishteje. Apliko online deri më 5 mars 2027; intervistat janë në prill dhe bursa fillon më 22 gusht 2027. Duhet të jesh shtetas i një prej vendeve në listë dhe të jetosh në një prej tyre; Shqipëria dhe Kosova janë të dyja në listë. Nuk paguan një diplomë në Gjermani. Çdo vit ka edhe një afat të dytë më 5 shtator."
+ },
+ "western-balkans-meet-japan-2028": {
+  "of": "4fxf65",
+  "note": "Udhëtim studimor 7-ditor në Japoni për paqen, kulturën dhe bashkëpunimin, për 13 studentë nga gjashtë vendet e Ballkanit Perëndimor. Duhet të jesh 20 vjeç ose më shumë, të studiosh në një universitet të rajonit, të flasësh mirë anglisht, të jetosh në rajon dhe të kesh pasaportë nga një prej gjashtë vendeve. Japonia paguan fluturimet, sigurimin, hotelin, ushqimin dhe hyrjet; ti paguan vizën dhe rrugën deri në aeroport. Thirrja për udhëtimin e janarit 2027 u mbyll më 31 gusht 2026. Thirrja tjetër nuk është shpallur ende, por ky ishte viti i shtatë, prandaj shiko përsëri në verën 2027."
+ },
+ "pisu-prishtina-2027": {
+  "of": "reu7v8",
+  "note": "Shkollë verore dyjavore në Prishtinë me kurse bachelor dhe master nga profesorë vendas dhe të huaj, plus ekskursione dhe mbrëmje kulturore. Në 2026 ishte falas për studentët nga Ballkani. Të tjerët paguan EUR 100, me dhomë dhe ushqim brenda. Udhëtimin e paguan vetë. Datat e 2027 nuk kanë dalë ende; shkolla 2026 ishte më 6-17 korrik dhe thirrja zakonisht hapet në shkurt ose mars. Apliko online te unvp.uni-pr.edu.",
+  "discountNote": "Çmimi 2026: falas për studentët e Ballkanit, EUR 100 për të tjerët"
+ },
+ "albania-national-internship-2027": {
+  "of": "1jepeec",
+  "note": "Praktikë 3-mujore në ministri, agjenci dhe zyra të tjera publike në Shqipëri. Është për të diplomuar 21 deri 29 vjeç me bachelor ose master. Merr pagesë për ushqim dhe trajnim nga shkolla e administratës publike, dhe disa praktikantë mund të marrin më vonë një kontratë 1-vjeçare. Nuk është rrogë e plotë. Faqja nuk thotë nëse duhet shtetësi shqiptare, prandaj kontrolloje vetë nëse je nga Kosova. Thirrja e 11-të u mbyll më 16 gusht 2026. Data tjetër nuk është shpallur, prandaj shiko praktika.rinia.gov.al në verën 2027 dhe apliko aty online."
+ },
+ "wbf-move-grants-2027": {
+  "of": "13gbyip",
+  "note": "Grant deri në EUR 3,000 që një person të shkojë në një vend tjetër të Ballkanit Perëndimor për një projekt mësimi, kulture ose pune. Duhet të jesh shtetas i një prej gjashtë vendeve. Shkruan vetë planin dhe buxhetin e projektit dhe aplikon në sistemin online të Fondit. Thirrjet vijnë rreth një herë në vit, në vjeshtë: thirrja e gjashtë ishte e hapur nga 10 tetori deri më 9 nëntor 2025, dhe e shtata u mbyll më 5 tetor 2026. Data tjetër nuk është shpallur. Për thirrjen 2026 u tha se ishte për mosha 18 vjeç e lart, prandaj kontrollo vetë rregullat e thirrjes së re."
+ },
+ "bank-of-albania-governors-award-2027": {
+  "of": "ut60ie",
+  "note": "Çmim vjetor për temën më të mirë të diplomës në ekonomi, banka ose financë. Në 2026 çmimet ishin 250,000, 200,000 dhe 150,000 lekë. Ishte për studentë shqiptarë që mbaruan studimet në Shqipëri ose jashtë mes tetorit 2025 dhe tetorit 2026, me afat 31 tetor. Tema mund të jetë në shqip ose anglisht. Thirrja thotë \"studentë shqiptarë\" dhe nuk shpjegon nëse mund të hyjnë shqiptarët nga Kosova, prandaj pyet bankën. Thirrja 2027 nuk ka dalë ende. Nëse diplomohesh në 2027 me një temë ekonomie, mbaje temën gati dhe shiko faqen e bankës nga vera."
+ },
+ "cbk-young-economists-award-2027": {
+  "of": "lv5bdc",
+  "note": "Garë punimesh kërkimore për studentë bachelor, master dhe doktorature që janë shtetas të Kosovës, në vend ose jashtë. Deri në pesë fitues marrin mirënjohje dhe çmim në para; thirrja nuk thotë sa. Zgjedh një nga temat e bankës dhe shkruan deri në 8,500 fjalë në shqip ose serbisht, me version në anglisht. Punimet e bëra me mjete të inteligjencës artificiale refuzohen. Afati i 2026 ishte 15 tetor; thirrja 2027 nuk ka dalë ende."
+ },
+ "kas-kosovo-scholarship-2027": {
+  "of": "1vjr1cy",
+  "note": "Mbështetje prej EUR 150 në muaj plus seminare për studentë bachelor dhe master në universitete të akredituara në Kosovë. Duhen nota të mira, anglisht ose gjermanisht dhe aktivitet i vërtetë në jetën shoqërore ose politike. Fondacioni është afër partisë gjermane CDU, prandaj lexo më parë vlerat e tij. Afati i 2026 ishte 19 shkurt, me email te prishtina@kas.de me formularin si një PDF. Thirrja 2027 nuk është ende në faqe, prandaj kontrollo në janar dhe shkurt."
+ },
+ "kosovo-elite-scholarship-2027": {
+  "of": "1mr9y9d",
+  "note": "EUR 1,000 për studentë të shkëlqyer bachelor dhe master në universitetet publike të Kosovës, dhe për studentë me aftësi të kufizuara. Në thirrjen 2025/26 duhej notë mesatare të paktën 9, të gjitha provimet e vitit të mëparshëm të kaluara dhe shtetësi e Kosovës; rregulli i notës nuk vlente për studentët me aftësi të kufizuara. Aplikon online në e-Kosova. Thirrja 2026/27 u shpall më 26 tetor 2026 dhe fituesit janë publikuar tashmë. Thirrja tjetër nuk ka datë, por ka dalë në vjeshtë, prandaj shiko në tetor 2027. E njëjta faqe ka edhe një skemë EUR 1,000 për studentë romë, ashkali dhe egjiptianë."
+ },
+ "kosovo-stem-women-scholarship-2027": {
+  "of": "izi69i",
+  "note": "EUR 1,000 në vit për vajza dhe gra në një program bachelor në shkencë, teknologji, inxhinieri ose matematikë në një universitet publik të Kosovës. Duhet të jesh shtetase e Kosovës. Në 2026 pati një thirrje për studentet e vitit të parë nga 8 deri më 22 qershor, me të paktën dy provime të kaluara, dhe një thirrje tjetër në tetor. Aplikon online në e-Kosova. Datat e 2027 nuk kanë dalë ende, prandaj shiko faqen e ministrisë në qershor dhe tetor."
+ },
+ "rit-kosovo-scholarships-2027": {
+  "of": "18817i3",
+  "note": "Bursa për maturantë që fillojnë bachelor në RIT Kosovo, ku mësimi është në anglisht. Për 2026/27 kishte 7 bursa të plota për nxënës nga rajonet e Kosovës, 60 bursa 20-50% dhe 15 bursa diversiteti 50-80% për Kosovën, Shqipërinë dhe vendet afër. Duhen të paktën 80 në TOEFL iBT dhe 60% në provimin e matematikës të RIT. Një bursë me emër është vetëm për shtetas të Shqipërisë. Paratë mbulojnë vetëm shkollimin. Bursat jepen sipas radhës derisa mbarojnë paratë, prandaj apliko herët. Formulari 2027/28 nuk u gjet ende; pa një bursë të madhe shkollimi është i shtrenjtë.",
+  "discountNote": "20% deri 100% ulje e shkollimit (skema 2026/27)"
+ },
+ "dokufest-2027": {
+  "of": "fox7q6",
+  "note": "Festivali më i madh i filmit në Kosovë pranon filma të shkurtër dhe dokumentarë të përfunduar pas 1 janarit 2026. Çmimet janë EUR 500 deri 1,500, për shembull EUR 1,500 për filmin më të mirë kombëtar. Për filma të shkurtër paguan EUR 9 deri më 10 janar, EUR 13 deri më 28 shkurt dhe EUR 17 pas kësaj; dokumentarët e gjatë kushtojnë EUR 18 deri 30. Filmat nga kompani dhe shkolla filmi të Kosovës janë falas nëse hyjnë vetëm në garën kombëtare. Faqja tregon edhe 30, edhe 31 mars si ditën e fundit, prandaj merr 30 mars. Filmat e zgjedhur shpallen më 3 korrik.",
+  "discountNote": "Falas për garën kombëtare dhe DokuKids"
+ },
+ "42-tirana-2027": {
+  "of": "1auftaw",
+  "note": "Shkollë programimi në Piramidën e Tiranës pa tarifa dhe pa mësues: mëson duke bërë projekte me studentë të tjerë. Mund të aplikojë kushdo 18 vjeç e lart, pa diplomë ose përvojë programimi. Më parë duhet të kalosh 'Piscine', një periudhë intensive prove me praninë fizike. Mund të regjistrohesh gjithë vitin, por data tjetër e Piscine nuk është shpallur ende. Studentëve nga vende të tjera u duhet vizë e tipit D për Shqipërinë, prandaj kontrollo vetë çfarë vlen për ty. Banimi dhe ushqimi nuk përmenden, prandaj llogariti këto kosto. Certifikatën 42 e merr vetëm pas programit bazë."
+ },
+ "albania-youth-guarantee": {
+  "of": "1w6fwqt",
+  "note": "Ndihmë falas për njerëz 15 deri 29 vjeç në Shqipëri që nuk janë në punë, shkollë ose trajnim. Qëllimi është një ofertë e mirë pune, shkollimi, nxënësie ose praktike brenda 4 muajve. Aplikon në e-Albania duke zgjedhur 'Aplikim per Garancine Rinore'. Filloi në Tiranë, Shkodër, Vlorë dhe qytete afër, dhe shtrirja në gjithë vendin ishte planifikuar të niste në 2026, prandaj pyet zyrën e punës nëse përfshihet qyteti yt. Nuk është bursë dhe studentët me kohë të plotë nuk i plotësojnë kushtet."
+ },
+ "entrepreneurship-world-cup-2027": {
+  "of": "ao5h4n",
+  "note": "Garë botërore prezantimesh për startup-e, ku mund të hysh edhe vetëm me një ide. Çmimet kryesore janë para pa dhënë pjesë të kompanisë. Shumat në faqe janë ende nga 2026: 30,000 dollarë për idenë më të mirë, 200,000 për startup-in më të mirë në fillim dhe 160,000 për startup-in më të mirë në rritje. Aplikimi është falas dhe të gjithë anëtarët e ekipit duhet të jenë të paktën 18 vjeç. Apliko online deri më 31 maj 2027; ka një bootcamp online në gusht dhe finalja është në Riad në nëntor 2027. Faqja nuk thotë qartë nëse paguhet udhëtimi në Riad, prandaj kontrolloje vetë."
+ },
+ "erasmus-young-entrepreneurs": {
+  "of": "1uanul0",
+  "note": "Punon me një pronar biznesi me përvojë në një vend tjetër për 1 deri 6 muaj dhe mëson si drejtohet një kompani. Është për njerëz mbi 18 vjeç që duan të nisin një biznes ose e kanë nisur para më pak se 3 vjetësh, dhe nuk ka kufi të sipërm moshe. BE-ja paguan një shumë mujore që varet nga vendi ku shkon, për shembull 1,000 euro në Austri dhe 900 euro në Gjermani (tarifat nga qershori 2024). Mund të marrin pjesë njerëz që jetojnë në Shqipëri dhe Kosovë. Aplikon online me CV, letër motivimi dhe plan biznesi, dhe duhet të të pranojë një pikë kontakti vendase. Nuk gjetëm afat të caktuar, prandaj kontrolloje vetë."
+ },
+ "wbg-pioneers-2027": {
+  "of": "185vzsd",
+  "note": "Praktikë me pagesë për ty në Bankën Botërore në Washington DC ose në një nga zyrat e saj në vende të tjera. Duhet të jesh shtetas i një vendi anëtar; Shqipëria dhe Kosova janë të dyja anëtare. Është për studentë të vitit të fundit të bachelorit dhe për studentë master e doktorature që flasin rrjedhshëm anglisht. Merr pagesë me orë, por faqja nuk thotë sa. Aplikimet hapen dy herë në vit: nga janari në shkurt për pranverën dhe verën, dhe nga korriku në gusht për vjeshtën dhe dimrin. Ditët e sakta të 2027 nuk janë ende në faqe. Duhen CV dhe letër motivimi, dhe mund të aplikosh për deri në tre pozicione."
+ },
+ "gsea-2027": {
+  "of": "1ucalco",
+  "note": "Garë për studentë universiteti 18 deri 30 vjeç që kanë tashmë biznesin e vet. Biznesi duhet të ketë punuar të paktën gjashtë muaj dhe të ketë fituar të paktën 500 dollarë ose të ketë marrë 1,000 dollarë investim. Fituesit vendas kalojnë në finalen botërore, ku çmimet janë 50,000, 25,000 dhe 15,000 dollarë. Afatet ndryshojnë sipas vendit dhe tëndin e sheh në aplikimin online. Nëse qyteti yt nuk është në listë, zgjidh \"Other\". Faqja nuk thotë nëse paguhet udhëtimi, prandaj kontrolloje vetë."
+ },
+ "social-impact-award-austria-2027": {
+  "of": "1jm374c",
+  "note": "Program veror për të rinj që duan të zgjidhin një problem shoqëror ose mjedisor me një projekt ose biznes. Çdo anëtar kryesor i ekipit duhet të jetë 14 deri 30 vjeç. 10 ekipet më të mira marrin trajnim, mentorë dhe kontakte nga korriku në shtator, dhe disa fitojnë para (faqja tani thotë 2,500 euro). Aplikimet për raundin 2027 nuk janë hapur ende; regjistrohu në buletin për të marrë vesh datën. Faqja nuk thotë nëse duhet të jetosh në Austri, prandaj kontrolloje vetë."
+ },
+ "loreal-brandstorm-2027": {
+  "of": "1swluj2",
+  "note": "Garë e madhe inovacioni dhe marketingu për moshat 18 deri 30 vjeç, në ekipe me tre veta. Dërgon një prezantim dhe një video 3-minutëshe me idenë tënde; nuk duhet përvojë. Fituesit vendas marrin mentorim dhe një udhëtim të paguar për të prezantuar në Paris, dhe fituesit botërorë punojnë në një projekt në L'Oréal në Paris. Tema e 2027 është inteligjenca artificiale për shëndetin e lëkurës dhe bukurinë. Afati varet nga vendi (për shembull 31 mars 2027 në Rumani dhe 28 shkurt në Turqi). Marrin pjesë vetëm disa vende dhe nuk e gjetëm Shqipërinë ose Kosovën në listë, prandaj kontrolloje vetë kur regjistrohesh."
+ },
+ "economics-olympiad-2027": {
+  "of": "1pssmge",
+  "note": "Garë ekonomie për nxënës të shkollës së mesme 14 deri 20 vjeç. Ka raunde në shkollë, në rajon dhe në vend, dhe pesë më të mirët e çdo vendi shkojnë në finalen në Olimpinë e Lashtë, Greqi, më 2-6 gusht 2027. Shqipëria (Universiteti Europian i Tiranës) dhe Kosova (Instituti Riinvest) kanë organizatorët e tyre, prandaj pyet mësuesin ose organizatorin për datat. Nëse vendi yt nuk ka organizator, ndoshta mund të hysh në Global Challenge online. Nuk mundëm të konfirmojmë datat e 2027, tarifën ose kush e paguan udhëtimin në Greqi, prandaj kontrolloje vetë."
+ },
+ "ieo-2027": {
+  "of": "z5joct",
+  "note": "Garë botërore në ekonomi, financë dhe raste biznesi për nxënës të shkollës së mesme që janë nën 20 vjeç më 30 qershor 2027. Finalja është në Tokio më 6-14 gusht 2027. Nuk mund të regjistrohesh vetëm: duhet të fitosh një vend në përzgjedhjen kombëtare. Shqipëria merr pjesë, dhe përzgjedhja bëhet me Universitetin Metropolitan Tirana. Kosova nuk është në listën e vendeve, prandaj nxënësit atje duhet të pyesin më parë organizatorët (info@ieo-official.org). Pjesëmarrja është falas, por dikush duhet ta paguajë udhëtimin, prandaj pyet herët organizatorin kombëtar për kostot."
+ },
+ "ceb-internship-2028": {
+  "of": "1yb7eg2",
+  "note": "Praktikë me pagesë për ty 3 deri 6 muaj në një bankë evropiane zhvillimi në Paris. Duhet të jesh shtetas i një prej 43 vendeve anëtare, ku janë edhe Shqipëria dhe Kosova. Është për studentë, mundësisht të nivelit master, dhe për ata që e kanë mbaruar diplomën më të lartë në 24 muajt e fundit. Praktikantët marrin 1,800 euro në muaj (shuma e 2025) dhe banimin e paguan vetë. Ka një pranim në vit, zakonisht në shkurt. Vendet për 2028 duhet të publikohen rreth tetorit 2027, dhe aplikon në anglisht ose frëngjisht vetëm kur ka thirrje të hapur."
+ },
+ "wto-internship": {
+  "of": "1lygi1g",
+  "note": "Praktikë deri në gjashtë muaj në Organizatën Botërore të Tregtisë në Gjenevë. Duhet të jesh të paktën 21 vjeç, të kesh bachelor dhe të paktën një vit masteri të përfunduar, ose të kesh mbaruar master a doktoraturë në dy vitet e fundit. Merr 60 franga zvicerane për çdo ditë, edhe në fundjavë, por udhëtimin, banimin dhe sigurimin shëndetësor i paguan vetë, dhe Gjeneva është e shtrenjtë. Nuk ka afat: aplikon online dhe mbetesh në listë një vit. Vendi yt duhet të jetë anëtar i OBT-së, si Shqipëria, ose në bisedime për t'u bërë, si Serbia. Kosova nuk është anëtare dhe nuk gjetëm bisedime, prandaj kush ka vetëm pasaportë të Kosovës ndoshta nuk mund të aplikojë; kontrolloje vetë."
+ },
+ "imc-prosperity-2027": {
+  "of": "ldh1qg",
+  "note": "Lojë tregtimi falas online për studentë universiteti, ku shkruan kod Python dhe tregton në ekipe me deri në pesë veta. Edicioni i fundit ishte nga 14 deri më 30 prill 2026, me raund prove nga 16 marsi, dhe çmimet ishin 50,000 dollarë gjithsej. Datat e 2027 nuk kanë dalë ende, prandaj shiko faqen nga shkurti. Për të fituar çmim duhet të jesh 18 vjeç ose më shumë, student universiteti dhe të jetosh në EMEA (Evropë, Lindja e Mesme dhe Afrikë), Amerikë, Indi, Australi ose Hong Kong. Këto janë rregullat e 2026, prandaj kontrollo vetë për 2027."
+ },
+ "mpia-summer-internship-2027": {
+  "of": "1xg3an9",
+  "note": "Studentë bachelor dhe master punojnë deri në tre muaj në kërkime astronomie ose ndërtim instrumentesh. Merr rreth 1,000 EUR neto në muaj, ndihmë për udhëtimin dhe për gjetjen e një dhome. Studentët bachelor jashtë BE-së duhet të kenë të paktën katër semestra të përfunduar në fillim dhe të jenë të regjistruar deri ditën e fundit. Doktorantët nuk mund të aplikojnë. Të gjitha dokumentet, edhe letra e referencës, duhet të vijnë para mesditës së 14 janarit."
+ },
+ "hzdr-summer-2027": {
+  "of": "1d1chmj",
+  "note": "Tetë javë në një ekip kërkimor mes korrikut dhe shtatorit, për studentë shkence, mjekësie ose inxhinierie. Merr pagë për kostot e përditshme dhe ndihmë për dhomën; shumat kontrolloji vetë. Udhëtimi kthehet deri në 200 EUR brenda BE-së dhe 600 EUR nga jashtë. Duhet të kesh përfunduar tre vjet universiteti deri më 30 shtator 2027, të jesh ende i regjistruar dhe të jesh aty për leksionet nga 26 korriku deri më 27 gusht. Duhen nota të mira dhe letër rekomandimi. Pyet për sigurimin shëndetësor."
+ },
+ "gsi-fair-summer-2027": {
+  "of": "1l2dwt8",
+  "note": "Rreth tetë javë në një laborator të madh përshpejtuesish grimcash për studentë fizike, inxhinierie ose lëndësh të lidhura. Dhomat e përbashkëta në hotel janë falas, merr pagesë javore (shuma nuk është publikuar) dhe deri në 500 EUR për udhëtimin. Duhen tre vjet studime të përfunduara para verës dhe të jesh në vitin e fundit të bachelorit ose masterit. Nëse universiteti yt është jashtë Evropës, duhet të jetë partner i GSI-FAIR. Apliko online deri më 31 janar; dy raporte nga pedagogët dhe lista e notave mund të vijnë deri më 13 shkurt."
+ },
+ "psi-summer-2027": {
+  "of": "172seoi",
+  "note": "Praktikë kërkimore 8 deri 12 javë në energji, inxhinieri bërthamore, shkencë fotonesh, informatikë dhe më shumë. PSI jep para për jetesën, por shuma nuk është në faqe. Duhen tre vjet universiteti të përfunduar deri në verën 2027 dhe ende pa master. E rëndësishme: nëse nuk je shtetas i BE-së ose EFTA-s, duhet të provosh se praktika është e detyrueshme për studimet. Apliko vetëm në një qendër PSI, me CV dhe letër motivimi. Duhet të jesh aty gjatë gjithë programit të përbashkët, 2 korrik deri 20 gusht 2027."
+ },
+ "siemens-expedite-2027": {
+  "of": "1wg7bdp",
+  "note": "Për studentë universiteti nga çdo lëndë. Faqja nuk jep kufi moshe, prandaj kontrolloje vetë. Në Design Track, ekipe me 3 deri 8 veta dërgojnë një ide deri më 28 janar; raundet e tjera zgjasin deri në finalen online në maj. Në Skills Track mëson vetëm dhe falas dhe mund të fitosh certifikata; është i hapur gjatë gjithë majit 2027. Nuk ka çmim në para. Mund të marrësh softuer Siemens falas, mentorim dhe trajnim, dhe ekipi fitues ftohet për vizitë; nuk tregohet kush e paguan udhëtimin."
+ },
+ "if-design-student-award-2027": {
+  "of": "1v1r85h",
+  "note": "Dërgo një ide dizajni që ndihmon një nga objektivat e OKB-së për një botë më të mirë. Mund të hysh nëse studion në universitet ose je diplomuar para jo më shumë se dy vjetësh. Hyrja është falas dhe fituesit ndajnë 50,000 EUR. Nuk duhet model, vetëm një dërgesë online, dhe mund të dërgosh disa ide të ndryshme. Ceremonia është në New York në qershor 2027; ndihma për udhëtimin nuk përmendet, prandaj kontrolloje vetë."
+ },
+ "abb-br-ferialpraktikum-2027": {
+  "of": "132ll3w",
+  "note": "Punë verore me pagesë, të paktën katër javë mes korrikut dhe shtatorit, për nxënës dhe studentë. Paga është 2,553.12 EUR bruto në muaj për kohë të plotë. Duhet të jesh 16 vjeç ose më shumë, dhe 18 për disa punë me turne ose në magazinë. Nëse nuk ke pasaportë të BE-së, EEA-së ose Zvicrës, duhet të kesh tashmë leje pune austriake të vlefshme dhe ta ngarkosh. Shpallja është në gjermanisht; përgjigjja vjen deri në fund të majit."
+ },
+ "nss-space-settlement-2027": {
+  "of": "umcsxu",
+  "note": "Nxënës deri në klasën 12 projektojnë një shtëpi për njerëz në hapësirën e lirë, jo në një hënë ose planet. Mund të punosh vetëm, në ekip të vogël (2-5) ose të madh (6-12), dhe të dërgosh një PDF deri në 50 faqe. Tarifa është 15 USD dhe mund të kërkosh të mos paguash nëse ke vështirësi. Të gjithë marrin certifikatë. Punimet më të mira në art dhe shkrim fitojnë nga 500 USD; bursa 5,000 USD është vetëm për një punim të lartë, nxënësit e të cilit shkojnë në konferencën në SHBA."
+ },
+ "robocup-junior-2027": {
+  "of": "hcrhg0",
+  "note": "Ekipe me 2 deri 4 nxënës (deri në 5 në ligën OnStage) ndërtojnë robotë që punojnë vetë për futboll, shpëtim ose shfaqje. Në finalen botërore anëtarët duhet të jenë 14 deri 19 vjeç më 1 korrik 2027, dhe duhet të vijë edhe një mentor i rritur. Nuk mund të regjistrohesh drejtpërdrejt: kualifikohesh përmes rajonit. Nëse vendi yt nuk ka përfaqësues, faqja zyrtare thotë se mund të fillosh dhe t'i shkruash komitetit. Tarifat dhe udhëtimi nuk janë në faqe, prandaj kontrolloji vetë."
+ },
+ "james-dyson-award-2027": {
+  "of": "t1wei0",
+  "note": "Për shpikje që zgjidhin një problem të vërtetë, nga studentë inxhinierie ose dizajni produkti dhe ata që janë diplomuar në katër vitet e fundit. Duhet të kesh studiuar në një prej 28 vendeve, për shembull Austri, Gjermani, Itali ose Turqi. Shqipëria dhe Kosova nuk janë në listë, por vlen vendi ku studion. Në 2026 fituesit kombëtarë morën 5,000 GBP dhe ata botërorë 30,000 GBP. Datat e 2027 nuk kanë dalë ende; raundi 2026 ishte i hapur nga 11 marsi deri më 15 korrik."
+ },
+ "sgc-iac-scholarships-2027": {
+  "of": "b42nr0",
+  "note": "Çmime që i çojnë studentët dhe profesionistët e rinj 18 deri 35 vjeç në Space Generation Congress dhe në kongresin e madh të hapësirës IAC, të dy në Poznan në 2027. Në 2026 çmimet kryesore paguanin të gjithë ose një pjesë të fluturimeve, hotelit, vizës, biletave dhe ushqimit. Duhet të jesh anëtar i SGAC. Një çmim kryesor është për shtetas të vendeve anëtare ose vëzhguese të OKB-së, prandaj kush është nga Kosova të pyesë më parë; një tjetër ishte i hapur për çdo vend. Thirrja 2027 nuk është hapur ende; afati i 2026 ishte 7 qershor."
+ },
+ "nasa-space-apps-2027": {
+  "of": "u27gqa",
+  "note": "Hackathon dyditor ku ekipet përdorin të dhëna falas nga hapësira për të zgjidhur probleme të vërteta. Nuk kushton asgjë, mund të marrin pjesë të gjitha moshat, dhe mund të hysh në një aktivitet vendas ose online. Nëse je nën 18 vjeç, duhet të të regjistrojë dhe të rrijë me ty një prind ose kujdestar. Kushdo që dorëzon një projekt merr certifikatë; në faqe nuk ka çmim në para. Data e 2027 nuk ka dalë ende; ajo e 2026 ishte 14-15 nëntor."
+ },
+ "dbu-moe-fellowship-2027": {
+  "of": "ucslmk",
+  "note": "Për njerëz me master të mirë (ose doktorantë) nga Evropa Qendrore dhe Lindore, edhe Shqipëria dhe Kosova, në çdo lëndë me temë mjedisore. Kalon 6 deri 12 muaj në një universitet, kompani, autoritet ose OJQ në Gjermani dhe merr 1,450 EUR në muaj plus sigurim shëndetësor, aksidenti dhe përgjegjësie. Disa dokumente të vjetra të DBU thonë ende 1,350 EUR. Një kurs gjermanishteje në fillim është pjesë e programit. Diploma duhet të jetë më së shumti 5 vjet e vjetër dhe duhet të jetosh në vendin tënd kur aplikon. Afati i radhës është 5 mars 2027 dhe qëndrimi fillon në gusht 2027; çdo 5 shtator ka një raund tjetër."
+ },
+ "youth4climate-call-2027": {
+  "of": "9j4arn",
+  "note": "Për të rinj 18 deri 29 vjeç, ose organizata të drejtuara nga të rinj, me një projekt klime gati për të nisur ose për t'u rritur. Projektet e zgjedhura marrin deri në 30,000 USD, plus trajnim dhe mentorim. Raundi 2026 u mbyll më 30 prill 2026 dhe datat e 2027 nuk janë publikuar ende, prandaj kontrollo vetë në pranverë. Drejtuesi i projektit duhet të jetë shtetas i një vendi në listën e UNDP (158 vende dhe territore në 2026); shiko më parë listën në udhëzime."
+ },
+ "unep-young-champions-2027": {
+  "of": "18783fm",
+  "note": "Çmim i OKB-së për moshat 18 deri 30 vjeç që kanë punuar për një ide mjedisore të paktën gjashtë muaj. Fituesit marrin 10,000 USD, mentorim dhe udhëtim të paguar në New York, ku garojnë për një grant 100,000 USD. Nuk ka tarifë aplikimi. Datat e 2027 nuk kanë dalë ende; thirrja 2026 ishte e hapur nga 24 shkurti deri më 15 prill. Fitojnë shumë pak njerëz, dhe fituesit duhet të bëjnë video dhe artikuj për punën e tyre deri në një vit."
+ },
+ "fao-hungary-scholarship-2027": {
+  "of": "1f0sp4z",
+  "note": "Bursë e plotë për një master në anglisht në fushën e bujqësisë në një universitet hungarez. Paguan shkollimin, librat, një vend në konvikt, jetesën dhe sigurimin shëndetësor; faqja nuk përmend fluturimet, prandaj kontrolloje vetë. Duhet të jesh shtetas dhe banor i një vendi në listë, si Shqipëria, Kosova, Serbia, Maqedonia e Veriut, Mali i Zi ose Bosnja dhe Hercegovina. Preferohen nën 30 vjeç. Thirrja 2027/28 nuk është publikuar ende; e fundit ishte nga 21 janari deri më 28 shkurt 2026, me email."
+ },
+ "ciheam-bari-masters-2027": {
+  "of": "1irmtcv",
+  "note": "Mastera njëvjeçarë në anglisht për ujin dhe tokën, bujqësinë organike, mbrojtjen e bimëve, zhvillimin rural dhe agrobiznesin, zakonisht për njerëz me bachelor trevjeçar. Bursat e plota paguajnë tarifat, fluturimet vajtje-ardhje, dhomë dhe ushqim në kampus, sigurim dhe para xhepi; ato të pjesshme paguajnë vetëm tarifat. Për disa programe studentët e Ballkanit Perëndimor janë ndër ata me përparësi për bursë. Pa bursë paguan tarifa (për shembull 4,000 EUR plus 200 EUR regjistrim për bujqësinë organike në 2026/27). Datat 2027/28 nuk kanë dalë ende; afati i fundit ishte 31 maj 2026 për shumicën e programeve."
+ },
+ "serc-summer-internship-2027": {
+  "of": "wufv1k",
+  "note": "Punë kërkimore me pagesë për ty për pyjet, ujin, bregdetin dhe klimën, për studentë bachelor dhe master dhe të sapodiplomuar. Merr të paktën 750 USD në javë për rreth 10 deri 16 javë, dhe shumica e praktikantëve marrin dhomë falas në konvikt. Mund të aplikojnë studentë ndërkombëtarë, dhe Smithsonian mund të sponsorizojë vizën nëse zgjidhesh. Apliko online deri më 15 shkurt 2027, 23:59, ora lindore e SHBA-së. Faqja nuk thotë kush e paguan fluturimin, prandaj kontrolloje vetë."
+ },
+ "whoi-summer-fellowship-2027": {
+  "of": "vqnh30",
+  "note": "Projekt kërkimor për oqeanin 10 deri 12 javë për studentë bachelor në shkencë, inxhinieri ose politika detare. Merr 743 USD në javë, banim të përbashkët falas dhe 740 USD për udhëtimin. Duhet të jesh afër fundit të studimeve, por të mos diplomohesh para fillimit; në një bachelor trevjeçar duhet të jesh tani në vitin e dytë. Mund të aplikojnë studentë të huaj dhe marrin ndihmë për vizën J-1, por duhet provë e anglishtes dhe paguajnë 14% taksë në SHBA. Duhen dy letra rekomandimi dhe përgjigje të shkurtra me shkrim."
+ },
+ "mbari-summer-internship-2027": {
+  "of": "zyck2c",
+  "note": "Projekt dhjetëjavor me pagesë për ty me shkencëtarë, inxhinierë ose komunikues të oqeanit, për studentë 18 vjeç e lart. Paga ishte 23 USD në orë në 2026; ajo e 2027 nuk është publikuar. MBARI përpiqet të ndihmojë me banimin, por nuk paguan fluturime ndërkombëtare. Mund të aplikojnë njerëz nga vende të tjera, por duhet ta marrin dhe ta paguajnë vetë vizën e punës amerikane. Faqja kryesore thotë se aplikimet janë të hapura, por faqja \"How to Apply\" tregon tashmë një rresht \"closed\", prandaj kontrollo më parë nëse punon formulari. Dërgo letër motivimi, CV, formularin dhe një letër rekomandimi."
+ },
+ "stri-panama-internship-2027": {
+  "of": "wdj8lc",
+  "note": "Për studentë bachelor dhe të sapodiplomuar të çdo shtetësie që duan të bëjnë kërkime për pyllin tropikal, oqeanin ose klimën me një shkencëtar në Panama. Merr 1,250 USD në muaj deri në 3 muaj dhe një fluturim vajtje-ardhje, por disa bursa janë vetëm të pjesshme. Afatet e zakonshme janë 15 shkurt dhe 15 tetor. Faqja thotë se raundi i shkurtit nuk do të mbahet dhe afati tjetër është 15 tetor, por nuk jep vit, prandaj kontrolloje vetë."
+ },
+ "science-without-borders-2027": {
+  "of": "k9r12w",
+  "note": "Konkurs arti falas për nxënës 11 deri 19 vjeç nga çdo vend; studentët e universitetit nuk mund të hyjnë. Bëj me dorë një vizatim ose pikturë për mënyrën si anijet dhe varkat mund të mbrojnë njerëzit dhe jetën në det. Çmimet në çdo grupmoshë janë 500, 350 dhe 200 USD. Një mësues duhet ta mbështesë punimin, dhe ti ngarkon një foto të punimit dhe dy foto ku shihesh duke e bërë. Gjysmëfinalistët duhet të dërgojnë punimin origjinal. Faqja thotë edhe \"now open\", edhe \"now closed\" për 2027, prandaj pyet organizatorin para se të fillosh."
+ },
+ "ifaw-wildlife-art-2027": {
+  "of": "1q0yaaa",
+  "note": "Për artistë të rinj 4 deri 18 vjeç kudo në botë. Vizato ose pikturo me dorë si mund të jetojnë njerëzit dhe kafshët e egra krah për krah, dhe përfshi bimë. Mos trego njerëz që prekin kafshë të egra. Punimet fituese shfaqen në World Wildlife Day të OKB-së më 3 mars 2027; faqja nuk përmend çmim në para. Ngarkoje punimin në faqen e IFAW."
+ },
+ "fao-elearning-academy": {
+  "of": "g9ew46",
+  "note": "Kurse falas online nga agjencia e OKB-së për ushqimin, për bujqësinë, ushqimin, të ushqyerit, pyjet, peshkun, ujin dhe klimën. Shumë zgjasin vetëm një deri tri orë dhe mëson me ritmin tënd. Shumica kanë test në fund; me 75% ose më shumë merr një distinktiv digjital për CV-në ose LinkedIn. Regjistrohu me email dhe fillo kur të duash. Jo çdo kurs ka distinktiv, prandaj shiko më parë simbolin."
+ },
+ "amgen-scholars-europe-2027": {
+  "of": "2v91hq",
+  "note": "Kërkim veror në laborator për studentë bachelor në ETH Zurich, Institut Pasteur, Karolinska Institutet, LMU Munich ose Cambridge. Duhet të studiosh në një vend të Zonës Evropiane të Arsimit të Lartë dhe të mos kesh ende diplomë: apliko në vitin e dytë të një bachelori trevjeçar, ose në vitin e dytë a të tretë të një katërvjeçari; faqja thotë se nuk ka rregull shtetësie. Udhëtimi, dhoma dhe ushqimi për simpoziumin përfundimtar mbulohen; ndihma për banimin, ushqimin dhe udhëtimin e verës ndryshon sipas pritësit, prandaj kontrolloje vetë. Edhe datat ndryshojnë: Karolinska fillon më 21 qershor, të tjerët në fillim të korrikut. ETH ka edhe hyrjen e vet në Hapi."
+ },
+ "aalto-summer-research-2027": {
+  "of": "cay0n1",
+  "note": "Punë kërkimore 12-javore me pagesë për ty në Aalto University mes qershorit dhe gushtit 2027. Paga është nga 2,000 EUR në muaj, plus shtesë udhëtimi 400 EUR nga brenda Evropës ose 800 EUR nga jashtë. Kryesisht për studentë bachelor dhe master, doktorantë vetëm në raste të veçanta. Projektet janë në shkencë dhe inxhinieri, prandaj lexo më parë listën e projekteve 2027 për të parë nëse ndonjëri i përshtatet shkencave të jetës. Afati është i prerë dhe puna nga shtëpia nuk lejohet."
+ },
+ "europubhealth-emjm-2027": {
+  "of": "jqcty8",
+  "note": "Master dyvjeçar në shëndetin publik në dy vende të ndryshme evropiane. Bursa paguan deri në 1,400 EUR në muaj, të gjitha tarifat e pjesëmarrjes dhe sigurimin. Duhet bachelor në çdo lëndë (180 ECTS) dhe një test gjuhe për drejtimin tënd. Nuk mund të zgjedhësh vendin ku jeton. Bursat jepen vetëm në këtë raund të janarit; raundi i mëvonshëm (24 mars 2027) është për ata që paguajnë vetë. Udhëzuesi thotë se vlejnë vetëm diplomat e përfunduara kur aplikon, prandaj studentët e vitit të fundit duhet të pyesin para se të aplikojnë."
+ },
+ "public-health-disasters-emjm-2027": {
+  "of": "12xje1d",
+  "note": "Master dyvjeçar në Spanjë, Suedi dhe Qipro për shëndetin në katastrofa dhe kriza. Duhet bachelor ose diplomë profesionale me 180 kredite në shëndet, menaxhim, drejtësi, shkenca shoqërore ose teknike, prandaj mund t'u përshtatet edhe infermierëve, dhe anglishte e nivelit C1. Ka bursa Erasmus Mundus, por kontrollo vetë shumat në masterpublichealthdisasters.eu. Faqja e Karolinska tregon dy data mbylljeje, 31 dhjetor 2026 dhe 15 janar 2027, prandaj për siguri apliko deri më 31 dhjetor."
+ },
+ "who-internship-programme": {
+  "of": "vukkv7",
+  "note": "Praktika në zyrat e OBSH-së për tema shëndeti, komunikim, marrëdhënie me jashtë ose burime njerëzore. Duhet të jesh të paktën 20 vjeç, të kesh përfunduar tre vjet universitet me kohë të plotë para fillimit dhe të jesh student ose i sapodiplomuar. OBSH u jep pagesë jetese praktikantëve të zgjedhur që kanë nevojë, si dhe sigurim mjekësor dhe aksidenti. Duhet pasaportë e një vendi anëtar të OBSH-së, prandaj kush ka vetëm pasaportë të Kosovës të pyesë më parë. Nuk ka një afat të vetëm: vendet publikohen një nga një në faqen e punësimit të OBSH-së."
+ },
+ "helmholtz-epigenetics-interns-2027": {
+  "of": "vzy04n",
+  "note": "Dy muaj kërkim në laborator ose në kompjuter në Mynih në korrik dhe gusht. Merr akomodim dhe pagesë mujore; faqja nuk thotë sa. Duhen të paktën dy vjet universitet, formim në biologji, bioinformatikë ose fushë të afërt, nota shumë të mira dhe anglishte e mirë. Faqja thotë se aplikimet hapen në fund të 2026, por nuk jep afat, prandaj plotëso formularin e interesit në faqe për të marrë njoftim."
+ },
+ "ifmsa-exchanges": {
+  "of": "ked57u",
+  "note": "Katër javë në një spital ose repart mjekësor jashtë vendit, vetëm për studentë të mjekësisë. Pritësi të jep vend për të fjetur dhe të paktën një vakt në ditë, dhe një mjek të udhëheq. Puna nuk paguhet dhe ka tarifë pjesëmarrjeje; faqja nuk thotë sa. Aplikon përmes shoqatës kombëtare të studentëve, për shembull ACMS në Shqipëri ose KOMS në Kosovë, dhe secila cakton datat dhe çmimin e vet. Pyeti herët."
+ },
+ "who-academy-courses": {
+  "of": "1y8ql7r",
+  "note": "Kurse falas online për shëndetin nga Organizata Botërore e Shëndetësisë, për shembull Basic Emergency Care, kujdesi parësor dhe menaxhimi i aksidenteve me shumë të lënduar. Në shtator 2026 kishte 269 kurse në anglisht, dhe edhe gjuhë të tjera. Shumica janë bërë për punonjës shëndetësie, prandaj u vlejnë më shumë studentëve të mjekësisë, infermierisë, farmacisë ose shëndetit publik. Hap një llogari falas te whoacademy.org. Shiko në faqen e çdo kursi nëse jep certifikatë."
+ },
+ "yale-wellbeing-teens": {
+  "of": "14wu934",
+  "note": "Kurs psikologjie gjashtëjavor për adoleshentë për humorin, stresin dhe zakonet e mira, në anglisht nga profesoresha e Yale Laurie Santos. Kursi i plotë është falas në Coursera, por versioni falas nuk jep certifikatë. Certifikata kushton rreth 49 USD dhe çmimi varet nga vendi. Është për të mësuar dhe nuk e zëvendëson ndihmën e një mjeku ose këshilltari."
+ },
+ "ibo-2027": {
+  "of": "54m38y",
+  "note": "Gara botërore e biologjisë për nxënës të shkollave të mesme. Nuk mund të regjistrohesh vetëm: duhet të fitosh olimpiadën kombëtare të biologjisë, dhe çdo vend anëtar dërgon deri në katër nxënës. Nuk duhet të jesh më i madh se 20 vjeç më 1 korrik 2027. Maqedonia e Veriut dhe Mali i Zi kanë gara kombëtare në faqen e IBO; Shqipëria është vetëm si anëtare e ardhshme, prandaj pyet mësuesin e biologjisë nëse do të shkojë një ekip. Kontrollo vetë kostot me organizatorin kombëtar."
+ },
+ "international-brain-bee-2027": {
+  "of": "1l1v3h",
+  "note": "Garë për trurin dhe neuroshkencën për nxënës 13 deri 19 vjeç. Fillon në një Brain Bee vendas ose kombëtar, dhe fituesi kombëtar shkon në kampionatin botëror. Shqipëria ka një Brain Bee kombëtar në listën zyrtare. Kosova, Maqedonia e Veriut dhe Serbia nuk janë aty, prandaj nxënësit atje mund të përdorin IYNA Virtual Brain Bee online. Datat e 2027 dhe tarifa nuk janë ende në faqe, prandaj pyet vetë organizatorin kombëtar."
+ },
+ "eshg-dna-day-2027": {
+  "of": "1xzijz8",
+  "note": "Garë gjenetike për nxënës të shkollës së mesme. Në 2027 tema është epigjenetika: si formon identitetin, shëndetin dhe sjelljen. Shkruan një ese deri në 750 fjalë ose bën një video deri në 5 minuta, në anglisht. Tre fitues zgjidhen deri në mes të qershorit 2027. Çmimet janë 400, 300 dhe 200 EUR, me para shtesë për mësuesin, dhe të gjithë marrin certifikatë. Kontrollo vetë kufijtë e moshës dhe nëse duhet ta dërgojë mësuesi."
+ },
+ "faspe-law-2027": {
+  "of": "e6fgv3",
+  "note": "Udhëtim studimor dyjavor për etikën në profesionin e juristit, me seminare të përditshme në vende historike në Berlin dhe Poloni. FASPE paguan kostot e programit dhe udhëtimin përkatës. Ku drejtësia është diplomë e parë, si në shumicën e Evropës, duhet të kesh mbaruar shkollimin juridik dhe të punosh si asistent ose jurist i ri, prandaj studentët bachelor të drejtësisë nuk mund të aplikojnë. Përgjigjesh online me ese të shkurtra. Afati është 3 janar 2027 në 23:59, ora e New York, dhe letrat e rekomandimit deri më 10 janar."
+ },
+ "faspe-journalism-2027": {
+  "of": "uk2o6k",
+  "note": "Udhëtim studimor dyjavor për etikën në gazetari, në Berlin dhe Poloni. FASPE paguan kostot e programit dhe udhëtimin përkatës. Mund të aplikosh nëse je në një program pas bachelorit dhe ke pak përvojë gazetarie, ose nëse ke diplomë dhe punon tashmë si gazetar. Punimet e botuara janë përparësi. Afati është 3 janar 2027 në 23:59, ora e New York, dhe letrat e rekomandimit deri më 10 janar."
+ },
+ "childrens-rights-moot-2027": {
+  "of": "6664ta",
+  "note": "Gjyq simulues online për të drejtat e fëmijëve për ekipe universitare me dy deri katër studentë. Është menduar për studentë bachelor dhe master të drejtësisë, por mund të hyjnë edhe të tjerë me njohuri të mjaftueshme juridike. Nuk ka tarifë regjistrimi dhe nuk duhet përvojë në gjyq. Ekipet regjistrohen deri më 1 shkurt, dërgojnë argumentet me shkrim për të dyja palët deri më 22 mars, dhe mbrojnë online nga 24 maji. Faqja nuk përmend çmime."
+ },
+ "osce-secretariat-internship": {
+  "of": "zi7bc4",
+  "note": "Praktikë me kohë të plotë 2 deri 6 muaj për tema si të drejtat e njeriut, zgjedhjet dhe liria e medias. Duhen dy vjet të përfunduara arsim të lartë me kohë të plotë, ose diplomë nga dy vitet e fundit, në një fushë përkatëse. Nuk ka rrogë dhe udhëtimi nuk paguhet. Zyra mund t'u ndihmojë me jetesën atyre që vijnë nga jashtë, prandaj pyet për shumën para se të pranosh. Kosova nuk është shtet pjesëmarrës i OSBE-së, prandaj kush ka vetëm pasaportë të Kosovës duhet të pyesë më parë internships@osce.org."
+ },
+ "youth4regions-2027": {
+  "of": "5isqv4",
+  "note": "Një javë në Bruksel për studentë gazetarie dhe gazetarë të rinj, me trajnim, mentorë dhe raportim të vërtetë në Javën e Rajoneve të BE-së. Komisioni Evropian paguan udhëtimin, hotelin dhe ushqimin. Aplikon me artikullin, fotot, videon ose raportin tënd audio për një projekt të paguar nga fondet rajonale të BE-së. Në 2026 aplikimet u mbyllën më 7 korrik dhe java ishte 10-16 tetor, dhe datat e 2027 nuk kanë dalë ende. Faqja nuk i rendit vendet fqinje, prandaj kandidatët nga Kosova të pyesin më parë."
+ },
+ "nato-internship-2028": {
+  "of": "1jgdsyc",
+  "note": "Praktikë gjashtëmujore me pagesë për ty në selinë e NATO-s. Paga ishte 1,335 euro në muaj në 2026, dhe NATO mbulon edhe një udhëtim vajtje-ardhje deri në 1,200 euro. Duhet të jesh 21 vjeç ose më shumë dhe shtetas i një vendi të NATO-s, ku janë Shqipëria, Mali i Zi dhe Maqedonia e Veriut, por jo Kosova. Duhet të jesh të paktën në vitin e tretë të universitetit, ose të jesh diplomuar para më pak se një viti. Thirrja tjetër duhet të hapet në pranverën 2027 (datat e sakta nuk kanë dalë ende), dhe praktikantët fillojnë në mars ose shtator të vitit pas aplikimit."
+ },
+ "council-of-europe-traineeship-2027": {
+  "of": "gm1iz1",
+  "note": "Praktikë gjashtëmujore në organizatën kryesore evropiane për të drejtat e njeriut, me fillim në shtator ose tetor. Duhen diplomë bachelor dhe anglishte ose frëngjishte shumë e mirë. Aplikimet bëhen në portalin e punësimit dhe në fillim nuk duhen dokumente të tjera. Thirrja e fundit ishte e hapur vetëm nga 4 deri më 17 qershor 2026, dhe datat e 2027 nuk kanë dalë ende. Faqja që lexuam nuk tregon pagesën mujore ose qytetin, prandaj kontrolloji vetë, dhe ki parasysh se Kosova nuk është shtet anëtar."
+ },
+ "birn-journalism-fellowship-2027": {
+  "of": "1b6yj4z",
+  "note": "Për gazetarë nga Ballkani dhe Evropa Qendrore që kanë tashmë përvojë profesionale, pra jo për fillestarë të plotë. Në 2026 secili mori 3,000 euro për një shkrim të gjatë, plus redaktorë si mentorë dhe një seminar në Vjenë. Tri shkrimet më të mira fituan edhe 1,000 deri 3,000 euro. Aplikon me një ide shkrimi; afati i 2026 ishte 10 mars dhe thirrja 2027 nuk ka dalë ende. Kontrollo vetë nëse paguhet udhëtimi në Vjenë."
+ },
+ "birn-summer-school-2027": {
+  "of": "1xtay9a",
+  "note": "Rreth një javë trajnim në gazetari investigative për gazetarë në fillim dhe në mes të karrierës. Në 2026 kishte deri në 30 bursa të plota për njerëz nga Ballkani Perëndimor dhe Evropa Juglindore, dhe të tjerët mund të paguanin vetë. Shkolla 2026 ishte në Ohër më 17-23 gusht, me afat 10 korrik. Vendi dhe datat e 2027 nuk kanë dalë ende. Faqja flet për gazetarë, prandaj studentët duhet të pyesin nëse mund të aplikojnë."
+ },
+ "young-bled-strategic-forum-2027": {
+  "of": "9lccm1",
+  "note": "Program treditor për politikën botërore për rreth 40 të rinj nga gjithë bota, i ndjekur nga forumi i madh Bled Strategic Forum. Është për njerëz që punojnë në politikën ndërkombëtare në kuptim të gjerë. Thirrja 2026 thoshte se është falas me të gjitha kostot e mbuluara, por nuk e përmendte qartë udhëtimin, prandaj kontrolloje vetë. Në 2026 afati ishte 26 prill dhe aktiviteti filloi më 28 gusht. Datat e 2027 nuk kanë dalë ende."
+ },
+ "osce-dialogue-academy-women-2027": {
+  "of": "s9iait",
+  "note": "Akademi 10-ditore për dialogun dhe paqen për gra 20 deri 27 vjeç nga Kosova dhe Serbia. OSBE paguan udhëtimin, sigurimin, hotelin, kursin dhe ushqimin, dhe merr certifikatë. Duhen anglishte e shkëlqyer, CV dhe një tekst i shkurtër deri në 400 fjalë. Akademia 2026 ishte planifikuar për Slloveninë dhe Italinë më 8-17 tetor, me afat 23 korrik. Ende nuk ka thirrje për 2027, prandaj shiko faqet e OSBE-së në fillim të verës."
+ },
+ "thomson-foundation-journalism-now": {
+  "of": "1ioeo3d",
+  "note": "Kurse falas online për gazetarë dhe njerëz që punojnë në komunikim kudo në botë. Temat përfshijnë shkrimin e lajmeve, dezinformimin, podkastet, inteligjencën artificiale në redaksi, sigurinë digjitale dhe raportimin për luftën. Hap një llogari falas dhe fillo kur të duash. Disa kurse janë shumë të shkurtra, rreth 10 minuta. Faqja nuk i shpjegon rregullat e certifikatës, prandaj kontrolloji vetë."
+ },
+ "emle-law-economics-emjm-2027": {
+  "of": "v6bk1y",
+  "note": "Master njëvjeçar në drejtësi dhe ekonomi, në anglisht. Rreth 15 kandidatët më të mirë në vit marrin bursën Erasmus Mundus, deri në 1,400 euro në muaj. Disa vende janë për rajone të caktuara, me vëmendje për Ballkanin Perëndimor. Data e treguar është për kandidatë joevropianë, që në këtë faqe do të thotë jashtë BE-së dhe vendeve të lidhura me Erasmus+, prandaj Shqipëria dhe Kosova duhet ta përdorin atë; kandidatët nga BE-ja, Serbia dhe Maqedonia e Veriut kanë kohë deri më 15 janar 2027. Duhen 240 ECTS (zakonisht katër vjet studime), prandaj vetëm një bachelor trevjeçar nuk mjafton. Shëno kutinë e bursës në formular dhe kontrollo vetë si mbulohet shkollimi."
+ },
+ "planthealth-emjm-2027": {
+  "of": "1uawh5j",
+  "note": "Master dyvjeçar për mbrojtjen e bimëve bujqësore, nga pesë universitete në katër vende. Në raundin e fundit fituesve të bursës iu paguan të gjitha kostot e kursit dhe sigurimi shëndetësor, dhe morën 1,400 euro në muaj. U përshtatet atyre me diplomë në agronomi ose lëndë të afërt, me disa kredite në shëndetin ose mbrojtjen e bimëve. Apliko online. Vetëm kjo thirrje e parë jep bursa; thirrja e mëvonshme është për ata që paguajnë vetë."
+ },
+ "weidenfeld-hoffmann-oxford-2027": {
+  "of": "slgf16",
+  "note": "Bursë e plotë për rreth 40 mastera në Oxford, nga politikat publike te informatika. Paguan të gjitha tarifat e kursit dhe të paktën 21,805 paund për jetesën, plus trajnim lidershipi. Zakonisht duhet të jetosh në një vend në listë; Shqipëria, Kosova, Maqedonia e Veriut, Serbia, Mali i Zi dhe Bosnja dhe Hercegovina janë aty. Zgjidhe në formularin e aplikimit të Oxford dhe ngarko deklaratën për bursën. Afati varet nga kursi: 7 janar 2027 është konfirmuar për disa, të tjerë u mbyllën në dhjetor, prandaj shiko faqen e kursit. Duhet të planifikosh të kthehesh në vend pas kursit."
+ },
+ "clarendon-oxford-2027": {
+  "of": "1i6wc33",
+  "note": "Më shumë se 200 bursa të plota në vit për studentë të rinj master dhe doktorature në Oxford, në çdo lëndë. Paguan tarifat e kursit dhe jep një grant për jetesën. Nuk ka formular të veçantë: merresh parasysh automatikisht nëse aplikon për kursin deri në afatin e tij në dhjetor ose janar. 7 janar 2027 është konfirmuar për disa kurse, të tjerë u mbyllën në dhjetor, prandaj shiko faqen e kursit. Konkurrenca është shumë e fortë dhe notat kanë peshën më të madhe."
+ },
+ "mundus-journalism-emjm-2027": {
+  "of": "rhjt8c",
+  "note": "Master dyvjeçar: viti i parë në Aarhus, i dyti në Amsterdam, Pragë, Londër ose Mynih. 10 deri 15 kandidatët më të mirë nuk paguajnë shkollim, marrin sigurim dhe 1,400 euro në muaj deri në 24 muaj. Duhen bachelor deri më 1 gusht 2027, nota të forta dhe rreth tre muaj përvojë gazetarie ose diçka e barasvlershme. Një aplikim vlen edhe për pranimin, edhe për bursën. Pa bursë duhet ta paguash shkollimin."
+ },
+ "telme-language-teaching-emjm-2027": {
+  "of": "1fpvzbl",
+  "note": "Master dyvjeçar për mësues të ardhshëm gjuhësh, nga pesë universitete në Francë, Finlandë, Irlandë, Spanjë dhe Poloni. Studion në dy vende dhe mbaron me dy diploma kombëtare. Rreth 12 studentë marrin bursën e BE-së prej 1,400 euro në muaj deri në 24 muaj. Apliko te master-telme.fr para mesditës së 10 janarit. Lexo më parë udhëzuesin për të parë çfarë diplome dhe nivele gjuhe të duhen."
+ },
+ "resound-sound-design-emjm-2027": {
+  "of": "13vz2p0",
+  "note": "Master dyvjeçar në dizajnin e zërit për film, muzikë dhe media, në Irlandë, Portugali dhe Lituani. Fituesit e bursës nuk paguajnë shkollim dhe marrin 1,400 euro në muaj. Ka më së shumti 24 vende dhe vetëm disa vijnë me bursë. Duhet diplomë në zë, muzikë, film ose media, ose përvojë e mirë në to. Dërgo deri në tre punime, dy letra rekomandimi dhe provë të anglishtes (për shembull IELTS 6.0)."
+ },
+ "glocal-global-markets-emjm-2027": {
+  "of": "1t1ltpd",
+  "note": "Master dyvjeçar për ekonominë globale, historinë dhe biznesin krijues. Zgjedh një drejtim me universitete si Glasgow, Barcelona, Rotterdam, Göttingen, Uppsala ose Kyoto. Bursa Erasmus Mundus paguan gjithë shkollimin dhe sigurimin dhe jep pagesë mujore, deri në 1,400 euro. Apliko në portalin e Glasgow me formularin e bursës, dy referenca dhe provë të anglishtes. Afati është 13:00, ora britanike, dhe përgjigjet vijnë në prill 2027."
+ },
+ "choreomundus-dance-heritage-emjm-2027": {
+  "of": "jx4sbk",
+  "note": "Master dyvjeçar për vallëzimin dhe lëvizjen si trashëgimi e gjallë, kryesisht në anglisht. Universitetet partnere janë në Kaunas, Athinë, Clermont-Ferrand dhe Londër. Për grupin 2026 kishte 15 bursa nga 1,400 euro në muaj, dhe 15 studentë të tjerë nuk paguan shkollim. Numrat për 2027 nuk ishin në faqet që pamë, prandaj kontrolloji vetë. Është diplomë akademike për vallëzimin, jo trajnim për të dalë balerin në skenë."
+ },
+ "eesic-environmental-engineering-emjm-2027": {
+  "of": "g7crug",
+  "note": "Master i përbashkët për njerëz me diplomë në inxhinieri ndërtimi ose mjedisi, ose lëndë të afërt. Bursa është 1,400 euro në muaj, dhe disa vende mbahen për rajone të caktuara, edhe Ballkani Perëndimor. Mund të aplikojnë studentët e vitit të fundit, por ata jashtë BE-së duhet ta mbarojnë bachelorin deri më 30 qershor 2027. Duhen anglishte B2, CV në stilin Europass dhe listat e notave. Kontrollo vetë si mbulohet shkollimi."
+ },
+ "clmce-childrens-literature-emjm-2027": {
+  "of": "1821yyt",
+  "note": "Master dyvjeçar për libra, filma dhe media për fëmijë dhe adoleshentë, me studime në të paktën dy vende dhe një praktikë pune. Deri në 90 bursa ndahen në katër grupe vjetore, dhe fituesit marrin pagesë mujore për jetesën. Shuma e saktë nuk ishte në faqet që hapëm, prandaj shiko faqen e bursave. Duhen dy referenca, CV, listat e notave dhe test anglishteje. Afati është 13:00, ora britanike, dhe ata pa diplomë master mund të kenë përparësi."
+ },
+ "paris-saclay-international-masters-2027": {
+  "of": "1mp8el3",
+  "note": "Bursë 10,000 euro në vit, plus deri në 900 euro në vit për udhëtim dhe vizë, për studentë master në pothuajse çdo lëndë. Duhet të jesh nën 30 vjeç dhe të mos kesh studiuar më parë në një universitet francez. Më parë apliko për një master në Paris-Saclay; pastaj ekipi i kursit zgjedh studentët dhe u dërgon formularin e bursës. Datat e 2027 nuk janë ende në faqe; në 2026 dita e fundit ishte 31 mars. Apliko herët për kursin, sepse çdo master ka datën e vet. Nuk i mbulon të gjitha kostot e jetesës."
+ },
+ "fes-scholarship-international-2027": {
+  "of": "zf0gw9",
+  "note": "Mbështetje prej 992 euro plus kostot e sigurimit shëndetësor për studentë të huaj në një universitet gjerman, në të gjitha lëndët. Fondacioni është afër socialdemokracisë dhe kërkon nota të mira dhe angazhim të vërtetë shoqëror ose politik. Përfshihen vendet e Evropës Juglindore. Duhet gjermanishte e mirë (B2 pranohet pa certifikatë), edhe nëse kursi është në anglisht. Studentët master duhet të aplikojnë para ose në fillim të semestrit të parë: deri më 30 nëntor për fillim në dimër dhe deri më 31 maj për fillim në verë. Duhet një vend në një universitet gjerman, dhe paratë nuk premtohen para se të zhvendosesh."
+ },
+ "biennale-college-teatro-actors-2027": {
+  "of": "108hvek",
+  "note": "Rezidencë teatri katërjavore në Venecia për deri në 10 aktorë 18 deri 29 vjeç nga çdo vend, nën drejtimin e Willem Dafoe. Biennale paguan udhëtimin, një apartament të përbashkët dhe drekën në ditët e punës. Aplikimi është falas; vetëm të zgjedhurit paguajnë 80 euro regjistrim. Duhen anglishte e mirë dhe të paktën 3 vjet shkollim formal aktrimi. Dërgo CV, një foto dhe një video 2-minutëshe në anglisht; përgjigjet vijnë deri në mes të shkurtit 2027."
+ },
+ "verbier-festival-orchestra-2027": {
+  "of": "16zr1v0",
+  "note": "Orkestër verore pesëjavore në Alpet zvicerane për muzikantë të avancuar 18 deri 28 vjeç më 1 korrik 2027. Mësimi, vendi për të fjetur, dreka dhe darka janë falas. Biletën e blen vetë dhe një pjesë të kthehet, deri në 350 franga zvicerane nga shumica e Evropës. Kujdes: ka tarifë aplikimi 75 euro që nuk kthehet kurrë, prandaj apliko vetëm nëse luan në nivel të lartë. Afati për audicionin me praninë fizike ka kaluar, prandaj tani aplikon me video, dhe duhet të flasësh rrjedhshëm anglisht."
+ },
+ "biennale-college-musica-2027": {
+  "of": "179mt8n",
+  "note": "Për grupe me 2 ose 3 artistë 18 deri 29 vjeç nga çdo vend që e bashkojnë muzikën me kod, video ose inteligjencë artificiale. Zgjidhen dy grupe. Secili person merr 2,000 euro para taksave, dhe çdo projekt ka buxhet deri në 10,000 euro. Udhëtimi dhe një apartament i përbashkët në Venecia paguhen për tri qëndrime: 31 mars deri 10 prill, 22 qershor deri 3 korrik, dhe 21 shtator deri 16 tetor. Aplikimi është falas, por të zgjedhurit paguajnë 80 euro dhe duhet të marrin pjesë në të tri qëndrimet."
+ },
+ "biennale-college-danza-dancers-2027": {
+  "of": "77nzbr",
+  "note": "Program vallëzimi gati tremujor në Venecia për 16 balerinë 18 deri 28 vjeç nga çdo vend, me të paktën 3 vjet stërvitje të nivelit të lartë. Performon në festivalin e vallëzimit dhe merr 1,000 euro para taksave; udhëtimi, një apartament i përbashkët dhe dreka në ditët e punës paguhen. Aplikimi është falas, por të zgjedhurit paguajnë 80 euro. Nëse je tashmë 28 vjeç, pyet më parë, sepse formulimi i moshës nuk është plotësisht i qartë. Një thirrje e veçantë merr 2 koreografë nën 30 vjeç, që marrin 2,000 euro; mund të aplikosh vetëm në njërën nga të dyja."
+ },
+ "la-cinef-cannes-2027": {
+  "of": "135t1ro",
+  "note": "Seksioni i Kanës për filma artistikë dhe animacion deri në 60 minuta, të bërë gjatë studimeve në një shkollë filmi ose departament filmi në universitet. Dokumentarët dhe filmat e shkollës së mesme nuk pranohen, dhe filmi duhet të jetë bërë në 18 muajt para festivalit. Çmimet janë 15,000, 11,000 dhe 7,500 euro. Hyrja është falas: plotëso formularin dhe ngarko filmin në faqen e festivalit. Rregullat nuk thonë nëse paguhet udhëtimi, prandaj kontrolloje vetë."
+ },
+ "isfft-tirana-student-film-2027": {
+  "of": "pvdgql",
+  "note": "Festival filmi i ri dhe falas për studentë, i organizuar me Universitetin e Arteve në Tiranë. Dërgo filma artistikë, dokumentarë, animacion ose eksperimentalë deri në 30 minuta, të bërë pas 1 janarit 2025. Filmat duhet të kenë titra në anglisht. Fituesit marrin trofe dhe certifikatë, por nuk përmendet çmim në para. Aplikon në FilmFreeway dhe nuk është e detyrueshme të jesh i pranishëm."
+ },
+ "ojm-festival-aix-2027": {
+  "of": "7n1d41",
+  "note": "Orkestër verore për muzikantë të avancuar 18 deri 26 vjeç (në dhjetor 2027) që janë nga një prej vendeve në listë ose jetojnë aty; Shqipëria është në listë, Kosova jo. Festivali paguan mësimin, një udhëtim vajtje-ardhje ekonomik, banimin studentor dhe të gjitha vaktet. Data këtu është për aplikimet me video. Audicionet me praninë fizike mbyllen më herët (Aix dhe Lisbona që më 3 janar), për shembull 14 shkurt për Podgoricën (5 mars) dhe 8 shkurt për Athinën (18 shkurt). Rrugën deri në audicion e paguan vetë, dhe rezultatet vijnë në fund të prillit."
+ },
+ "concertino-praga-2027": {
+  "of": "1avlu6i",
+  "note": "Garë falas për muzikantë klasikë nën 16 vjeç (piano, violinë), nën 17 (violë, violonçel, harpë, fizarmonikë) ose nën 18 (frymorë), mosha llogaritet në finalen në shtator. Afati është 21 mars për frymorët dhe 31 mars për të gjitha instrumentet e tjera. Çmimet janë 5,000, 2,800 dhe 1,700 euro. Për finalistët paguhen udhëtimi, vendi për të fjetur dhe ushqimi në Pragë, edhe për një të rritur me ta. Një prind ose shkollë duhet ta dërgojë aplikimin, me një regjistrim 20 deri 30 minuta."
+ },
+ "dokufest-reconnect-2027": {
+  "of": "1t3j64z",
+  "note": "Punëtori filmi dyjavore në Prizren për moshat 18 deri 25 vjeç që jetojnë në Kosovë ose Zvicër. Bën një dokumentar të shkurtër në një ekip të përzier, me ndihmën e kineastëve me përvojë. Udhëtimi, vendi për të fjetur dhe ushqimi paguhen plotësisht, dhe nuk duhet përvojë filmi. Thirrja 2026 u mbyll më 19 prill për fillim më 24 prill. Thirrja 2027 nuk ka dalë ende dhe një edicion i ri nuk është konfirmuar, prandaj ndiq faqen e DokuFest në pranverë."
+ },
+ "talents-sarajevo-2027": {
+  "of": "s53t2a",
+  "note": "Program trajnimi dhe njohjesh në Festivalin e Filmit në Sarajevë për regjisorë, producentë, aktorë, skenaristë, kameramanë, montazhierë dhe kritikë të rinj filmi. Është për njerëz nga 20 vende, edhe Shqipëria, Kosova dhe pjesa tjetër e Ballkanit Perëndimor. Thirrja 2027 nuk ka dalë ende; në 2026 afati ishte 10 mars dhe festivali ishte në gusht. Është e vështirë të hysh: në 2026 u zgjodhën 50 nga 632 veta. Faqja nuk thotë çfarë paguhet ose nëse ka tarifë, prandaj kontrolloje vetë."
+ },
+ "plural-plus-youth-video-2027": {
+  "of": "qkw24k",
+  "note": "Garë videosh e Kombeve të Bashkuara për njerëz deri në 25 vjeç, me grupe për moshat deri në 12, 13 deri 17 dhe 18 deri 25. Dërgon një video më së shumti 5 minuta për migrimin, diversitetin ose ndalimin e urrejtjes ndaj të huajve. Faqja thotë se fituesit kryesorë ftohen në ceremoni me të gjitha kostot e paguara. Thirrja 2027 nuk ka dalë ende; afati i 2026 ishte 30 qershor. Faqja nuk përmend tarifë, prandaj kontrolloje vetë dhe lexo rregullat e reja kur të dalin."
+ },
+ "pasch-performt-2027": {
+  "of": "ltcim1",
+  "note": "Një javë krijuese në Gjermani për nxënës 14 deri 17 vjeç që mësojnë gjermanisht në një shkollë PASCH-Fit (shkollë që ndiqet nga Goethe-Institut). Goethe-Institut paguan udhëtimin, dhomën, ushqimin dhe programin; ti merr rreth 50 euro para xhepi dhe sigurimin tënd shëndetësor. Duhet certifikatë A1 dhe të mësosh në nivelin A2 ose më lart. Apliko në dyshe me një nxënës tjetër të shkollës, me një video deri në 2 minuta. Pyet më parë mësuesin e gjermanishtes nëse shkolla jote është PASCH-Fit, sepse shkollat e tjera nuk mund të marrin pjesë."
+ },
+ "discovereu-2027": {
+  "of": "18a7cak",
+  "note": "Biletë udhëtimi falas, kryesisht për trena, për të zbuluar Evropën kur je 18 vjeç. Komisioni Evropian ka njoftuar se nga 2027 mund të aplikojnë edhe 18-vjeçarët nga Shqipëria, Bosnja dhe Hercegovina, Kosova, Moldavia, Mali i Zi dhe Ukraina; deri në raundin e tetorit 2026 nuk mundeshin. Maqedonia e Veriut dhe Serbia ishin tashmë brenda. Rregullat zyrtare 2027, vitet e lindjes dhe datat nuk janë publikuar ende, prandaj kontrollo vetë në European Youth Portal para se të planifikosh; raundet 2026 ishin në prill dhe tetor. Mund të shkosh vetëm ose me deri në 4 shokë, por jo kushdo që aplikon e merr biletën, dhe nuk paguan ushqimin ose fjetjen."
+ },
+ "flex-global-2028": {
+  "of": "111l90u",
+  "note": "Jeton me një familje pritëse dhe shkon në një shkollë të mesme amerikane për një vit shkollor. Programi paguan fluturimet, shkollën, sigurimin shëndetësor dhe një pagesë mujore; ti paguan pasaportën dhe shpenzimet e tua. Kosova, Maqedonia e Veriut, Mali i Zi, Bosnja dhe Hercegovina dhe Serbia janë në listën 2027-28, por Shqipëria jo. Datëlindjet dhe klasat ndryshojnë për çdo vend, dhe në Kosovë ishin klasat 9 deri 11. Raundi 2027-28 është kryesisht i mbyllur (Serbia u mbyll më 22 tetor 2026), prandaj ndiq faqen për raundin tjetër, që nuk ka ende data."
+ },
+ "uwc-gle-wales-2027": {
+  "of": "lhl35g",
+  "note": "Dy javë në kolegjin UWC në Uells për moshat 15 deri 17 vjeç, me punëtori, aktivitete në natyrë dhe të rinj nga shumë vende. Tarifa është 3,195 paund me dhomë dhe ushqim, dhe ka bursa të plota dhe të pjesshme për ata që kanë nevojë. Bursa mbulon vetëm tarifën e kursit, prandaj fluturimet dhe vizën britanike i paguan vetë. Formulari hapet në fund të janarit 2027 dhe kërkon përgjigje të shkurtra me shkrim dhe video. Thuaje në formular që të duhet ndihmë financiare.",
+  "discountNote": "Bursa të plota dhe të pjesshme sipas nevojës (vetëm tarifa e kursit)"
+ },
+ "uwc-isak-summer-school-2027": {
+  "of": "1x1x0ja",
+  "note": "Dy javë në një shkollë ndërkombëtare në Japoni për moshat 13 dhe 14 vjeç. Tarifa është 3,850 dollarë, por mund të kërkosh bursë të plotë ose të pjesshme sipas të ardhurave të familjes. Dërgo formularin e ndihmës financiare bashkë me aplikimin. Ka tarifë aplikimi 4,000 jen, dhe fluturimet nuk përfshihen. Kufijtë e moshës janë shkruar pak ndryshe në dy faqe zyrtare, prandaj kontrollo datëlindjen me shkollën.",
+  "discountNote": "Bursa të plota dhe të pjesshme sipas nevojës"
+ },
+ "uwc-actionxchange-spain-2027": {
+  "of": "tk50lu",
+  "note": "Kurs i shkurtër dyjavor UWC në Spanjë për moshat 15 deri 17 vjeç në ditën e parë. Kushton 1,800 dollarë, më pak se shumica e kurseve verore UWC, dhe ka bursa për ata që kanë nevojë. Llogarit që udhëtimin e paguan vetë; kontrolloje në faqen e kursit. Aplikimet duhet të hapen në pranverën 2027 dhe datat mund të ndryshojnë ende. Shiko përsëri faqen në shkurt ose mars.",
+  "discountNote": "Bursa sipas nevojës"
+ },
+ "iol-2027": {
+  "of": "4pf164",
+  "note": "Nxënësit zgjidhin enigma për gjuhë që nuk i kanë parë kurrë; nuk duhet të dish gjuhësi. Duhet të jesh nën 20 vjeç dhe ende jo në universitet, dhe çdo vend dërgon një ose dy ekipe me katër veta. Për vendet e njohura pritësi paguan dhomën, ushqimin dhe programin për një ekip, por udhëtimin e paguan ekipi. Hyn përmes garës kombëtare. Nëse vendi yt nuk ka, një mësues ose prind mund t'i shkruajë IOL dhe të kërkojë ndihmë për të krijuar një ekip."
+ },
+ "igeo-2027": {
+  "of": "sbzamn",
+  "note": "Ekipe me deri në katër nxënës nga çdo vend bëjnë një test me shkrim, një test multimedial dhe punë në terren, të gjitha në anglisht. Duhet të jesh 16 deri 19 vjeç më 1 gusht 2027 dhe të shkosh në shkollë në vendin që përfaqëson; nuk duhet shtetësia e tij. Mund të hysh vetëm përmes olimpiadës kombëtare të gjeografisë. Serbia dhe Mali i Zi janë në listën zyrtare të garave kombëtare, por Shqipëria, Kosova dhe Maqedonia e Veriut jo, prandaj pyet mësuesin ose organizatorët. Ka një tarifë për person, që zakonisht është çështje e ekipit kombëtar; faqja kryesore iGeo nuk tregon shumën, prandaj kontrolloje vetë."
+ },
+ "ipo-philosophy": {
+  "of": "95ijj6",
+  "note": "Nxënësit kanë katër orë për të shkruar një ese filozofie në anglisht, gjermanisht, frëngjisht ose spanjisht, por jo në gjuhën e tyre zyrtare. Çdo vend dërgon një ose dy nxënës, dhe pritësi paguan dhomën dhe ushqimin. Duhet të jesh jo më i madh se 20 vjeç në fund të vitit. Hyn përmes një gare kombëtare; nëse vendi yt nuk ka, mund të miratohet një mënyrë tjetër zgjedhjeje. Mbahet çdo maj, por vendi dhe datat e 2027 nuk janë ende në faqen zyrtare, prandaj kontrolloje vetë. Shiko te philosophy-olympiad.org nëse vendi yt merr pjesë tashmë."
+ },
+ "afs-global-stem-academies-2027": {
+  "of": "rbm1s0",
+  "note": "Dymbëdhjetë javë online dhe pastaj katër javë jashtë vendit në Brazil, Egjipt ose Indi, për shkencën, energjinë dhe klimën. Bursa paguan kursin, fluturimet, banimin, sigurimin dhe disa vakte; ti paguan vaksinat dhe paratë e xhepit. Duhet të jesh 15 deri 17 vjeç e gjysmë në fillim dhe i lindur mes 1 shtatorit 2009 dhe 1 prillit 2012. Mund të aplikojnë vetëm shtetas ose banorë të ligjshëm të 12 vendeve, për shembull Hungaria, Spanja dhe Mbretëria e Bashkuar. Shqipëria dhe Kosova nuk janë në listë, por mund të aplikojnë të rinj që janë prej andej dhe jetojnë ligjërisht në një vend në listë."
+ },
+ "afs-stem-accelerators-2027": {
+  "of": "d9s0wj",
+  "note": "Kurs falas online 12-javor për vajza 15 deri 17 vjeç e gjysmë nga çdo vend, për shkencën, qëndrueshmërinë dhe projektet shoqërore. Kërkon rreth 3 deri 4 orë në javë me takime në Zoom në anglisht. Merr certifikatë nga AFS dhe një qendër e University of Pennsylvania. Duhen leja e prindit dhe një letër rekomandimi. Datat e 2027 nuk kanë dalë ende; në 2026 mund të aplikoje nga 13 shkurti deri më 15 prill."
+ },
+ "iayc-2027": {
+  "of": "e9j72m",
+  "note": "Tri javë pranë maleve Harz me rreth 65 të rinj, ku bën projektin tënd të vogël astronomie dhe sheh qiellin e natës. Është për moshat 16 deri 24 vjeç dhe gjuha e kampit është anglishtja. Tarifa e 2027 nuk ka dalë ende; në 2026 ishte 1,190 euro. Në të njëjtin formular mund të kërkosh grant për tarifën e kampit, por udhëtimin e paguan gjithmonë vetë. Aplikimet duhet të hapen rreth Vitit të Ri, dhe afati i vitit të kaluar ishte 22 mars.",
+  "discountNote": "Pak grante mund të mbulojnë tarifën e kampit"
+ },
+ "bayhost-german-summer-2027": {
+  "of": "1m2he7g",
+  "note": "Kurs veror gjermanishteje në një universitet në Bavari, për shembull në Mynih ose Eichstätt. Bursa paguan tarifën e kursit, dhomën dhe një shumë për ushqim. Është për studentë universiteti dhe akademikë të rinj, jo për nxënës, dhe duhet gjermanishte B1 ose më lart. Aplikon online me dokumentet e tua. Thirrja 2027 nuk ka dalë ende; në 2026 afati ishte 23 mars. Faqja nuk thotë nëse paguhet udhëtimi."
+ },
+ "uefa-u21-euro-albania-volunteers-2027": {
+  "of": "1c8ef6x",
+  "note": "Ndihmo në kampionatin evropian të futbollit Under-21 në ndeshjet në Tiranë, Elbasan dhe Shkodër, edhe në finalen në Tiranë më 3 korrik. Punon në një ekip ndërkombëtar dhe fiton përvojë me aktivitete të mëdha. Apliko nga faqja zyrtare e federatës shqiptare (në shqip), që të çon te faqja e vullnetarëve të UEFA-s për Shqipërinë. Faqja nuk jep moshë minimale ose rregull shtetësie, dhe nuk thotë nëse mbulohen udhëtimi, banimi ose ushqimi, prandaj kontrolloje vetë. Në turneun 2023 në Rumani dhe Gjeorgji, vullnetarët nga vende të tjera e paguanin vetë udhëtimin dhe banimin. Pjesa serbe e të njëjtit aktivitet kërkon moshën 16 vjeç e lart."
+ },
+ "uefa-u21-euro-serbia-volunteers-2027": {
+  "of": "1d364sl",
+  "note": "Bëhu vullnetar në ndeshjet e Under-21 EURO në katër qytete serbe. Duhet të jesh të paktën 16 vjeç më 16 qershor 2027, dhe nën 18 vjeç duhet pëlqimi i prindit ose kujdestarit. Apliko në faqen e vullnetarëve të UEFA-s që gjendet në faqen zyrtare. Faqja nuk përmend pagesë, banim ose para udhëtimi, as rregulla për vullnetarë nga jashtë, prandaj kontrollo vetë para se të planifikosh udhëtim. Nëse ke pasaportë të Kosovës, kontrollo më parë edhe rregullat e hyrjes në Serbi."
+ },
+ "european-games-istanbul-volunteers-2027": {
+  "of": "2tpsxs",
+  "note": "Bëhu vullnetar në aktivitetin më të madh me shumë sporte në Evropë, në fusha si media, transporti, akreditimi dhe ndihma për spektatorët. Krijon një profil online, pastaj ka një kontroll të parë me teste aftësie, kulture të përgjithshme dhe gjuhe të huaj, dhe më pas trajnim. Faqja është në turqisht dhe formulari duket se pranon edhe njerëz që nuk janë shtetas turq. Nuk mundëm të konfirmojmë moshën minimale (mund të jetë 16), as përgjigjet për udhëtimin, banimin dhe vizën, prandaj pyet më parë info.volunteer@2027istanbul.org."
+ },
+ "uefa-club-finals-volunteers-2027": {
+  "of": "19tjpea",
+  "note": "Bëhu vullnetar në finalen e Europa League (Frankfurt, 26 maj), Women's Champions League (Varshavë, 29 maj), Conference League (Stamboll, 2 qershor) ose Champions League (Madrid, 5 qershor). Superkupa në Amsterdam vjen në gusht. Duhet të jesh 18 vjeç ose më shumë të paktën një muaj para aktivitetit dhe të flasësh mirë anglisht ose gjuhën vendase. Merr trajnim, uniformë që e mban, ushqim gjatë turneve dhe certifikatë. UEFA nuk paguan udhëtimin nga qytete të tjera, banimin ose vizat. Regjistrohu paraprakisht tani; aplikimet hapen në mes të janarit 2027 dhe ende nuk tregohet data e mbylljes."
+ },
+ "maisi-sports-ethics-master-2027": {
+  "of": "1pdgn2x",
+  "note": "Master dyvjeçar në anglisht për lojën e ndershme, luftën kundër dopingut dhe drejtimin e mirë në sport. Fituesit e bursës nuk paguajnë shkollim dhe marrin 1,400 EUR në muaj, që duhet të mjaftojnë edhe për udhëtimin, vizën dhe jetesën. Duhet bachelor i përfunduar në çdo lëndë kur aplikon, provë për të paktën 12 muaj angazhim serioz në sport, dhe test anglishteje si IELTS 6.5. Apliko në portalin e KU Leuven deri më 1 shkurt për bursën. Një pjesë e faqes thotë ende 2026-2027, prandaj kontrollo vetë nëse bursa ofrohet për vitin tënd. Pa bursë i gjithë programi kushton 12,000 EUR për studentë jashtë EEA dhe 6,000 EUR për studentë të EEA."
+ },
+ "ioc-young-leaders-2027-2030": {
+  "of": "jgapyx",
+  "note": "Për të rinj që duan ta përdorin sportin për të zgjidhur një problem në komunitetin e tyre. IOC zgjedh 25 veta çdo dy vjet dhe i mbështet katër vjet me mentorë dhe para fillestare (10,000 CHF secili në raundin e fundit). Më parë bën një Learning Sprint falas online 4-javor, që jep certifikatë, dhe pastaj mund të aplikosh. Faqja zyrtare thotë se përzgjedhja tjetër fillon në pranverën 2027, por datat e sakta nuk kanë dalë ende. Raundi i fundit ishte për moshat 20 deri 28 vjeç, prandaj kontrollo vetë rregullat e reja."
+ },
+ "uefa-internships-2027": {
+  "of": "1fatr5z",
+  "note": "Praktika me kohë të plotë dhe me pagesë për ty, deri në rreth gjashtë muaj në selinë e UEFA-s, në fusha si aktivitetet, marketingu, komunikimi dhe IT. Mund të aplikojnë studentë bachelor dhe master dhe të sapodiplomuar, dhe nuk duhet formim sportiv. Nuk ka afat të caktuar: vendet dalin gjatë vitit në faqen e punëve të UEFA-s. Paga nuk tregohet dhe UEFA nuk premton ndihmë për banimin. Kujdes: mund të aplikojnë edhe njerëz pa pasaportë të BE-së/EFTA-s, por lejet zvicerane të punës për ta janë shumë të kufizuara."
+ },
+ "fifa-guardians-safeguarding-award": {
+  "of": "12tw6vf",
+  "note": "Pesë kurse falas online për mbrojtjen e fëmijëve dhe lojtarëve në futboll. Janë të hapura për të gjithë dhe të dobishme për trajnerë të rinj, arbitra dhe vullnetarë klubesh. Kursi i parë zgjat rreth 90 minuta; të tjerët zgjasin afërsisht 7 deri 26 orë secili. Për çdo kurs mund të fitosh një certifikatë FIFA dhe një distinktiv digjital të Open University, dhe të pesë distinktivët të japin çmimin e plotë. Për certifikatën duhet të regjistrohesh me butonin Get started. Nuk ka afat."
+ },
+ "esc-veles-sustainability-team-2027": {
+  "of": "l4pfnd",
+  "note": "Pesë javë me një ekip ndërkombëtar në një fermë të qëndrueshme në Slloveni: kopshtari, ndërtim natyror, riparime dhe punë për komunitetin. Ushqimi dhe vendi për të fjetur mbulohen. Paguhet edhe udhëtimi, por vetëm deri në një kufi që varet nga distanca. Punon rreth 8:00 deri 16:00 dhe i ndan gatimin dhe pastrimin me të tjerët. Regjistrohu më parë në portalin European Solidarity Corps, pastaj plotëso formularin në faqe."
+ },
+ "esc-ejbw-weimar-2027": {
+  "of": "11vj9qk",
+  "note": "Një vit i plotë duke ndihmuar për të planifikuar dhe drejtuar seminare dhe projekte ndërkombëtare rinore. Faqja përmend udhëtimin vajtje-ardhje, tarifat e vizës, sigurimin, banimin, ushqimin dhe para xhepi, por nuk jep shuma. Afati është minuta e parë e 1 shkurtit, prandaj apliko deri më 31 janar. Mosha 18 deri 30 vjeç është rregulli i përgjithshëm i këtij programi të BE-së, nuk është shkruar në faqen e projektit. Hyr në portalin European Solidarity Corps për të aplikuar."
+ },
+ "eu-humanitarian-aid-volunteering": {
+  "of": "179d43p",
+  "note": "Vullnetarizëm në projekte humanitare jashtë BE-së për 2 javë deri 12 muaj. Udhëtimi, banimi, ushqimi dhe sigurimi mbulohen, plus një pagesë e vogël. Duhet të jetosh në BE, Maqedoni të Veriut, Turqi, Islandë ose Lihtenshtajn, prandaj kush jeton në Shqipëri ose Kosovë nuk mund të aplikojë. Më parë kalon një kurs falas online dhe pastaj një trajnim 5-ditor, që mbahet tri herë në vit. Përfundimi i trajnimit nuk garanton një vend."
+ },
+ "un-online-volunteering": {
+  "of": "1xfht3c",
+  "note": "Ndihmo organet e OKB-së dhe organizatat bamirëse nga shtëpia me detyra si shkrim, përkthim, dizajn ose kërkim. Çdo detyrë është deri në 20 orë në javë për më së shumti 12 javë. Merr certifikatë elektronike nga organizata, por jo pagesë. Hap një llogari falas në platformën UNV dhe apliko te detyrat që të pëlqejnë. Çdo detyrë ka kërkesat e veta dhe mund të refuzohesh."
+ },
+ "translators-without-borders-volunteer": {
+  "of": "t5gz1r",
+  "note": "Përkthe tekste për organizata ndihme nga shtëpia. Duhet të jesh 18 vjeç dhe të flasësh rrjedhshëm edhe një gjuhë tjetër përveç tëndes. Përvoja është përparësi, por nuk është e detyrueshme. Anëtarët marrin një mjet profesional përkthimi, trajnim, dhe mund të marrin letra reference dhe certifikata. Nuk ka pagesë, dhe sa punë ka varet nga gjuha jote."
+ },
+ "diana-award-2027": {
+  "of": "s3nh0k",
+  "note": "Nderim ndërkombëtar për të rinj 16 deri 24 vjeç që kanë drejtuar një veprim shoqëror për të paktën 12 muaj. Nuk mund ta propozosh veten. Kërkoji një të rrituri që e njeh punën tënde, si mësues ose punonjës rinor, që nuk është familjar. Ai i rritur ka nevojë edhe për dy mbështetës të pavarur. Fituesit marrin certifikatë, ceremoni online dhe një rrjet drejtuesish të rinj, jo çmim në para."
+ },
+ "childrens-peace-prize-2027": {
+  "of": "1p1ptal",
+  "note": "Për njerëz nën 18 vjeç që kanë bërë tashmë punë të vërtetë për të drejtat e fëmijëve. Duhet të të propozojë një i rritur, me pëlqimin tënd, me formularin në anglisht. Fituesi merr një statujë, mbështetje për shkollimin, dhe KidsRights jep 50,000 euro për projekte për të drejtat e fëmijëve. Formulari thotë 12 deri 18 vjeç, por faqja e rregullave thotë jo më shumë se 17 kur propozohesh. Formulari shkruan 17:00 CET, prandaj dërgoje shumë më herët."
+ },
+ "ib-global-youth-action-fund-2027": {
+  "of": "1sotuwy",
+  "note": "Deri në 3,000 dollarë plus mentorim për një projekt që ndihmon komunitetin tënd. Për nxënës të shkollës së mesme 12 deri 19 vjeç, vetëm ose në grup. Shkolla jote nuk duhet të jetë shkollë IB. Datat e 2027 nuk janë publikuar ende. Në 2026 ishte e hapur vetëm nga 12 deri më 30 janar, prandaj përgatite idenë tani dhe shiko faqen në janar."
+ },
+ "sci-workcamps-2027": {
+  "of": "kf633d",
+  "note": "Projekte të shkurtra vullnetare ku një grup ndërkombëtar ndihmon një komunitet vendas. Paguan një tarifë, zakonisht 100 deri 150 euro, që përfshin sigurimin, ushqimin dhe vendin për të fjetur. Llogarit që udhëtimin e paguan vetë, faqja nuk e premton. Duhet të jesh mbi 18 vjeç, ose mbi 20 për Afrikën, Azinë dhe Amerikën Latine. Kërko në bazën online dhe apliko përmes degës ose partnerit të SCI aty ku jeton."
+ },
+ "world-heritage-volunteers-2027": {
+  "of": "5t4vgp",
+  "note": "Kampe ku vullnetarët ndihmojnë të mbrohen vendet e Trashëgimisë Botërore. Thirrja aktuale, deri më 24 janar 2027, është për organizata që duan të mbajnë një kamp. Kampet e zgjedhura shpallen më 15 mars 2027, dhe pastaj aplikon te organizatori i kampit, jo te UNESCO. Ushqimi dhe banimi jepen. Kampet duhet të jenë falas, por disa mund të kërkojnë një tarifë të arsyeshme, dhe udhëtimin e paguan vetë. Kufijtë e moshës: kontrollo çdo kamp."
+ },
+ "taize-youth-meetings-2027": {
+  "of": "1fxrou3",
+  "note": "Një javë e thjeshtë, nga e diela në të diel, me të rinj nga shumë vende: vakte të përbashkëta, këngë, biseda, lutje dhe punë praktike. E drejton një komunitet i krishterë. Jep një shumë të vogël në ditë për ushqim dhe shtrat, të caktuar sipas vendit, dhe zgjedh brenda një kufiri. Mosha kryesore është 18 deri 35 vjeç; ata 15 deri 17 vjeç mund të vijnë vetëm me një të rritur përgjegjës dhe pëlqim me shkrim nga prindërit. Udhëtimin e paguan vetë."
+ },
+ "sony-photo-youth-2027": {
+  "of": "mrodgl",
+  "note": "Për fotografë 19 vjeç ose më të rinj në ditën e mbylljes. Mund të dërgosh falas deri në 3 foto të veçanta, dhe duhet t'i përshtaten temës në faqe. Fituesi merr pajisje fotografike Sony, fluturime dhe hotel për ceremoninë në Londër, dhe një vend në libër dhe ekspozitë, por jo para. Fituesi duhet ta rregullojë vetë lejen ose vizën britanike. Disa faqe shtypi të Sony japin një orë mbylljeje më të hershme, prandaj mos prit deri pasditen e fundit."
+ },
+ "sony-photo-single-image-2027": {
+  "of": "15593z0",
+  "note": "E hapur për të gjithë, me çdo aparat ose telefon, në 10 kategori. 3 fotot e para janë falas; për më shumë paguan. Fotot duhet të jenë bërë në 2026. Fituesi i përgjithshëm merr 5,000 dollarë, pajisje Sony, dhe fluturime e hotel për ceremoninë në Londër; fituesit e kategorive marrin pajisje. Nëse je nën 16 vjeç, duhet të pajtohet një prind ose kujdestar. Faqja nuk përmend kufizim vendi."
+ },
+ "never-such-innocence-2027": {
+  "of": "wwt0xq",
+  "note": "Për të rinj 9 deri 18 vjeç, vetëm, në grup ose si klasë. Dërgon një poezi, një punim arti ose një film të shkurtër për mënyrën si i sheh luftën dhe konfliktin. Poezitë mund të jenë në çdo gjuhë, pra edhe në shqip, por punimet e bëra me inteligjencë artificiale nuk pranohen. Fituesit marrin një paketë çmimesh dhe punimin në një broshurë digjitale; nuk përmendet çmim në para. Edicionet e mëparshme ishin falas, por faqja 2026/27 nuk e thotë qartë, prandaj kontrolloje vetë."
+ },
+ "fitzwilliam-cambridge-2027": {
+  "of": "1k2gp6w",
+  "note": "Për nxënës në vitin para vitit të fundit të shkollës së mesme, edhe jashtë Mbretërisë së Bashkuar. Zgjidh një nga shtatë temat e esesë, si arkeologjia, bota e lashtë, bota mesjetare, mjedisi ose drejtësia, ose garën e përkthimit a të dizajnit arkitekturor. Seanca ndihme falas online janë planifikuar më 13 janar, 27 janar dhe 10 shkurt 2027. Eseja e anglishtes është vetëm për nxënës britanikë dhe ajo e ekonomisë vetëm për shkolla shtetërore britanike; lexo më parë rregullat e të tjerave. Çmimet dhe tarifa e mundshme nuk janë në faqen kryesore, prandaj kontrolloji vetë. Për arkitekturën, pyet herët edhe nëse duhet të regjistrosh më parë interesin."
+ },
+ "lvmh-prize-graduates-2027": {
+  "of": "1qnbaaa",
+  "note": "Për ata që po mbarojnë shkollën e modës; në edicionin 2026 duhej të diplomoheshe në vitin shkollor aktual. Tre fitues punojnë një vit në studion e dizajnit të një shtëpie mode LVMH. Secili fitues dhe shkolla e tij marrin edhe nga 10,000 euro. Aplikon te lvmhprize.com; kontrollo aty cili vit diplomimi vlen dhe nëse ka tarifë. LVMH Prize i madh është i veçantë: është për dizajnerë 18 deri 40 vjeç me të paktën dy koleksione dhe mbyllet më 10 janar 2027."
+ },
+ "write-the-world-monthly-2027": {
+  "of": "1d3p0nk",
+  "note": "Gara shkrimi falas për moshat 13 deri 19 vjeç, me një lloj të ri shkrimi çdo muaj. Në 2027 lista fillon me gazetari opinioni në janar, pastaj histori dashurie në shkurt, tekste këngësh në mars dhe poezi për natyrën në prill. Secila zakonisht hapet të hënën e parë të muajit dhe qëndron e hapur tri javë. Çmimet e zakonshme janë 100 dollarë për fituesin dhe 50 dollarë për të dytin. Duhet një llogari falas; kontrollo çdo muaj në faqe ditën e saktë të mbylljes."
+ },
+ "foyle-young-poets-2027": {
+  "of": "h8fn7f",
+  "note": "Çmim poezie falas dhe i njohur për moshat 11 deri 17 vjeç nga çdo vend. Datat e 2027 nuk kanë dalë ende; raundi 2026 u mbyll më 31 korrik 2026. Poezitë duhet të jenë në anglisht, 40 rreshta ose më pak dhe kurrë të botuara më parë, dhe inteligjenca artificiale nuk lejohet. Në 2026 njerëzit jashtë Mbretërisë së Bashkuar mund të dërgonin një poezi. Zgjidhen 100 poetë dhe 15 më të mirëve u shtypet poezia dhe marrin mentorim, por udhëtimi nga jashtë për në ceremoni nuk paguhet."
+ },
+ "trinity-cambridge-essay-prizes-2027": {
+  "of": "16mijco",
+  "note": "Çmime eseje për nxënës në dy vitet e fundit të shkollës së mesme, nga çdo vend; çdo çmim mund të ketë rregullin e vet për vitin. Në 2026 lëndët ishin letërsia angleze, gjuhët dhe kulturat, politika, drejtësia dhe historia. Kolegji thotë se informacioni për 2027 vjen në shkurt 2027, prandaj ende nuk ka afat. Në 2026 çmimi i politikës u mbyll më 31 korrik. Esetë e vonuara nuk pranohen kurrë. Faqja kryesore nuk tregon paratë e çmimit ose tarifë, prandaj kontrolloje vetë."
+ },
+ "ian-parry-grant-2027": {
+  "of": "1dvwtzz",
+  "note": "Për fotografë 24 vjeç ose më të rinj, ose që mbushin 25 në vitin kur hyjnë; më të mëdhenjtë mund të hyjnë vetëm nëse studiojnë fotografi me kohë të plotë. Fituesi merr 10,000 paund britanikë për një projekt fotografik, pajisje Canon hua për një vit dhe një mentor. Hyrja është falas. Dërgon 12 foto nga një projekt dhe një plan me shkrim. Datat e 2027 nuk kanë dalë ende; raundi 2026 ishte nga 1 maji deri më 31 gusht."
+ },
+ "japan-manga-award-2027": {
+  "of": "1wq4jt5",
+  "note": "Për artistë komikesh që nuk janë japonezë; faqja nuk përmend kufi moshe. Dërgon një komik të përfunduar me të paktën 16 faqe, në çdo gjuhë. Fituesi i artë dhe tre fituesit e argjendtë ftohen në Japoni për rreth 7 ditë, por nuk ka çmim në para; kontrollo cilat kosto udhëtimi paguhen. Datat e 2027 nuk kanë dalë ende; raundi 2026 ishte nga 15 prilli deri më 30 qershor. Punimet e bëra kryesisht me inteligjencë artificiale nuk pranohen, dhe faqja nuk përmend tarifë."
+ },
+ "wildlife-photographer-young": {
+  "of": "hcv6fo",
+  "note": "Një nga çmimet më të njohura për fotografinë e natyrës. Është falas deri në moshën 26 vjeç: nën 18 vjeç mund të dërgojnë deri në 10 foto, dhe moshat 18 deri 26 deri në 25 foto. Raundi i fundit u mbyll më 3 dhjetor 2026 dhe datat e reja nuk kanë dalë ende; herën e fundit u hap në tetor. Ka çmime në para; organizatorët thonë se çmimet kryesore janë rritur, prandaj shiko shumat në faqen e çmimeve. Mund të hyjnë edhe ata mbi 26 vjeç, por shumica paguajnë 35 paund."
  }
 }
