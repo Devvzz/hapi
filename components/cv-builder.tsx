@@ -1,5 +1,6 @@
 "use client";
 
+import { ask } from "@/lib/ask";
 import { storeApp } from "@/lib/in-app";
 import { aiAllowed } from "@/lib/ai-consent";
 import { tr } from "@/lib/i18n";
@@ -54,7 +55,7 @@ export function CvBuilder() {
   }
 
   async function improve(key: string, kind: Kind, text: string, context?: string) {
-    if (text.trim().length < 3 || !aiAllowed()) return;
+    if (text.trim().length < 3 || !(await aiAllowed())) return;
     setAi((a) => ({ ...a, [key]: "loading" }));
     try {
       const res = await fetch("/api/cv/improve", {
@@ -128,7 +129,7 @@ export function CvBuilder() {
             {tr("cvBuilder.print")}
           </button>
           {pdfState === "error" && <span className="self-center text-xs text-rose-700">{tr("cvBuilder.couldNotMakeThePdfTry")}</span>}
-          <button type="button" onClick={() => confirmClear() && setCv(EMPTY_CV)} className="ml-auto text-xs text-slate-500 underline">
+          <button type="button" onClick={async () => (await confirmClear()) && setCv(EMPTY_CV)} className="ml-auto text-xs text-slate-500 underline">
             {tr("cvBuilder.clearCv")}
           </button>
         </div>
@@ -295,8 +296,8 @@ function AiHelp(props: { state: Suggestion | "loading" | "error" | undefined; di
   );
 }
 
-function confirmClear(): boolean {
-  return window.confirm(tr("cvBuilder.clearTheWholeCvThisCannot"));
+function confirmClear(): Promise<boolean> {
+  return ask({ text: tr("cvBuilder.clearTheWholeCvThisCannot"), yes: tr("cvBuilder.clearCv"), no: tr("ask.cancel"), danger: true });
 }
 
 function Heading({ children }: { children: React.ReactNode }) {

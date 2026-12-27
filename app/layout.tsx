@@ -1,3 +1,4 @@
+import { AskDialog } from "@/components/ask-dialog";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Sora } from "next/font/google";
 import { Suspense } from "react";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ChatWidget />
         <UsageCounter />
         <PhoneBridge />
+        <AskDialog />
         </LangRoot>
         </AccountProvider>
       </body>

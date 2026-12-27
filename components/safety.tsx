@@ -1,5 +1,6 @@
 "use client";
 
+import { ask } from "@/lib/ask";
 import { tr } from "@/lib/i18n";
 import { useState } from "react";
 import { STORAGE } from "@/lib/profile";
@@ -28,7 +29,7 @@ export function SafetyButtons({ kind, targetId, userId, name, text }: { kind: Re
   if (!me || me === userId) return null;
 
   async function send() {
-    if (!window.confirm(tr("safety.reportQuestion"))) return;
+    if (!(await ask({ text: tr("safety.reportQuestion"), yes: tr("safety.report"), no: tr("ask.cancel") }))) return;
     const ok = await report({ reporter: me!, kind, target_id: targetId, target_user: userId, body: text.slice(0, 1500) });
     setNote(ok ? tr("safety.reported") : tr("safety.reportFailed"));
   }
@@ -36,7 +37,7 @@ export function SafetyButtons({ kind, targetId, userId, name, text }: { kind: Re
   return (
     <span className="inline-flex flex-wrap gap-3 text-xs text-slate-500">
       {note ? <span role="status">{note}</span> : <button onClick={send} className="hover:text-rose-700">{tr("safety.report")}</button>}
-      <button onClick={() => window.confirm(tr("safety.blockQuestion", { name })) && block({ id: userId, name })} className="hover:text-rose-700">
+      <button onClick={async () => (await ask({ text: tr("safety.blockQuestion", { name }), yes: tr("safety.block"), no: tr("ask.cancel"), danger: true })) && block({ id: userId, name })} className="hover:text-rose-700">
         {tr("safety.block")}
       </button>
     </span>

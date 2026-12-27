@@ -56,7 +56,7 @@ export function SponsorPanel() {
   const invoiceIds = waiting.map((w) => w.id).slice(0, 50);
 
   async function makeDraft() {
-    if (!aiAllowed()) return;
+    if (!(await aiAllowed())) return;
     setBusy("draft");
     setError(null);
     try {

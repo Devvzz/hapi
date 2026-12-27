@@ -1,5 +1,6 @@
 "use client";
 
+import { ask } from "@/lib/ask";
 import { tr } from "@/lib/i18n";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
@@ -196,7 +197,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     if (!sb) return;
     if (timer.current) window.clearTimeout(timer.current);
     if (inDemo()) leaveDemo(); // the student's own data is waiting in the demo's backup copy
-    if (userId && !(await sync(userId)) && !window.confirm(tr("accountMenu.logOutAnyway"))) return;
+    if (userId && !(await sync(userId)) && !(await ask({ text: tr("accountMenu.logOutAnyway"), yes: tr("accountMenu.signOut"), no: tr("ask.cancel"), danger: true }))) return;
     await sb.auth.signOut();
     writeRaw(Object.fromEntries([...SYNC_KEYS, ...DEVICE_KEYS].map((k) => [k, null])));
     setStatus("idle");

@@ -23,7 +23,7 @@ export function Coach() {
   const active = premium.status === "ACTIVE" && premium.subscriptionId;
 
   async function run() {
-    if (!premium.subscriptionId || !aiAllowed()) return;
+    if (!premium.subscriptionId || !(await aiAllowed())) return;
     setState("loading");
     try {
       const res = await fetch("/api/coach", {

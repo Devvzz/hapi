@@ -1,5 +1,6 @@
 "use client";
 
+import { ask } from "@/lib/ask";
 import { interestLabel, tr } from "@/lib/i18n";
 import { useState } from "react";
 import Link from "next/link";
@@ -264,7 +265,7 @@ export function ProfileForm() {
       ) : (
         <p className="rounded bg-amber-50 p-2 text-amber-900">{tr("profileForm.addAtLeastYourNationalityAnd")}</p>
       )}
-      <button type="button" className="text-xs text-slate-500 underline" onClick={() => window.confirm(tr("profileForm.resetSure")) && setProfile(EMPTY_PROFILE)}>
+      <button type="button" className="text-xs text-slate-500 underline" onClick={async () => (await ask({ text: tr("profileForm.resetSure"), yes: tr("profileForm.resetProfile"), no: tr("ask.cancel"), danger: true })) && setProfile(EMPTY_PROFILE)}>
         {tr("profileForm.resetProfile")}
       </button>
     </form>

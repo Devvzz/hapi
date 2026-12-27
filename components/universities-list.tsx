@@ -208,7 +208,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
   const myCount = Object.values(marks).filter((m) => m === "apply").length;
 
   async function explain(p: Program, e: Eligibility) {
-    if (!aiAllowed()) return;
+    if (!(await aiAllowed())) return;
     setExplained((x) => ({ ...x, [p.id]: "loading" }));
     try {
       const res = await fetch("/api/explain", {

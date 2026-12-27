@@ -1318,5 +1318,12 @@
   "shareHapi": {
     "button": "Share Hapi",
     "text": "Hapi shows which scholarships, internships, hackathons and universities you can really apply to, and what they cost. Free for students."
+  },
+  "ask": {
+    "aiTitle": "Use AI for this?",
+    "aiYes": "OK, use AI",
+    "notNow": "Not now",
+    "cancel": "Cancel",
+    "ok": "OK"
   }
 }

@@ -23,7 +23,7 @@ export function FindMore() {
   const [state, setState] = useState<"idle" | "loading" | "error" | "quota">("idle");
 
   async function search() {
-    if (!topic.trim() || !aiAllowed()) return;
+    if (!topic.trim() || !(await aiAllowed())) return;
     setState("loading");
     track("find_more");
     try {

@@ -1,5 +1,6 @@
 "use client";
 
+import { ask } from "@/lib/ask";
 import { tr } from "@/lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -87,9 +88,9 @@ export function AccountMenu() {
           {account.email && (
             <button
               onClick={async () => {
-                if (!window.confirm(tr("accountMenu.deleteQuestion"))) return;
+                if (!(await ask({ text: tr("accountMenu.deleteQuestion"), yes: tr("accountMenu.deleteAccount"), no: tr("ask.cancel"), danger: true }))) return;
                 setOpen(false);
-                window.alert((await account.deleteAccount()) ? tr("accountMenu.deleted") : tr("accountMenu.deleteFailed"));
+                await ask({ text: (await account.deleteAccount()) ? tr("accountMenu.deleted") : tr("accountMenu.deleteFailed"), yes: tr("ask.ok") });
               }}
               className="w-full py-1 text-xs text-slate-500 underline hover:text-rose-800"
             >

@@ -62,7 +62,7 @@ export function ChatWidget() {
 
   async function send(text: string) {
     const q = text.trim().slice(0, 1500);
-    if (!q || state === "thinking" || !premium.subscriptionId || !aiAllowed()) return;
+    if (!q || state === "thinking" || !premium.subscriptionId || !(await aiAllowed())) return;
     const next = [...messages, { role: "user" as const, content: q }].slice(-20);
     setMessages(next);
     setInput("");

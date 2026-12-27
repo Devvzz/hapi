@@ -154,7 +154,7 @@ export function OpportunitiesFeed() {
   }
 
   async function explainTop() {
-    if (!aiAllowed()) return;
+    if (!(await aiAllowed())) return;
     setWhyState("loading");
     try {
       const res = await fetch("/api/why", {

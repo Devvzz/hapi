@@ -1318,5 +1318,12 @@
   "shareHapi": {
     "button": "Ndaje Hapin",
     "text": "Hapi të tregon për cilat bursa, praktika, hackathone dhe universitete mund të aplikosh vërtet dhe sa kushtojnë. Falas për studentët."
+  },
+  "ask": {
+    "aiTitle": "Ta përdorim AI-në?",
+    "aiYes": "Po, përdore AI-në",
+    "notNow": "Jo tani",
+    "cancel": "Anulo",
+    "ok": "Në rregull"
   }
 }
