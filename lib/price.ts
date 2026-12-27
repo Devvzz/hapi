@@ -54,20 +54,26 @@ export function priceFor(p: Program, profile: Profile): Price {
     basis = tr("price.localFeeWesternBalkansAgreement");
     notes.push(tr("price.citizensOfNationalityPayTheSame", { nationality: profile.nationality }));
   }
+  const local = p.tuitionLocalPerYear;
+  const isLocal = Boolean(local?.countries.includes(profile.nationality));
+  if (local && isLocal) {
+    r = inEuro(local);
+    basis = tr("price.localFee");
+  }
   if (p.country === "Italy") notes.push(tr("price.inItalyTheFeeUsuallyDepends"));
   if (p.country === "Switzerland") notes.push(tr("price.mostSwissUniversitiesChargeMoreIf"));
 
   // In an EU/EEA country the only fee found is the one for other nationalities: an EU/EEA student usually pays less.
   const euFeeUnknown = eu && r?.min != null && !p.tuitionEuPerYear && p.dataset !== "curated" && EU_FEE_COUNTRIES.includes(resolveCountry(p.country) ?? p.country);
   if (euFeeUnknown) basis = tr("price.nonEuFeeYoursMayBeLower");
-  const currency = p.tuitionNonEuPerYear?.currency ?? "EUR";
+  const currency = (isLocal ? local?.currency : p.tuitionNonEuPerYear?.currency) ?? "EUR";
   if (currency !== "EUR" && r?.min) notes.push(tr("price.convertedFromCurrency", { currency }));
 
   const extra = p.otherFeesPerYear ? (currency === "EUR" ? p.otherFeesPerYear : (toEur(p.otherFeesPerYear, currency) ?? 0)) : 0;
   const min = r?.min != null ? r.min + extra : null;
   const max = r?.max != null ? r.max + extra : min;
   const confidence = p.tuitionNonEuPerYear?.confidence;
-  const confirmed = r !== null && confidence !== "estimate" && confidence !== "needs-check" && !euFeeUnknown;
+  const confirmed = r !== null && (isLocal || (confidence !== "estimate" && confidence !== "needs-check")) && !euFeeUnknown;
   return { min, max, basis, notes, confirmed, euFeeUnknown };
 }
 

@@ -1099,7 +1099,8 @@
     "localFeeWesternBalkansAgreement": "tarifë vendase (marrëveshja për Ballkanin Perëndimor)",
     "citizensOfNationalityPayTheSame": "Me këtë shtetësi ({nationality}) paguan këtu njësoj si studentët sllovenë dhe të BE-së.",
     "inItalyTheFeeUsuallyDepends": "Në Itali tarifa varet zakonisht nga të ardhurat e familjes (ISEE), prandaj mund të paguash më pak.",
-    "mostSwissUniversitiesChargeMoreIf": "Shumica e universiteteve zvicerane kërkojnë më shumë nëse diploma e shkollës është nga jashtë."
+    "mostSwissUniversitiesChargeMoreIf": "Shumica e universiteteve zvicerane kërkojnë më shumë nëse diploma e shkollës është nga jashtë.",
+    "localFee": "tarifa për vendasit"
   },
   "social": {
     "couldNotSaveYourReviewTry": "Vlerësimi yt nuk u ruajt dot. Provo sërish.",

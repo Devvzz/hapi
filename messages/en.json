@@ -1099,7 +1099,8 @@
     "localFeeWesternBalkansAgreement": "local fee (Western Balkans agreement)",
     "citizensOfNationalityPayTheSame": "Citizens of {nationality} pay the same as Slovenian and EU students here.",
     "inItalyTheFeeUsuallyDepends": "In Italy the fee usually depends on family income (ISEE), so you may pay less.",
-    "mostSwissUniversitiesChargeMoreIf": "Most Swiss universities charge more if your school diploma is from abroad."
+    "mostSwissUniversitiesChargeMoreIf": "Most Swiss universities charge more if your school diploma is from abroad.",
+    "localFee": "local fee"
   },
   "social": {
     "couldNotSaveYourReviewTry": "Could not save your review. Try again.",

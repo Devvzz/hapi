@@ -71,6 +71,8 @@ export type Program = {
   description?: string | null;
   tuitionNonEuPerYear?: Range & { note: string | null; confidence: "verified" | "rule" | "estimate" | "needs-check" };
   tuitionEuPerYear?: Range;
+  // What citizens of these countries pay when it differs from the fee for international students.
+  tuitionLocalPerYear?: (Range & { countries: string[] }) | null;
   otherFeesPerYear?: number | null;
   applicationFee?: string | null;
   deadline?: string | null;
