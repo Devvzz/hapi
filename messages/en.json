@@ -1,5 +1,6 @@
 {
   "common": {
+    "joinAnyTime": "Join any time",
     "onlyWhatYouCanApplyTo": "Only what you can apply to",
     "opportunities": "Opportunities",
     "programmes": "Programmes",
@@ -358,6 +359,7 @@
     "grants": "Grants",
     "conferences": "Conferences",
     "exchanges": "Exchanges",
+    "communities": "Communities",
     "startupProgrammes": "Startup programmes",
     "liveCountsAppearOnceTheCounting": "Live counts appear once the counting table is set up in the database. The numbers about the data below are already live.",
     "users": "Users",
@@ -1112,6 +1114,7 @@
     "dDaysAgo": "{d} days ago"
   },
   "types": {
+    "community": "community",
     "event": "event",
     "hackathon": "hackathon",
     "competition": "competition",

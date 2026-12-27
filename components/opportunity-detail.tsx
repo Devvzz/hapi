@@ -126,7 +126,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
 
   const facts: [string, string][] = [
     [tr("common.applicationsOpen"), formatDate(o.applyOpens, now !== null)],
-    [tr("common.deadline"), [formatDate(o.deadline, now !== null), m && daysLeftLabel(m)].filter(Boolean).join(" · ")],
+    [tr("common.deadline"), [o.type === "community" && !o.deadline ? tr("common.joinAnyTime") : formatDate(o.deadline, now !== null), m && daysLeftLabel(m)].filter(Boolean).join(" · ")],
     [tr("common.event"), formatEventDates(o.eventDates)],
     [tr("common.results"), formatDate(o.resultsDate, now !== null)],
     [tr("common.cost"), cost(o)],

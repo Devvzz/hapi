@@ -25,7 +25,7 @@ const MODE = { get online() { return tr("common.online"); }, get onsite() { retu
 
 const TYPES: OpportunityType[] = [
   "hackathon", "competition", "certificate", "course", "summer-school", "internship", "job",
-  "scholarship", "grant", "conference", "exchange", "startup-program", "event",
+  "scholarship", "grant", "conference", "exchange", "startup-program", "event", "community",
 ];
 
 const PRICE_LIMITS = [0, 50, 100, 300]; // euro
@@ -271,7 +271,7 @@ export function OpportunitiesFeed() {
               </div>
               <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-600">
                 {o.applyOpens && <div><dt className="inline font-medium">{tr("opportunitiesFeed.opens")} </dt><dd className="inline">{formatDate(o.applyOpens)}</dd></div>}
-                <div><dt className="inline font-medium">{tr("opportunitiesFeed.deadline")} </dt><dd className="inline">{formatDate(o.deadline)}{daysLeftLabel(m) && <strong className="font-medium text-rose-700"> · {daysLeftLabel(m)}</strong>}</dd></div>
+                <div><dt className="inline font-medium">{tr("opportunitiesFeed.deadline")} </dt><dd className="inline">{o.type === "community" && !o.deadline ? tr("common.joinAnyTime") : formatDate(o.deadline)}{daysLeftLabel(m) && <strong className="font-medium text-rose-700"> · {daysLeftLabel(m)}</strong>}</dd></div>
                 {o.eventDates && <div><dt className="inline font-medium">{tr("opportunitiesFeed.event")} </dt><dd className="inline">{formatEventDates(o.eventDates)}</dd></div>}
                 {o.resultsDate && <div><dt className="inline font-medium">{tr("opportunitiesFeed.results")} </dt><dd className="inline">{formatDate(o.resultsDate)}</dd></div>}
               </dl>

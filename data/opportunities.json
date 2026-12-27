@@ -6034,7 +6034,7 @@
   },
   {
     "id": "gdg-tirana",
-    "type": "conference",
+    "type": "community",
     "title": "GDG Tirana and GDG on Campus (Epoka, Beder)",
     "provider": "Google Developer Groups",
     "mode": "onsite",
@@ -6053,7 +6053,7 @@
     },
     "applyOpens": null,
     "deadline": null,
-    "eventDates": "2026-11-21 (DevFest Albania 2026, Tirana)",
+    "eventDates": null,
     "resultsDate": null,
     "tags": [
       "community",
@@ -6061,7 +6061,7 @@
       "meetups"
     ],
     "sourceUrl": "https://gdg.community.dev/gdg-tirana/",
-    "lastChecked": "2026-11-16",
+    "lastChecked": "2026-12-27",
     "note": "Community meetups, workshops and DevFest. Relaunched 2026. Events usually free; check each event. Cost: check yourself."
   },
   {
@@ -20277,5 +20277,434 @@
     "sourceUrl": "https://bashkiashkoder.gov.al/wp-content/uploads/Aneksi-1-Thirrje-e-hapur.pdf",
     "lastChecked": "2026-12-27",
     "note": "Not open now. The city gave grants in 2026 for new business ideas and small businesses, and the first step closed on 22 May 2026. We found no 2027 call yet, but the city plans money for this call in its yearly budget, so check its website from April. In 2026 you had to be an Albanian citizen over 18 who lives in the municipality of Shkodër, with one idea, for example in IT, AI, tourism, environment or crafts. You had to add your own money: 20% of the grant."
+  },
+  {
+    "id": "ea-albania-kosovo",
+    "type": "community",
+    "title": "Effective Altruism Albania & Kosovo",
+    "provider": "EA Albania & Kosovo",
+    "mode": "online",
+    "location": "Online, for Albania and Kosovo",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": 13,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "community",
+      "effective altruism",
+      "ai safety",
+      "albania",
+      "kosovo",
+      "networking"
+    ],
+    "sourceUrl": "https://discord.gg/rzVsvnKNnW",
+    "lastChecked": "2026-12-27",
+    "note": "A Discord group for people from Albania, Kosovo and the diaspora who want to do good in a way that really works. Topics are effective altruism, safe AI, careers, and free or funded opportunities. It started in December 2026 and is still very small, so you would be one of the first members. You can write in Albanian or English. Discord is for people aged 13 and over."
+  },
+  {
+    "id": "gdg-prishtina",
+    "type": "community",
+    "title": "GDG Prishtina: Google developer community",
+    "provider": "Google Developer Groups",
+    "mode": "onsite",
+    "location": "Prishtina, Kosovo",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "community",
+      "technology",
+      "programming",
+      "kosovo",
+      "meetups",
+      "networking"
+    ],
+    "sourceUrl": "https://gdg.community.dev/gdg-prishtina/",
+    "lastChecked": "2026-12-27",
+    "note": "A community for developers, students and anyone who likes technology, run by volunteers. They organise talks, workshops and conferences. You join on the page and see the next events there. The page does not name a fee, so check each event."
+  },
+  {
+    "id": "flossk-prishtina-hackerspace",
+    "type": "community",
+    "title": "FLOSSK and Prishtina Hackerspace",
+    "provider": "FLOSSK (Free and Open Source Software Kosovo)",
+    "mode": "onsite",
+    "location": "Prishtina, Kosovo",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "community",
+      "technology",
+      "open-source",
+      "kosovo",
+      "meetups"
+    ],
+    "sourceUrl": "https://flossk.org/",
+    "lastChecked": "2026-12-27",
+    "note": "A group around free and open source software that meets in Prishtina Hackerspace, with small tech evenings and activities in schools. In December 2026 they played chess with AI prompts there. Look at the news on the page for the next meeting and write to them if you want to join. Membership fee: check yourself."
+  },
+  {
+    "id": "bonevet-makerspace",
+    "type": "community",
+    "title": "BONEVET Makerspace: build your own projects",
+    "provider": "BONEVET",
+    "mode": "onsite",
+    "location": "Prishtina, Gjakova, Mitrovica, Kaçanik and Kamenica, Kosovo",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": 11,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "community",
+      "technology",
+      "robotics",
+      "engineering",
+      "kosovo",
+      "makers"
+    ],
+    "sourceUrl": "https://bonevet.org/makerspace/",
+    "lastChecked": "2026-12-27",
+    "note": "Workshops where young people build things with science, technology and art, with mentors and tools. There is an academy for ages 11 to 14, one for ages 15 to 18, and a membership to work on your own projects. Each centre decides its own ages and conditions. Price: ask the centre near you."
+  },
+  {
+    "id": "wikimedia-albania-group",
+    "type": "community",
+    "title": "Wikimedia Community User Group Albania",
+    "provider": "Wikimedia Community User Group Albania",
+    "mode": "hybrid",
+    "location": "Albania",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "community",
+      "wikipedia",
+      "writing",
+      "open-source",
+      "albania",
+      "volunteering"
+    ],
+    "sourceUrl": "https://meta.wikimedia.org/wiki/Wikimedia_Community_User_Group_Albania",
+    "lastChecked": "2026-12-27",
+    "note": "The group behind Wikipedia activities in Albania. You learn to write and improve articles, add photos and join editing meetups. Good practice for writing and research, and something real for your CV. The newest events are not listed on the page, so write to the group to ask about the next meeting."
+  },
+  {
+    "id": "toastmasters-albanian-leaders",
+    "type": "community",
+    "title": "Albanian Leaders Abroad: public speaking club",
+    "provider": "Toastmasters International",
+    "mode": "online",
+    "location": "Online, based in Tirana, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "community",
+      "public speaking",
+      "leadership",
+      "albania",
+      "networking"
+    ],
+    "sourceUrl": "https://www.toastmasters.org/Find-a-Club/28677693",
+    "lastChecked": "2026-12-27",
+    "note": "An online club where you practise speaking in front of people. It meets on the 2nd Wednesday and the 4th Sunday of the month at 6:45 PM. Your first visit as a guest is free and you do not have to speak. Members normally pay a fee and Toastmasters is normally for adults, so ask first if you are under 18."
+  },
+  {
+    "id": "esn-albania",
+    "type": "community",
+    "title": "ESN Albania: Erasmus Student Network in Tirana",
+    "provider": "ESN Albania",
+    "mode": "onsite",
+    "location": "Tirana, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": [
+        "bachelor",
+        "master"
+      ]
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "community",
+      "erasmus",
+      "volunteering",
+      "albania",
+      "networking"
+    ],
+    "sourceUrl": "https://erasmusplus.al/?p=5303",
+    "lastChecked": "2026-12-27",
+    "note": "Student volunteers who help international students in Albania and tell Albanian students about Erasmus+. You meet people from many countries and learn how to go abroad yourself. To join, write to the e-mail address on the page. The page does not name a fee."
+  },
+  {
+    "id": "yrci-albania",
+    "type": "community",
+    "title": "YRCI Albania: youth projects, exchanges and volunteering",
+    "provider": "YRCI Albania",
+    "mode": "onsite",
+    "location": "Elbasan, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "community",
+      "volunteering",
+      "erasmus",
+      "youth",
+      "albania"
+    ],
+    "sourceUrl": "https://yrcialbania.com/join",
+    "lastChecked": "2026-12-27",
+    "note": "A youth organisation from Elbasan with volunteering, trainings and Erasmus+ youth exchanges. You fill in the form as a participant, volunteer or intern, and they say they read every application and answer personally. The page does not name a fee."
+  },
+  {
+    "id": "atelie-youth-centre-shkoder",
+    "type": "community",
+    "title": "Atelie: public youth centre in Shkodër",
+    "provider": "Bashkia Shkodër and partners",
+    "mode": "onsite",
+    "location": "Shkodër, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "community",
+      "shkoder",
+      "albania",
+      "youth",
+      "volunteering"
+    ],
+    "sourceUrl": "https://www.unicef.org/albania/stories/shkodra-youth-speak",
+    "lastChecked": "2026-12-27",
+    "note": "A public centre in Shkodër where young people meet and run projects, for example with YWCA and the local youth council. In April 2026 about 25 young people were helping there to tell others about the Youth Guarantee. We found no website with a programme, so go there or ask the municipality what is on. The link is a UNICEF story about the centre."
+  },
+  {
+    "id": "unishk-student-clubs",
+    "type": "community",
+    "title": "Student clubs at the University of Shkodra: first aid, biology and chemistry",
+    "provider": "University of Shkodra \"Luigj Gurakuqi\"",
+    "mode": "onsite",
+    "location": "Shkodër, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": true,
+      "levels": [
+        "bachelor",
+        "master"
+      ]
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "community",
+      "shkoder",
+      "albania",
+      "health",
+      "biology"
+    ],
+    "sourceUrl": "https://unishk.edu.al/aktivitete/aktiviteti-i-plote/vijon-pergatitja-praktike-e-anetareve-te-klubit-studentor-ndihma-e-pare",
+    "lastChecked": "2026-12-27",
+    "note": "Two clubs for students of the University of Shkodra. The First Aid club trains its members in basic life support, with help from Malteser. The biology and chemistry club organises academic, cultural and social activities. Ask in your department how to join. The page does not name a fee."
+  },
+  {
+    "id": "hack-club",
+    "type": "community",
+    "title": "Hack Club: teenagers who build things with code",
+    "provider": "Hack Club",
+    "mode": "online",
+    "location": "Online",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": 13,
+      "maxAge": 18,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "community",
+      "programming",
+      "technology",
+      "games",
+      "hardware"
+    ],
+    "sourceUrl": "https://hackclub.com/",
+    "lastChecked": "2026-12-27",
+    "note": "A worldwide non-profit community for teenagers aged 13 to 18 who make websites, games, apps and electronics. You talk to others online, show your projects and join their building programmes. You can start with no experience."
+  },
+  {
+    "id": "ea-introductory-program-feb-2027",
+    "type": "course",
+    "title": "Introductory EA Program: 8 weeks online",
+    "provider": "Centre for Effective Altruism",
+    "mode": "online",
+    "location": "Online",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-10",
+    "eventDates": "2027-02-01",
+    "resultsDate": null,
+    "tags": [
+      "effective altruism",
+      "ethics",
+      "career",
+      "community"
+    ],
+    "sourceUrl": "https://www.effectivealtruism.org/virtual-programs/introductory-program",
+    "lastChecked": "2026-12-27",
+    "note": "A free online course about how to do the most good with your time and money. It starts on 1 February 2027 and takes about 3.5 hours a week: reading at home and a weekly call with a small group. You do not need to know anything about effective altruism before. Apply by 10 January 2027. It is in English."
   }
 ]

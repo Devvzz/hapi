@@ -1,5 +1,6 @@
 {
   "common": {
+    "joinAnyTime": "Bashkohu kur të duash",
     "onlyWhatYouCanApplyTo": "Vetëm aty ku mund të aplikosh",
     "opportunities": "Mundësi",
     "programmes": "Programe",
@@ -358,6 +359,7 @@
     "grants": "Grante",
     "conferences": "Konferenca",
     "exchanges": "Shkëmbime",
+    "communities": "Komunitete",
     "startupProgrammes": "Programe për startup-e",
     "liveCountsAppearOnceTheCounting": "Numrat e drejtpërdrejtë shfaqen sapo tabela e numërimit të vendoset në bazën e të dhënave. Shifrat për të dhënat më poshtë janë tashmë reale.",
     "users": "Përdoruesit",
@@ -1112,6 +1114,7 @@
     "dDaysAgo": "{d} ditë më parë"
   },
   "types": {
+    "community": "komunitet",
     "event": "aktivitet",
     "hackathon": "hackathon",
     "competition": "garë",

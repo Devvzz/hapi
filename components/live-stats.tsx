@@ -20,6 +20,7 @@ const TYPE_LABEL: Record<string, string> = {
   get conference() { return tr("liveStats.conferences"); },
   get event() { return tr("liveStats.events"); },
   get exchange() { return tr("liveStats.exchanges"); },
+  get community() { return tr("liveStats.communities"); },
   get "startup-program"() { return tr("liveStats.startupProgrammes"); },
 };
 

@@ -1,6 +1,6 @@
 export type OpportunityType =
   | "hackathon" | "competition" | "certificate" | "course" | "summer-school" | "internship"
-  | "job" | "scholarship" | "grant" | "conference" | "exchange" | "startup-program" | "event";
+  | "job" | "scholarship" | "grant" | "conference" | "exchange" | "startup-program" | "event" | "community";
 
 export type NationalityRule = {
   rule: "all" | "only" | "except";

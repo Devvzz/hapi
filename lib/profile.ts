@@ -91,7 +91,7 @@ export const INTERESTS: { label: string; tags: string[]; types?: string[] }[] = 
   { label: "Free travel", tags: ["travel"] },
   { label: "Certificates", tags: ["exam", "certificate"], types: ["certificate"] },
   { label: "Languages", tags: ["language-test", "languages", "linguistics", "english", "german", "italian"] },
-  { label: "Networking", tags: ["networking", "community", "leadership"], types: ["conference"] },
+  { label: "Networking", tags: ["networking", "community", "leadership"], types: ["conference", "community"] },
   { label: "Startups", tags: ["startup", "entrepreneurship"], types: ["startup-program"] },
   { label: "Research", tags: ["research", "science", "physics", "maths", "math", "mathematics", "biology", "genetics", "astronomy", "stem"] },
   { label: "Cybersecurity", tags: ["security", "cybersecurity", "ctf"] },
