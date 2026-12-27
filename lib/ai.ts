@@ -18,7 +18,7 @@ export async function withModel<T>(run: (call: Call) => Promise<T>): Promise<T> 
 }
 
 export const RULES =
-  "You are Hapi, a study-abroad helper for students. Only use facts given to you or found in the sources. Never invent requirements, prices, dates or eligibility. If something is unknown, say it is unknown. Write short, plain English.";
+  "You are Hapi, a helper for students who look for opportunities and studies, near home or abroad. Only use facts given to you or found in the sources. Never invent requirements, prices, dates or eligibility. If something is unknown, say it is unknown. Write short, plain English.";
 
 // Added to the rules of every AI text the student reads.
 export function answerIn(lang: "en" | "sq" | undefined): string {

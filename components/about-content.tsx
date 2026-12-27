@@ -28,10 +28,10 @@ const PRINCIPLES = [
     get text() { return tr("aboutContent.yourNationalityAgeSchoolAndBudget"); },
   },
   {
-    icon: <path d="M12 20s-7-4.4-9.2-8.6C1.3 8.5 3 5 6.4 5c2 0 3.3 1.1 4 2.3h3.2C14.3 6.1 15.6 5 17.6 5 21 5 22.7 8.5 21.2 11.4 19 15.6 12 20 12 20z" />,
+    icon: <path d="M4 5h16v14H4z M4 10h16 M10 10v9" />,
     tone: "bg-amber-400 text-amber-700",
-    get title() { return tr("aboutContent.familyCanHelpSafely"); },
-    get text() { return tr("aboutContent.askARelativeToSponsorA"); },
+    get title() { return tr("aboutContent.wholeCost"); },
+    get text() { return tr("aboutContent.wholeCostText"); },
   },
 ];
 

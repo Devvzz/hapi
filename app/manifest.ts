@@ -4,9 +4,9 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Hapi: your next step abroad",
+    name: "Hapi: your next step",
     short_name: "Hapi",
-    description: "Find opportunities abroad you can really apply to, check universities and plan the real cost.",
+    description: "Find opportunities you can really apply to, check universities and plan the real cost.",
     start_url: "/",
     display: "standalone",
     background_color: "#f7f5f0",

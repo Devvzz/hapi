@@ -1,6 +1,5 @@
 "use client";
 
-import { storeApp } from "@/lib/in-app";
 import { tr } from "@/lib/i18n";
 import { useMemo, useState } from "react";
 import { AgGridReact } from "ag-grid-react";
@@ -9,7 +8,6 @@ import { formatDate, parseDeadline } from "@/lib/dates";
 import { EMPTY_LOG, EMPTY_PLAN, STORAGE, addLog } from "@/lib/profile";
 import { useStored } from "@/lib/storage";
 import type { PlanRow } from "@/lib/types";
-import { SponsorPanel } from "./sponsor-panel";
 
 ModuleRegistry.registerModules([AllCommunityModule]);
 
@@ -51,7 +49,7 @@ export function CostPlan() {
   const rows = useMemo<GridRow[]>(() => plan.map((r) => ({ ...r })), [plan]);
 
   const pinned: GridRow[] = totals.map(([currency, t]) => ({
-    id: `total-${currency}`, item: tr("costPlan.totalCurrency", { currency }), amount: t.total, currency, dueDate: null, sponsor: "", status: "unpaid", isTotal: true,
+    id: `total-${currency}`, item: tr("costPlan.totalCurrency", { currency }), amount: t.total, currency, dueDate: null, status: "unpaid", isTotal: true,
   }));
 
   const columns = useMemo<ColDef<GridRow>[]>(
@@ -60,7 +58,6 @@ export function CostPlan() {
       { field: "amount", headerName: tr("costPlan.amount"), flex: 1, editable: (p) => !p.data?.isTotal, cellDataType: "number", valueFormatter: (p) => (p.value == null ? "" : Number(p.value).toLocaleString("en-GB", { minimumFractionDigits: 2 })) },
       { field: "currency", headerName: tr("costPlan.cur"), width: 76, editable: (p) => !p.data?.isTotal },
       { field: "dueDate", headerName: tr("costPlan.due"), flex: 1, editable: (p) => !p.data?.isTotal, valueFormatter: (p) => (p.data?.isTotal ? "" : formatDate(p.value ?? null)) },
-      { field: "sponsor", headerName: tr("common.sponsor"), flex: 1, editable: (p) => !p.data?.isTotal },
       {
         field: "status",
         headerName: tr("costPlan.status"),
@@ -72,7 +69,7 @@ export function CostPlan() {
               title={tr("costPlan.clickToSwitchBetweenPaidAnd")}
               className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${p.data.status === "paid" ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200" : "bg-amber-50 text-amber-800 ring-1 ring-amber-200"}`}
             >
-              {p.data.status === "paid" ? tr("costPlan.paid") : p.data.status === "invoiced" ? tr("costPlan.invoiceSent") : tr("costPlan.unpaid")}
+              {p.data.status === "paid" ? tr("costPlan.paid") : tr("costPlan.unpaid")}
             </button>
           ) : null,
       },
@@ -92,7 +89,7 @@ export function CostPlan() {
   );
 
   function toggleStatus(id: string) {
-    setPlan((rows) => rows.map((r) => (r.id === id ? { ...r, status: r.status !== "paid" ? "paid" : r.invoiceId ? "invoiced" : "unpaid" } : r)));
+    setPlan((rows) => rows.map((r) => (r.id === id ? { ...r, status: r.status === "paid" ? "unpaid" : "paid" } : r)));
   }
 
   function removeRow(id: string) {
@@ -119,7 +116,6 @@ export function CostPlan() {
           amount: Math.max(0, Number(edited.amount) || 0),
           currency: /^[A-Z]{3}$/.test(currency) ? currency : r.currency,
           dueDate: due === "" ? null : parseDeadline(due) ? due : r.dueDate,
-          sponsor: String(edited.sponsor ?? "").trim(),
         };
       }),
     );
@@ -128,7 +124,7 @@ export function CostPlan() {
   function addRow() {
     const amount = Number(newAmount);
     if (!newItem.trim() || !(amount > 0)) return;
-    setPlan([...plan, { id: `own-${Date.now()}`, item: newItem.trim(), amount, currency: "EUR", dueDate: null, sponsor: "", status: "unpaid" }]);
+    setPlan([...plan, { id: `own-${Date.now()}`, item: newItem.trim(), amount, currency: "EUR", dueDate: null, status: "unpaid" }]);
     setLog((l) => addLog(l, tr("common.addedCost"), `${newItem.trim()}: ${amount} EUR`));
     setNewItem("");
     setNewAmount("");
@@ -141,7 +137,7 @@ export function CostPlan() {
         {totals.map(([currency, t]) => (
           <div key={currency} className="space-y-1">
             <div className="flex justify-between text-sm">
-              <span className="font-medium text-slate-700">{tr("costPlan.sponsoredAndPaidCurrency", { currency })}</span>
+              <span className="font-medium text-slate-700">{tr("costPlan.paidSoFarCurrency", { currency })}</span>
               <span>{tr("costPlan.valueOfValue2", { value: t.paid.toLocaleString("en-GB"), value2: t.total.toLocaleString("en-GB") })}</span>
             </div>
             <div className="h-2 overflow-hidden rounded-full bg-slate-200">
@@ -168,8 +164,6 @@ export function CostPlan() {
           <button onClick={addRow} className="rounded-xl bg-teal-700 px-4 py-2 font-semibold text-white hover:bg-teal-800">{tr("costPlan.addCost")}</button>
         </div>
       </section>
-
-      {!storeApp() && <SponsorPanel />}
 
       <section className="rounded-xl border border-slate-200 bg-panel p-4">
         <h2 className="font-semibold">{tr("costPlan.activityLog")}</h2>

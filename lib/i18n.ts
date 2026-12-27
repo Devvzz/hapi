@@ -63,11 +63,6 @@ export function loadLang() {
 
 // Texts that name PayPal or a price have a second version for the apps from the stores.
 const IN_APP: Partial<Record<Key, Key>> = {
-  "aboutContent.askARelativeToSponsorA": "storeApp.familyCosts",
-  "welcomeAside.sendAPaypalRequestToFamily": "storeApp.familyCosts",
-  "welcomeAside.familyCanHelpPay": "storeApp.familyTitle",
-  "aboutContent.familyCanHelpSafely": "storeApp.familyTitle",
-  "pages.planSubtitle": "storeApp.planSubtitle",
   "pages.premiumSubtitle": "storeApp.premiumSubtitle",
   "demoBanner.demoModeAMadeUpSample": "storeApp.demoBanner",
 };

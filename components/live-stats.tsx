@@ -1,6 +1,5 @@
 "use client";
 
-import { storeApp } from "@/lib/in-app";
 import { COUNTRIES } from "@/lib/countries";
 import { formatDay } from "@/lib/dates";
 import { tr } from "@/lib/i18n";
@@ -137,7 +136,6 @@ export function LiveStats() {
         <h2 className="font-display text-2xl font-semibold text-slate-900">{tr("liveStats.money")}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <Tile n={s?.costPlans ?? "–"} label={tr("liveStats.costPlansStarted")} />
-          {!storeApp() && <Tile n={s?.invoices ?? "–"} label={tr("liveStats.sponsorInvoicesSentWithPaypal")} note={tr("liveStats.paypalSandboxTestInvoicesNoReal")} />}
         </div>
       </section>
 

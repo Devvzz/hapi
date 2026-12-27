@@ -153,7 +153,6 @@ export function OpportunitiesFeed() {
         amount: o.price.amount,
         currency: o.price.currency,
         dueDate: o.deadline?.slice(0, 10) ?? null,
-        sponsor: "",
         status: "unpaid",
         sourceUrl: o.sourceUrl,
       },

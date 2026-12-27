@@ -18,9 +18,9 @@ const POINTS = [
     icon: "M12 2v20 M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6",
   },
   {
-    get title() { return tr("welcomeAside.familyCanHelpPay"); },
-    get text() { return tr("welcomeAside.sendAPaypalRequestToFamily"); },
-    icon: "M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z",
+    get title() { return tr("aboutContent.wholeCost"); },
+    get text() { return tr("welcomeAside.wholeCostText"); },
+    icon: "M4 5h16v14H4z M4 10h16 M10 10v9",
   },
 ];
 

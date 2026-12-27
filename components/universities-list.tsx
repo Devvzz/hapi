@@ -228,10 +228,10 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
     const add: PlanRow[] = [];
     const tuition = e.price.max ?? e.price.min;
     if (tuition !== null) {
-      add.push({ id: `tuition-${p.id}`, item: tr("universitiesList.tuitionYear1UniversityExtra", { university: p.university, extra: p.program ? `, ${p.program}` : "" }), amount: tuition, currency: "EUR", dueDate: null, sponsor: "", status: "unpaid", sourceUrl: p.sources[0] ?? null });
+      add.push({ id: `tuition-${p.id}`, item: tr("universitiesList.tuitionYear1UniversityExtra", { university: p.university, extra: p.program ? `, ${p.program}` : "" }), amount: tuition, currency: "EUR", dueDate: null, status: "unpaid", sourceUrl: p.sources[0] ?? null });
     }
     for (const c of costs.filter((c) => c.scope === p.country && c.amount !== null && c.period !== "semester" && c.period !== "year")) {
-      add.push({ id: `cost-${c.id}`, item: c.item, amount: c.amount!, currency: c.currency ?? "EUR", dueDate: null, sponsor: "", status: "unpaid", sourceUrl: c.sourceUrl });
+      add.push({ id: `cost-${c.id}`, item: c.item, amount: c.amount!, currency: c.currency ?? "EUR", dueDate: null, status: "unpaid", sourceUrl: c.sourceUrl });
     }
     const fresh = add.filter((r) => !plan.some((x) => x.id === r.id));
     setPlan([...plan, ...fresh]);

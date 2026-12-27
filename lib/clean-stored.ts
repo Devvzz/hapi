@@ -45,9 +45,7 @@ const CLEAN: Record<string, (v: unknown) => unknown> = {
         amount: Math.max(0, Number(r.amount) || 0),
         currency: /^[A-Z]{3}$/.test(text(r.currency)) ? r.currency : "EUR",
         dueDate: text(r.dueDate) || null,
-        sponsor: text(r.sponsor),
-        status: ["unpaid", "invoiced", "paid"].includes(text(r.status)) ? r.status : "unpaid",
-        invoiceId: text(r.invoiceId) || null,
+        status: r.status === "paid" ? "paid" : "unpaid",
       })),
   [STORAGE.events]: (v) =>
     objects(v)

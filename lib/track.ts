@@ -1,7 +1,7 @@
 // Anonymous counting for the statistics page (see supabase/stats.sql).
 // Only the kind of event and a short detail such as a country or an opportunity type are sent: no user id, name or email.
 
-export type TrackKind = "profile" | "save" | "find_more" | "cost_plan" | "invoice" | "chat" | "survey" | "ai_check";
+export type TrackKind = "profile" | "save" | "find_more" | "cost_plan" | "chat" | "survey" | "ai_check";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -48,7 +48,6 @@ export type HapiStats = {
   findMore: number;
   chats: number;
   costPlans: number;
-  invoices: number;
   surveyYes: number;
   surveyNo: number;
   aiChecks: number;

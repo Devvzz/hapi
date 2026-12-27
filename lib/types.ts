@@ -129,10 +129,8 @@ export type PlanRow = {
   amount: number;
   currency: string;
   dueDate: string | null;
-  sponsor: string;
-  status: "unpaid" | "invoiced" | "paid";
+  status: "unpaid" | "paid";
   sourceUrl?: string | null;
-  invoiceId?: string | null;
 };
 
 export type ActivityEntry = { at: string; action: string; detail: string };

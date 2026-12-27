@@ -38,7 +38,6 @@ function demoPlan(now: Date): PlanRow[] {
       amount: c.amount!,
       currency: c.currency!,
       dueDate: `${year}-0${3 + i}-15`,
-      sponsor: i === 2 ? "Grandma" : "",
       status: i === 0 ? "paid" : "unpaid",
       sourceUrl: c.sourceUrl,
     }));
