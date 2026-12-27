@@ -20720,7 +20720,7 @@
     "travelPaid": "n/a",
     "certificateIncluded": null,
     "eligibility": {
-      "minAge": null,
+      "minAge": 18,
       "maxAge": null,
       "countries": null,
       "students": null,
@@ -20739,7 +20739,7 @@
     ],
     "sourceUrl": "https://sparkai.cit.edu.al/",
     "lastChecked": "2026-12-27",
-    "note": "Four days in Tirana, from 20 to 23 January 2027, building an AI solution for waste, recycling or packaging problems of real Albanian companies. For students, recent graduates, freelancers and people at the start of their career. You apply alone. Chosen teams get three months of support and up to 15,000 EUR per team, paid through service contracts. It is not a cash prize."
+    "note": "Four days in Tirana, from 20 to 23 January 2027, building an AI solution for waste, recycling or packaging problems of real Albanian companies. For students, recent graduates, freelancers and people at the start of their career. You must be 18 or older and free on all four days. You apply alone, and about 30 to 40 people are chosen. Chosen teams get three months of support and up to 15,000 EUR per team, paid through service contracts. It is not a cash prize."
   },
   {
     "id": "akfal-excellent-students-2026-27",
