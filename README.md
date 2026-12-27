@@ -11,10 +11,10 @@ PayPal runs in **sandbox mode**. No real money moves.
 | Feature | What it does |
 |---|---|
 | Profile first | Nationality (with spelling help, so "Alllbaniii" or "shqiperi" becomes Albania), age, 13 education stages from middle school and HTL to PhD and working, Austrian school abroad, languages with CEFR levels, a university budget and a budget per opportunity. Then the student chooses universities or opportunities. |
-| Opportunities feed | 460 opportunities, each with its source link, every known date and the real price. Unknown dates show "TBA". Sort by best match, deadline or price; filters for type, free or paid, within my budget, travel paid, certificate, online and closing soon. |
+| Opportunities feed | 494 opportunities, each with its source link, every known date and the real price. Unknown dates show "TBA". Sort by best match, deadline or price; filters for type, free or paid, within my budget, travel paid, certificate, online and closing soon. |
 | Matching | Code first applies the hard rules: age, nationality (worldwide, EU, Western Balkans, single-country and other rules) and who can apply (school pupils, bachelor, master, PhD, graduates). Items above the student's budget are flagged. Only then does it score how well it fits: the student's interests decide the order, and a close deadline is never a reason. Gemini writes one "why this fits you" line per list, only for items that share an interest. |
 | Find more with AI | Gemini with Google Search suggests more. Each result must point to one of the search sources, and stays marked "unverified". |
-| Universities | 832 programmes (780 bachelor, 52 master) at 242 universities in 43 countries, most of them in Germany, Italy and Austria, grouped by university. Each shows the fee this student would pay: EU or non-EU by nationality, equal status for Austrian schools abroad, income-based fees in Italy. Code checks language level and that fee against the budget, and flags data that still needs checking. |
+| Universities | 1028 programmes (976 bachelor, 52 master) at 254 universities in 43 countries, most of them in Germany, Italy, Austria and Albania, grouped by university. Each shows the fee this student would pay: EU or non-EU by nationality, the local fee for Albanian students in Albania, equal status for Austrian schools abroad, income-based fees in Italy. Code checks language level and that fee against the budget, and flags data that still needs checking. |
 | Scholarships | A separate view per country: scholarships the student applies to directly, checked against their profile, plus the scholarship notes for each university. |
 | Cost plan | An editable AG Grid table with totals per currency and a bar that shows how much is paid. A paid opportunity, or a university's one-off fees, can be added with one click. |
 | Hapi Premium | A €2.99/month PayPal subscription. The server checks that the subscription is ACTIVE before the coach or the CV AI answers. |
@@ -104,10 +104,10 @@ To approve a Premium subscription in the sandbox you need a sandbox **personal**
 
 ## Data
 
-The first dataset was researched before the build (31 Oct – 6 Nov 2026). On 22–23 December 2026 AI agents added 172 opportunities and 236 programmes and refreshed 38 dates: they read the official pages, or search extracts from the official sites, and a second pass rechecked a large part. This part was not checked by hand. Every item has a source link and a `lastChecked` date, and open facts are marked "check yourself".
+The first dataset was researched before the build (31 Oct – 6 Nov 2026). On 22–23 December 2026 AI agents added 172 opportunities and 236 programmes and refreshed 38 dates: they read the official pages, or search extracts from the official sites, and a second pass rechecked a large part. This part was not checked by hand. On 27 December 34 more opportunities, most of them in Albania and Kosovo, and 196 programmes at Albanian universities followed the same way, read from the official pages. Every item has a source link and a `lastChecked` date, and open facts are marked "check yourself".
 
-- `data/opportunities.json`: 460 opportunities. Each says who can apply by education level, and 158 have a nationality rule read from the official page, with a quote as evidence. Pages that set no nationality limit count as open to everyone. By default the app shows only what a student can apply to; the rest is listed as "does not apply to you" and can be shown on request.
-- `data/programs.json`: 832 programmes in 43 countries (10 checked in detail, the rest from an earlier atlas and later research, with a confidence level for tuition)
+- `data/opportunities.json`: 494 opportunities. Each says who can apply by education level, and 158 have a nationality rule read from the official page, with a quote as evidence. Pages that set no nationality limit count as open to everyone. By default the app shows only what a student can apply to; the rest is listed as "does not apply to you" and can be shown on request.
+- `data/programs.json`: 1028 programmes in 43 countries (10 checked in detail, the rest from an earlier atlas and later research, with a confidence level for tuition)
 - `npm run check:links` opens every source link and lists the pages that are gone; last run 25 Dec 2026
 - `data/costs.json`: 22 official fees and costs
 
