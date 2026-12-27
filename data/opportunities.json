@@ -18527,5 +18527,1208 @@
     "sourceUrl": "https://www.nhm.ac.uk/visit/wpy/about.html",
     "lastChecked": "2026-12-23",
     "note": "One of the best-known nature photo prizes. It is free up to age 26: under 18s can send up to 10 photos, and ages 18 to 26 up to 25 photos. The last round closed on 3 December 2026 and the next dates are not out yet; it opened in October last time. There are cash prizes; the organisers say the top prizes went up, so check the amounts on the prize page. People over 26 can also enter, but most pay 35 pounds."
+  },
+  {
+    "id": "global-ugrad-albania-2027",
+    "type": "exchange",
+    "title": "Global UGRAD: one semester at a US university (Albania)",
+    "provider": "US Embassy in Tirana",
+    "mode": "onsite",
+    "location": "United States",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": null,
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": null,
+      "countries": null,
+      "students": true,
+      "levels": [
+        "bachelor"
+      ],
+      "nationality": {
+        "rule": "only",
+        "basis": "nationality",
+        "countries": [
+          "Albania"
+        ],
+        "regions": [],
+        "evidence": "Albanian citizens studying in Albania",
+        "checked": "2026-12-27"
+      }
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-11",
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "usa",
+      "semester abroad",
+      "fully-funded",
+      "english"
+    ],
+    "sourceUrl": "https://al.usembassy.gov/global-ugrad/",
+    "lastChecked": "2026-12-27",
+    "note": "One semester at a university in the United States for students who already study in Albania. You must be an Albanian citizen, at least 18 by 1 August 2027, a full-time bachelor student in one of the fields on the list (mostly science, technology and business), and still have at least one semester left after autumn 2027. You need good English and may have to take the TOEFL. Read the field list on the page before you start."
+  },
+  {
+    "id": "global-ugrad-kosovo-2027",
+    "type": "exchange",
+    "title": "Global UGRAD: one semester at a US university (Kosovo)",
+    "provider": "US Embassy in Pristina",
+    "mode": "onsite",
+    "location": "United States",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": null,
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": true,
+      "levels": [
+        "bachelor"
+      ],
+      "nationality": {
+        "rule": "only",
+        "basis": "nationality",
+        "countries": [
+          "Kosovo"
+        ],
+        "regions": [],
+        "evidence": "US Embassy in Kosovo programme",
+        "checked": "2026-12-27"
+      }
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-11",
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "usa",
+      "semester abroad",
+      "fully-funded",
+      "english"
+    ],
+    "sourceUrl": "https://xk.usembassy.gov/ugrad/",
+    "lastChecked": "2026-12-27",
+    "note": "One semester at a university in the United States for bachelor students from Kosovo. The deadline is 11 January 2027. Check the page for the list of fields, the English test and the other rules."
+  },
+  {
+    "id": "young-cell-scheme-kosovo-xvii",
+    "type": "scholarship",
+    "title": "Young Cell Scheme XVII: full master scholarships abroad for Kosovo",
+    "provider": "Young Cell Scheme, Kosovo",
+    "mode": "onsite",
+    "location": "Abroad",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": null,
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": [
+        "graduate"
+      ],
+      "nationality": {
+        "rule": "only",
+        "basis": "nationality",
+        "countries": [
+          "Kosovo"
+        ],
+        "regions": [],
+        "evidence": "Citizens of Kosovo",
+        "checked": "2026-12-27"
+      }
+    },
+    "applyOpens": "2026-12-11",
+    "deadline": "2027-02-07T17:00+01:00",
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "master",
+      "fully-funded",
+      "kosovo",
+      "public administration"
+    ],
+    "sourceUrl": "https://ycskosovo.org/index.php/en/",
+    "lastChecked": "2026-12-27",
+    "note": "At least 40 full scholarships for a master's abroad. You must be a citizen of Kosovo, born on or after 1 January 1992, have a bachelor's degree, and speak English and Albanian or Serbian. Important: afterwards you have to work for three years in the public administration of Kosovo."
+  },
+  {
+    "id": "bank-of-albania-internship-2027",
+    "type": "internship",
+    "title": "Bank of Albania internship (February to June 2027)",
+    "provider": "Bank of Albania",
+    "mode": "onsite",
+    "location": "Tirana, Albania",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "none",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": [
+        "bachelor",
+        "master",
+        "graduate"
+      ]
+    },
+    "applyOpens": "2027-01-03",
+    "deadline": "2027-01-31",
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "albania",
+      "finance",
+      "economics",
+      "short-term"
+    ],
+    "sourceUrl": "https://www.bankofalbania.org/Punoni_me_ne/Praktika_mesimore/",
+    "lastChecked": "2026-12-27",
+    "note": "A teaching internship of up to one month at the central bank, for students and recent graduates. Apply from 3 to 31 January for a place between February and June. There is a second round from 1 to 30 April for July to December. You send a CV, a recommendation, your grades and other papers listed on the page. The page does not say if it is paid."
+  },
+  {
+    "id": "growpreneur-accelerator-2027",
+    "type": "startup-program",
+    "title": "Growpreneur Accelerator",
+    "provider": "Growpreneur Albania",
+    "mode": "onsite",
+    "location": "Albania",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": "2026-10-01",
+    "deadline": "2027-01-15",
+    "eventDates": "2027-02 to 2027-05",
+    "resultsDate": null,
+    "tags": [
+      "albania",
+      "startup",
+      "mentoring"
+    ],
+    "sourceUrl": "https://www.growpreneur.al/",
+    "lastChecked": "2026-12-27",
+    "note": "A startup programme from February to May 2027 with two tracks. Startup Pathfinder is for early ideas and takes about 3 to 4 hours a week. Investment Readiness is for startups that want to look for investors. Main applications close on 15 January 2027. It is free and they take no share of your company."
+  },
+  {
+    "id": "plug-and-play-tirana-cohort-3",
+    "type": "startup-program",
+    "title": "Plug and Play Tirana, cohort 3",
+    "provider": "Plug and Play",
+    "mode": "onsite",
+    "location": "Tirana, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": "2026-12-31",
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "albania",
+      "startup",
+      "accelerator"
+    ],
+    "sourceUrl": "https://www.plugandplaytechcenter.com/locations/tirana",
+    "lastChecked": "2026-12-27",
+    "note": "An eight-month startup accelerator in Tirana for teams from Albania, Kosovo and the Western Balkans. It is for startups that already have a product, not for a first idea. Applications close on 31 December 2026. Cost and share of the company: check yourself."
+  },
+  {
+    "id": "division5-albanian-ventures-2027",
+    "type": "startup-program",
+    "title": "Division5: support for three Albanian ventures in 2027",
+    "provider": "Division5",
+    "mode": "onsite",
+    "location": "Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "albania",
+      "startup",
+      "investment"
+    ],
+    "sourceUrl": "https://albaniatech.org/division5-opens-call-for-applications-to-support-and-invest-in-three-albanian-ventures-in-2027/",
+    "lastChecked": "2026-12-27",
+    "note": "Division5 wants to support and invest in three Albanian ventures in 2027. The news page only says that the call closes in January 2027, without an exact day, so apply early. Read what share of your company they ask for before you sign anything."
+  },
+  {
+    "id": "wise-eu-wetlands-tirana-2027",
+    "type": "course",
+    "title": "WISE-EU: online course on wetlands, law and maps",
+    "provider": "University of Tirana (Jean Monnet)",
+    "mode": "online",
+    "location": "Online",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": true,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-25",
+    "eventDates": "2027-02-02 to 2027-04-30",
+    "resultsDate": null,
+    "tags": [
+      "albania",
+      "environment",
+      "law",
+      "gis"
+    ],
+    "sourceUrl": "https://fhf.edu.al/thirrje-per-aplikim-per-pjesemarrje-ne-modulin-jean-monnet-wise-eu/",
+    "lastChecked": "2026-12-27",
+    "note": "Free online lectures about protecting wetlands in Albania and the rules of the EU, with practical work on digital maps (GIS) and satellite pictures. Weekly from 2 February to 30 April 2027. For students and young professionals. You get a certificate at the end."
+  },
+  {
+    "id": "identitek-digital-identity-2027",
+    "type": "event",
+    "title": "IdentiTek: the digital identity revolution",
+    "provider": "IdentiTek",
+    "mode": "onsite",
+    "location": "Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": true,
+      "levels": [
+        "bachelor",
+        "master"
+      ]
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-08",
+    "eventDates": "2027-01-12 to 2027-01-14",
+    "resultsDate": null,
+    "tags": [
+      "albania",
+      "it",
+      "engineering",
+      "local event"
+    ],
+    "sourceUrl": "https://upt.edu.al/ftese-nga-kompania-identitek-sha-per-studentet-e-universitetit-politeknik-te-tiranes/",
+    "lastChecked": "2026-12-27",
+    "note": "Three days with the state company that makes Albanian ID cards and passports. For students of IT, engineering or similar fields. Register with the QR code or link in the invitation on the page by 8 January 2027. The page does not mention a fee or the exact place."
+  },
+  {
+    "id": "epo-young-professionals-info-2027",
+    "type": "event",
+    "title": "Info sessions: Young Professionals at the European Patent Office",
+    "provider": "European Patent Office",
+    "mode": "online",
+    "location": "Online",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": [
+        "bachelor",
+        "master",
+        "graduate"
+      ]
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": "2027-01-12 to 2027-02-17",
+    "resultsDate": null,
+    "tags": [
+      "career",
+      "law",
+      "engineering",
+      "europe"
+    ],
+    "sourceUrl": "https://upt.edu.al/njoftim-hapet-thirrja-per-programin-e-profesionisteve-te-rinj-2027-european-patent-office-epo/",
+    "lastChecked": "2026-12-27",
+    "note": "Online meetings about the 2027 Young Professionals programme of the European Patent Office, with technical and office jobs. You hear from people who are in it now and learn how to apply. Each one is from 11:15 to 12:15 CET, on 12, 18, 22 and 28 January and 2, 8, 11 and 17 February 2027. The page has a registration link for every date."
+  },
+  {
+    "id": "ut-molise-erasmus-spring-2027",
+    "type": "exchange",
+    "title": "Erasmus+ semester in Molise, Italy (University of Tirana students)",
+    "provider": "University of Tirana",
+    "mode": "onsite",
+    "location": "Molise, Italy",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "partial",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": true,
+      "levels": [
+        "bachelor",
+        "master"
+      ]
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-12T10:00+01:00",
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "erasmus",
+      "biology",
+      "university of tirana",
+      "albania"
+    ],
+    "sourceUrl": "https://unitir.edu.al/hapet-thirrja-per-bursa-per-studentet-e-universitetit-te-tiranes-ne-universitetin-e-molise-itali-per-semestrin-e-dyte-te-vitit-akademik-2026-2027/",
+    "lastChecked": "2026-12-27",
+    "note": "Only for students of the University of Tirana, in biology. One semester in Italy in spring 2027 with 800 EUR per month plus travel money, and no tuition fee at the Italian university. You need level B2 in the language. The deadline is 12 January 2027 at 10:00."
+  },
+  {
+    "id": "ut-osmaniye-erasmus-spring-2027",
+    "type": "exchange",
+    "title": "Erasmus+ in Osmaniye, Türkiye (University of Tirana students)",
+    "provider": "University of Tirana",
+    "mode": "onsite",
+    "location": "Osmaniye, Türkiye",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "partial",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": true,
+      "levels": [
+        "bachelor",
+        "master",
+        "phd"
+      ]
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-07T10:00+01:00",
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "erasmus",
+      "languages",
+      "university of tirana",
+      "albania"
+    ],
+    "sourceUrl": "https://unitir.edu.al/hapet-thirrja-per-aplikime-per-studentet-ne-universitetin-osmaniye-korkut-ata-ne-turqi-ne-kuader-te-programit-erasmus-per-semestrin-e-dyte-te-vitit-akademik-2026-2027/",
+    "lastChecked": "2026-12-27",
+    "note": "Only for students of the University of Tirana, in languages, history, political science, business or archaeology. You can go for one semester (1 February to 15 June 2027) or for a two-month traineeship. You get 800 EUR per month plus 309 EUR for travel, and pay no tuition there. The deadline is 7 January 2027 at 10:00."
+  },
+  {
+    "id": "ut-iba-kolding-bip-2027",
+    "type": "exchange",
+    "title": "One Erasmus+ week in Kolding, Denmark (University of Tirana students)",
+    "provider": "University of Tirana",
+    "mode": "hybrid",
+    "location": "Kolding, Denmark",
+    "costType": "paid",
+    "price": {
+      "amount": 350,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "partial",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": true,
+      "levels": [
+        "bachelor",
+        "master"
+      ]
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "erasmus",
+      "business",
+      "university of tirana",
+      "albania",
+      "short-term"
+    ],
+    "sourceUrl": "https://unitir.edu.al/hapet-thirrja-per-bursa-shkembimi-ne-kuader-te-programit-erasmus-per-studentet-e-ut-se-per-pjesemarrje-ne-erasmus-blended-intensive-programmes-bip-ne-international-business-academy-iba-kolding/",
+    "lastChecked": "2026-12-27",
+    "note": "Only for students of the University of Tirana. A short programme at the International Business Academy, partly online. You get 79 EUR per day and 309 EUR for travel, and pay 350 EUR, which covers the room, lunches, two dinners and visits. The call gives no deadline, so ask the international office of the university."
+  },
+  {
+    "id": "ut-phd-digital-mass-communication-2027",
+    "type": "course",
+    "title": "PhD in Digital Mass Communication and Society",
+    "provider": "University of Tirana",
+    "mode": "onsite",
+    "location": "Tirana, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": [
+        "graduate"
+      ]
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-20T15:00+01:00",
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "albania",
+      "phd",
+      "media",
+      "ai"
+    ],
+    "sourceUrl": "https://fhf.edu.al/thirrje-per-aplikim-ne-ciklin-e-trete-te-studimeve-shkolla-doktorale-ne-komunikim-masiv-dixhital-dhe-shoqeria-per-vitin-akademik-2026-2027-prane-departamentit-te-gazetarise-dhe-kom/",
+    "lastChecked": "2026-12-27",
+    "note": "A three-year PhD about new media, digital technology and artificial intelligence, with 22 places. You need a Master of Science or an equal degree, high grades and two recommendations from academics. The deadline is 20 January 2027 at 15:00. This is a study place, not a scholarship; check the fee on the page."
+  },
+  {
+    "id": "iscybr-wroclaw-2027",
+    "type": "conference",
+    "title": "ISCYBR 2027: student conference for biomedical research",
+    "provider": "Wroclaw Medical University",
+    "mode": "hybrid",
+    "location": "Wrocław, Poland",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "none",
+    "certificateIncluded": true,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": true,
+      "levels": [
+        "bachelor",
+        "master",
+        "phd"
+      ]
+    },
+    "applyOpens": null,
+    "deadline": "2027-02-07",
+    "eventDates": "2027-03-05 to 2027-03-06",
+    "resultsDate": null,
+    "tags": [
+      "medicine",
+      "research",
+      "pharmacy",
+      "dentistry"
+    ],
+    "sourceUrl": "https://umed.edu.al/thirrje-per-pjesemarrje-ne-konferencen-e-xii-nderkombetare-te-studenteve-dhe-kerkuesve-te-rinj-biomjekesore-iscybr-2027/",
+    "lastChecked": "2026-12-27",
+    "note": "A free conference for students and young researchers in medicine, pharmacy, dentistry and health, in Wrocław or online, on 5 and 6 March 2027. You get a certificate. Send an abstract by 7 February if you want to present. To only take part, register by 1 March to be there in person or by 4 March online. Travel is your own cost unless your university helps."
+  },
+  {
+    "id": "graz-cardiology-summer-school-2027",
+    "type": "summer-school",
+    "title": "Cardiology Summer School 2027 in Graz",
+    "provider": "Medical University of Graz",
+    "mode": "onsite",
+    "location": "Graz, Austria",
+    "costType": "paid",
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "none",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": true,
+      "levels": [
+        "bachelor",
+        "master"
+      ]
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": "2027-08-02 to 2027-08-27",
+    "resultsDate": null,
+    "tags": [
+      "medicine",
+      "summer",
+      "austria"
+    ],
+    "sourceUrl": "https://www.medunigraz.at/en/international-short-courses",
+    "lastChecked": "2026-12-27",
+    "note": "Four weeks of heart medicine in English, from 2 to 27 August 2027, with teaching at the patient's bed. For medical students. You pay everything yourself. The University of Medicine in Tirana shared it with its students; the price and the deadline are on the page in Graz."
+  },
+  {
+    "id": "sgh-summer-university-warsaw-2027",
+    "type": "summer-school",
+    "title": "Summer University Warsaw 2027",
+    "provider": "SGH Warsaw School of Economics",
+    "mode": "onsite",
+    "location": "Warsaw, Poland",
+    "costType": "paid",
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "none",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": true,
+      "levels": [
+        "bachelor",
+        "master"
+      ]
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": "2027-07-05 to 2027-07-16",
+    "resultsDate": null,
+    "tags": [
+      "business",
+      "summer",
+      "ai",
+      "poland"
+    ],
+    "sourceUrl": "https://suw.sgh.waw.pl/",
+    "lastChecked": "2026-12-27",
+    "note": "Two weeks of business in English, from 5 to 16 July 2027: international strategy, AI in management, products and brands, plus startups or design thinking. You get 6 ECTS points. You apply yourself and pay all costs. The price and the deadline are on the page."
+  },
+  {
+    "id": "eu-youth-cultural-ambassadors-2027",
+    "type": "exchange",
+    "title": "Youth Cultural Ambassadors Network",
+    "provider": "European Commission",
+    "mode": "hybrid",
+    "location": "Europe",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": null,
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": 29,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-04T23:59+01:00",
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "culture",
+      "europe",
+      "volunteering",
+      "albania"
+    ],
+    "sourceUrl": "https://kartarinore.al/thirrje-per-aplikime-behuni-pjese-e-youth-cultural-ambassadors-network/",
+    "lastChecked": "2026-12-27",
+    "note": "Three years of advising the European Commission about culture, for people aged 18 to 29 who know or have worked in culture. EU candidate countries such as Albania can apply. You send the application by email until midnight (CET) on 4 January 2027. The European Youth Card office in Albania explains how."
+  },
+  {
+    "id": "safe-youth-communities-sofia-2027",
+    "type": "conference",
+    "title": "Safe youth communities in the Black Sea region",
+    "provider": "Council of Europe and European Youth Card",
+    "mode": "onsite",
+    "location": "Sofia, Bulgaria",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": null,
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": 18,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-10",
+    "eventDates": "2027-02-03 to 2027-02-05",
+    "resultsDate": null,
+    "tags": [
+      "youth work",
+      "bulgaria",
+      "peace"
+    ],
+    "sourceUrl": "https://kartarinore.al/thirrje-e-hapur-per-aplikime-safe-youth-communities-in-the-black-sea-region/",
+    "lastChecked": "2026-12-27",
+    "note": "A conference in Sofia from 3 to 5 February 2027 about youth centres and peace, with a visit to a youth centre in Vratsa. It is for youth workers, youth organisations and people from youth centres. Apply by 10 January 2027. The page explains who can go and what is paid."
+  },
+  {
+    "id": "cambridge-english-qiriazi-2027",
+    "type": "certificate",
+    "title": "Cambridge English exams 2027 at Qiriazi",
+    "provider": "Qiriazi University College",
+    "mode": "onsite",
+    "location": "Tirana, Albania",
+    "costType": "paid",
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "none",
+    "certificateIncluded": true,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "english",
+      "language certificate",
+      "albania"
+    ],
+    "sourceUrl": "https://qiriazi.edu.al/cambridge-english-qualifications-2027-examination-dates-at-qiriazi-university-college/",
+    "lastChecked": "2026-12-27",
+    "note": "Exam dates for 2027 for the Cambridge English certificates in Tirana. Choose your level and look at the date and the last day to register on the page. Ask about the price before you sign up. Check first which certificate your university accepts."
+  },
+  {
+    "id": "ai-summit-albania-2027",
+    "type": "conference",
+    "title": "AI Summit Albania 2027",
+    "provider": "AI Summit Albania",
+    "mode": "onsite",
+    "location": "Tirana, Albania",
+    "costType": "paid",
+    "price": {
+      "amount": 15,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "none",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": "2027-03-06 to 2027-03-07",
+    "resultsDate": null,
+    "tags": [
+      "ai",
+      "albania",
+      "local event",
+      "technology"
+    ],
+    "sourceUrl": "https://www.aisummitalbania.com/tickets",
+    "lastChecked": "2026-12-27",
+    "note": "Two days about artificial intelligence in Tirana on 6 and 7 March 2027, with a startup area and a career meetup for young people. A student ticket is 15 EUR early and 20 EUR later, with a student ID. Up to 25 years it is 20 EUR early and 25 EUR later. A normal ticket is 49 EUR early and 69 EUR later."
+  },
+  {
+    "id": "ai-summit-albania-hackathon-2027",
+    "type": "hackathon",
+    "title": "AI Summit Albania Hackathon",
+    "provider": "AI Summit Albania",
+    "mode": "onsite",
+    "location": "Tirana, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "none",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": "2027-03-06 to 2027-03-07",
+    "resultsDate": null,
+    "tags": [
+      "ai",
+      "albania",
+      "local event",
+      "programming"
+    ],
+    "sourceUrl": "https://www.aisummitalbania.com/hackathon",
+    "lastChecked": "2026-12-27",
+    "note": "48 hours in Tirana on 6 and 7 March 2027 to build something with AI. Developers, designers and people with ideas can join. You fill in the form on the page. It does not say yet if it costs anything, who the judges are or what you can win."
+  },
+  {
+    "id": "albania-dreamin-2027",
+    "type": "conference",
+    "title": "Albania Dreamin' 2027",
+    "provider": "Albania Dreamin'",
+    "mode": "onsite",
+    "location": "Tirana, Albania",
+    "costType": "paid",
+    "price": {
+      "amount": 30,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "none",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": "2027-04-10",
+    "resultsDate": null,
+    "tags": [
+      "technology",
+      "career",
+      "albania",
+      "local event"
+    ],
+    "sourceUrl": "https://dreamin.al/",
+    "lastChecked": "2026-12-27",
+    "note": "A one-day meeting about Salesforce, a program many companies use for their customers, on Saturday 10 April 2027 in Tirana, with a career fair. Students come free with a code you ask for on the page. Otherwise it costs 30 EUR until 18 January and then 50 EUR, plus a small ticket fee. You can also offer a talk until 15 February."
+  },
+  {
+    "id": "education-fair-pristina-2027",
+    "type": "event",
+    "title": "International Education Fair Pristina",
+    "provider": "International Education Fair",
+    "mode": "onsite",
+    "location": "Pristina, Kosovo",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "none",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": "2027-03-17",
+    "resultsDate": null,
+    "tags": [
+      "study abroad",
+      "kosovo",
+      "local event",
+      "university"
+    ],
+    "sourceUrl": "https://www.educationfair.net/event/international-education-fair-pristina/",
+    "lastChecked": "2026-12-27",
+    "note": "Meet universities from other countries in Pristina on 17 March 2027, from 10:00 to 16:00. Bring your grades and questions about fees, scholarships and deadlines. The page is written for universities, so check there how visitors register."
+  },
+  {
+    "id": "education-fair-albania-2027",
+    "type": "event",
+    "title": "World Education Fair Albania 2027",
+    "provider": "World Education Fair",
+    "mode": "onsite",
+    "location": "Tirana, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "none",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": "2027-04-03",
+    "resultsDate": null,
+    "tags": [
+      "study abroad",
+      "albania",
+      "local event",
+      "university"
+    ],
+    "sourceUrl": "https://www.educationfair.net/event/world-education-fair-albania/",
+    "lastChecked": "2026-12-27",
+    "note": "Meet universities from other countries in Tirana on 3 April 2027, from 11:00 to 17:00. Good if you do not know yet where to study. The price on the page is for universities that want a stand, not for visitors. Check there how visitors register."
+  },
+  {
+    "id": "tirana-book-fair-2026",
+    "type": "event",
+    "title": "Tirana Book Fair",
+    "provider": "Tirana Book Fair",
+    "mode": "onsite",
+    "location": "Tirana, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": "none",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": "2026-12-24 to 2026-12-28",
+    "resultsDate": null,
+    "tags": [
+      "books",
+      "culture",
+      "albania",
+      "local event"
+    ],
+    "sourceUrl": "https://ata.gov.al/2026/12/23/panairi-i-29-te-i-librit-nga-24-28-dhjetor-ne-pallatin-e-kongreseve/",
+    "lastChecked": "2026-12-27",
+    "note": "The 29th book fair in the Palace of Congresses, from 24 to 28 December 2026. A good place to find books for school and study, and to meet Albanian writers and publishers."
+  },
+  {
+    "id": "salto-academy-beyond-borders-tirana-2027",
+    "type": "exchange",
+    "title": "Academy Beyond Borders in Tirana",
+    "provider": "Erasmus+ Youth, SALTO training calendar",
+    "mode": "onsite",
+    "location": "Tirana, Albania",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": null,
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-24",
+    "eventDates": "2027-04-26 to 2027-04-30",
+    "resultsDate": null,
+    "tags": [
+      "erasmus",
+      "youth work",
+      "training"
+    ],
+    "sourceUrl": "https://www.salto-youth.net/tools/european-training-calendar/training/academy-beyond-borders-recognise-rethink-reimagine.15666/",
+    "lastChecked": "2026-12-27",
+    "note": "Five days in Tirana about what the EU and its neighbours learned from working together in youth projects. Room and meals are covered. The participation fee depends on the country, so ask the SALTO centre or your national agency. This is for people who work with young people or are active in a youth organisation. People from the Western Balkans can apply."
+  },
+  {
+    "id": "salto-art-of-development-2027",
+    "type": "exchange",
+    "title": "Art of Development: training in Lithuania",
+    "provider": "Erasmus+ Youth, SALTO training calendar",
+    "mode": "onsite",
+    "location": "Trakai, Lithuania",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": null,
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-17",
+    "eventDates": "2027-03-01 to 2027-03-10",
+    "resultsDate": null,
+    "tags": [
+      "erasmus",
+      "youth work",
+      "training"
+    ],
+    "sourceUrl": "https://www.salto-youth.net/tools/european-training-calendar/training/art-of-development.15638/",
+    "lastChecked": "2026-12-27",
+    "note": "Ten days in Lithuania about using movement, art and coaching with young people. There is no participation fee. Look on the page for how travel is paid back. This is for people who work with young people or are active in a youth organisation. People from the Western Balkans can apply."
+  },
+  {
+    "id": "salto-degrowth-games-lab-krakow-2027",
+    "type": "exchange",
+    "title": "Degrowth Games Lab: training in Kraków",
+    "provider": "Erasmus+ Youth, SALTO training calendar",
+    "mode": "onsite",
+    "location": "Kraków, Poland",
+    "costType": "paid",
+    "price": {
+      "amount": 50,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "partial",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": "2026-12-31",
+    "eventDates": "2027-02-28 to 2027-03-06",
+    "resultsDate": null,
+    "tags": [
+      "erasmus",
+      "youth work",
+      "training"
+    ],
+    "sourceUrl": "https://www.salto-youth.net/tools/european-training-calendar/training/degrowth-games-lab-tc-1-training-course-for-degrowth-educators.15617/",
+    "lastChecked": "2026-12-27",
+    "note": "A week in Kraków about games that teach about the economy and the environment. You pay a 50 EUR sign-up fee that is not given back. The room is covered, most meals too, and travel is paid back up to a limit. This is for people who work with young people or are active in a youth organisation. People from the Western Balkans can apply."
+  },
+  {
+    "id": "salto-future-in-focus-oulu-2027",
+    "type": "exchange",
+    "title": "Future in Focus: seminar in Finland",
+    "provider": "Erasmus+ Youth, SALTO training calendar",
+    "mode": "onsite",
+    "location": "Oulu, Finland",
+    "costType": null,
+    "price": null,
+    "discountNote": null,
+    "travelPaid": null,
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-24",
+    "eventDates": "2027-04-13 to 2027-04-16",
+    "resultsDate": null,
+    "tags": [
+      "erasmus",
+      "youth work",
+      "training"
+    ],
+    "sourceUrl": "https://www.salto-youth.net/tools/european-training-calendar/training/future-in-focus-strengthening-young-people-s-trust-hope-and-agency-for-the-future.15647/",
+    "lastChecked": "2026-12-27",
+    "note": "Four days in Finland about how to help young people believe in their future. The participation fee depends on the country. Ask the SALTO centre or your national agency about the fee and the travel. This is for people who work with young people or are active in a youth organisation. People from the Western Balkans can apply."
+  },
+  {
+    "id": "salto-grantings-greetings-spain-2027",
+    "type": "exchange",
+    "title": "Grantings & Greetings: find partners for Erasmus+ projects",
+    "provider": "Erasmus+ Youth, SALTO training calendar",
+    "mode": "onsite",
+    "location": "Almuñécar, Spain",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "partial",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-08",
+    "eventDates": "2027-02-24 to 2027-03-02",
+    "resultsDate": null,
+    "tags": [
+      "erasmus",
+      "youth work",
+      "training"
+    ],
+    "sourceUrl": "https://www.salto-youth.net/tools/european-training-calendar/training/grantings-greetings-capacity-building-training-course-for-youth-workers.15660/",
+    "lastChecked": "2026-12-27",
+    "note": "A week in Spain to find partners and write a new Erasmus+ project. There are 15 places, one per organisation. There is no fee, room and food are covered, and travel is paid back by distance. This is for people who work with young people or are active in a youth organisation. People from the Western Balkans can apply."
+  },
+  {
+    "id": "salto-id-talks-2027",
+    "type": "course",
+    "title": "ID Talks: five free online workshops on inclusion",
+    "provider": "Erasmus+ Youth, SALTO training calendar",
+    "mode": "online",
+    "location": "Online",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": "2027-01-26",
+    "eventDates": "2027-01-27 to 2027-03-24",
+    "resultsDate": null,
+    "tags": [
+      "erasmus",
+      "youth work",
+      "training"
+    ],
+    "sourceUrl": "https://www.salto-youth.net/tools/european-training-calendar/training/id-talks-beyond-borders.15665/",
+    "lastChecked": "2026-12-27",
+    "note": "Five online workshops of at most 90 minutes each, with guest speakers, about inclusion and working with the neighbours of the EU. You can join one or all of them. There is no fee. This is for people who work with young people or are active in a youth organisation. People from the Western Balkans can apply."
+  },
+  {
+    "id": "salto-ladder-to-inclusion",
+    "type": "course",
+    "title": "Ladder to Inclusion: free online course",
+    "provider": "Erasmus+ Youth, SALTO training calendar",
+    "mode": "online",
+    "location": "Online",
+    "costType": "free",
+    "price": {
+      "amount": 0,
+      "currency": "EUR"
+    },
+    "discountNote": null,
+    "travelPaid": "n/a",
+    "certificateIncluded": null,
+    "eligibility": {
+      "minAge": null,
+      "maxAge": null,
+      "countries": null,
+      "students": null,
+      "levels": null
+    },
+    "applyOpens": null,
+    "deadline": null,
+    "eventDates": null,
+    "resultsDate": null,
+    "tags": [
+      "erasmus",
+      "youth work",
+      "training"
+    ],
+    "sourceUrl": "https://www.salto-youth.net/tools/european-training-calendar/training/ladder-to-inclusion-create-safer-international-mobilities-for-highly-vulnerable-young-people-online-course.15005/",
+    "lastChecked": "2026-12-27",
+    "note": "A free online course about safe trips abroad for young people who are in a difficult situation. You can start at any time. This is for people who work with young people or are active in a youth organisation. People from the Western Balkans can apply."
   }
 ]
