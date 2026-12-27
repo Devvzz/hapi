@@ -180,8 +180,8 @@
   "discountNote": "Praktikë me pagesë."
  },
  "iaeste": {
-  "of": "18tnouq",
-  "note": "Faqja e rendit Shqipërinë, me 0 praktika kur e kontrolluam. Kostoja: kontrolloje vetë.",
+  "of": "8cvlba",
+  "note": "Faqja e rendit Shqipërinë, me 0 praktika kur e kontrolluam.",
   "discountNote": "Praktika me pagesë, sipas IAESTE."
  },
  "czech-albania": {
@@ -343,8 +343,8 @@
   "note": "Edicioni i radhës hapet për aplikime në fillim të 2027, ende pa datë të saktë. Mund të lësh email-in në faqe që të të njoftojnë. Shqipëria pranohet si vend i asociuar në Horizon Europe. Nuk ka tarifa dhe çmimet ishin EUR 2,500 deri 10,000. Afati i 2026 ishte 17 maj."
  },
  "ioi-2027": {
-  "of": "1ty714q",
-  "note": "Hyrja bëhet vetëm përmes përzgjedhjes së ekipit kombëtar. Kostoja: kontrolloje vetë."
+  "of": "hy5j0u",
+  "note": "Hyrja bëhet vetëm përmes përzgjedhjes së ekipit kombëtar."
  },
  "ioai-2027": {
   "of": "1lfsh1y",
@@ -392,8 +392,8 @@
   "note": "Master dhe pas masterit, deri në dy semestra. Thirrja hapet më 1 janar 2027 dhe mbyllet më 15 prill 2027 në mesditë. Shtetasit shqiptarë mund të aplikojnë (duhet diplomë bachelor ose master; vendi pritës duhet të jetë tjetër nga ai i shtetësisë). Granti është EUR 3,500 për semestër për studentin plus EUR 2,000 për institucionin pritës."
  },
  "eiffel-2027": {
-  "of": "1ql5uvu",
-  "note": "Master (nën 30 vjeç) dhe doktoraturë (nën 36 vjeç). Vetëm universitetet franceze mund të dorëzojnë aplikime për studentët, prandaj kontaktoje universitetin herët. Afati është konfirmuar në Campus France. Kostoja: kontrolloje vetë."
+  "of": "i2wcj2",
+  "note": "Master (nën 30 vjeç) dhe doktoraturë (nën 36 vjeç). Vetëm universitetet franceze mund të dorëzojnë aplikime për studentët, prandaj kontaktoje universitetin herët. Afati është konfirmuar në Campus France."
  },
  "yygs-2027": {
   "of": "1itxtph",
@@ -495,17 +495,17 @@
   "discountNote": "Për provim, në shkurt 2024; duhen dy provime."
  },
  "kaggle-learn": {
-  "of": "1yut3dy",
-  "note": "Kurse të shkurtra falas; sipas vlerësimeve jep certifikatë përfundimi për çdo kurs. Duhet llogari. Kostoja: kontrolloje vetë."
+  "of": "fbzdsi",
+  "note": "Kurse të shkurtra falas; sipas vlerësimeve jep certifikatë përfundimi për çdo kurs. Duhet llogari."
  },
  "hf-agents-course": {
-  "of": "1xcy9nz",
-  "note": "Dy nivele certifikate; pa afat. Kostoja: kontrolloje vetë.",
+  "of": "kvwpjv",
+  "note": "Dy nivele certifikate; pa afat.",
   "discountNote": "Hugging Face thotë se certifikimi është plotësisht falas."
  },
  "code-in-place": {
-  "of": "hq6cxc",
-  "note": "Kurs falas 6-javor për Python. Afati i 2026 për nxënës ishte 8 prill; datat e 2027 nuk janë publikuar. Kostoja: kontrolloje vetë."
+  "of": "6f4dxg",
+  "note": "Kurs falas 6-javor për Python. Afati i 2026 për nxënës ishte 8 prill; datat e 2027 nuk janë publikuar."
  },
  "polito-topolito": {
   "of": "17taxes",
@@ -513,13 +513,13 @@
   "discountNote": "EUR 8,000 në vit."
  },
  "unibo-talents": {
-  "of": "anxxxk",
-  "note": "Niveli master. Thirrja 2025/26 u mbyll më 30 maj 2025, duhej GRE. Thirrja 2027/28 nuk u gjet. Kostoja: kontrolloje vetë.",
+  "of": "1avkhks",
+  "note": "Niveli master. Thirrja 2025/26 u mbyll më 30 maj 2025, duhej GRE. Thirrja 2027/28 nuk u gjet.",
   "discountNote": "2025/26: 30 grante nga EUR 6,500 në vit."
  },
  "maeci-italy": {
-  "of": "1mfu9h4",
-  "note": "Thirrja 2026/27 u mbyll më 26 mars 2026; aplikohet përmes Study in Italy. Nuk është konfirmuar nëse Shqipëria është në listë. Thirrja 2027/28 pritet në fillim të 2027. Kostoja: kontrolloje vetë."
+  "of": "fpgs98",
+  "note": "Thirrja 2026/27 u mbyll më 26 mars 2026; aplikohet përmes Study in Italy. Nuk është konfirmuar nëse Shqipëria është në listë. Thirrja 2027/28 pritet në fillim të 2027."
  },
  "eth-amgen": {
   "of": "y68zjd",
@@ -544,28 +544,28 @@
   "note": "Praktika gjatë gjithë vitit duke kontaktuar profesorët. Programi veror ISTernship është ndërprerë për ciklin 2027. Kostoja: kontrolloje vetë."
  },
  "slovak-gov": {
-  "of": "1ca7x1w",
-  "note": "Afati ishte 25 maj në raundet e fundit. Duhet sllovakishte B2, ose një vit gjuhe prej 10 muajsh më parë. Kostoja: kontrolloje vetë."
+  "of": "vxx2lc",
+  "note": "Afati ishte 25 maj në raundet e fundit. Duhet sllovakishte B2, ose një vit gjuhe prej 10 muajsh më parë."
  },
  "slovak-nsp": {
   "of": "pvnk4t",
   "note": "Një ose dy semestra. Raundi i 31 tetorit 2026 (semestri veror 2026/27) u mbyll. Afati i radhës është 30 prill 2027 për qëndrime në vitin akademik 2027/28, konfirmuar nga SAIA."
  },
  "nawa-banach": {
-  "of": "10q75ek",
-  "note": "Studime master pa tarifë shkollimi dhe me pagesë mujore. Afatet e kaluara ishin në fund të qershorit. Thirrja 2027 nuk është publikuar. Kostoja: kontrolloje vetë."
+  "of": "1ua5p48",
+  "note": "Studime master pa tarifë shkollimi dhe me pagesë mujore. Afatet e kaluara ishin në fund të qershorit. Thirrja 2027 nuk është publikuar."
  },
  "romania-gov": {
-  "of": "1w39v4s",
-  "note": "2026/27 u mbyll më 31 mars 2026. 2027/28 pritet nga shkurti në mars 2027, e pakonfirmuar. Kostoja: kontrolloje vetë."
+  "of": "qbvtm0",
+  "note": "2026/27 u mbyll më 31 mars 2026. 2027/28 pritet nga shkurti në mars 2027, e pakonfirmuar."
  },
  "csc-china": {
-  "of": "1gyiazm",
-  "note": "Studentë bachelor nën 25 vjeç në ditën e afatit; për bachelor duhet testi CSCA. Raundi 2027/28 është i hapur: disa ambasada kineze i kanë publikuar thirrjet (Indonezia: apliko deri më 14 shkurt 2027). Çdo ambasadë cakton afatin e vet; ai i Shqipërisë nuk u gjet, prandaj pyet tani ambasadën në Tiranë. Kostoja: kontrolloje vetë."
+  "of": "wt8qfq",
+  "note": "Studentë bachelor nën 25 vjeç në ditën e afatit; për bachelor duhet testi CSCA. Raundi 2027/28 është i hapur: disa ambasada kineze i kanë publikuar thirrjet (Indonezia: apliko deri më 14 shkurt 2027). Çdo ambasadë cakton afatin e vet; ai i Shqipërisë nuk u gjet, prandaj pyet tani ambasadën në Tiranë."
  },
  "goi-ies": {
-  "of": "g0v5mc",
-  "note": "Organizatori thotë se detajet e thirrjes 2027 do të publikohen në këtë faqe, por ende nuk jep datë. Thirrja 2026 u mbyll më 12 mars 2026. Kostoja: kontrolloje vetë."
+  "of": "1y5zbk0",
+  "note": "Organizatori thotë se detajet e thirrjes 2027 do të publikohen në këtë faqe, por ende nuk jep datë. Thirrja 2026 u mbyll më 12 mars 2026."
  },
  "nl-scholarship": {
   "of": "2r43lr",
@@ -578,8 +578,8 @@
   "discountNote": "Tarifat e studimit, jetesa dhe një fluturim vajtje-ardhje në vit."
  },
  "ucl-gus": {
-  "of": "1bu63oo",
-  "note": "Për studentë ndërkombëtarë nga familje me të ardhura të ulëta që paguajnë tarifat për të huaj. Afati i 2026 ishte 27 prill 2026; ai i 2027 nuk është publikuar. Kostoja: kontrolloje vetë."
+  "of": "1uepx0c",
+  "note": "Për studentë ndërkombëtarë nga familje me të ardhura të ulëta që paguajnë tarifat për të huaj. Afati i 2026 ishte 27 prill 2026; ai i 2027 nuk është publikuar."
  },
  "emile-boutmy": {
   "of": "a9g50u",
@@ -591,16 +591,16 @@
   "discountNote": "Sipas meritës, deri në 50% e shkollimit (deri në EUR 4,000 në vit)."
  },
  "gates-cambridge": {
-  "of": "1ojunpk",
-  "note": "Pas bachelorit. Afati varet nga kursi: disa kurse u mbyllën më 8 dhjetor 2026, të tjera mbyllen më 6 janar 2027 në 23:59, ora britanike. Kontrollo më parë kursin tënd në University Course Directory. Lajmi për listën e ngushtë vjen deri më 8 mars 2027, intervistat janë më 22 dhe 23 mars, dhe ofertat dalin deri në fillim të prillit. Kostoja: kontrolloje vetë."
+  "of": "1yfm77g",
+  "note": "Pas bachelorit. Afati varet nga kursi: disa kurse u mbyllën më 8 dhjetor 2026, të tjera mbyllen më 6 janar 2027 në 23:59, ora britanike. Kontrollo më parë kursin tënd në University Course Directory. Lajmi për listën e ngushtë vjen deri më 8 mars 2027, intervistat janë më 22 dhe 23 mars, dhe ofertat dalin deri në fillim të prillit."
  },
  "boell-scholarship": {
-  "of": "oii2zv",
-  "note": "Periudhat janë 15 janar deri 1 mars dhe 15 korrik deri 1 shtator 2027. Duhet gjermanishte B2. Nuk është e qartë nëse pranohen kandidatë ndërkombëtarë për bachelor. Kostoja: kontrolloje vetë."
+  "of": "1lltan3",
+  "note": "Periudhat janë 15 janar deri 1 mars dhe 15 korrik deri 1 shtator 2027. Duhet gjermanishte B2. Nuk është e qartë nëse pranohen kandidatë ndërkombëtarë për bachelor."
  },
  "rise-global": {
-  "of": "16c24se",
-  "note": "Afati i 2027 nuk u gjet; afatet e kaluara ishin nga dhjetori në janar. Kostoja: kontrolloje vetë.",
+  "of": "1f0eu16",
+  "note": "Afati i 2027 nuk u gjet; afatet e kaluara ishin nga dhjetori në janar.",
   "discountNote": "Bursa sipas nevojës, mentorim dhe një takim i financuar me akomodim."
  },
  "promys-europe": {
@@ -642,24 +642,24 @@
   "note": "EUCYS 2027 është në Gjenova, Itali, në Palazzo Ducale. Qyteti i Gjenovës thotë 21 deri 25 shtator 2027; organizatori kombëtar italian shkruan 21 deri 26 shtator. Mosha 14 deri 20 vjeç. Mund të hysh vetëm si fitues i çmimit të parë në një garë kombëtare pjesëmarrëse. BE-ja paguan kostot e pjesëmarrjes."
  },
  "imo-2027": {
-  "of": "30lpq8",
-  "note": "Përzgjedhje e ekipit kombëtar. Kostoja: kontrolloje vetë."
+  "of": "1eoa5tg",
+  "note": "Përzgjedhje e ekipit kombëtar."
  },
  "microsoft-internships": {
-  "of": "lnc14",
-  "note": "Praktika universitare në mbarë botën, plus programet Discovery dhe Explore për studentët e viteve të para. Vendet dhe datat ndryshojnë. Kostoja: kontrolloje vetë."
+  "of": "1xxqe4",
+  "note": "Praktika universitare në mbarë botën, plus programet Discovery dhe Explore për studentët e viteve të para. Vendet dhe datat ndryshojnë."
  },
  "bending-spoons-intern": {
   "of": "vadxnd",
   "note": "Tani nuk ka praktika në listë. Praktikat për inxhinierë softueri në verën 2027 (qershor deri shtator 2027, Milano) ishin vetëm për studentë që jetojnë në Itali, Spanjë dhe Poloni, dhe janë mbyllur. E re për rajonin tonë: First Ascent Poland and Southeast Europe, një aktivitet në Milano nga 10 deri më 13 qershor 2027 për studentë informatike dhe inxhinierie. Aplikimet hapen më 11 janar 2027. Faqja nuk tregon cilat vende llogariten si Evropa Juglindore, prandaj kontrolloje vetë."
  },
  "jane-street-programs": {
-  "of": "xxve2j",
-  "note": "Programe njëditore dhe disaditore për studentë të vitit të parë dhe të dytë. Datat nuk i kemi. Kostoja: kontrolloje vetë."
+  "of": "12xy6z3",
+  "note": "Programe njëditore dhe disaditore për studentë të vitit të parë dhe të dytë. Datat nuk i kemi."
  },
  "gdg-tirana": {
-  "of": "1ceukoe",
-  "note": "Takime komuniteti, punëtori dhe DevFest. Rifilloi në 2026. Aktivitetet zakonisht janë falas; kontrollo secilin. Kostoja: kontrolloje vetë."
+  "of": "1oa4lwa",
+  "note": "Takime komuniteti, punëtori dhe DevFest. Rifilloi në 2026. Aktivitetet zakonisht janë falas; kontrollo secilin."
  },
  "eyp": {
   "of": "4kqn3m",
@@ -678,12 +678,12 @@
   "note": "Falas."
  },
  "amd-ai-league": {
-  "of": "11y4k2",
-  "note": "Gjashtë ndeshje, një renditje. Rregullat e faqes lablab kërkojnë 18+. Çmimet nuk i kemi. Kostoja: kontrolloje vetë."
+  "of": "vspj6u",
+  "note": "Gjashtë ndeshje, një renditje. Rregullat e faqes lablab kërkojnë 18+. Çmimet nuk i kemi."
  },
  "kaggle-competitions": {
-  "of": "1b00lmk",
-  "note": "Gara të vazhdueshme me çmime në para, plus raunde falas Playground dhe Getting Started. Çdo garë ka rregullat dhe afatin e vet. Kostoja: kontrolloje vetë."
+  "of": "1ea2pl4",
+  "note": "Gara të vazhdueshme me çmime në para, plus raunde falas Playground dhe Getting Started. Çdo garë ka rregullat dhe afatin e vet."
  },
  "full-stack-open": {
   "of": "1fxj68a",
@@ -698,8 +698,8 @@
   "note": "Program mësimi falas dhe open source për zhvillim full-stack."
  },
  "deeplearning-ai-short": {
-  "of": "s5efe5",
-  "note": "Kurse të shkurtra për inteligjencën artificiale; shumica janë falas. Kontrollo çdo kurs. Kostoja: kontrolloje vetë."
+  "of": "1yplpsp",
+  "note": "Kurse të shkurtra për inteligjencën artificiale; shumica janë falas. Kontrollo çdo kurs."
  },
  "google-ml-crash-course": {
   "of": "dl4ijo",
@@ -714,29 +714,29 @@
   "note": "Kurs falas online për të nisur një startup, me përparim javor dhe gjetje bashkëthemeluesi."
  },
  "aws-activate": {
-  "of": "28enjo",
-  "note": "Niveli Founders për startup-e në fillim; rregullat janë në faqe. Kostoja: kontrolloje vetë.",
+  "of": "1j1deps",
+  "note": "Niveli Founders për startup-e në fillim; rregullat janë në faqe.",
   "discountNote": "Deri në USD 200,000 kredite AWS për startup-et që plotësojnë kushtet."
  },
  "startup-albania-grant": {
-  "of": "17zjeax",
-  "note": "Ministri tha më 19 nëntor 2026 se thirrja 2027 do të hapej në dhjetor, me EUR 6 milionë për rreth 170 ide. Më 23 dhjetor nuk e gjetëm ende të hapur, prandaj kontrollo shpesh faqet e Startup Albania dhe të Ministrisë së Ekonomisë. Të paktën 30% e parave janë planifikuar për të rinj që kanë një ide por ende jo kompani. Raundi i fundit, në 2026, kishte gjithashtu EUR 6 milionë, mori 1,219 aplikime dhe u përqendrua te idetë e gjelbra dhe digjitale. Kostoja: kontrolloje vetë."
+  "of": "1iqvacd",
+  "note": "Ministri tha më 19 nëntor 2026 se thirrja 2027 do të hapej në dhjetor, me EUR 6 milionë për rreth 170 ide. Më 23 dhjetor nuk e gjetëm ende të hapur, prandaj kontrollo shpesh faqet e Startup Albania dhe të Ministrisë së Ekonomisë. Të paktën 30% e parave janë planifikuar për të rinj që kanë një ide por ende jo kompani. Raundi i fundit, në 2026, kishte gjithashtu EUR 6 milionë, mori 1,219 aplikime dhe u përqendrua te idetë e gjelbra dhe digjitale."
  },
  "susi-student-leaders": {
-  "of": "1mvhx3b",
-  "note": "Programe akademike pesë- deri gjashtëjavore për studentë bachelor, të propozuar nga ambasadat. Thirrjet e kaluara për Shqipërinë mbylleshin në nëntor. Thirrja 2027 për Shqipërinë nuk u gjet. Kostoja: kontrolloje vetë."
+  "of": "62m2cz",
+  "note": "Programe akademike pesë- deri gjashtëjavore për studentë bachelor, të propozuar nga ambasadat. Thirrjet e kaluara për Shqipërinë mbylleshin në nëntor. Thirrja 2027 për Shqipërinë nuk u gjet."
  },
  "summer-work-travel": {
   "of": "1pj33fx",
   "note": "Studentët punojnë deri në 3 muaj dhe udhëtojnë një muaj. Apliko përmes një sponsori të autorizuar dhe një partneri vendas; tarifat ndryshojnë. Partnerët aktualë në Shqipëri nuk janë konfirmuar."
  },
  "aadf-mip": {
-  "of": "1deh777",
-  "note": "Praktika profesionale gjashtëmujore në SHBA për profesionistë të rinj shqiptarë; grupet janë planifikuar për 2026 deri 2028. Faqja e aplikimit thotë se është e hapur (grupi i vjeshtës 2026), pa afat të treguar. Drejtimi master i MIP nuk pranon më aplikime të reja. Kostoja: kontrolloje vetë."
+  "of": "1fr1pmv",
+  "note": "Praktika profesionale gjashtëmujore në SHBA për profesionistë të rinj shqiptarë; grupet janë planifikuar për 2026 deri 2028. Faqja e aplikimit thotë se është e hapur (grupi i vjeshtës 2026), pa afat të treguar. Drejtimi master i MIP nuk pranon më aplikime të reja."
  },
  "undp-albania-interns": {
-  "of": "11uthcx",
-  "note": "Praktikantët merren herë pas here; shpalljet që u gjetën ishin mbyllur ose pa datë. Kontrollo portalin e punëve të UNDP. Kostoja: kontrolloje vetë."
+  "of": "1ftiexh",
+  "note": "Praktikantët merren herë pas here; shpalljet që u gjetën ishin mbyllur ose pa datë. Kontrollo portalin e punëve të UNDP."
  },
  "slush-volunteer": {
   "of": "p6ywhf",
@@ -747,8 +747,8 @@
   "note": "Një ekip kombëtar për shtet, deri në 5 nxënës. Ekipi i Shqipërisë nuk është konfirmuar. Kostoja: kontrolloje vetë."
  },
  "ipho-2027": {
-  "of": "1t9xb2t",
-  "note": "IPhO e 57-të në Arabinë Saudite (thuhet Riad), nga 4 deri më 12 korrik 2027 sipas një organizatori kombëtar. Nxënësit marrin pjesë vetëm përmes përzgjedhjes kombëtare të shtetit të tyre; pjesëmarrja e Shqipërisë nuk është konfirmuar. Kostoja: kontrolloje vetë."
+  "of": "1ktbpsx",
+  "note": "IPhO e 57-të në Arabinë Saudite (thuhet Riad), nga 4 deri më 12 korrik 2027 sipas një organizatori kombëtar. Nxënësit marrin pjesë vetëm përmes përzgjedhjes kombëtare të shtetit të tyre; pjesëmarrja e Shqipërisë nuk është konfirmuar."
  },
  "gre-general": {
   "of": "nkluoh",

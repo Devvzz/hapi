@@ -17632,7 +17632,7 @@
     "fixes": null,
     "sources": [
       "https://www.bme.hu/en",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://xplore.bme.hu/admission"
     ],
     "dataset": "bachelor-atlas",
@@ -17686,7 +17686,7 @@
     "fixes": null,
     "sources": [
       "https://www.bme.hu/en",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://xplore.bme.hu/admission"
     ],
     "dataset": "bachelor-atlas",
@@ -17740,7 +17740,7 @@
     "fixes": null,
     "sources": [
       "https://stipendiumhungaricum.hu/",
-      "https://stipendiumhungaricum.hu/about/"
+      "https://apply.stipendiumhungaricum.hu/"
     ],
     "dataset": "bachelor-atlas",
     "lastChecked": "2026-11-08",
@@ -17791,7 +17791,7 @@
     "fixes": null,
     "sources": [
       "https://www.bme.hu/en",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://xplore.bme.hu/admission"
     ],
     "dataset": "bachelor-atlas",
@@ -17845,7 +17845,7 @@
     "fixes": null,
     "sources": [
       "https://www.bme.hu/en",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://xplore.bme.hu/admission"
     ],
     "dataset": "bachelor-atlas",
@@ -17899,7 +17899,7 @@
     "fixes": null,
     "sources": [
       "https://www.bme.hu/en",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://xplore.bme.hu/admission"
     ],
     "dataset": "bachelor-atlas",
@@ -17953,7 +17953,7 @@
     "fixes": null,
     "sources": [
       "https://www.bme.hu/en",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://xplore.bme.hu/admission"
     ],
     "dataset": "bachelor-atlas",
@@ -18007,7 +18007,7 @@
     "fixes": null,
     "sources": [
       "https://www.bme.hu/en",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://xplore.bme.hu/admission"
     ],
     "dataset": "bachelor-atlas",
@@ -18062,7 +18062,7 @@
     "fixes": null,
     "sources": [
       "https://www.uni-corvinus.hu/main-page/education/bachelor/?lang=en",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://www.uni-corvinus.hu/post/landing-page/application/application-information/?lang=en"
     ],
     "dataset": "bachelor-atlas",
@@ -18170,7 +18170,7 @@
     "fixes": null,
     "sources": [
       "https://stipendiumhungaricum.hu/",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://apply.elte.hu/courses/course/149-bsc-computer-science"
     ],
     "dataset": "bachelor-atlas",
@@ -18224,7 +18224,7 @@
     "fixes": null,
     "sources": [
       "https://www.elte.hu/en",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://apply.elte.hu/courses/course/149-bsc-computer-science"
     ],
     "dataset": "bachelor-atlas",
@@ -18381,7 +18381,7 @@
     "fixes": null,
     "sources": [
       "https://uni-obuda.hu/en/",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://uni-obuda.hu/tuition-fees/"
     ],
     "dataset": "bachelor-atlas",
@@ -18436,7 +18436,7 @@
     "fixes": null,
     "sources": [
       "https://uni-obuda.hu/en/",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://uni-obuda.hu/tuition-fees/"
     ],
     "dataset": "bachelor-atlas",
@@ -18491,7 +18491,7 @@
     "fixes": null,
     "sources": [
       "https://uni-obuda.hu/en/",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://uni-obuda.hu/tuition-fees/"
     ],
     "dataset": "bachelor-atlas",
@@ -18546,7 +18546,7 @@
     "fixes": null,
     "sources": [
       "https://stipendiumhungaricum.hu/",
-      "https://stipendiumhungaricum.hu/about/",
+      "https://apply.stipendiumhungaricum.hu/",
       "https://uni-obuda.hu/tuition-fees/"
     ],
     "dataset": "bachelor-atlas",

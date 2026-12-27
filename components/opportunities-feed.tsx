@@ -3,7 +3,8 @@
 import { aiAllowed } from "@/lib/ai-consent";
 import { getLang, tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
-import { interestLabel, placeLabel, typeLabel } from "@/lib/i18n";
+import { interestLabel, typeLabel } from "@/lib/i18n";
+import { deadlineLabel, whereLabel } from "@/lib/labels";
 import { useMemo, useState } from "react";
 import { plain } from "@/lib/clean-text";
 import { track } from "@/lib/track";
@@ -20,8 +21,6 @@ import { useOpportunityTexts } from "@/lib/opportunity-texts";
 import type { Opportunity, OpportunityType } from "@/lib/types";
 import { FindMore } from "./find-more";
 import { ChatIcon, CalendarIcon, HeartIcon, Stars } from "./ui";
-
-const MODE = { get online() { return tr("common.online"); }, get onsite() { return tr("common.onSite"); }, get hybrid() { return tr("common.hybrid"); } } as const;
 
 const TYPES: OpportunityType[] = [
   "hackathon", "competition", "certificate", "course", "summer-school", "internship", "job",
@@ -271,7 +270,7 @@ export function OpportunitiesFeed() {
               </div>
               <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-600">
                 {o.applyOpens && <div><dt className="inline font-medium">{tr("opportunitiesFeed.opens")} </dt><dd className="inline">{formatDate(o.applyOpens)}</dd></div>}
-                <div><dt className="inline font-medium">{tr("opportunitiesFeed.deadline")} </dt><dd className="inline">{o.type === "community" && !o.deadline ? tr("common.joinAnyTime") : formatDate(o.deadline)}{daysLeftLabel(m) && <strong className="font-medium text-rose-700"> · {daysLeftLabel(m)}</strong>}</dd></div>
+                <div><dt className="inline font-medium">{tr("opportunitiesFeed.deadline")} </dt><dd className="inline">{deadlineLabel(o)}{daysLeftLabel(m) && <strong className="font-medium text-rose-700"> · {daysLeftLabel(m)}</strong>}</dd></div>
                 {o.eventDates && <div><dt className="inline font-medium">{tr("opportunitiesFeed.event")} </dt><dd className="inline">{formatEventDates(o.eventDates)}</dd></div>}
                 {o.resultsDate && <div><dt className="inline font-medium">{tr("opportunitiesFeed.results")} </dt><dd className="inline">{formatDate(o.resultsDate)}</dd></div>}
               </dl>
@@ -279,7 +278,7 @@ export function OpportunitiesFeed() {
                 <span className="rounded bg-slate-100 px-2 py-0.5">{costLabel(o)}</span>
                 {travel && <span className="rounded bg-slate-100 px-2 py-0.5">{travel}</span>}
                 {o.certificateIncluded && <span className="rounded bg-slate-100 px-2 py-0.5">{tr("opportunitiesFeed.certificate")}</span>}
-                <span className="rounded bg-slate-100 px-2 py-0.5">{o.mode ? MODE[o.mode] : tr("opportunitiesFeed.formatTba")}{o.location ? ` · ${placeLabel(o.location)}` : ""}</span>
+                <span className="rounded bg-slate-100 px-2 py-0.5">{whereLabel(o, tr("opportunitiesFeed.formatTba"))}</span>
               </div>
               {why[o.id] && <p className="rounded bg-teal-50 p-2 text-sm text-teal-900">{why[o.id]}</p>}
               {known && m.reasons.length > 0 && <p className="text-xs text-slate-600">{m.reasons.join(" · ")}</p>}

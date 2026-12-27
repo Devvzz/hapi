@@ -8,6 +8,7 @@ import { opportunities, programs } from "@/lib/data";
 import { isoDay } from "@/lib/calendar";
 import { daysUntil, formatDate, parseDeadline } from "@/lib/dates";
 import { checkProgram } from "@/lib/eligibility";
+import { isAlwaysOpen } from "@/lib/labels";
 import { formatPrice } from "@/lib/price";
 import { EMPTY_MARKS, EMPTY_SAVED, EMPTY_STATUS, STORAGE, type AppStatus } from "@/lib/profile";
 import { useNow, useStored } from "@/lib/storage";
@@ -22,7 +23,7 @@ const STEPS: { value: AppStatus; label: string; style: string }[] = [
   { value: "no", get label() { return tr("myList.notThisTime"); }, style: "border-slate-200 bg-slate-100 text-slate-600" },
 ];
 
-type Item = { id: string; kind: string; title: string; href: string; deadline: string | null; program: boolean };
+type Item = { id: string; kind: string; title: string; href: string; deadline: string | null; anyTime?: boolean; program: boolean };
 
 // Everything the student saved, opportunities and programmes together, and how far each application is.
 export function MyList() {
@@ -35,7 +36,7 @@ export function MyList() {
   const mine = useMemo(() => programs.filter((p) => marks[p.id] === "apply"), [marks]);
   const items = useMemo(() => {
     const list: Item[] = [
-      ...opportunities.filter((o) => saved.includes(o.id)).map((o) => ({ id: o.id, kind: `${typeLabel(o.type)} · ${o.provider}`, title: o.title, href: `/opportunities/${o.id}`, deadline: o.deadline, program: false })),
+      ...opportunities.filter((o) => saved.includes(o.id)).map((o) => ({ id: o.id, kind: `${typeLabel(o.type)} · ${o.provider}`, title: o.title, href: `/opportunities/${o.id}`, deadline: o.deadline, anyTime: isAlwaysOpen(o), program: false })),
       ...mine.map((p) => ({ id: p.id, kind: `${p.university} · ${p.city ?? countryLabel(p.country)}`, title: p.program ?? p.university, href: p.sources[0] ?? "/universities", deadline: p.applyBy ?? null, program: true })),
     ];
     const step = (i: Item) => STEPS.findIndex((s) => s.value === (status[i.id] ?? "todo"));
@@ -56,6 +57,7 @@ export function MyList() {
   function left(i: Item): { text: string; tone: string } {
     if ((status[i.id] ?? "todo") !== "todo") return { text: "", tone: "" };
     const d = parseDeadline(i.deadline);
+    if (i.anyTime) return { text: tr("common.joinAnyTime"), tone: "text-slate-500" };
     if (!d) return { text: tr("myList.noDateYet"), tone: "text-slate-500" };
     if (d < now!) return { text: tr("myList.passedDate", { date: formatDate(i.deadline) }), tone: "text-rose-700" };
     const n = daysUntil(d, now!);

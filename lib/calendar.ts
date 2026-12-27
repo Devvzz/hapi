@@ -1,6 +1,7 @@
 import { tr } from "./i18n";
 import { opportunities, programs } from "./data";
 import { parseDeadline } from "./dates";
+import { isAlwaysOpen } from "./labels";
 import type { AppStatus, UniMark } from "./profile";
 import { buildRoadmap } from "./roadmap";
 import type { PlanRow, Profile } from "./types";
@@ -71,7 +72,7 @@ export function buildEvents(saved: string[], marks: Record<string, UniMark>, pla
     }
     add("event", firstDay(o.eventDates, isoDay(new Date())));
     add("results", day(o.resultsDate));
-    if (at === "todo" && !day(o.deadline)) undated.push({ id: o.id, title: o.title, why: o.deadline ? tr("calendar.deadlineDeadline", { deadline: o.deadline }) : tr("calendar.deadlineNotPublishedYet"), link: o.sourceUrl });
+    if (at === "todo" && !day(o.deadline)) undated.push({ id: o.id, title: o.title, why: isAlwaysOpen(o) ? tr("common.joinAnyTime") : o.deadline ? tr("calendar.deadlineDeadline", { deadline: o.deadline }) : tr("calendar.deadlineNotPublishedYet"), link: o.sourceUrl });
   }
 
   for (const [id, mark] of Object.entries(marks)) {

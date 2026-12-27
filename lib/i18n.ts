@@ -92,7 +92,7 @@ export function interestLabel(name: string): string {
   return name in en.interests ? tr(`interests.${name as keyof typeof en.interests}`) : name;
 }
 
-// "Tirana, Albania" with the country in the chosen language.
+// "Tirana, Albania" or "Albania and Kosovo" with the countries in the chosen language.
 export function placeLabel(place: string): string {
-  return place.split(", ").map(countryLabel).join(", ");
+  return place.split(", ").map((part) => part.split(" and ").map(countryLabel).join(` ${tr("common.and")} `)).join(", ");
 }

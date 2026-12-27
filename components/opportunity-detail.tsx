@@ -2,7 +2,8 @@
 
 import { getLang, tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
-import { placeLabel, typeLabel } from "@/lib/i18n";
+import { typeLabel } from "@/lib/i18n";
+import { deadlineLabel, isAlwaysOpen, whereLabel } from "@/lib/labels";
 import { capitalizeName } from "@/lib/user";
 import { track } from "@/lib/track";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -23,7 +24,6 @@ import { useAccount } from "./account-provider";
 import { SafetyButtons, useBlocked } from "./safety";
 import { CalendarIcon, ChatIcon, ExternalIcon, HeartIcon, PageHero, SignInPrompt, StarPicker, Stars } from "./ui";
 
-const MODE = { get online() { return tr("common.online"); }, get onsite() { return tr("common.onSite"); }, get hybrid() { return tr("common.hybrid"); } } as const;
 const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const VERDICT = () => ({ fits: [tr("common.youCanApply"), "border-emerald-400/50 bg-emerald-500/10 text-emerald-800"], check: [tr("opportunityDetail.checkFirst"), "border-amber-300/50 bg-amber-500/10 text-amber-800"], "not-eligible": [tr("common.notOpenToYou"), "border-rose-400/50 bg-rose-500/10 text-rose-800"] }) as const;
@@ -126,12 +126,12 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
 
   const facts: [string, string][] = [
     [tr("common.applicationsOpen"), formatDate(o.applyOpens, now !== null)],
-    [tr("common.deadline"), [o.type === "community" && !o.deadline ? tr("common.joinAnyTime") : formatDate(o.deadline, now !== null), m && daysLeftLabel(m)].filter(Boolean).join(" · ")],
+    [tr("common.deadline"), [deadlineLabel(o, now !== null), m && daysLeftLabel(m)].filter(Boolean).join(" · ")],
     [tr("common.event"), formatEventDates(o.eventDates)],
     [tr("common.results"), formatDate(o.resultsDate, now !== null)],
     [tr("common.cost"), cost(o)],
     [tr("opportunityDetail.travel"), o.travelPaid === "full" ? tr("opportunityDetail.paidByOrganiser") : o.travelPaid === "partial" ? tr("opportunityDetail.partlyPaid") : o.travelPaid === "none" ? tr("opportunityDetail.notCovered") : tr("opportunityDetail.checkYourself")],
-    [tr("opportunityDetail.format"), [o.mode ? MODE[o.mode] : tr("common.tba"), o.location && placeLabel(o.location)].filter(Boolean).join(" · ")],
+    [tr("opportunityDetail.format"), whereLabel(o, tr("common.tba"))],
     [tr("opportunityDetail.whoCanApply"), o.eligibility.levels ? sentence(o.eligibility.levels.map((l) => GROUP_LABEL[l]).join(", ")) : tr("opportunityDetail.notLimitedByEducationLevel")],
   ];
 
@@ -207,7 +207,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
                 <Link href={`/opportunities/${x.id}`} className="glow-card block h-full space-y-1 rounded-2xl border border-slate-200 bg-panel p-4">
                   <span className="block text-xs uppercase tracking-wide text-slate-500">{typeLabel(x.type)} · {x.provider}</span>
                   <span className="block font-semibold text-slate-900">{x.title}</span>
-                  <span className="block text-xs text-slate-600">{tr("common.deadlineDate", { date: formatDate(x.deadline) })}</span>
+                  <span className="block text-xs text-slate-600">{isAlwaysOpen(x) ? tr("common.joinAnyTime") : tr("common.deadlineDate", { date: formatDate(x.deadline) })}</span>
                 </Link>
               </li>
             ))}
