@@ -40,7 +40,7 @@ function cityNames(city: string | undefined): string {
   return CITY_NAMES.filter((names) => plain(names).split(" ").some((n) => words.includes(n))).join(" ");
 }
 type Row = { p: Program; e: Eligibility };
-type Uni = { id: string; name: string; city?: string; country: string; type?: string; rows: Row[]; best: Eligibility["status"]; cheapest: number | null; cheapestLabel: string | null; scholarships: string | null; feeRule: string | null };
+type Uni = { id: string; name: string; city?: string; country: string; type?: string; rows: Row[]; best: Eligibility["status"]; cheapest: number | null; dearest: number | null; cheapestLabel: string | null; scholarships: string | null; feeRule: string | null };
 
 const chip = (on: boolean) =>
   `rounded-full border px-3 py-1 text-sm transition-all duration-200 ${
@@ -134,7 +134,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
   const [, setLog] = useStored(STORAGE.log, EMPTY_LOG);
   const [marks, setMarks] = useStored(STORAGE.uniMarks, EMPTY_MARKS);
   const [status, setStatus] = useState<"all" | "ok" | "warn" | "mine">("all");
-  const [sort, setSort] = useState<"fit" | "price" | "name">("fit");
+  const [sort, setSort] = useState<"fit" | "price" | "priceHigh" | "name">("fit");
   const [withScholarships, setWithScholarships] = useState(false);
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(15);
@@ -183,6 +183,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
         rows,
         best: rows[0].e.status,
         cheapest: priced[0]?.e.price.min ?? null,
+        dearest: priced.at(-1)?.e.price.min ?? null,
         cheapestLabel: priced[0] ? formatPrice(priced[0].e.price) : null,
         scholarships: rows.map((r) => r.p.scholarships).find(Boolean) ?? null,
         feeRule: rows.map((r) => r.p.feeRule).find(Boolean) ?? null,
@@ -190,6 +191,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
     });
     return out.filter((u) => !withScholarships || hasScholarships(u.scholarships)).sort((a, b) => {
       if (sort === "price") return (a.cheapest ?? 1e9) - (b.cheapest ?? 1e9);
+      if (sort === "priceHigh") return (b.dearest ?? -1) - (a.dearest ?? -1);
       if (sort === "name") return a.name.localeCompare(b.name);
       return (
         score(b.rows[0].p) - score(a.rows[0].p) || (known ? RANK[a.best] - RANK[b.best] : 0) || (a.cheapest ?? 1e9) - (b.cheapest ?? 1e9)
@@ -265,6 +267,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
         <select aria-label={tr("universitiesList.sortUniversities")} className="rounded-lg border border-slate-300 bg-white px-3 py-1.5" value={sort} onChange={(e) => setSort(e.target.value as typeof sort)}>
           <option value="fit">{known ? tr("universitiesList.sortBestFit") : tr("universitiesList.sortCheapestFirst")}</option>
           {known && <option value="price">{tr("universitiesList.sortCheapestForMe")}</option>}
+          <option value="priceHigh">{tr("universitiesList.sortMostExpensive")}</option>
           <option value="name">{tr("universitiesList.sortName")}</option>
         </select>
         <input className="flex-[1_1_14rem] rounded-lg border border-slate-300 bg-white px-3 py-1.5" placeholder={tr("universitiesList.searchUniversityProgrammeFieldCity")} value={query} onChange={(e) => setQuery(e.target.value)} />

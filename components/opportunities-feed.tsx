@@ -208,6 +208,7 @@ export function OpportunitiesFeed() {
           <option value="match">{tr("opportunitiesFeed.sortBestMatch")}</option>
           <option value="deadline">{tr("opportunitiesFeed.sortDeadlineSoonest")}</option>
           <option value="cost">{tr("opportunitiesFeed.sortCheapest")}</option>
+          <option value="costHigh">{tr("opportunitiesFeed.sortMostExpensive")}</option>
         </select>
         {([
           ["localOnly", tr("opportunitiesFeed.nearYou")],

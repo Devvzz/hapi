@@ -208,7 +208,7 @@ export function isLocal(o: Opportunity): boolean {
 }
 
 const VERDICT_ORDER = { fits: 0, check: 1, "not-eligible": 2 } as const;
-export type SortKey = "match" | "deadline" | "cost";
+export type SortKey = "match" | "deadline" | "cost" | "costHigh";
 
 // Eligible first, always; then by the chosen key.
 export function compareMatches(a: { o: Opportunity; m: Match }, b: { o: Opportunity; m: Match }, key: SortKey): number {
@@ -221,5 +221,7 @@ export function compareMatches(a: { o: Opportunity; m: Match }, b: { o: Opportun
   const byCost = (costOf(a.o) ?? 99_999) - (costOf(b.o) ?? 99_999);
   if (key === "deadline") return byDeadline || b.m.score - a.m.score;
   if (key === "cost") return byCost || b.m.score - a.m.score;
+  // Most expensive first; an unknown price stays at the end here too.
+  if (key === "costHigh") return (costOf(b.o) ?? -1) - (costOf(a.o) ?? -1) || b.m.score - a.m.score;
   return b.m.score - a.m.score || byDeadline;
 }
