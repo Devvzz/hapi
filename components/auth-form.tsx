@@ -65,7 +65,8 @@ export function AuthForm({ start = "signup", name: givenName = "", onDone }: { s
           type={show ? "text" : "password"}
           required
           minLength={mode === "signup" ? 8 : undefined}
-          placeholder={mode === "signup" ? tr("authForm.passwordAtLeast8Characters") : tr("authForm.password")}
+          placeholder={tr("authForm.password")}
+          aria-describedby={mode === "signup" ? "password-rule" : undefined}
           autoComplete={mode === "signup" ? "new-password" : "current-password"}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
@@ -74,6 +75,7 @@ export function AuthForm({ start = "signup", name: givenName = "", onDone }: { s
           {show ? tr("authForm.hide") : tr("authForm.show")}
         </button>
       </div>
+      {mode === "signup" && <p id="password-rule" className="text-xs text-slate-500">{tr("accountProvider.useAPasswordWithAtLeast")}</p>}
       {error && <p className="rounded-lg border border-rose-400/40 bg-rose-500/10 px-3 py-2 text-sm text-rose-800">{error}</p>}
       <button type="submit" disabled={busy} className="w-full rounded-xl bg-teal-700 py-3 font-semibold text-white disabled:opacity-50">
         {busy ? tr("authForm.oneMoment") : mode === "signup" ? tr("common.createAccount") : tr("common.logIn")}

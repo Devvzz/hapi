@@ -67,7 +67,7 @@ export function Welcome() {
   }
 
   return (
-    <div className={`fixed inset-0 z-[100] grid bg-[#f7f5f0] transition-opacity duration-500 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] ${leaving ? "opacity-0" : "opacity-100"}`}>
+    <div className={`fixed inset-0 z-[100] grid bg-[#f7f5f0] transition-opacity duration-500 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] ${leaving ? "opacity-0" : "welcome-screen opacity-100"}`}>
       <div className="hidden md:block">
         <WelcomeAside />
       </div>

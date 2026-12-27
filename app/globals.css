@@ -275,6 +275,12 @@ input[type="checkbox"] {
     transform: translate(6%, 8%) scale(1.08);
   }
 }
+/* While the welcome screen is open, the page behind it is gone. On iPhones the keyboard pushes the screen up,
+   and the start page used to show between the form and the keyboard. */
+body > .welcome-screen ~ * {
+  display: none;
+}
+
 .welcome-in {
   animation: hapi-in 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
