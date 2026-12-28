@@ -6,7 +6,7 @@
   "teal" is the brand blue; "violet" and "cyan" are blue accents; the neutral "slate" scale is a cool grey.
 */
 @theme inline {
-  --font-sans: var(--font-overpass);
+  --font-sans: "Hapi dot", var(--font-overpass);
   --font-mono: var(--font-overpass-mono);
   --radius-md: 0.25rem;
   --radius-lg: 0.3rem;
@@ -60,6 +60,13 @@
   --color-pink-200: #be185d;
 }
 
+/* The middle dot of Overpass has no room on its right side, so that one sign comes from the device's own font. */
+@font-face {
+  font-family: "Hapi dot";
+  src: local("Arial"), local("Roboto"), local("Helvetica"), local("Liberation Sans");
+  unicode-range: U+00B7;
+}
+
 :root {
   color-scheme: light;
 }
@@ -75,9 +82,7 @@ body {
 }
 
 body {
-  font-family: var(--font-overpass), Arial, Helvetica, sans-serif;
-  /* Overpass pulls the middle dot onto the next word, so kerning is only on in headings. */
-  font-kerning: none;
+  font-family: "Hapi dot", var(--font-overpass), Arial, Helvetica, sans-serif;
   background-color: var(--color-paper);
   color: var(--color-ink);
 }
@@ -86,8 +91,7 @@ h1,
 h2,
 h3,
 .font-display {
-  font-family: var(--font-overpass), Arial, sans-serif;
-  font-kerning: normal;
+  font-family: "Hapi dot", var(--font-overpass), Arial, sans-serif;
   letter-spacing: -0.02em;
   color: var(--color-ink);
 }

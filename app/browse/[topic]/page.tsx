@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { topic } = await params;
   const t = TOPICS.find((x) => x.slug === topic);
   if (!t) return { title: "Hapi" };
-  return { title: `${t.title} – Hapi`, description: `${t.text} Each one links to its official page.`, alternates: { canonical: `/browse/${t.slug}` } };
+  return { title: `${t.title} – Hapi`, description: `${t.text} Each one links to its source.`, alternates: { canonical: `/browse/${t.slug}` } };
 }
 
 async function List({ slug }: { slug: string }) {
@@ -36,7 +36,7 @@ async function List({ slug }: { slug: string }) {
             <p className="text-slate-600">{[o.provider, o.location, costText(o)].filter(Boolean).join(" · ")}</p>
             {o.note && <p className="mt-1 max-w-3xl text-slate-700">{o.note}</p>}
             <p className="mt-1 text-sm text-slate-600">
-              <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">Official page</a>, checked {formatDate(o.lastChecked)}
+              <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">Source</a>, checked {formatDate(o.lastChecked)}
             </p>
           </div>
         </li>
