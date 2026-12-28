@@ -96,7 +96,7 @@ export function ChatWidget() {
   return (
     <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 print:hidden">
       {open && (
-        <div className="welcome-in flex h-[min(34rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-violet-400/30 bg-white shadow-xl backdrop-blur-xl">
+        <div className="welcome-in flex h-[min(34rem,calc(100dvh-7rem))] w-[min(24rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-violet-400/30 bg-white shadow-xl">
           <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
             <div>
               <p className="font-display text-sm font-semibold text-slate-900">{tr("common.askHapi")}</p>
@@ -116,10 +116,10 @@ export function ChatWidget() {
 
           {!active ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center">
-              <p className="text-xs font-medium uppercase tracking-[0.3em] text-amber-700">{tr("common.premium")}</p>
+              <p className="text-sm font-semibold text-slate-600">{tr("common.premium")}</p>
               <p className="font-display text-lg font-semibold text-slate-900">{tr("chatWidget.yourOwnStudyAbroadAssistant")}</p>
               <p className="text-sm text-slate-600">{tr("chatWidget.askAnythingWhatYouCanApply")}</p>
-              <Link href="/premium" onClick={() => setOpen(false)} className="premium-btn relative overflow-hidden rounded-full px-5 py-2 text-sm font-semibold text-white">
+              <Link href="/premium" onClick={() => setOpen(false)} className="premium-btn relative overflow-hidden rounded-full px-5 py-2 text-sm font-semibold ">
                 <span className="relative">{tr("common.getPremium299Month")}</span>
               </Link>
             </div>
@@ -148,7 +148,7 @@ export function ChatWidget() {
                 {state === "thinking" && (
                   <div className="flex gap-1 px-1" aria-label={tr("chatWidget.thinking")}>
                     {[0, 1, 2].map((i) => (
-                      <span key={i} className="h-2 w-2 animate-bounce rounded-full bg-violet-300" style={{ animationDelay: `${i * 120}ms` }} />
+                      <span key={i} className="h-2 w-2 animate-bounce rounded-full bg-violet-300" />
                     ))}
                   </div>
                 )}

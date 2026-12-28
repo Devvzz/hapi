@@ -1,9 +1,8 @@
 "use client";
 
 import { tr } from "@/lib/i18n";
-import { useEffect, useMemo, useState } from "react";
-import { opportunities } from "@/lib/data";
-import { formatDay, daysUntil, formatDate, parseDeadline } from "@/lib/dates";
+import { useEffect, useState } from "react";
+import { formatDay, formatDate } from "@/lib/dates";
 import type { CheckResult, ResearchRun } from "@/lib/research";
 import { useNow } from "@/lib/storage";
 
@@ -40,28 +39,16 @@ export function WhatsChanged() {
       .catch(() => setRun(null));
   }, []);
 
-  const closingSoon = useMemo(() => {
-    if (!now) return [];
-    return opportunities
-      .map((o) => {
-        const d = parseDeadline(o.deadline);
-        return { o, days: d && d >= now ? daysUntil(d, now) : null };
-      })
-      .filter((x): x is { o: (typeof opportunities)[number]; days: number } => x.days !== null && x.days >= 0 && x.days <= 7)
-      .sort((a, b) => a.days - b.days);
-  }, [now]);
-
   const changes = run?.checked.filter((c) => c.change) ?? [];
   const confirmed = run?.checked.filter((c) => !c.change && c.status === "open") ?? [];
   const ranAt = run?.ranAt ? formatDay(new Date(run.ranAt), { day: "numeric", month: "short", year: "numeric" }) : null;
 
-  if (!run && closingSoon.length === 0) return null;
+  if (!run) return null;
   return (
     <section className="overflow-hidden rounded-[1.25rem] border border-slate-200 bg-panel">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-gradient-to-r from-violet-600/15 via-transparent to-cyan-500/10 px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-6 py-4">
         <div>
-          {run && <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300">{tr("whatsChanged.weeklyCheck")}</p>}
-          <h2 className="text-xl font-bold">{run ? tr("whatsChanged.whatChangedThisWeek") : tr("whatsChanged.closingInTheNext7Days")}</h2>
+          <h2 className="text-xl font-bold">{tr("whatsChanged.whatChangedThisWeek")}</h2>
         </div>
         {ranAt && (
           <span className="rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs text-slate-600">
@@ -71,7 +58,7 @@ export function WhatsChanged() {
       </div>
 
       <div className="space-y-6 p-6">
-        {run && (
+        {(
           <div className="grid grid-cols-3 gap-3">
             {[
               { n: run.checked.length, label: tr("whatsChanged.officialPagesReRead") },
@@ -79,17 +66,17 @@ export function WhatsChanged() {
               { n: now ? nextSaturday(now) : tr("dates.sat"), label: tr("whatsChanged.nextCheck") },
             ].map((s) => (
               <div key={s.label} className="rounded-xl border border-slate-200 bg-slate-100 px-4 py-3">
-                <p className="font-display text-2xl font-bold text-gradient">{s.n}</p>
+                <p className="font-display text-2xl font-bold">{s.n}</p>
                 <p className="text-xs text-slate-500">{s.label}</p>
               </div>
             ))}
           </div>
         )}
 
-        <div className={run ? "grid gap-6 lg:grid-cols-2" : ""}>
+        <div>
           {run && (
             <div className="space-y-3">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">{tr("whatsChanged.deadlinesConfirmed")}</h3>
+              <h3 className="text-sm font-semibold text-slate-900">{tr("whatsChanged.deadlinesConfirmed")}</h3>
               <ul className="space-y-2">
                 {changes.map((c) => (
                   <li key={c.id} className="flex items-start gap-3 rounded-xl border border-amber-300/30 bg-amber-50 px-3 py-2 text-sm">
@@ -110,40 +97,6 @@ export function WhatsChanged() {
                     <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">{formatDate(c.storedDeadline)}</span>
                   </li>
                 ))}
-              </ul>
-            </div>
-          )}
-
-          {closingSoon.length > 0 && (
-            <div className="space-y-3">
-              {run && <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-500">{tr("whatsChanged.closingInTheNext7Days")}</h3>}
-              <ul className={`grid gap-2 sm:grid-cols-2 ${run ? "lg:grid-cols-1 xl:grid-cols-2" : "lg:grid-cols-3"}`}>
-                {closingSoon.map(({ o, days }) => {
-                  const urgent = days <= 2;
-                  return (
-                    <li key={o.id}>
-                      <a
-                        href={o.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="glow-card flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-100 p-3"
-                      >
-                        <span
-                          className={`flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg border ${
- urgent ? "border-rose-400/50 bg-rose-500/10 text-rose-800" : "border-violet-400/40 bg-violet-500/10 text-violet-200"
- }`}
-                        >
-                          <span className="font-display text-lg font-bold leading-none">{days}</span>
-                          <span className="text-[9px] uppercase tracking-wider">{days === 1 ? tr("whatsChanged.day") : tr("whatsChanged.days")}</span>
-                        </span>
-                        <span className="min-w-0 text-sm">
-                          <span className="block truncate font-medium text-slate-900">{o.title}</span>
-                          <span className="block text-xs text-slate-500">{tr("whatsChanged.deadlineDate", { date: formatDate(o.deadline) })}</span>
-                        </span>
-                      </a>
-                    </li>
-                  );
-                })}
               </ul>
             </div>
           )}

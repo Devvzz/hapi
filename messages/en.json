@@ -3,8 +3,6 @@
     "joinAnyTime": "Join any time",
     "onlyWhatYouCanApplyTo": "Only what you can apply to",
     "opportunities": "Opportunities",
-    "programmes": "Programmes",
-    "bachelorWithRealFees": "with real fees",
     "universities": "Universities",
     "hapiInNumbers": "Hapi in numbers",
     "saving": "Saving…",
@@ -70,21 +68,10 @@
     "rulesFirstAiSecond": "Rules first, AI second",
     "codeDecidesWhoCanApplyWhat": "Code decides who can apply, what it costs and when it closes. The AI only explains and helps you write. It never invents a deadline or a price.",
     "yourNationalityAgeSchoolAndBudget": "Your nationality, age, school and budget filter everything first, so you are not shown chances that were never open to you.",
-    "checkedByHand": "each with its source link",
-    "officialPagesOnly": "official pages only",
-    "nationalityRules": "Nationality rules",
-    "readFromTheSource": "read from the source",
-    "ourStory": "Our story",
-    "builtByAStudent": "Built by a student,",
-    "forStudents": "for students.",
-    "hapiExistsBecauseTalentIsEverywhere": "Hapi exists because talent is everywhere, but information is not. It puts every chance a student can really apply to in one honest place, with the dates and the real cost.",
     "whyHapi": "Why Hapi",
-    "opportunitiesShouldNotDependOnWho": "Opportunities should not depend on <b>who you know</b>.",
     "hapiStartedAsMyOwnProblem": "Hapi started as my own problem. I wanted opportunities abroad but did not know where to look, and I could not pay for much. So I built a rough tool just for myself to find what fit me, mostly free of charge. It worked.",
     "thenFriendsStartedAskingForIt": "Then friends started asking for it. Most young people around me had never heard that chances like these existed. There are so many students with the will to grow who are simply lost, so I turned my tool into an app that anyone can use.",
-    "discoverApplyGrow": "Discover. Apply. <b>Grow.</b>",
     "whatMakesItDifferent": "What makes it different",
-    "fourPromises": "Four <b>promises</b>",
     "howItIsBuilt": "How it is built",
     "theDataWasResearchedBeforeThe": "The first data was researched before the build. In December 2026 AI agents added more from official sites; not all of it was checked by a person. The app was built in November 2026, solo, assisted by AI in coding. All code is open source on GitHub under the MIT license.",
     "yourData": "Your data",
@@ -93,13 +80,11 @@
     "reviewsAndCommentsShowYourFirst": "Reviews and comments show your first name only.",
     "forTheStatisticsPageHapiCounts": "For the statistics page, Hapi counts a few actions anonymously, never with your name, email or account. The full list is on the \"Privacy and rules\" page.",
     "paypalRunsInSandboxModeFor": "PayPal runs in sandbox mode for now: no real money moves.",
-    "madeBy": "Made by",
-    "devisHila": "Devis Hila",
-    "founderAndDeveloperNoTeamNo": "Founder and developer. No team, no investors, just the idea that every student deserves to see their options.",
     "findMyNextStep": "Find my next step",
     "sourceCodeOnGithub": "Source code on GitHub",
     "wholeCost": "The whole cost, in one plan",
-    "wholeCostText": "Tuition, tests, visa and fees in one table, with what is paid and what is still open. No surprise after you apply."
+    "wholeCostText": "Tuition, tests, visa and fees in one table, with what is paid and what is still open. No surprise after you apply.",
+    "numbersInOneLine": "Right now that is {opportunities} opportunities and {programmes} programmes at {universities} universities, with {confirmed} nationality rules read from the official pages."
   },
   "accountMenu": {
     "allChangesSaved": "All changes saved",
@@ -293,10 +278,6 @@
     "demoMode": "Demo mode",
     "demoModeAMadeUpSample": "Demo mode: a made-up sample student, and Premium is unlocked without PayPal. <link>Leave demo</link>"
   },
-  "departureBoard": {
-    "departures": "Departures",
-    "onTime": "On time"
-  },
   "detailLoading": {
     "loadingOpportunity": "Loading opportunity"
   },
@@ -318,21 +299,15 @@
     "checkYourselfMeansNotConfirmedYet": "“Check yourself” means not confirmed yet",
     "paypalRunsInSandboxModeNo": "PayPal runs in sandbox mode, no real money moves",
     "builtByAStudentForStudents": "Built by a student, for students.",
-    "discoverApplyGrow": "Discover<b>.</b> Apply<b2>.</b2> Grow<b3>.</b3>",
     "footer": "Footer"
   },
   "homeContent": {
-    "costToUse": "Cost to use",
-    "freeNoAds": "free, no ads",
-    "builtByAStudentForStudents": "Built by a student, for students",
     "yourNextStep": "Your next",
     "abroad": "step",
-    "mostStudentsMissTheirChancesNot": "Most students miss their chances not because they are not good enough, but because the information is lost across hundreds of sites. Hapi shows what you can really apply to, what it costs, and who can help pay.",
-    "discover": "Discover<b>.</b>",
-    "apply": "Apply<b>.</b>",
-    "grow": "Grow<b>.</b>",
-    "inCountries": "in {countries} countries",
-    "hackathonsSchoolsScholarships": "hackathons, schools, scholarships"
+    "myOwnProblem": "I wanted opportunities abroad but did not know where to look, and I could not pay for much. So I built a tool for myself. Now anyone can use it: it shows what you can really apply to, until when, and what it costs.",
+    "signedDevis": "Devis Hila, student in Shkodër.",
+    "readTheStory": "How it started",
+    "whatIsInside": "In Hapi right now: {opportunities} opportunities and {programmes} study programmes at {universities} universities in {countries} countries. Every one links to the page its facts come from."
   },
   "homeStart": {
     "nameStartWithYourProfile": "{name}, start with your profile",
@@ -342,7 +317,6 @@
     "nameWhatAreYouLookingFor": "{name}, what are you looking for?",
     "editProfile": "edit profile",
     "bachelorProgrammesYouCanApplyTo": "Programmes you can apply to, the fee you would pay, entry tests and scholarships.",
-    "exploreUniversities": "Explore universities",
     "hackathonsCompetitionsExchangesInternshipsCertificatesAnd": "Hackathons, competitions, exchanges, internships, certificates and events you can join.",
     "exploreOpportunities": "Explore opportunities",
     "thenPlanTheMoneyInYour": "Then plan the money in your <link>cost plan</link> and keep every date in your <link2>calendar</link2>"
@@ -440,7 +414,6 @@
     "inCalendar": "In calendar",
     "costInPlan": "Cost in plan",
     "addCostToMyPlan": "Add cost to my plan",
-    "reviewsDetails": "Reviews & details →",
     "showMore": "Show more",
     "showingEverythingIncludingOnesThatDo": "Showing everything, including ones that do not apply to you.",
     "hiddenMoreDoNotApplyTo": "{hidden} more do not apply to you: not open to you, above your budget or closed.",
@@ -475,7 +448,6 @@
     "inYourCalendar": "In your calendar",
     "forYou": "For you",
     "fromTheOfficialPageEvidence": "From the official page: “{evidence}”",
-    "fromStudentsWhoTookPart": "From students who took part",
     "reviewsByYear": "Reviews <b>by year</b>",
     "tookPartBeforeLogInTo": "Took part before? Log in to rate it and tell the next students what it was really like.",
     "noReviewsYetIfYouTook": "No reviews yet. If you took part in an earlier year, be the first to share how it went.",
@@ -487,7 +459,6 @@
     "postReview": "Post review",
     "thanksYourReviewIsLive": "Thanks! Your review is live.",
     "shownWithYourFirstNameAt": "Shown with your first name. At least 10 characters.",
-    "askAndAnswer": "Ask and answer",
     "questionsComments": "Questions <b>& comments</b>",
     "askSomethingOrShareATip": "Ask something or share a tip…",
     "post": "Post",
@@ -824,24 +795,12 @@
     "passed": "passed",
     "nothingMatches": "Nothing matches these filters. Try fewer filters or another search word."
   },
-  "welcomeAside": {
-    "checkedAgainstYourPassportAgeAnd": "Checked against your passport, age and school.",
-    "thePriceYouWouldReallyPay": "The price you would really pay",
-    "feesForYourNationalityWithThe": "Fees for your nationality, with the official source.",
-    "everyChanceAbroadInOneHonest": "Every chance for you, in one <b>honest</b> place.",
-    "builtByAStudentForStudents": "Built by a student, for students. Free, no ads.",
-    "opportunities": "opportunities",
-    "programmes": "programmes",
-    "countries": "countries",
-    "wholeCostText": "Tuition, tests, visa and fees in one table."
-  },
   "welcome": {
     "studyAtAUniversity": "Study at a university",
     "bachelorProgrammesFeesEntryTestsScholarships": "Programmes, fees, entry tests, scholarships",
     "hackathonsCompetitionsExchangesInternships": "Hackathons, competitions, exchanges, internships",
     "both": "Both",
     "showMeEverything": "Show me everything",
-    "yourNextStepAbroad": "Your next step",
     "welcomeToHapi": "Welcome to <b>hapi</b>",
     "letsStartWithYourFirstName": "Let's start with your first name.",
     "continue": "Continue",
@@ -863,7 +822,6 @@
     "closed": "Closed",
     "newEdition": "New edition",
     "pageNotReachable": "Page not reachable",
-    "weeklyCheck": "Weekly check",
     "whatChangedThisWeek": "What changed this week",
     "lastCheck": "Last check",
     "officialPagesReRead": "official pages re-read",
@@ -873,10 +831,7 @@
     "deadlinesConfirmed": "Deadlines confirmed",
     "source": "source",
     "nowDateWasDate2": "now {date}, was {date2}",
-    "closingInTheNext7Days": "Closing in the next 7 days",
-    "day": "day",
-    "days": "days",
-    "deadlineDate": "Deadline {date}"
+    "closingInTheNext7Days": "Closing in the next 7 days"
   },
   "calendar": {
     "paymentDue": "Payment due",
@@ -1153,32 +1108,25 @@
     "Paid work": "Paid work"
   },
   "pages": {
-    "calendarKicker": "Never miss a date",
     "calendarTitle": "Your",
     "calendarHighlight": "calendar",
     "calendarSubtitle": "Deadlines for what you added, programmes you starred and payments from your plan. Export it to your phone with reminders two weeks, three days and one day before each deadline.",
-    "cvKicker": "Premium · Europass",
     "cvTitle": "Your",
     "cvHighlight": "CV",
     "cvSubtitle": "In the structure of the EU’s Europass CV, the format many universities, scholarships and employers in Europe expect.",
-    "opportunitiesKicker": "Discover",
     "opportunitiesTitle": "Opportunities",
     "opportunitiesHighlight": "you can join",
     "opportunitiesSubtitle": "Hackathons, competitions, exchanges, internships, certificates and events, each with its source link and every known date. Only what you can apply to is shown first.",
     "opportunitiesWhat": "opportunities",
-    "planKicker": "Plan the way there",
     "planTitle": "Your",
     "planHighlight": "plan",
     "planSubtitle": "Every step from language certificate to your first day, then every cost in one table.",
-    "premiumKicker": "Hapi Premium",
     "premiumTitle": "Go",
     "premiumHighlight": "further",
     "premiumSubtitle": "A chat assistant, a weekly AI coach, a Europass CV builder and your deadline calendar for €2.99 a month, paid with PayPal. The free parts of Hapi stay free.",
-    "profileKicker": "About you",
     "profileTitle": "Your",
     "profileHighlight": "profile",
     "profileSubtitle": "Hapi checks every opportunity and university against this. It stays in your browser, or in your account if you have one.",
-    "universitiesKicker": "Study near home or abroad",
     "universitiesTitle": "Universities",
     "universitiesHighlight": "that fit you",
     "universitiesSubtitle": "Every programme with the fee you would pay, entry test, application fee and dates. Rules check language and budget first; the AI only explains.",
@@ -1228,7 +1176,6 @@
   "privacy": {
     "aiQuestion": "This uses AI. Hapi sends what the answer needs (for example your profile, your saved items or the text you typed) to Google Gemini. Is that OK?",
     "link": "Privacy and rules",
-    "kicker": "Your data",
     "title": "Privacy and",
     "highlight": "rules",
     "subtitle": "What Hapi saves, who receives it, how to delete it, and how we treat each other.",
@@ -1294,7 +1241,6 @@
     "ok": "OK"
   },
   "submit": {
-    "kicker": "For companies, universities and students",
     "heroTitle": "Add an",
     "heroHighlight": "opportunity",
     "subtitle": "Do you offer an internship, a scholarship, an event or a degree? Tell students about it here. It is free.",
@@ -1334,5 +1280,12 @@
     "privacy": "Only what you write here is saved, with the language and the time. No account needed.",
     "cta": "Do you know an opportunity that is missing? <link>Add it here</link>.",
     "footer": "Add an opportunity"
+  },
+  "closingSoon": {
+    "showAll": "Show all {count}"
+  },
+  "notFound": {
+    "title": "This page is not here",
+    "text": "The link may be old, or the opportunity was taken out because it closed."
   }
 }

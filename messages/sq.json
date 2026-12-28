@@ -3,8 +3,6 @@
     "joinAnyTime": "Bashkohu kur të duash",
     "onlyWhatYouCanApplyTo": "Vetëm aty ku mund të aplikosh",
     "opportunities": "Mundësi",
-    "programmes": "Programe",
-    "bachelorWithRealFees": "me tarifa reale",
     "universities": "Universitete",
     "hapiInNumbers": "Hapi në shifra",
     "saving": "Po ruhet…",
@@ -70,21 +68,10 @@
     "rulesFirstAiSecond": "Së pari rregullat, pastaj AI",
     "codeDecidesWhoCanApplyWhat": "Kodi vendos kush mund të aplikojë, sa kushton dhe kur mbyllet. AI vetëm shpjegon dhe të ndihmon të shkruash. Nuk shpik kurrë një afat apo një çmim.",
     "yourNationalityAgeSchoolAndBudget": "Shtetësia, mosha, shkolla dhe buxheti yt filtrojnë gjithçka që në fillim, kështu nuk të shfaqen mundësi ku nuk mund të aplikoje kurrë.",
-    "checkedByHand": "secila me lidhjen e burimit",
-    "officialPagesOnly": "vetëm faqe zyrtare",
-    "nationalityRules": "Rregulla shtetësie",
-    "readFromTheSource": "të lexuara nga burimi",
-    "ourStory": "Historia jonë",
-    "builtByAStudent": "Krijuar nga një nxënës,",
-    "forStudents": "për nxënës e studentë.",
-    "hapiExistsBecauseTalentIsEverywhere": "Hapi ekziston sepse talenti është kudo, por informacioni jo. Ai mbledh në një vend të ndershëm çdo mundësi ku një student mund të aplikojë vërtet, me datat dhe koston reale.",
     "whyHapi": "Pse Hapi",
-    "opportunitiesShouldNotDependOnWho": "Mundësitë nuk duhet të varen nga <b>kë njeh</b>.",
     "hapiStartedAsMyOwnProblem": "Hapi nisi si problemi im. Doja mundësi jashtë vendit, por nuk dija ku të kërkoja dhe nuk mund të paguaja shumë. Prandaj ndërtova një mjet të thjeshtë vetëm për vete, për të gjetur çfarë më përshtatej, kryesisht falas. Dhe funksionoi.",
     "thenFriendsStartedAskingForIt": "Pastaj miqtë filluan të ma kërkonin. Shumica e të rinjve rreth meje nuk kishin dëgjuar kurrë që ekzistojnë mundësi të tilla. Ka shumë nxënës e studentë me dëshirë për t'u rritur që thjesht janë të humbur, prandaj e ktheva mjetin tim në një aplikacion që mund ta përdorë kushdo.",
-    "discoverApplyGrow": "Zbulo. Apliko. <b>Rritu.</b>",
     "whatMakesItDifferent": "Çfarë e bën ndryshe",
-    "fourPromises": "Katër <b>premtime</b>",
     "howItIsBuilt": "Si është ndërtuar",
     "theDataWasResearchedBeforeThe": "Të dhënat e para u mblodhën para ndërtimit. Në dhjetor 2026 agjentë AI shtuan të tjera nga faqet zyrtare; jo të gjitha u kontrolluan nga një njeri. Aplikacioni u ndërtua në nëntor 2026, nga një person i vetëm, me ndihmën e AI në kodim. I gjithë kodi është i hapur në GitHub me licencën MIT.",
     "yourData": "Të dhënat e tua",
@@ -93,13 +80,11 @@
     "reviewsAndCommentsShowYourFirst": "Vlerësimet dhe komentet shfaqin vetëm emrin tënd, pa mbiemër.",
     "forTheStatisticsPageHapiCounts": "Për faqen e statistikave, Hapi numëron disa veprime në mënyrë anonime, kurrë me emrin, emailin ose llogarinë tënde. Lista e plotë është te faqja \"Privatësia dhe rregullat\".",
     "paypalRunsInSandboxModeFor": "PayPal punon për momentin në modalitetin e testimit (sandbox): nuk lëvizin para të vërteta.",
-    "madeBy": "Krijuar nga",
-    "devisHila": "Devis Hila",
-    "founderAndDeveloperNoTeamNo": "Themelues dhe zhvillues. Pa ekip, pa investitorë, vetëm me idenë që çdo student meriton t'i shohë mundësitë e veta.",
     "findMyNextStep": "Gjej hapin tim të radhës",
     "sourceCodeOnGithub": "Kodi burimor në GitHub",
     "wholeCost": "E gjithë kostoja, në një plan",
-    "wholeCostText": "Tarifat, testet, viza dhe pagesat në një tabelë, me çfarë është paguar dhe çfarë mbetet. Pa surpriza pasi aplikon."
+    "wholeCostText": "Tarifat, testet, viza dhe pagesat në një tabelë, me çfarë është paguar dhe çfarë mbetet. Pa surpriza pasi aplikon.",
+    "numbersInOneLine": "Tani janë {opportunities} mundësi dhe {programmes} programe në {universities} universitete, me {confirmed} rregulla shtetësie të lexuara nga faqet zyrtare."
   },
   "accountMenu": {
     "allChangesSaved": "Të gjitha ndryshimet u ruajtën",
@@ -293,10 +278,6 @@
     "demoMode": "Modaliteti demo",
     "demoModeAMadeUpSample": "Modaliteti demo: një student shembull i shpikur, dhe Premium është i hapur pa PayPal. <link>Dil nga demo</link>"
   },
-  "departureBoard": {
-    "departures": "Nisjet",
-    "onTime": "Në orar"
-  },
   "detailLoading": {
     "loadingOpportunity": "Po ngarkohet mundësia"
   },
@@ -318,21 +299,15 @@
     "checkYourselfMeansNotConfirmedYet": "“Kontrolloje vetë” do të thotë ende e pakonfirmuar",
     "paypalRunsInSandboxModeNo": "PayPal është në modalitet testimi, nuk lëvizin para të vërteta",
     "builtByAStudentForStudents": "Krijuar nga një nxënës, për nxënës e studentë.",
-    "discoverApplyGrow": "Zbulo<b>.</b> Apliko<b2>.</b2> Rritu<b3>.</b3>",
     "footer": "Fundi i faqes"
   },
   "homeContent": {
-    "costToUse": "Kostoja",
-    "freeNoAds": "falas, pa reklama",
-    "builtByAStudentForStudents": "Krijuar nga një nxënës, për nxënës e studentë",
     "yourNextStep": "Hapi yt",
     "abroad": "i radhës",
-    "mostStudentsMissTheirChancesNot": "Shumica e nxënësve dhe studentëve i humbin mundësitë jo sepse nuk janë mjaft të mirë, por sepse informacioni është i shpërndarë në qindra faqe. Hapi të tregon ku mund të aplikosh vërtet, sa kushton dhe kush mund të ndihmojë me pagesën.",
-    "discover": "Zbulo<b>.</b>",
-    "apply": "Apliko<b>.</b>",
-    "grow": "Rritu<b>.</b>",
-    "inCountries": "në {countries} shtete",
-    "hackathonsSchoolsScholarships": "hackathone, shkolla, bursa"
+    "myOwnProblem": "Doja mundësi jashtë vendit, por nuk dija ku t'i kërkoja dhe nuk mund të paguaja shumë. Prandaj ndërtova një mjet për vete. Tani mund ta përdorë kushdo: të tregon ku mund të aplikosh vërtet, deri kur dhe sa kushton.",
+    "signedDevis": "Devis Hila, nxënës në Shkodër.",
+    "readTheStory": "Si nisi",
+    "whatIsInside": "Tani në Hapi: {opportunities} mundësi dhe {programmes} programe studimi në {universities} universitete të {countries} shteteve. Secila ka lidhjen e faqes nga vijnë të dhënat."
   },
   "homeStart": {
     "nameStartWithYourProfile": "{name}, fillo me profilin tënd",
@@ -342,7 +317,6 @@
     "nameWhatAreYouLookingFor": "{name}, çfarë po kërkon?",
     "editProfile": "ndrysho profilin",
     "bachelorProgrammesYouCanApplyTo": "Programe ku mund të aplikosh, tarifa që do të paguaje, provimet e pranimit dhe bursat.",
-    "exploreUniversities": "Shiko universitetet",
     "hackathonsCompetitionsExchangesInternshipsCertificatesAnd": "Hackathone, gara, shkëmbime, praktika, certifikata dhe aktivitete ku mund të marrësh pjesë.",
     "exploreOpportunities": "Shiko mundësitë",
     "thenPlanTheMoneyInYour": "Pastaj planifiko paratë në <link>planin e kostove</link> dhe mbaji të gjitha datat në <link2>kalendar</link2>"
@@ -440,7 +414,6 @@
     "inCalendar": "Në kalendar",
     "costInPlan": "Kostoja në plan",
     "addCostToMyPlan": "Shto koston në planin tim",
-    "reviewsDetails": "Vlerësime dhe detaje →",
     "showMore": "Shfaq më shumë",
     "showingEverythingIncludingOnesThatDo": "Po shfaqen të gjitha, edhe ato që nuk vlejnë për ty.",
     "hiddenMoreDoNotApplyTo": "{hidden} të tjera nuk vlejnë për ty: nuk mund të aplikosh, janë mbi buxhetin tënd ose janë mbyllur.",
@@ -475,7 +448,6 @@
     "inYourCalendar": "Në kalendarin tënd",
     "forYou": "Për ty",
     "fromTheOfficialPageEvidence": "Nga faqja zyrtare: “{evidence}”",
-    "fromStudentsWhoTookPart": "Nga studentë që morën pjesë",
     "reviewsByYear": "Vlerësime <b>sipas viteve</b>",
     "tookPartBeforeLogInTo": "Ke marrë pjesë më parë? Hyr për ta vlerësuar dhe tregoju të tjerëve si ishte vërtet.",
     "noReviewsYetIfYouTook": "Ende pa vlerësime. Nëse ke marrë pjesë një vit më parë, trego i pari si shkoi.",
@@ -487,7 +459,6 @@
     "postReview": "Publiko vlerësimin",
     "thanksYourReviewIsLive": "Faleminderit! Vlerësimi yt u publikua.",
     "shownWithYourFirstNameAt": "Shfaqet me emrin tënd, pa mbiemër. Të paktën 10 karaktere.",
-    "askAndAnswer": "Pyet dhe përgjigju",
     "questionsComments": "Pyetje <b>dhe komente</b>",
     "askSomethingOrShareATip": "Pyet diçka ose jep një këshillë…",
     "post": "Publiko",
@@ -824,24 +795,12 @@
     "passed": "kaloi",
     "nothingMatches": "Asgjë nuk përputhet me këta filtra. Provo më pak filtra ose një fjalë tjetër."
   },
-  "welcomeAside": {
-    "checkedAgainstYourPassportAgeAnd": "Kontrolluar sipas pasaportës, moshës dhe shkollës sate.",
-    "thePriceYouWouldReallyPay": "Çmimi që do të paguaje vërtet",
-    "feesForYourNationalityWithThe": "Tarifat për shtetësinë tënde, me burimin zyrtar.",
-    "everyChanceAbroadInOneHonest": "Çdo mundësi për ty, në një vend të <b>ndershëm</b>.",
-    "builtByAStudentForStudents": "Krijuar nga një nxënës, për nxënës e studentë. Falas, pa reklama.",
-    "opportunities": "mundësi",
-    "programmes": "programe",
-    "countries": "shtete",
-    "wholeCostText": "Tarifat, testet, viza dhe pagesat në një tabelë."
-  },
   "welcome": {
     "studyAtAUniversity": "Të studioj në universitet",
     "bachelorProgrammesFeesEntryTestsScholarships": "Programe, tarifa, provime pranimi, bursa",
     "hackathonsCompetitionsExchangesInternships": "Hackathone, gara, shkëmbime, praktika",
     "both": "Të dyja",
     "showMeEverything": "Më trego gjithçka",
-    "yourNextStepAbroad": "Hapi yt i radhës",
     "welcomeToHapi": "Mirë se erdhe në <b>hapi</b>",
     "letsStartWithYourFirstName": "Le të fillojmë me emrin tënd.",
     "continue": "Vazhdo",
@@ -863,7 +822,6 @@
     "closed": "U mbyll",
     "newEdition": "Edicion i ri",
     "pageNotReachable": "Faqja nuk hapet",
-    "weeklyCheck": "Kontrolli javor",
     "whatChangedThisWeek": "Çfarë ndryshoi këtë javë",
     "lastCheck": "Kontrolli i fundit",
     "officialPagesReRead": "faqe zyrtare të rilexuara",
@@ -873,10 +831,7 @@
     "deadlinesConfirmed": "Afate të konfirmuara",
     "source": "burimi",
     "nowDateWasDate2": "tani {date}, ishte {date2}",
-    "closingInTheNext7Days": "Mbyllen në 7 ditët e ardhshme",
-    "day": "ditë",
-    "days": "ditë",
-    "deadlineDate": "Afati {date}"
+    "closingInTheNext7Days": "Mbyllen në 7 ditët e ardhshme"
   },
   "calendar": {
     "paymentDue": "Afati i pagesës",
@@ -1153,32 +1108,25 @@
     "Paid work": "Punë me pagesë"
   },
   "pages": {
-    "calendarKicker": "Mos humb asnjë datë",
     "calendarTitle": "Kalendari",
     "calendarHighlight": "yt",
     "calendarSubtitle": "Afatet e atyre që ke shtuar, programet që ke shënuar dhe pagesat nga plani yt. Eksportoje në telefon me kujtesa dy javë, tri ditë dhe një ditë para çdo afati.",
-    "cvKicker": "Premium · Europass",
     "cvTitle": "CV-ja",
     "cvHighlight": "jote",
     "cvSubtitle": "Me strukturën e CV-së Europass të BE-së, formatin që presin shumë universitete, bursa dhe punëdhënës në Evropë.",
-    "opportunitiesKicker": "Zbulo",
     "opportunitiesTitle": "Mundësi",
     "opportunitiesHighlight": "ku merr pjesë ti",
     "opportunitiesSubtitle": "Hackathone, gara, shkëmbime, praktika, certifikata dhe aktivitete, secila me lidhjen e burimit dhe çdo datë të njohur. Së pari shfaqen vetëm ato ku mund të aplikosh.",
     "opportunitiesWhat": "mundësitë",
-    "planKicker": "Planifiko rrugën",
     "planTitle": "Plani",
     "planHighlight": "yt",
     "planSubtitle": "Çdo hap nga certifikata e gjuhës deri në ditën e parë, pastaj çdo kosto në një tabelë.",
-    "premiumKicker": "Hapi Premium",
     "premiumTitle": "Shko",
     "premiumHighlight": "më tej",
     "premiumSubtitle": "Një asistent bisede, një trajner javor me AI, krijuesi i CV-së Europass dhe kalendari i afateve për €2.99 në muaj, me PayPal. Pjesët falas të Hapit mbeten falas.",
-    "profileKicker": "Rreth teje",
     "profileTitle": "Profili",
     "profileHighlight": "yt",
     "profileSubtitle": "Hapi e kontrollon çdo mundësi dhe universitet sipas këtij profili. Ai mbetet në shfletuesin tënd, ose në llogarinë tënde nëse ke një.",
-    "universitiesKicker": "Studime afër shtëpisë ose jashtë",
     "universitiesTitle": "Universitete",
     "universitiesHighlight": "që të përshtaten",
     "universitiesSubtitle": "Çdo program me tarifën që do të paguaje, provimin e pranimit, tarifën e aplikimit dhe datat. Rregullat kontrollojnë së pari gjuhën dhe buxhetin; AI vetëm shpjegon.",
@@ -1228,7 +1176,6 @@
   "privacy": {
     "aiQuestion": "Kjo përdor AI. Hapi i dërgon Google Gemini atë që i duhet përgjigjes (për shembull profilin, gjërat e ruajtura ose tekstin që shkrove). Je dakord?",
     "link": "Privatësia dhe rregullat",
-    "kicker": "Të dhënat e tua",
     "title": "Privatësia dhe",
     "highlight": "rregullat",
     "subtitle": "Çfarë ruan Hapi, kush e merr, si fshihet dhe si sillemi me njëri-tjetrin.",
@@ -1294,7 +1241,6 @@
     "ok": "Në rregull"
   },
   "submit": {
-    "kicker": "Për kompani, universitete dhe studentë",
     "heroTitle": "Shto një",
     "heroHighlight": "mundësi",
     "subtitle": "Ofron një praktikë, një bursë, një aktivitet ose një program studimi? Tregoju studentëve këtu. Është falas.",
@@ -1334,5 +1280,12 @@
     "privacy": "Ruhet vetëm ajo që shkruan këtu, bashkë me gjuhën dhe kohën. Nuk duhet llogari.",
     "cta": "Di një mundësi që mungon? <link>Shtoje këtu</link>.",
     "footer": "Shto një mundësi"
+  },
+  "closingSoon": {
+    "showAll": "Shfaqi të gjitha ({count})"
+  },
+  "notFound": {
+    "title": "Kjo faqe nuk ekziston",
+    "text": "Lidhja mund të jetë e vjetër, ose mundësia u hoq sepse u mbyll."
   }
 }

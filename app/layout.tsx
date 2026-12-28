@@ -1,11 +1,10 @@
 import { AskDialog } from "@/components/ask-dialog";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Sora } from "next/font/google";
+import { Overpass, Overpass_Mono } from "next/font/google";
 import { Suspense } from "react";
 import { AccountProvider } from "@/components/account-provider";
 import { ChatWidget } from "@/components/chat-widget";
 import { UsageCounter } from "@/components/usage-counter";
-import { Ambient } from "@/components/ambient";
 import { DemoBanner } from "@/components/demo-banner";
 import { FeedbackButton } from "@/components/feedback-button";
 import { Footer } from "@/components/footer";
@@ -15,9 +14,9 @@ import { PhoneBridge } from "@/components/phone-bridge";
 import { Welcome } from "@/components/welcome";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const sora = Sora({ variable: "--font-sora", subsets: ["latin"], weight: ["400", "600", "700", "800"] });
+// Overpass is drawn after the lettering on road signs, which suits a page about finding the way.
+const overpass = Overpass({ variable: "--font-overpass", subsets: ["latin", "latin-ext"] });
+const overpassMono = Overpass_Mono({ variable: "--font-overpass-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Hapi – your next step",
@@ -28,13 +27,12 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "Hapi", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#f7f5f0" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${sora.variable} h-full antialiased`}>
+    <html lang="en" className={`${overpass.variable} ${overpassMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col text-slate-900 print:bg-white">
-        <Ambient />
         <AccountProvider>
         <LangRoot>
         <Suspense fallback={null}>

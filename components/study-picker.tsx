@@ -37,8 +37,8 @@ export function StudyPicker({ profile, onChange, startOpen = false }: { profile:
   return (
     <div className="space-y-3 rounded-2xl border border-slate-200 bg-panel p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300">{tr("studyPicker.whatDoYouWantToStudy")}</p>
-        <div className="flex rounded-full border border-slate-200 bg-white p-0.5 text-sm" role="group" aria-label={tr("studyPicker.degree")}>
+        <p className="text-sm font-semibold text-slate-900">{tr("studyPicker.whatDoYouWantToStudy")}</p>
+        <div className="flex rounded-lg border border-slate-200 bg-white p-0.5 text-sm" role="group" aria-label={tr("studyPicker.degree")}>
           {(["bachelor", "master"] as const).map((d) => (
             <button type="button" key={d} onClick={() => set({ degree: d })} aria-pressed={degree === d} className={`rounded-full px-3 py-1 ${degree === d ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"}`}>
               {d === "bachelor" ? tr("common.bachelor") : tr("studyPicker.master")}

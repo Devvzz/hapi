@@ -45,7 +45,7 @@ export function ProfilePass() {
 
   return (
     <aside className="lg:sticky lg:top-24" aria-label={tr("profilePass.yourProfileAtAGlance")}>
-      <div className="overflow-hidden rounded-2xl border border-[#e4e0d7] bg-white shadow-[0_18px_40px_-20px_rgba(14,27,46,0.35)]">
+      <div className="overflow-hidden rounded-2xl border border-[#d8dee8] bg-white shadow-[0_2px_0_#d8dee8]">
         <div className="flex items-center justify-between bg-[#1f5eff] px-5 py-3 text-white">
           <span className="text-xs font-bold uppercase tracking-[0.2em]">{tr("profilePass.hapiPass")}</span>
           <span className="text-xs font-semibold text-white">{tr("common.student")}</span>
@@ -65,11 +65,11 @@ export function ProfilePass() {
           </div>
           <Field label={tr("common.languages")} value={langs} />
         </div>
-        <div className="relative border-t-2 border-dashed border-[#e4e0d7]">
-          <span className="absolute -left-2 -top-2 h-4 w-4 rounded-full border border-[#e4e0d7] bg-[#f7f5f0]" />
-          <span className="absolute -right-2 -top-2 h-4 w-4 rounded-full border border-[#e4e0d7] bg-[#f7f5f0]" />
+        <div className="relative border-t-2 border-dashed border-[#d8dee8]">
+          <span className="absolute -left-2 -top-2 h-4 w-4 rounded-full border border-[#d8dee8] bg-[#ffffff]" />
+          <span className="absolute -right-2 -top-2 h-4 w-4 rounded-full border border-[#d8dee8] bg-[#ffffff]" />
         </div>
-        <div className="grid grid-cols-2 divide-x divide-[#e4e0d7]">
+        <div className="grid grid-cols-2 divide-x divide-[#d8dee8]">
           <Link href="/universities" className="group p-4 text-center transition hover:bg-[#f2f5ff]">
             <p className="font-display text-3xl font-extrabold text-[#1f5eff]">{counts ? counts.progs : "…"}</p>
             <p className="text-xs text-[#4a5161] group-hover:text-[#0e1b2e]">{tr("profilePass.programmesOpenToYou")}</p>

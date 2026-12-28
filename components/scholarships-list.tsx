@@ -68,7 +68,7 @@ export function ScholarshipsList({ countries }: { countries: string[] }) {
             <li key={o.id} className="space-y-1 rounded-xl border border-slate-200 bg-panel p-4 text-sm shadow-sm">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <p className="text-xs uppercase tracking-wide text-slate-500">{o.provider}</p>
+                  <p className="text-sm text-slate-600">{o.provider}</p>
                   <h3 className="font-semibold">{o.title}</h3>
                 </div>
                 <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${VERDICT[m.verdict]}`}>{VERDICT_TEXT[m.verdict]}</span>

@@ -6,7 +6,7 @@ export default function CvPage() {
   return (
     <div className="space-y-6">
       <div className="print:hidden">
-        <PageHero kicker={<T k="pages.cvKicker" />} title={<T k="pages.cvTitle" />} highlight={<T k="pages.cvHighlight" />} subtitle={<T k="pages.cvSubtitle" />} />
+        <PageHero title={<T k="pages.cvTitle" />} highlight={<T k="pages.cvHighlight" />} subtitle={<T k="pages.cvSubtitle" />} />
       </div>
       <CvBuilder />
     </div>

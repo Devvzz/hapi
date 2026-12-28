@@ -44,7 +44,7 @@ export function CalendarView() {
     return (
       <div className="relative mx-auto max-w-xl overflow-hidden rounded-2xl border border-violet-400/30 bg-panel p-8 text-center ">
         <div className="relative space-y-4">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-amber-700">{tr("common.premium")}</p>
+          <p className="text-sm font-semibold text-slate-600">{tr("common.premium")}</p>
           <h2 className="text-2xl font-bold">{tr("calendarView.yourCalendarIsPartOfHapi")}</h2>
           <p className="text-slate-600">
             {tr("calendarView.everyDeadlineYouSavedEveryProgramme")}
@@ -57,7 +57,7 @@ export function CalendarView() {
           {storeApp() ? (
             <p className="text-sm text-slate-600">{tr("storeApp.notSoldHere")}</p>
           ) : (
-            <Link href="/premium" className="premium-btn relative inline-flex items-center gap-2 overflow-hidden rounded-full px-6 py-2.5 text-sm font-semibold text-white">
+            <Link href="/premium" className="premium-btn relative inline-flex items-center gap-2 overflow-hidden rounded-full px-6 py-2.5 text-sm font-semibold ">
               <span className="relative">{tr("common.getPremium299Month")}</span>
             </Link>
           )}

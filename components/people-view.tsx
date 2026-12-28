@@ -50,11 +50,11 @@ export function PeopleView({ id }: { id: string }) {
           {profile.display_name.charAt(0).toUpperCase()}
         </span>
         <div className="relative space-y-1">
-          <p className="welcome-in text-xs font-medium uppercase tracking-[0.3em] text-violet-300">{mine ? tr("peopleView.yourPublicProfile") : tr("peopleView.studentOnHapi")}</p>
-          <h1 className="welcome-in text-4xl font-extrabold tracking-tight sm:text-5xl" style={{ animationDelay: "80ms" }}>
+          <p className="welcome-in text-sm font-semibold text-slate-900">{mine ? tr("peopleView.yourPublicProfile") : tr("peopleView.studentOnHapi")}</p>
+          <h1 className="welcome-in text-4xl font-extrabold tracking-tight sm:text-5xl">
             {capitalizeName(profile.display_name)}
           </h1>
-          <p className="welcome-in text-sm text-slate-500" style={{ animationDelay: "160ms" }}>
+          <p className="welcome-in text-sm text-slate-500">
             {tr("peopleView.joinedTimeagoCountLikedCount2Extra", { timeAgo: timeAgo(profile.created_at), count: liked.length, count2: reviews.length, extra: reviews.length === 1 ? tr("common.review") : tr("common.reviews") })}
           </p>
           <SafetyButtons kind="profile" targetId={id} userId={id} name={capitalizeName(profile.display_name)} text={profile.display_name} />
@@ -69,10 +69,10 @@ export function PeopleView({ id }: { id: string }) {
           <p className="text-sm text-slate-500">{tr("peopleView.nothingLikedYet")}</p>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {liked.map((o, i) => (
-              <li key={o.id} className="welcome-in" style={{ animationDelay: `${i * 40}ms` }}>
+            {liked.map((o) => (
+              <li key={o.id} className="welcome-in">
                 <Link href={`/opportunities/${o.id}`} className="glow-card block rounded-2xl border border-slate-200 bg-panel p-4">
-                  <p className="text-xs uppercase tracking-wider text-slate-500">{typeLabel(o.type)}</p>
+                  <p className="text-sm text-slate-600">{typeLabel(o.type)}</p>
                   <p className="font-medium text-slate-900">{o.title}</p>
                 </Link>
               </li>

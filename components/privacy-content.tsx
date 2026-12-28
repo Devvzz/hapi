@@ -21,7 +21,7 @@ const SECTIONS: { id: string; title: Key; items: Key[] }[] = [
 export function PrivacyContent() {
   return (
     <div className="space-y-8">
-      <PageHero kicker={tr("privacy.kicker")} title={tr("privacy.title")} highlight={tr("privacy.highlight")} subtitle={tr("privacy.subtitle")} />
+      <PageHero title={tr("privacy.title")} highlight={tr("privacy.highlight")} subtitle={tr("privacy.subtitle")} />
       {SECTIONS.map((s) => (
         <Fragment key={s.id}>
         <section id={s.id} className="scroll-mt-28 space-y-3 rounded-2xl border border-slate-200 bg-panel p-6">

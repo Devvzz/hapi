@@ -45,7 +45,7 @@ export function AccountMenu() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-11 z-50 w-72 space-y-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm shadow-xl backdrop-blur-xl">
+        <div className="absolute right-0 top-11 z-50 w-72 space-y-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm shadow-xl">
           <div>
             <p className="font-display font-semibold text-slate-900">{user.name || tr("accountMenu.yourAccount")}</p>
             <p className="text-xs text-slate-500">{account.email ?? tr("accountMenu.savedOnThisDeviceOnly")}</p>

@@ -5,23 +5,23 @@ import { useState, type ReactNode, type SVGProps } from "react";
 import { useAccount } from "./account-provider";
 import { AuthForm } from "./auth-form";
 
-// Page header in the style of the welcome screen: glowing kicker, big title with a gradient word, soft entrance.
-export function PageHero({ kicker, title, highlight, subtitle, children }: { kicker: ReactNode; title: ReactNode; highlight?: ReactNode; subtitle?: ReactNode; children?: ReactNode }) {
+// Page header: a big title and one line under it.
+export function PageHero({ above, title, highlight, subtitle, children }: { above?: ReactNode; title: ReactNode; highlight?: ReactNode; subtitle?: ReactNode; children?: ReactNode }) {
   return (
     <header className="relative flex flex-wrap items-end justify-between gap-6 pb-2 pt-4">
       <div className="relative max-w-3xl space-y-3">
-        <p className="welcome-in text-xs font-semibold uppercase tracking-[0.25em] text-teal-700">{kicker}</p>
-        <h1 className="welcome-in break-words text-[2rem] font-extrabold leading-tight tracking-tight sm:text-5xl" style={{ animationDelay: "80ms" }}>
-          {title} {highlight && <span className="text-gradient">{highlight}</span>}
+        {above && <p className="text-slate-600 first-letter:uppercase">{above}</p>}
+        <h1 className="welcome-in break-words text-[2rem] font-extrabold leading-tight tracking-tight sm:text-6xl">
+          {title} {highlight}
         </h1>
         {subtitle && (
-          <p className="welcome-in max-w-2xl text-base text-slate-600" style={{ animationDelay: "160ms" }}>
+          <p className="welcome-in max-w-2xl text-lg text-slate-600">
             {subtitle}
           </p>
         )}
       </div>
       {children && (
-        <div className="welcome-in relative" style={{ animationDelay: "220ms" }}>
+        <div className="welcome-in relative">
           {children}
         </div>
       )}

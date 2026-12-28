@@ -20,7 +20,7 @@ import { tasteFrom } from "@/lib/taste";
 import { useOpportunityTexts } from "@/lib/opportunity-texts";
 import type { Opportunity, OpportunityType } from "@/lib/types";
 import { FindMore } from "./find-more";
-import { ChatIcon, CalendarIcon, HeartIcon, Stars } from "./ui";
+import { CalendarIcon, HeartIcon, Stars } from "./ui";
 
 const TYPES: OpportunityType[] = [
   "hackathon", "competition", "certificate", "course", "summer-school", "internship", "job",
@@ -30,9 +30,9 @@ const TYPES: OpportunityType[] = [
 const PRICE_LIMITS = [0, 50, 100, 300]; // euro
 
 const VERDICT_STYLE: Record<Match["verdict"], string> = {
-  fits: "bg-emerald-100 text-emerald-800",
-  check: "bg-amber-100 text-amber-800",
-  "not-eligible": "bg-rose-100 text-rose-800",
+  fits: "text-emerald-800",
+  check: "text-amber-800",
+  "not-eligible": "text-rose-800",
 };
 const VERDICT_TEXT: Record<Match["verdict"], string> = { get fits() { return tr("opportunitiesFeed.fitsYou"); }, get check() { return tr("common.check"); }, get "not-eligible"() { return tr("opportunitiesFeed.notEligible"); } };
 
@@ -251,72 +251,69 @@ export function OpportunitiesFeed() {
 
       {now && ranked.length === 0 && !viewHidden && <p className="rounded-2xl border border-dashed border-slate-300 bg-panel p-6 text-center text-sm text-slate-600">{tr("opportunitiesFeed.nothingFound")}</p>}
 
-      <ul className="grid gap-4 md:grid-cols-2">
-        {visible.map(({ o, m }, i) => {
+      <ul className="border-t-2 border-slate-900">
+        {visible.map(({ o, m }) => {
           const isSaved = saved.includes(o.id);
           const costAdded = plan.some((r) => r.id === `opp-${o.id}`);
-          const travel = travelLabel(o);
+          const left = daysLeftLabel(m);
+          const s = stats.get(o.id);
+          const facts = [costLabel(o), travelLabel(o), o.certificateIncluded ? tr("opportunitiesFeed.certificate") : null, whereLabel(o, tr("opportunitiesFeed.formatTba"))].filter(Boolean);
+          const dates = [
+            o.applyOpens && `${tr("opportunitiesFeed.opens")} ${formatDate(o.applyOpens)}`,
+            o.eventDates && `${tr("opportunitiesFeed.event")} ${formatEventDates(o.eventDates)}`,
+            o.resultsDate && `${tr("opportunitiesFeed.results")} ${formatDate(o.resultsDate)}`,
+          ].filter(Boolean);
           return (
-            <li key={o.id} className="welcome-in glow-card flex flex-col gap-2 rounded-2xl border border-slate-200 bg-panel p-4" style={{ animationDelay: `${(i % 12) * 35}ms` }}>
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <p className="text-xs uppercase tracking-wide text-slate-500">{typeLabel(o.type)} · {o.provider}</p>
-                  <h2 className="font-semibold">
-                    <Link href={`/opportunities/${o.id}`} className="hover:text-teal-800">
-                      {o.title}
-                    </Link>
-                  </h2>
+            <li key={o.id} className="grid gap-x-8 gap-y-2 border-b border-slate-200 py-6 md:grid-cols-[11rem_minmax(0,1fr)]">
+              <div className="flex flex-wrap items-baseline gap-x-3 md:block">
+                <p className="text-sm text-slate-600">{tr("opportunitiesFeed.deadline")}</p>
+                <p className="text-lg font-bold leading-snug">{deadlineLabel(o)}</p>
+                {left && <p className="font-bold text-[#b93a0e]">{left}</p>}
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm text-slate-600 first-letter:uppercase">{typeLabel(o.type)} · {o.provider}</p>
+                <h2 className="mt-0.5 text-2xl font-bold leading-tight">
+                  <Link href={`/opportunities/${o.id}`} className="hover:text-teal-700 hover:underline">
+                    {o.title}
+                  </Link>
+                </h2>
+                <p className="mt-1.5 font-medium text-slate-900">{facts.join(" · ")}</p>
+                {dates.length > 0 && <p className="text-sm text-slate-600">{dates.join(" · ")}</p>}
+                {known && (
+                  <p className={`mt-1 text-sm ${VERDICT_STYLE[m.verdict]}`}>
+                    <strong>{m.verdict === "fits" && m.hits.length === 0 ? tr("opportunitiesFeed.youCanApply") : VERDICT_TEXT[m.verdict]}</strong>
+                    {m.reasons.length > 0 && <span className="text-slate-600"> · {m.reasons.join(" · ")}</span>}
+                  </p>
+                )}
+                {!viewHidden && taste(o).sameTopic && <p className="mt-1 text-sm text-teal-800">{tr("opportunitiesFeed.likeWhatYouSaved")}</p>}
+                {why[o.id] && <p className="mt-2 max-w-3xl border-l-4 border-teal-700 pl-3 text-slate-900">{why[o.id]}</p>}
+                {o.discountNote && <p className="mt-2 max-w-3xl text-slate-700">{textsOf(o).discountNote}</p>}
+                {o.note && <p className="mt-2 max-w-3xl text-slate-700">{textsOf(o).note}</p>}
+                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                  <button onClick={() => toggleSaved(o)} aria-pressed={isSaved} className={`rounded-lg border px-3 py-1.5 font-bold ${isSaved ? "border-teal-700 bg-teal-50 text-teal-800" : "border-teal-700 text-teal-800 hover:bg-teal-50"}`}>
+                    <span className="inline-flex items-center gap-1.5">
+                      <CalendarIcon size={15} /> {isSaved ? tr("opportunitiesFeed.inCalendar") : tr("common.addToCalendar")}
+                    </span>
+                  </button>
+                  {o.price && (o.costType === "paid" || o.costType === "discount") && (
+                    <button onClick={() => addCost(o)} disabled={costAdded} className="py-1.5 text-teal-800 underline underline-offset-4 disabled:text-slate-500 disabled:no-underline">
+                      {costAdded ? tr("opportunitiesFeed.costInPlan") : tr("opportunitiesFeed.addCostToMyPlan")}
+                    </button>
+                  )}
+                  <Link href={`/opportunities/${o.id}#questions`} className="py-1.5 text-slate-700 underline underline-offset-4 hover:text-teal-800">
+                    {tr("opportunitiesFeed.askOrComment")}
+                  </Link>
+                  {!isSaved && (
+                    <button onClick={() => toggleHidden(o)} title={viewHidden ? undefined : tr("opportunitiesFeed.hideAndShowFewer")} className="py-1.5 text-slate-700 underline underline-offset-4 hover:text-teal-800">
+                      {viewHidden ? tr("opportunitiesFeed.showAgain") : tr("opportunitiesFeed.hide")}
+                    </button>
+                  )}
+                  {s?.likes ? <span className="inline-flex items-center gap-1 text-slate-700"><HeartIcon size={14} className="text-rose-700" /> {s.likes}</span> : null}
+                  {s?.reviews ? <span className="inline-flex items-center gap-1 text-slate-700"><Stars value={s.avg_rating ?? 0} size={13} /> {s.avg_rating}</span> : null}
+                  <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="py-1.5 text-slate-700 underline underline-offset-4 hover:text-teal-800 md:ml-auto">
+                    {tr("opportunitiesFeed.sourceCheckedLastchecked", { lastChecked: formatDate(o.lastChecked) })}
+                  </a>
                 </div>
-                {known && <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${VERDICT_STYLE[m.verdict]}`}>{m.verdict === "fits" && m.hits.length === 0 ? tr("opportunitiesFeed.youCanApply") : VERDICT_TEXT[m.verdict]}</span>}
-              </div>
-              <dl className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-slate-600">
-                {o.applyOpens && <div><dt className="inline font-medium">{tr("opportunitiesFeed.opens")} </dt><dd className="inline">{formatDate(o.applyOpens)}</dd></div>}
-                <div><dt className="inline font-medium">{tr("opportunitiesFeed.deadline")} </dt><dd className="inline">{deadlineLabel(o)}{daysLeftLabel(m) && <strong className="font-medium text-rose-700"> · {daysLeftLabel(m)}</strong>}</dd></div>
-                {o.eventDates && <div><dt className="inline font-medium">{tr("opportunitiesFeed.event")} </dt><dd className="inline">{formatEventDates(o.eventDates)}</dd></div>}
-                {o.resultsDate && <div><dt className="inline font-medium">{tr("opportunitiesFeed.results")} </dt><dd className="inline">{formatDate(o.resultsDate)}</dd></div>}
-              </dl>
-              <div className="flex flex-wrap gap-2 text-xs">
-                <span className="rounded bg-slate-100 px-2 py-0.5">{costLabel(o)}</span>
-                {travel && <span className="rounded bg-slate-100 px-2 py-0.5">{travel}</span>}
-                {o.certificateIncluded && <span className="rounded bg-slate-100 px-2 py-0.5">{tr("opportunitiesFeed.certificate")}</span>}
-                <span className="rounded bg-slate-100 px-2 py-0.5">{whereLabel(o, tr("opportunitiesFeed.formatTba"))}</span>
-              </div>
-              {why[o.id] && <p className="rounded bg-teal-50 p-2 text-sm text-teal-900">{why[o.id]}</p>}
-              {known && m.reasons.length > 0 && <p className="text-xs text-slate-600">{m.reasons.join(" · ")}</p>}
-              {!viewHidden && taste(o).sameTopic && <p className="text-xs font-medium text-teal-800">{tr("opportunitiesFeed.likeWhatYouSaved")}</p>}
-              {o.discountNote && <p className="text-xs text-slate-600">{textsOf(o).discountNote}</p>}
-              {o.note && <p className="text-xs text-slate-500">{textsOf(o).note}</p>}
-              <div className="mt-auto flex flex-wrap items-center gap-2 pt-2 text-sm">
-                <button onClick={() => toggleSaved(o)} className="rounded border border-teal-700 px-2 py-1 text-teal-800">
-                  <span className="inline-flex items-center gap-1.5">
-                    <CalendarIcon size={14} /> {isSaved ? tr("opportunitiesFeed.inCalendar") : tr("common.addToCalendar")}
-                  </span>
-                </button>
-                {!isSaved && (
-                  <button onClick={() => toggleHidden(o)} title={viewHidden ? undefined : tr("opportunitiesFeed.hideAndShowFewer")} className="rounded border border-slate-300 px-2 py-1 text-slate-700 hover:border-slate-400">
-                    {viewHidden ? tr("opportunitiesFeed.showAgain") : tr("opportunitiesFeed.hide")}
-                  </button>
-                )}
-                {o.price && (o.costType === "paid" || o.costType === "discount") && (
-                  <button onClick={() => addCost(o)} disabled={costAdded} className="rounded bg-teal-700 px-2 py-1 text-white disabled:opacity-50">
-                    {costAdded ? tr("opportunitiesFeed.costInPlan") : tr("opportunitiesFeed.addCostToMyPlan")}
-                  </button>
-                )}
-                <Link href={`/opportunities/${o.id}`} className="inline-flex items-center gap-2 rounded border border-slate-200 px-2 py-1 text-xs text-slate-700 hover:border-violet-400/60">
-                  {stats.get(o.id)?.likes ? <><HeartIcon size={13} className="text-rose-700" /> {stats.get(o.id)!.likes}</> : null}
-                  {stats.get(o.id)?.reviews ? (
-                    <>
-                      <Stars value={stats.get(o.id)!.avg_rating ?? 0} size={12} /> {stats.get(o.id)!.avg_rating}
-                    </>
-                  ) : null}
-                  <span className="text-violet-300">{tr("opportunitiesFeed.reviewsDetails")}</span>
-                </Link>
-                <Link href={`/opportunities/${o.id}#questions`} className="inline-flex items-center gap-1.5 rounded border border-slate-200 px-2 py-1 text-xs text-slate-700 hover:text-teal-800">
-                  <ChatIcon size={13} /> {tr("opportunitiesFeed.askOrComment")}
-                </Link>
-                <a href={o.sourceUrl} target="_blank" rel="noopener noreferrer" className="ml-auto text-xs text-teal-700 underline">
-                  {tr("opportunitiesFeed.sourceCheckedLastchecked", { lastChecked: o.lastChecked })}
-                </a>
               </div>
             </li>
           );

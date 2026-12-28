@@ -6,7 +6,7 @@ import { UniversitiesList } from "@/components/universities-list";
 export default function UniversitiesPage() {
   return (
     <div className="space-y-6">
-      <PageHero kicker={<T k="pages.universitiesKicker" />} title={<T k="pages.universitiesTitle" />} highlight={<T k="pages.universitiesHighlight" />} subtitle={<T k="pages.universitiesSubtitle" />} />
+      <PageHero title={<T k="pages.universitiesTitle" />} highlight={<T k="pages.universitiesHighlight" />} subtitle={<T k="pages.universitiesSubtitle" />} />
       <ProfileGate what={<T k="pages.universitiesWhat" />}>
         <UniversitiesList />
       </ProfileGate>

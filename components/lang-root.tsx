@@ -25,7 +25,7 @@ const LANGS: { value: Lang; name: string }[] = [
 export function LangSwitch() {
   const lang = useLang();
   return (
-    <div role="group" aria-label={tr("nav.language")} className="flex shrink-0 rounded-full border border-slate-200 bg-white p-0.5 text-xs font-semibold">
+    <div role="group" aria-label={tr("nav.language")} className="flex shrink-0 rounded-lg border border-slate-200 bg-white p-0.5 text-xs font-semibold">
       {LANGS.map((l) => (
         <button
           key={l.value}

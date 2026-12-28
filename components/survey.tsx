@@ -31,7 +31,7 @@ export function Survey() {
   return (
     <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-400/30 bg-cyan-500/[0.07] p-4" aria-label={tr("survey.quickQuestion")}>
       <p className="text-sm text-slate-900">
-        <span className="mr-2 text-xs font-semibold uppercase tracking-wider text-teal-800">{tr("survey.quickQuestion")}</span>
+        <span className="mr-2 text-sm font-semibold text-slate-900">{tr("survey.quickQuestion")}</span>
         {tr("survey.didHapiShowYouSomethingYou")}
       </p>
       <div className="flex gap-2">

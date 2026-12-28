@@ -21,7 +21,7 @@ export function PassportStamps() {
     <div className="space-y-2">
       <Link href="/universities" className="stamps relative block h-56 w-64" aria-label={tr("passportStamps.seeUniversitiesByCountry")}>
         {top.map(([country, set], i) => (
-          <div key={country} className={`stamp absolute ${STYLE[i].pos} ${STYLE[i].rot}`} style={{ animationDelay: `${200 + i * 180}ms` }}>
+          <div key={country} className={`stamp absolute ${STYLE[i].pos} ${STYLE[i].rot}`}>
             <div className={`flex h-28 w-28 flex-col items-center justify-center rounded-full border-[3px] border-double ${STYLE[i].ring} bg-white text-center`}>
               <span className="text-[9px] font-bold uppercase tracking-[0.2em] ">{tr("passportStamps.studyIn")}</span>
               <span className="font-display text-sm font-extrabold uppercase leading-tight">{countryLabel(country)}</span>

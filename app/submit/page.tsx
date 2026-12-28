@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Add an opportunity – Hapi", descri
 export default function SubmitPage() {
   return (
     <div className="space-y-6">
-      <PageHero kicker={<T k="submit.kicker" />} title={<T k="submit.heroTitle" />} highlight={<T k="submit.heroHighlight" />} subtitle={<T k="submit.subtitle" />} />
+      <PageHero title={<T k="submit.heroTitle" />} highlight={<T k="submit.heroHighlight" />} subtitle={<T k="submit.subtitle" />} />
       <SubmitForm />
     </div>
   );

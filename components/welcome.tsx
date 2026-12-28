@@ -67,7 +67,7 @@ export function Welcome() {
   }
 
   return (
-    <div className={`fixed inset-0 z-[100] grid bg-[#f7f5f0] transition-opacity duration-500 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] ${leaving ? "opacity-0" : "welcome-screen opacity-100"}`}>
+    <div className={`fixed inset-0 z-[100] grid bg-[#ffffff] transition-opacity duration-500 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] ${leaving ? "opacity-0" : "welcome-screen opacity-100"}`}>
       <div className="hidden md:block">
         <WelcomeAside />
       </div>
@@ -84,14 +84,13 @@ export function Welcome() {
 
           {step === "name" ? (
             <form onSubmit={next} key="name" className="space-y-6">
-              <div className="welcome-in space-y-2" style={{ animationDelay: "120ms" }}>
-                <p className="text-xs font-semibold uppercase tracking-[0.25em] text-teal-800">{tr("welcome.yourNextStepAbroad")}</p>
+              <div className="welcome-in space-y-2">
                 <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
-                  {trx("welcome.welcomeToHapi", { b: (c) => <span className="text-gradient">{c}</span> })}
+                  {trx("welcome.welcomeToHapi", { b: (c) => <>{c}</> })}
                 </h1>
                 <p className="text-slate-600">{tr("welcome.letsStartWithYourFirstName")}</p>
               </div>
-              <div className="welcome-in space-y-3" style={{ animationDelay: "260ms" }}>
+              <div className="welcome-in space-y-3">
                 <input
                   autoFocus
                   value={name}
@@ -106,7 +105,7 @@ export function Welcome() {
                 </button>
               </div>
               {account.enabled && (
-                <p className="welcome-in text-sm text-slate-600" style={{ animationDelay: "330ms" }}>
+                <p className="welcome-in text-sm text-slate-600">
                   {trx("welcome.alreadyHaveAnAccountLogIn", { link: (c) => <button
                     type="button"
                     onClick={() => {
@@ -117,9 +116,9 @@ export function Welcome() {
                   >{c}</button> })}
                 </p>
               )}
-              <p className="welcome-in text-xs text-slate-500" style={{ animationDelay: "400ms" }}>
+              <p className="welcome-in text-xs text-slate-500">
                 {account.enabled ? tr("welcome.youCanAlsoContinueWithoutAn") : tr("welcome.savedOnlyInThisBrowserNo")}{" "}
-                <Link href="/?demo=1" className="text-violet-300 underline-offset-2 hover:underline">
+                <Link href="/?demo=1" className="text-violet-300 underline underline-offset-2">
                   {tr("welcome.orTryItWithASample")}
                 </Link>
               </p>
@@ -130,11 +129,11 @@ export function Welcome() {
                 <h1 className="text-3xl font-extrabold tracking-tight">
                   {step === "login" ? (
                     <>
-                      {trx("welcome.welcomeBack", { b: (c) => <span className="text-gradient">{c}</span> })}
+                      {trx("welcome.welcomeBack", { b: (c) => <>{c}</> })}
                     </>
                   ) : (
                     <>
-                      {trx("welcome.saveYourProgress", { b: (c) => <span className="text-gradient">{c}</span> })}
+                      {trx("welcome.saveYourProgress", { b: (c) => <>{c}</> })}
                     </>
                   )}
                 </h1>
@@ -163,17 +162,17 @@ export function Welcome() {
             <div key="goal" className="space-y-6">
               <div className="welcome-in space-y-2">
                 <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-                  {trx("welcome.niceToMeetYouClean", { clean, b: (c) => <span className="text-gradient">{c}</span> })}
+                  {trx("welcome.niceToMeetYouClean", { clean, b: (c) => <>{c}</> })}
                 </h1>
                 <p className="text-slate-600">{tr("common.whatAreYouLookingFor")}</p>
               </div>
               <div className="space-y-3">
-                {GOALS.map((g, i) => (
+                {GOALS.map((g) => (
                   <button
                     key={g.value}
                     onClick={() => pickGoal(g.value)}
                     className="welcome-in glow-card block w-full rounded-2xl border border-slate-200 bg-panel px-5 py-4 text-left"
-                    style={{ animationDelay: `${120 + i * 110}ms` }}
+                   
                   >
                     <span className="font-display block font-semibold text-slate-900">{g.title}</span>
                     <span className="block text-sm text-slate-600">{g.text}</span>

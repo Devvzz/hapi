@@ -2,151 +2,74 @@
 
 import { storeApp } from "@/lib/in-app";
 import { tr } from "@/lib/i18n";
-import { trx } from "./rich-text";
 import Link from "next/link";
-import { DepartureBoard } from "./departure-board";
 import { PassportStamps } from "./passport-stamps";
-import { PageHero } from "./ui";
 
 const PRINCIPLES = [
-  {
-    icon: <path d="M9 12l2 2 4-4M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" />,
-    tone: "bg-emerald-400 text-emerald-300",
-    get title() { return tr("aboutContent.checkedWithSources"); },
-    get text() { return tr("aboutContent.everyOpportunityAndProgrammeWasResearched"); },
-  },
-  {
-    icon: <path d="M4 6h16M4 12h10M4 18h6M17 14l3 3-3 3" />,
-    tone: "bg-cyan-400 text-teal-700",
-    get title() { return tr("aboutContent.rulesFirstAiSecond"); },
-    get text() { return tr("aboutContent.codeDecidesWhoCanApplyWhat"); },
-  },
-  {
-    icon: <path d="M4 5h16l-6 8v6l-4-2v-4z" />,
-    tone: "bg-violet-400 text-violet-300",
-    get title() { return tr("common.onlyWhatYouCanApplyTo"); },
-    get text() { return tr("aboutContent.yourNationalityAgeSchoolAndBudget"); },
-  },
-  {
-    icon: <path d="M4 5h16v14H4z M4 10h16 M10 10v9" />,
-    tone: "bg-amber-400 text-amber-700",
-    get title() { return tr("aboutContent.wholeCost"); },
-    get text() { return tr("aboutContent.wholeCostText"); },
-  },
+  { get title() { return tr("aboutContent.checkedWithSources"); }, get text() { return tr("aboutContent.everyOpportunityAndProgrammeWasResearched"); } },
+  { get title() { return tr("aboutContent.rulesFirstAiSecond"); }, get text() { return tr("aboutContent.codeDecidesWhoCanApplyWhat"); } },
+  { get title() { return tr("common.onlyWhatYouCanApplyTo"); }, get text() { return tr("aboutContent.yourNationalityAgeSchoolAndBudget"); } },
+  { get title() { return tr("aboutContent.wholeCost"); }, get text() { return tr("aboutContent.wholeCostText"); } },
 ];
 
 const STACK = ["Next.js", "TypeScript", "Tailwind CSS", "Google Gemini", "Vercel AI SDK", "PayPal Agent Toolkit", "Supabase", "AG Grid", "Vercel"];
 
 export function AboutContent({ opportunities, programmes, universities, confirmed }: { opportunities: number; programmes: number; universities: number; confirmed: number }) {
-  const numbers = [
-    { label: tr("common.opportunities"), value: String(opportunities), note: tr("aboutContent.checkedByHand") },
-    { label: tr("common.programmes"), value: String(programmes), note: tr("common.bachelorWithRealFees") },
-    { label: tr("common.universities"), value: String(universities), note: tr("aboutContent.officialPagesOnly") },
-    { label: tr("aboutContent.nationalityRules"), value: String(confirmed), note: tr("aboutContent.readFromTheSource") },
-  ];
-
   return (
-    <div className="space-y-20">
-      <PageHero
-        kicker={tr("aboutContent.ourStory")}
-        title={tr("aboutContent.builtByAStudent")}
-        highlight={tr("aboutContent.forStudents")}
-        subtitle={tr("aboutContent.hapiExistsBecauseTalentIsEverywhere")}
-      >
+    <div className="space-y-16">
+      <div className="grid gap-10 pt-4 md:grid-cols-[minmax(0,1fr)_16rem]">
+        <div className="max-w-2xl">
+          <h1 className="text-5xl font-extrabold leading-none sm:text-6xl">{tr("aboutContent.whyHapi")}</h1>
+          <div className="mt-8 space-y-5 text-xl leading-relaxed text-slate-900">
+            <p>{tr("aboutContent.hapiStartedAsMyOwnProblem")}</p>
+            <p>{tr("aboutContent.thenFriendsStartedAskingForIt")}</p>
+            <p className="font-bold">{tr("homeContent.signedDevis")}</p>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/profile" className="rounded-lg bg-teal-700 px-5 py-3 font-semibold text-white">
+              {tr("aboutContent.findMyNextStep")}
+            </Link>
+            <a href="https://github.com/Devvzz/hapi" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-teal-700">
+              {tr("aboutContent.sourceCodeOnGithub")}
+            </a>
+            <Link href="/stats" className="underline underline-offset-4 hover:text-teal-700">
+              {tr("common.hapiInNumbers")}
+            </Link>
+          </div>
+        </div>
         <div className="hidden md:block">
           <PassportStamps />
         </div>
-      </PageHero>
+      </div>
 
-      <section className="grid items-start gap-10 lg:grid-cols-[1fr_1.2fr]">
-        <div className="space-y-3">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-violet-300">{tr("aboutContent.whyHapi")}</p>
-          <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl">
-            {trx("aboutContent.opportunitiesShouldNotDependOnWho", { b: (c) => <span className="text-gradient">{c}</span> })}
-          </h2>
-        </div>
-        <div className="space-y-4 text-lg leading-relaxed text-slate-700">
-          <p>
-            {tr("aboutContent.hapiStartedAsMyOwnProblem")}
-          </p>
-          <p>
-            {tr("aboutContent.thenFriendsStartedAskingForIt")}
-          </p>
-          <p className="font-display text-xl font-bold text-slate-900">
-            {trx("aboutContent.discoverApplyGrow", { b: (c) => <span className="text-gradient">{c}</span> })}
-          </p>
-        </div>
-      </section>
-
-      <DepartureBoard rows={numbers} />
-
-      <section className="space-y-6">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-violet-300">{tr("aboutContent.whatMakesItDifferent")}</p>
-          <h2 className="text-3xl font-extrabold sm:text-4xl">
-            {trx("aboutContent.fourPromises", { b: (c) => <span className="text-gradient">{c}</span> })}
-          </h2>
-        </div>
-        <div className="grid gap-4 md:grid-cols-2">
+      <section>
+        <h2 className="text-3xl font-extrabold">{tr("aboutContent.whatMakesItDifferent")}</h2>
+        <dl className="mt-5 border-t-2 border-slate-900">
           {PRINCIPLES.map((p) => (
-            <div key={p.title} className="promise relative flex gap-4 overflow-hidden rounded-2xl border border-slate-200 bg-panel p-6 hover:border-slate-300">
-              <span className={`edge absolute left-0 top-0 h-10 w-1 ${p.tone.split(" ")[0]}`} />
-              <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 ${p.tone.split(" ")[1]}`}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  {p.icon}
-                </svg>
-              </span>
-              <div>
-                <h3 className="font-display text-xl font-semibold text-slate-900">{p.title}</h3>
-                <p className="mt-2 text-slate-600">{p.text}</p>
-              </div>
+            <div key={p.title} className="grid gap-x-8 gap-y-1 border-b border-slate-200 py-5 md:grid-cols-[17rem_minmax(0,1fr)]">
+              <dt className="text-lg font-bold">{p.title}</dt>
+              <dd className="max-w-2xl text-lg text-slate-700">{p.text}</dd>
             </div>
           ))}
-        </div>
+        </dl>
+        <p className="mt-5 max-w-2xl text-slate-600">{tr("aboutContent.numbersInOneLine", { opportunities, programmes, universities, confirmed })}</p>
       </section>
 
-      <section className="grid gap-6 lg:grid-cols-2">
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-panel p-6">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-violet-300">{tr("aboutContent.howItIsBuilt")}</p>
-          <p className="text-slate-700">
-            {tr("aboutContent.theDataWasResearchedBeforeThe")}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            {STACK.filter((t) => !(storeApp() && t.startsWith("PayPal"))).map((t) => (
-              <span key={t} className="rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 text-sm text-violet-200">
-                {t}
-              </span>
-            ))}
-          </div>
+      <section className="grid gap-12 md:grid-cols-2">
+        <div className="space-y-3">
+          <h2 className="text-2xl font-extrabold">{tr("aboutContent.howItIsBuilt")}</h2>
+          <p className="text-slate-700">{tr("aboutContent.theDataWasResearchedBeforeThe")}</p>
+          <p className="text-slate-600">{STACK.filter((t) => !(storeApp() && t.startsWith("PayPal"))).join(", ")}.</p>
         </div>
-        <div className="space-y-4 rounded-2xl border border-slate-200 bg-panel p-6">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-violet-300">{tr("aboutContent.yourData")}</p>
-          <ul className="space-y-2 text-slate-700">
+        <div className="space-y-3">
+          <h2 className="text-2xl font-extrabold">{tr("aboutContent.yourData")}</h2>
+          <ul className="list-disc space-y-2 pl-5 text-slate-700">
             <li>{tr("aboutContent.withoutAnAccountEverythingStaysIn")}</li>
             <li>{tr("aboutContent.withAnAccountYourDataIs")}</li>
             <li>{tr("aboutContent.reviewsAndCommentsShowYourFirst")}</li>
             <li>{tr("aboutContent.forTheStatisticsPageHapiCounts")}</li>
             {!storeApp() && <li>{tr("aboutContent.paypalRunsInSandboxModeFor")}</li>}
           </ul>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden rounded-[1.5rem] border border-violet-400/30 bg-gradient-to-br from-violet-600/20 via-white to-cyan-500/10 p-8 text-center sm:p-12">
-        <div className="relative space-y-4">
-          <p className="text-xs font-medium uppercase tracking-[0.3em] text-violet-300">{tr("aboutContent.madeBy")}</p>
-          <h2 className="text-3xl font-extrabold sm:text-4xl">{tr("aboutContent.devisHila")}</h2>
-          <p className="mx-auto max-w-xl text-slate-600">{tr("aboutContent.founderAndDeveloperNoTeamNo")}</p>
-          <div className="flex flex-wrap justify-center gap-3 pt-2">
-            <Link href="/profile" className="rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white">
-              {tr("aboutContent.findMyNextStep")}
-            </Link>
-            <a href="https://github.com/Devvzz/hapi" target="_blank" rel="noopener noreferrer" className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm hover:border-violet-400/60">
-              {tr("aboutContent.sourceCodeOnGithub")}
-            </a>
-            <Link href="/stats" className="rounded-xl border border-slate-200 px-5 py-2.5 text-sm hover:border-violet-400/60">
-              {tr("common.hapiInNumbers")}
-            </Link>
-          </div>
         </div>
       </section>
     </div>

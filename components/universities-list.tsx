@@ -19,7 +19,7 @@ import { useNow, useStored } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 import type { PlanRow, Program } from "@/lib/types";
 import { ScholarshipsList } from "./scholarships-list";
-import { STATUS, StatusPill } from "./status-pill";
+import { StatusPill } from "./status-pill";
 import { StudyPicker } from "./study-picker";
 
 const RANK: Record<Eligibility["status"], number> = { ok: 0, warn: 1, no: 2 };
@@ -53,8 +53,8 @@ function CountryPicker({ value, onChange }: { value: string[]; onChange: (v: str
   const extra = value.filter((c) => !FOCUS_COUNTRIES.includes(c));
   const left = OTHER_COUNTRIES.filter((c) => !value.includes(c)).sort((a, b) => countryLabel(a).localeCompare(countryLabel(b)));
   return (
-    <div className="space-y-2 rounded-2xl border border-slate-200 bg-panel p-4">
-      <p className="text-xs font-medium uppercase tracking-[0.2em] text-violet-300">{tr("universitiesList.whereDoYouWantToStudy")}</p>
+    <div className="space-y-2">
+      <p className="text-sm font-semibold text-slate-900">{tr("universitiesList.whereDoYouWantToStudy")}</p>
       <div className="flex flex-wrap items-center gap-2">
         <button onClick={() => onChange([])} className={chip(value.length === 0)} aria-pressed={value.length === 0}>
           {tr("common.notSureYetShowAll")}
@@ -68,7 +68,7 @@ function CountryPicker({ value, onChange }: { value: string[]; onChange: (v: str
         {left.length > 0 && (
           <select
             aria-label={tr("universitiesList.addAnotherCountry")}
-            className="rounded-full border border-dashed border-slate-200 bg-transparent px-3 py-1 text-sm text-slate-600"
+            className="rounded-full border border-slate-200 bg-white px-3 py-1 text-sm text-slate-600"
             value=""
             onChange={(e) => e.target.value && onChange([...value, e.target.value])}
           >
@@ -291,16 +291,16 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
         </div>
       )}
 
-      <ul className="space-y-3">
-        {unis.slice(0, limit).map((u, i) => {
+      <ul className="border-t-2 border-slate-900">
+        {unis.slice(0, limit).map((u) => {
           const okCount = u.rows.filter((r) => r.e.status === "ok").length;
           const isOpen = open[u.id] ?? false;
           return (
-            <li key={u.id} className={`welcome-in relative overflow-hidden rounded-2xl border border-slate-200 bg-panel before:absolute before:inset-y-0 before:left-0 before:w-1 ${known ? STATUS[u.best].bar : "before:bg-slate-200"}`} style={{ animationDelay: `${(i % 15) * 35}ms` }}>
-              <button onClick={() => setOpen((o) => ({ ...o, [u.id]: !isOpen }))} className="flex w-full flex-wrap items-start justify-between gap-3 p-4 text-left">
+            <li key={u.id} className="border-b border-slate-200">
+              <button onClick={() => setOpen((o) => ({ ...o, [u.id]: !isOpen }))} className="flex w-full flex-wrap items-start justify-between gap-3 py-4 text-left">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="font-semibold">{u.name}</h2>
+                    <h2 className="text-xl font-bold">{u.name}</h2>
                     {known && <StatusPill status={u.best} />}
                   </div>
                   <p className="text-sm text-slate-600">
@@ -308,19 +308,19 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
                     {u.rows.some((r) => marks[r.p.id] === "apply") ? tr("universitiesList.countOnYourList", { count: u.rows.filter((r) => marks[r.p.id] === "apply").length }) : ""}
                   </p>
                 </div>
-                <div className="text-right text-sm">
-                  <p className="font-medium">{u.cheapestLabel === null ? tr("universitiesList.feeCheckYourself") : tr("universitiesList.fromCheapestlabelYear", { cheapestLabel: u.cheapestLabel })}</p>
+                <div className="text-sm sm:text-right">
+                  <p className="text-base font-bold">{u.cheapestLabel === null ? tr("universitiesList.feeCheckYourself") : tr("universitiesList.fromCheapestlabelYear", { cheapestLabel: u.cheapestLabel })}</p>
                   <p className="text-xs text-teal-700">{isOpen ? tr("universitiesList.hideProgrammes") : tr("universitiesList.showProgrammes")}</p>
                 </div>
               </button>
               {hasScholarships(u.scholarships) && (
-                <p className="mx-4 -mt-2 mb-3 rounded bg-emerald-50 px-3 py-1.5 text-xs text-emerald-900">
+                <p className="-mt-2 mb-4 max-w-3xl text-sm text-slate-600">
                   <span className="font-medium">{tr("universitiesList.scholarships")} </span>
                   {u.scholarships}
                 </p>
               )}
               {isOpen && (
-                <div className="space-y-3 border-t border-slate-100 p-4">
+                <div className="space-y-3 border-t border-slate-200 py-4">
                   {u.feeRule && (
                     <details className="text-xs text-slate-600">
                       <summary className="cursor-pointer font-medium">{tr("universitiesList.howFeesWorkHere")}</summary>
@@ -331,7 +331,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
                     const ex = explained[p.id];
                     const planned = plan.some((r) => r.id === `tuition-${p.id}`);
                     return (
-                      <div key={p.id} className={`relative overflow-hidden rounded-lg border border-slate-200 p-3 pl-4 before:absolute before:inset-y-0 before:left-0 before:w-0.5 ${known ? STATUS[e.status].bar : "before:bg-slate-200"}`}>
+                      <div key={p.id} className="rounded-lg border border-slate-200 p-4">
                         <div className="flex flex-wrap items-start justify-between gap-2">
                           <div>
                             <div className="flex flex-wrap items-center gap-2">
@@ -343,7 +343,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
                               {p.years ? tr("universitiesList.yearsYears", { years: p.years }) : ""}
                             </p>
                           </div>
-                          <div className="text-right text-sm">
+                          <div className="text-sm sm:text-right">
                             <p className="font-medium">
                               {e.price.confirmed ? "" : "≈ "}
                               {tr("universitiesList.valueYear", { value: formatPrice(e.price) })}

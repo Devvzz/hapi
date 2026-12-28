@@ -13,7 +13,6 @@ export function StatsContent({ total, free, travel, nationalityChecked, withDead
   return (
     <div className="space-y-10">
       <PageHero
-        kicker={tr("common.hapiInNumbers")}
         title={tr("statsContent.whatHapi")}
         highlight={tr("statsContent.does")}
         subtitle={tr("statsContent.liveNumbersAboutTheDataThe")}

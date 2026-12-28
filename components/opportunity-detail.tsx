@@ -137,7 +137,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
 
   return (
     <div className="space-y-10">
-      <PageHero kicker={`${typeLabel(o.type)} · ${o.provider}`} title={o.title} subtitle={textsOf(o).note}>
+      <PageHero above={`${typeLabel(o.type)} · ${o.provider}`} title={o.title} subtitle={textsOf(o).note}>
         <div className="flex flex-col items-end gap-2">
           {m && <span className={`rounded-full border px-3 py-1 text-sm ${VERDICT()[m.verdict][1]}`}>{VERDICT()[m.verdict][0]}</span>}
           {stats && stats.reviews > 0 && (
@@ -148,7 +148,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
         </div>
       </PageHero>
 
-      <div className="welcome-in flex flex-wrap gap-3" style={{ animationDelay: "260ms" }}>
+      <div className="welcome-in flex flex-wrap gap-3">
         <button
           onClick={toggleLike}
           disabled={!uid}
@@ -175,10 +175,10 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
         </button>
       </div>
 
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {facts.map(([k, v], i) => (
-          <div key={k} className="welcome-in rounded-2xl border border-slate-200 bg-panel p-4" style={{ animationDelay: `${300 + i * 40}ms` }}>
-            <p className="text-xs uppercase tracking-wider text-slate-500">{k}</p>
+      <section className="grid gap-x-8 border-t-2 border-slate-900 sm:grid-cols-2 lg:grid-cols-4">
+        {facts.map(([k, v]) => (
+          <div key={k} className="border-b border-slate-200 py-3">
+            <p className="text-sm text-slate-600">{k}</p>
             <p className="mt-1 font-medium text-slate-900">{v}</p>
           </div>
         ))}
@@ -205,7 +205,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
             {similar.map(({ o: x }) => (
               <li key={x.id}>
                 <Link href={`/opportunities/${x.id}`} className="glow-card block h-full space-y-1 rounded-2xl border border-slate-200 bg-panel p-4">
-                  <span className="block text-xs uppercase tracking-wide text-slate-500">{typeLabel(x.type)} · {x.provider}</span>
+                  <span className="block text-sm text-slate-600 first-letter:uppercase">{typeLabel(x.type)} · {x.provider}</span>
                   <span className="block font-semibold text-slate-900">{x.title}</span>
                   <span className="block text-xs text-slate-600">{isAlwaysOpen(x) ? tr("common.joinAnyTime") : tr("common.deadlineDate", { date: formatDate(x.deadline) })}</span>
                 </Link>
@@ -218,14 +218,13 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
       <section className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-medium uppercase tracking-[0.3em] text-violet-300">{tr("opportunityDetail.fromStudentsWhoTookPart")}</p>
             <h2 className="text-3xl font-extrabold">
-              {trx("opportunityDetail.reviewsByYear", { b: (c) => <span className="text-gradient">{c}</span> })}
+              {trx("opportunityDetail.reviewsByYear", { b: (c) => <>{c}</> })}
             </h2>
           </div>
           {reviews.length > 0 && (
             <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-panel px-5 py-3">
-              <span className="font-display text-4xl font-bold text-gradient">{avg.toFixed(1)}</span>
+              <span className="font-display text-4xl font-bold">{avg.toFixed(1)}</span>
               <div className="space-y-1">
                 <Stars value={avg} />
                 <p className="text-xs text-slate-500">
@@ -239,7 +238,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
                     <div key={n} className="flex items-center gap-1 text-[10px] text-slate-500">
                       {n}
                       <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100">
-                        <span className="block h-full rounded-full bg-gradient-to-r from-amber-400 to-amber-300" style={{ width: `${(c / reviews.length) * 100}%` }} />
+                        <span className="block h-full rounded-full bg-amber-400" style={{ width: `${(c / reviews.length) * 100}%` }} />
                       </span>
                     </div>
                   );
@@ -256,9 +255,8 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
         ) : (
           byYear.map(([year, list]) => (
             <div key={year} className="space-y-3">
-              <h3 className="flex items-center gap-3 text-sm font-semibold uppercase tracking-wider text-slate-500">
+              <h3 className="flex items-center gap-3 text-sm font-semibold text-slate-900">
                 <span className="font-display text-2xl font-bold normal-case tracking-normal text-slate-900">{year}</span> {list.length} {list.length === 1 ? tr("common.review") : tr("common.reviews")}
-                <span className="h-px flex-1 bg-gradient-to-r from-violet-500/40 to-transparent" />
               </h3>
               <ul className="grid gap-3 md:grid-cols-2">
                 {list.map((r) => (
@@ -366,9 +364,8 @@ function Comments({ o, uid, comments, reload }: { o: Opportunity; uid: string | 
   return (
     <section id="questions" className="scroll-mt-24 space-y-4">
       <div>
-        <p className="text-xs font-medium uppercase tracking-[0.3em] text-violet-300">{tr("opportunityDetail.askAndAnswer")}</p>
         <h2 className="flex items-center gap-2 text-3xl font-extrabold">
-          {trx("opportunityDetail.questionsComments", { b: (c) => <span className="text-gradient">{c}</span> })}
+          {trx("opportunityDetail.questionsComments", { b: (c) => <>{c}</> })}
         </h2>
       </div>
       {uid ? (

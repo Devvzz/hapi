@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Find opportunities you can really apply to, check universities and plan the real cost.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f7f5f0",
-    theme_color: "#f7f5f0",
+    background_color: "#ffffff",
+    theme_color: "#ffffff",
     categories: ["education"],
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },

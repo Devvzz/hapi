@@ -9,11 +9,11 @@ import { DEMO_SUBSCRIPTION } from "@/lib/demo";
 import { EMPTY_LOG, EMPTY_PREMIUM, STORAGE, addLog } from "@/lib/profile";
 import { useStored } from "@/lib/storage";
 
-const FEATURES: { title: string; text: string; icon: string; href?: string }[] = [
-  { get title() { return tr("common.askHapi"); }, get text() { return tr("premiumPanel.aChatAssistantThatKnowsYour"); }, icon: "M4 5h16v11H9l-5 4z M8 10h8 M8 13h5" },
-  { get title() { return tr("premiumPanel.weeklyAiCoach"); }, get text() { return tr("premiumPanel.yourNextStepsEachWeekBuilt"); }, icon: "M12 3v3 M12 18v3 M3 12h3 M18 12h3 M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z" },
-  { get title() { return tr("premiumPanel.cvBuilder"); }, get text() { return tr("premiumPanel.theEuropassStructureWithAiThat"); }, icon: "M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6", href: "/cv" },
-  { get title() { return tr("premiumPanel.deadlineCalendar"); }, get text() { return tr("premiumPanel.everyDeadlineProgrammeAndPaymentSent"); }, icon: "M4 6h16v14H4z M8 3v5 M16 3v5 M4 11h16", href: "/calendar" },
+const FEATURES: { title: string; text: string; href?: string }[] = [
+  { get title() { return tr("common.askHapi"); }, get text() { return tr("premiumPanel.aChatAssistantThatKnowsYour"); } },
+  { get title() { return tr("premiumPanel.weeklyAiCoach"); }, get text() { return tr("premiumPanel.yourNextStepsEachWeekBuilt"); } },
+  { get title() { return tr("premiumPanel.cvBuilder"); }, get text() { return tr("premiumPanel.theEuropassStructureWithAiThat"); }, href: "/cv" },
+  { get title() { return tr("premiumPanel.deadlineCalendar"); }, get text() { return tr("premiumPanel.everyDeadlineProgrammeAndPaymentSent"); }, href: "/calendar" },
 ];
 
 const STATUS_TEXT: Record<string, string> = {
@@ -91,12 +91,9 @@ export function PremiumPanel({ children }: { children?: React.ReactNode }) {
       {storeApp() && !active && <p className="text-slate-600">{tr("storeApp.notSoldHere")}</p>}
       <section className={storeApp() ? "" : "grid gap-5 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]"}>
         {!storeApp() && (
-        <div className="flex flex-col overflow-hidden rounded-2xl border border-[#e4e0d7] bg-white shadow-[0_18px_40px_-20px_rgba(14,27,46,0.35)]">
+        <div className="flex flex-col overflow-hidden rounded-2xl border border-[#d8dee8] bg-white shadow-[0_2px_0_#d8dee8]">
           <div className="flex items-center justify-between bg-[#0e1b2e] px-5 py-3 text-white">
-            <span className="text-xs font-bold uppercase tracking-[0.2em]">{tr("premiumPanel.hapiPremium")}</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#ffd56b" aria-hidden="true">
-              <path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" />
-            </svg>
+            <span className="font-bold">{tr("premiumPanel.hapiPremium")}</span>
           </div>
           <div className="flex flex-1 flex-col gap-4 p-5">
             <p>
@@ -134,29 +131,24 @@ export function PremiumPanel({ children }: { children?: React.ReactNode }) {
           </div>
         </div>
         )}
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {FEATURES.map((f) => (
-            <li key={f.title} className="flex gap-3 rounded-2xl border border-[#e4e0d7] bg-white p-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#eef3ff] text-[#1f5eff]">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d={f.icon} />
-                </svg>
-              </span>
-              <div className="min-w-0">
-                <p className="font-semibold text-slate-900">{f.title}</p>
-                <p className="text-sm text-slate-600">{f.text}</p>
-                {f.href && (
-                  <Link href={f.href} className="mt-1 inline-block text-sm font-medium text-teal-700 underline">
-                    {tr("premiumPanel.openIt")}
-                  </Link>
-                )}
+        <div>
+          <dl className="border-t-2 border-slate-900">
+            {FEATURES.map((f) => (
+              <div key={f.title} className="grid gap-x-6 gap-y-1 border-b border-slate-200 py-4 sm:grid-cols-[11rem_minmax(0,1fr)]">
+                <dt className="font-bold">{f.title}</dt>
+                <dd className="text-slate-700">
+                  {f.text}
+                  {f.href && (
+                    <Link href={f.href} className="ml-2 font-medium text-teal-700 underline underline-offset-4">
+                      {tr("premiumPanel.openIt")}
+                    </Link>
+                  )}
+                </dd>
               </div>
-            </li>
-          ))}
-          <li className="rounded-2xl border border-dashed border-[#cfcac0] p-4 text-sm text-slate-600 sm:col-span-2">
-            {tr("premiumPanel.everyAnswerAndStepLinksTo")}
-          </li>
-        </ul>
+            ))}
+          </dl>
+          <p className="mt-4 text-sm text-slate-600">{tr("premiumPanel.everyAnswerAndStepLinksTo")}</p>
+        </div>
       </section>
 
       {children}

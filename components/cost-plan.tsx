@@ -15,10 +15,10 @@ ModuleRegistry.registerModules([AllCommunityModule]);
 const gridTheme = themeQuartz.withParams({
   backgroundColor: "#ffffff",
   foregroundColor: "#0e1b2e",
-  headerBackgroundColor: "#f7f5f0",
+  headerBackgroundColor: "#ffffff",
   headerTextColor: "#4a5161",
   accentColor: "#1f5eff",
-  borderColor: "#e4e0d7",
+  borderColor: "#d8dee8",
   rowHoverColor: "#f2f5ff",
   oddRowBackgroundColor: "#fbfaf7",
   wrapperBorderRadius: 16,
