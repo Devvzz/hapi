@@ -17,7 +17,9 @@ import { AuthForm } from "./auth-form";
 
 const noop = () => () => {};
 // Pages for people who are not (yet) using Hapi: a company that sends in an opportunity is not asked for a first name.
-const OPEN_PAGES = ["/privacy", "/submit"];
+const OPEN_PAGES = ["/privacy", "/submit", "/about"];
+// Somebody who comes from a search or a shared link sees that page at once, not a question.
+const isOpen = (path: string) => OPEN_PAGES.includes(path) || path.startsWith("/browse") || path.startsWith("/opportunities/");
 const GOALS: { value: NonNullable<HapiUser["goal"]>; title: string; text: string }[] = [
   { value: "universities", get title() { return tr("welcome.studyAtAUniversity"); }, get text() { return tr("welcome.bachelorProgrammesFeesEntryTestsScholarships"); } },
   { value: "opportunities", get title() { return tr("common.opportunities"); }, get text() { return tr("welcome.hackathonsCompetitionsExchangesInternships"); } },
@@ -38,7 +40,7 @@ export function Welcome() {
   const [stay, setStay] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
-  if (!mounted || (user.name && !stay) || demo || path.startsWith("/api") || OPEN_PAGES.includes(path)) return null;
+  if (!mounted || (user.name && !stay) || demo || path.startsWith("/api") || isOpen(path)) return null;
   if (typeof window !== "undefined" && new URLSearchParams(window.location.search).has("demo")) return null;
 
   const clean = name.trim().replace(/\s+/g, " ").slice(0, 40);

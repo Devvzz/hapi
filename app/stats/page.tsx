@@ -3,7 +3,7 @@ import { StatsContent } from "@/components/stats-content";
 import { countryName } from "@/lib/countries";
 import { opportunities, programs } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Hapi in numbers", description: "How many students use Hapi, from where, what they save, and what the weekly AI job found." };
+export const metadata: Metadata = { title: "Hapi in numbers", description: "How many students use Hapi, from where, what they save, and what the weekly AI job found.", alternates: { canonical: "/stats" } };
 
 export default function StatsPage() {
   const free = opportunities.filter((o) => o.costType === "free").length;

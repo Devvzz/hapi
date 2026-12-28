@@ -12,6 +12,7 @@ import { LangRoot } from "@/components/lang-root";
 import { Nav } from "@/components/nav";
 import { PhoneBridge } from "@/components/phone-bridge";
 import { Welcome } from "@/components/welcome";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 // Overpass is drawn after the lettering on road signs, which suits a page about finding the way.
@@ -19,12 +20,24 @@ const overpass = Overpass({ variable: "--font-overpass", subsets: ["latin", "lat
 const overpassMono = Overpass_Mono({ variable: "--font-overpass-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Hapi – your next step",
-  description: "Built by a student, for students. Find opportunities you can really apply to, check universities and plan the real cost.",
+  metadataBase: new URL(SITE),
+  title: "Hapi – scholarships, hackathons and universities for students",
+  description: "Find scholarships, hackathons, internships, exchanges and universities you can really apply to, with the deadline and the real cost. Free, built by a student in Shkodër, Albania.",
   // What WhatsApp, Instagram and others show for a shared link; the picture is app/opengraph-image.png.
   openGraph: { type: "website", siteName: "Hapi", description: "Scholarships, internships, hackathons, exchanges, local events and universities you can really apply to, with their dates and the real cost. Free for students." },
   twitter: { card: "summary_large_image" },
   appleWebApp: { capable: true, title: "Hapi", statusBarStyle: "default" },
+};
+
+// Tells search engines what this site is and who made it.
+const ABOUT_SITE = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Hapi",
+  url: SITE,
+  description: "Scholarships, hackathons, internships, exchanges and universities for students, with their deadlines and the real cost.",
+  inLanguage: ["en", "sq"],
+  creator: { "@type": "Person", name: "Devis Hila", url: "https://github.com/Devvzz" },
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
@@ -33,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${overpass.variable} ${overpassMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col text-slate-900 print:bg-white">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ABOUT_SITE) }} />
         <AccountProvider>
         <LangRoot>
         <Suspense fallback={null}>

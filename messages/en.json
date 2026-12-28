@@ -299,7 +299,8 @@
     "checkYourselfMeansNotConfirmedYet": "“Check yourself” means not confirmed yet",
     "paypalRunsInSandboxModeNo": "PayPal runs in sandbox mode, no real money moves",
     "builtByAStudentForStudents": "Built by a student, for students.",
-    "footer": "Footer"
+    "footer": "Footer",
+    "browse": "All topics"
   },
   "homeContent": {
     "yourNextStep": "Your next",

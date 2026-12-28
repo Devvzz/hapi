@@ -299,7 +299,8 @@
     "checkYourselfMeansNotConfirmedYet": "“Kontrolloje vetë” do të thotë ende e pakonfirmuar",
     "paypalRunsInSandboxModeNo": "PayPal është në modalitet testimi, nuk lëvizin para të vërteta",
     "builtByAStudentForStudents": "Krijuar nga një nxënës, për nxënës e studentë.",
-    "footer": "Fundi i faqes"
+    "footer": "Fundi i faqes",
+    "browse": "Të gjitha temat"
   },
   "homeContent": {
     "yourNextStep": "Hapi yt",
