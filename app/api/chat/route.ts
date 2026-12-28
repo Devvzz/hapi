@@ -1,19 +1,18 @@
 import { generateText } from "ai";
 import { z } from "zod";
 import { RULES, answerIn, withModel } from "@/lib/ai";
+import { overAiLimit } from "@/lib/ai-limit";
 import { opportunities, programs } from "@/lib/data";
 import { checkProgram } from "@/lib/eligibility";
 import { diplomaLabel } from "@/lib/education";
 import { degreeFor, degreeOf } from "@/lib/fields";
 import { formatPrice } from "@/lib/price";
 import { matchOpportunity } from "@/lib/match";
-import { requirePremium, subscriptionIdSchema } from "@/lib/premium";
 import { langSchema, profileSchema } from "@/lib/schemas";
 import type { Profile } from "@/lib/types";
 
 const bodySchema = z.object({
   lang: langSchema,
-  subscriptionId: subscriptionIdSchema,
   profile: profileSchema,
   savedIds: z.array(z.string().max(80)).max(100),
   starredIds: z.array(z.string().max(120)).max(100),
@@ -24,7 +23,7 @@ const bodySchema = z.object({
 });
 
 const CHAT_RULES = `${RULES}
-You are the Hapi chat assistant for a Premium student. Answer questions about opportunities for students (contests, events, internships, exchanges), studies at home or abroad, applying, costs, scholarships, deadlines, CVs and motivation letters.
+You are the Hapi chat assistant for a student. Answer questions about opportunities for students (contests, events, internships, exchanges), studies at home or abroad, applying, costs, scholarships, deadlines, CVs and motivation letters.
 - For anything about specific opportunities, programmes, dates, prices or eligibility, use ONLY the facts in the context below. Eligibility in the context was already checked by code.
 - If the answer is not in the context, say you do not know it and tell the student to check the official page. Never guess a date, price or rule.
 - General advice (how to write a motivation letter, how to prepare for an interview) is fine, but keep it practical.
@@ -34,11 +33,11 @@ You are the Hapi chat assistant for a Premium student. Answer questions about op
 export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Bad request" }, { status: 400 });
-  const { subscriptionId, savedIds, starredIds, messages } = parsed.data;
+  const { savedIds, starredIds, messages } = parsed.data;
   const profile = parsed.data.profile as Profile;
 
-  const denied = await requirePremium(subscriptionId);
-  if (denied) return denied;
+  const refused = await overAiLimit(request);
+  if (refused) return refused;
 
   const now = new Date();
   const today = now.toISOString().slice(0, 10);

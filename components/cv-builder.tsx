@@ -1,13 +1,11 @@
 "use client";
 
 import { ask } from "@/lib/ask";
-import { storeApp } from "@/lib/in-app";
 import { aiAllowed } from "@/lib/ai-consent";
 import { tr } from "@/lib/i18n";
 import { useState } from "react";
-import Link from "next/link";
 import { CEFR, EMPTY_CV, EQF, EXTRA_HEADINGS, draftFromProfile, newId, period, type Cefr, type Cv, type CvEducation, type CvExtra, type CvLanguage, type CvWork } from "@/lib/cv";
-import { EMPTY_PREMIUM, STORAGE } from "@/lib/profile";
+import { STORAGE } from "@/lib/profile";
 import { useStored } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 
@@ -25,28 +23,10 @@ function Field({ label, children, wide }: { label: string; children: React.React
 }
 
 export function CvBuilder() {
-  const [premium] = useStored(STORAGE.premium, EMPTY_PREMIUM);
   const [cv, setCv] = useStored(STORAGE.cv, EMPTY_CV);
   const [profile] = useProfile();
-  const [ai, setAi] = useState<Record<string, Suggestion | "loading" | "error">>({});
+  const [ai, setAi] = useState<Record<string, Suggestion | "loading" | "error" | "limit">>({});
   const [pdfState, setPdfState] = useState<"idle" | "making" | "error">("idle");
-  const active = premium.status === "ACTIVE" && premium.subscriptionId;
-
-  if (!active) {
-    return (
-      <div className="mx-auto max-w-lg space-y-3 rounded-xl border border-teal-200 bg-panel p-6 text-center">
-        <h2 className="text-lg font-semibold">{tr("cvBuilder.theCvBuilderIsPartOf")}</h2>
-        <p className="text-sm text-slate-600">{tr("cvBuilder.aCvInTheOfficialEuropass")}</p>
-        {storeApp() ? (
-          <p className="text-sm text-slate-600">{tr("storeApp.notSoldHere")}</p>
-        ) : (
-          <Link href="/premium" className="inline-block rounded bg-teal-700 px-4 py-2 text-sm font-medium text-white">
-            {tr("cvBuilder.getPremium")}
-          </Link>
-        )}
-      </div>
-    );
-  }
 
   const set = (patch: Partial<Cv>) => setCv({ ...cv, ...patch });
   const setList = <K extends "work" | "education" | "languages" | "extras">(key: K, list: Cv[K]) => set({ [key]: list } as Partial<Cv>);
@@ -61,8 +41,12 @@ export function CvBuilder() {
       const res = await fetch("/api/cv/improve", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ subscriptionId: premium.subscriptionId, kind, text, context }),
+        body: JSON.stringify({ kind, text, context }),
       });
+      if (res.status === 429) {
+        setAi((a) => ({ ...a, [key]: "limit" }));
+        return;
+      }
       if (!res.ok) throw new Error();
       const suggestion = (await res.json()) as Suggestion;
       setAi((a) => ({ ...a, [key]: suggestion }));
@@ -270,7 +254,7 @@ export function CvBuilder() {
   );
 }
 
-function AiHelp(props: { state: Suggestion | "loading" | "error" | undefined; disabled: boolean; onImprove: () => void; onUse: (t: string) => void; onDismiss: () => void }) {
+function AiHelp(props: { state: Suggestion | "loading" | "error" | "limit" | undefined; disabled: boolean; onImprove: () => void; onUse: (t: string) => void; onDismiss: () => void }) {
   const s = props.state;
   return (
     <div className="space-y-1">
@@ -278,7 +262,8 @@ function AiHelp(props: { state: Suggestion | "loading" | "error" | undefined; di
         {s === "loading" ? tr("cvBuilder.improving") : tr("cvBuilder.improveWithAi")}
       </button>
       {s === "error" && <p className="text-xs text-rose-700">{tr("cvBuilder.aiIsBusyTryAgainIn")}</p>}
-      {s && s !== "loading" && s !== "error" && (
+      {s === "limit" && <p className="text-xs text-rose-700">{tr("common.aiLimit")}</p>}
+      {s && typeof s !== "string" && (
         <div className="space-y-1 rounded border border-teal-200 bg-teal-50 p-2 text-xs">
           <p className="whitespace-pre-line text-slate-800">{s.text}</p>
           {s.missing.length > 0 && <p className="text-slate-600">{tr("cvBuilder.couldYouAddValue", { value: s.missing.join(" · ") })}</p>}

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { tr } from "@/lib/i18n";
 import { BoardingPasses } from "./boarding-passes";
 import { ClosingSoon } from "./closing-soon";
@@ -19,13 +18,7 @@ export function HomeContent({ opportunities, programmes, universities, countries
             <h1 className="text-6xl font-extrabold leading-[0.95] !text-white sm:text-7xl lg:text-8xl">
               {tr("homeContent.yourNextStep")} {tr("homeContent.abroad")}
             </h1>
-            <p className="mt-7 max-w-lg text-lg leading-relaxed">{tr("homeContent.myOwnProblem")}</p>
-            <p className="mt-4 text-[#d6e1ff]">
-              {tr("homeContent.signedDevis")}{" "}
-              <Link href="/about" className="whitespace-nowrap text-white underline underline-offset-4 hover:no-underline">
-                {tr("homeContent.readTheStory")}
-              </Link>
-            </p>
+            <p className="mt-7 max-w-lg text-lg leading-relaxed">{tr("homeContent.whatHapiShows")}</p>
           </div>
           <div className="flex justify-center md:justify-end">
             <BoardingPasses />

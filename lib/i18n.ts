@@ -1,7 +1,7 @@
 import en from "@/messages/en.json";
 import sq from "@/messages/sq.json";
 import { countryName } from "./countries";
-import { loadApp, storeApp } from "./in-app";
+import { loadApp } from "./in-app";
 import type { OpportunityType } from "./types";
 
 // Interface languages. Every text lives in messages/en.json; messages/sq.json has the same keys in Albanian.
@@ -61,15 +61,9 @@ export function loadLang() {
   if (loadApp() || lang !== "en") apply(lang);
 }
 
-// Texts that name PayPal or a price have a second version for the apps from the stores.
-const IN_APP: Partial<Record<Key, Key>> = {
-  "pages.premiumSubtitle": "storeApp.premiumSubtitle",
-  "demoBanner.demoModeAMadeUpSample": "storeApp.demoBanner",
-};
-
 // The text for a key, before its {values} are filled in.
 export function message(key: Key): string {
-  const [group, name] = ((storeApp() && IN_APP[key]) || key).split(".");
+  const [group, name] = key.split(".");
   return tables[current][group]?.[name]?.trim() ? tables[current][group][name] : tables.en[group][name];
 }
 

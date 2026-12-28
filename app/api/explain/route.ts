@@ -1,6 +1,7 @@
 import { generateText, Output } from "ai";
 import { z } from "zod";
 import { RULES, answerIn, withModel } from "@/lib/ai";
+import { overAiLimit } from "@/lib/ai-limit";
 import { programs } from "@/lib/data";
 import { priceFor } from "@/lib/price";
 import { normalizeProfile } from "@/lib/profile";
@@ -25,6 +26,9 @@ export async function POST(request: Request) {
   if (!parsed.success) return Response.json({ error: "Bad request" }, { status: 400 });
   const program = programs.find((p) => p.id === parsed.data.programId);
   if (!program) return Response.json({ error: "Unknown programme" }, { status: 404 });
+
+  const refused = await overAiLimit(request);
+  if (refused) return refused;
 
   const facts = {
     university: program.university,

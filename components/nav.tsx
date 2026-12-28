@@ -5,28 +5,25 @@ import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { EMPTY_PREMIUM, STORAGE } from "@/lib/profile";
-import { useStored } from "@/lib/storage";
 import { AccountMenu } from "./account-menu";
 import { LangSwitch } from "./lang-root";
 import { Logo } from "./logo";
 
-const LINKS: { href: string; label: string; premium?: boolean }[] = [
+const LINKS: { href: string; label: string; extra?: boolean }[] = [
   { href: "/profile", get label() { return tr("nav.profile"); } },
   { href: "/universities", get label() { return tr("common.universities"); } },
   { href: "/opportunities", get label() { return tr("common.opportunities"); } },
-  { href: "/calendar", get label() { return tr("nav.calendar"); }, premium: true },
+  { href: "/calendar", get label() { return tr("nav.calendar"); }, extra: true },
   { href: "/plan", get label() { return tr("nav.plan"); } },
-  { href: "/cv", label: "CV", premium: true },
+  { href: "/coach", get label() { return tr("nav.coach"); }, extra: true },
+  { href: "/cv", label: "CV", extra: true },
   { href: "/about", get label() { return tr("nav.about"); } },
 ];
 
 function Dock({ path }: { path: string }) {
   const box = useRef<HTMLDivElement>(null);
-  const [premium] = useStored(STORAGE.premium, EMPTY_PREMIUM);
-  // In the store apps Premium pages only show for students who have it; the iPhone app has its own bar for the main pages.
-  const app = storeApp();
-  const links = LINKS.filter((l) => !app || (l.premium ? premium.status === "ACTIVE" : app !== "ios"));
+  // The iPhone app has its own bar for the main pages, so only the extra ones show here.
+  const links = LINKS.filter((l) => l.extra || storeApp() !== "ios");
   // On narrow screens the dock scrolls; keep the current page in view.
   useEffect(() => {
     const el = box.current?.querySelector<HTMLElement>('[aria-current="page"]');
@@ -54,14 +51,6 @@ function Dock({ path }: { path: string }) {
   );
 }
 
-function PremiumButton({ active }: { active: boolean }) {
-  return (
-    <Link href="/premium" aria-current={active ? "page" : undefined} className="premium-btn shrink-0 rounded-lg px-3 py-2 text-sm font-bold sm:px-4">
-      {tr("common.premium")}
-    </Link>
-  );
-}
-
 export function Nav() {
   const path = usePathname();
   return (
@@ -76,7 +65,6 @@ export function Nav() {
           </div>
         </div>
         <div className="ml-auto flex shrink-0 items-center gap-3 lg:ml-0">
-          {!storeApp() && <PremiumButton active={path === "/premium"} />}
           <LangSwitch />
           <AccountMenu />
         </div>

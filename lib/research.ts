@@ -5,6 +5,7 @@ import { RULES, withModel } from "./ai";
 import { opportunities } from "./data";
 import { parseDeadline } from "./dates";
 import type { Opportunity } from "./types";
+import { redis } from "./redis";
 
 // Saturday research job: re-read the official page of a few open opportunities and report what changed.
 // It reads the page itself (no web search), so every finding comes from the item's own source link.
@@ -109,12 +110,6 @@ export async function runResearch(now = new Date()): Promise<ResearchRun> {
 
 // Optional storage: Upstash Redis over its REST API. Without keys no run is shown.
 const KEY = "hapi:last-run";
-
-function redis(): { url: string; token: string } | null {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  return url && token ? { url, token } : null;
-}
 
 export async function saveRun(run: ResearchRun): Promise<boolean> {
   const r = redis();

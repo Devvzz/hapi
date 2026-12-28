@@ -7,7 +7,6 @@ import type { PlanRow, Profile } from "./types";
 // The visitor's own data is kept in a backup key and comes back when they leave demo mode.
 export const DEMO_KEY = "hapi.demo";
 const BACKUP_KEY = "hapi.backup";
-export const DEMO_SUBSCRIPTION = "DEMO";
 const KEYS = [STORAGE.profile, STORAGE.plan, STORAGE.saved, STORAGE.hidden, STORAGE.premium, STORAGE.coach, STORAGE.cv, STORAGE.uniMarks, STORAGE.events, STORAGE.user, STORAGE.log, STORAGE.status, STORAGE.blocked, "hapi.chat"];
 
 const DEMO_PROFILE: Profile = {
@@ -66,7 +65,6 @@ export function enterDemo(now: Date) {
     write(STORAGE.profile, DEMO_PROFILE);
     write(STORAGE.plan, demoPlan(now));
     write(STORAGE.saved, demoSaved(now));
-    write(STORAGE.premium, { subscriptionId: DEMO_SUBSCRIPTION, status: "ACTIVE" });
     write(STORAGE.user, { name: "Alex", goal: "both", createdAt: now.toISOString() });
     write(STORAGE.uniMarks, Object.fromEntries(programs.filter((p) => p.applyBy && p.applyBy >= now.toISOString().slice(0, 10)).slice(0, 2).map((p) => [p.id, "apply"])));
     for (const k of [STORAGE.cv, STORAGE.log, STORAGE.status, "hapi.chat"]) window.localStorage.removeItem(k);

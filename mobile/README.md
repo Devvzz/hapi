@@ -1,6 +1,6 @@
 # Hapi in Google Play and the App Store
 
-Both apps show the website, so a new version of the site is in the apps at once. Inside the apps the site hides prices, PayPal and "Get Premium" (`lib/in-app.ts`), because the stores do not allow other payment systems for digital things.
+Both apps show the website, so a new version of the site is in the apps at once.
 
 | | How | Extra |
 |---|---|---|

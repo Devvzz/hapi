@@ -1,6 +1,5 @@
 "use client";
 
-import { storeApp } from "@/lib/in-app";
 import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { GetApp } from "./get-app";
@@ -12,11 +11,10 @@ const FOOTER_LINKS = [
   { href: "/browse", get label() { return tr("footer.browse"); } },
   { href: "/submit", get label() { return tr("submit.footer"); } },
   { href: "/stats", get label() { return tr("common.hapiInNumbers"); } },
-  { href: "/premium", get label() { return tr("common.premium"); } },
   { href: "/privacy", get label() { return tr("privacy.link"); } },
 ];
 
-const FOOTER_NOTES = () => [tr("footer.everyFactLinksToItsOfficial"), tr("footer.checkYourselfMeansNotConfirmedYet"), ...(storeApp() ? [] : [tr("footer.paypalRunsInSandboxModeNo")])];
+const FOOTER_NOTES = () => [tr("footer.everyFactLinksToItsOfficial"), tr("footer.checkYourselfMeansNotConfirmedYet"), tr("footer.freeForStudents")];
 
 export function Footer() {
   return (
@@ -28,7 +26,7 @@ export function Footer() {
             <p className="text-lg font-bold text-slate-900">{tr("footer.builtByAStudentForStudents")}</p>
           </div>
           <nav aria-label={tr("footer.footer")} className="flex flex-wrap gap-x-5 gap-y-2">
-            {FOOTER_LINKS.filter((l) => !(storeApp() && l.href === "/premium")).map((l) => (
+            {FOOTER_LINKS.map((l) => (
               <Link key={l.href} href={l.href} className="text-slate-700 hover:text-teal-800">
                 {l.label}
               </Link>

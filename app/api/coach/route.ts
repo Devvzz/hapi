@@ -1,15 +1,14 @@
 import { generateText, Output } from "ai";
 import { z } from "zod";
 import { RULES, answerIn, withModel } from "@/lib/ai";
+import { overAiLimit } from "@/lib/ai-limit";
 import { opportunities } from "@/lib/data";
 import { matchOpportunity } from "@/lib/match";
-import { requirePremium, subscriptionIdSchema } from "@/lib/premium";
 import { langSchema, profileSchema } from "@/lib/schemas";
 import type { Profile } from "@/lib/types";
 
 const bodySchema = z.object({
   lang: langSchema,
-  subscriptionId: subscriptionIdSchema,
   profile: profileSchema,
   savedIds: z.array(z.string().max(80)).max(100),
   plan: z
@@ -42,11 +41,11 @@ export type CoachStep = {
 export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Bad request" }, { status: 400 });
-  const { subscriptionId, savedIds, plan } = parsed.data;
+  const { savedIds, plan } = parsed.data;
   const profile = parsed.data.profile as Profile;
 
-  const denied = await requirePremium(subscriptionId);
-  if (denied) return denied;
+  const refused = await overAiLimit(request);
+  if (refused) return refused;
 
   const now = new Date();
   const candidates = opportunities

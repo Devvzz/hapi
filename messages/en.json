@@ -19,8 +19,6 @@
     "free": "Free",
     "today": "today",
     "loading": "Loading…",
-    "getPremium299Month": "Get Premium · €2.99/month",
-    "premium": "Premium",
     "today2": "Today",
     "comingUp": "Coming up",
     "date": "Date",
@@ -60,7 +58,8 @@
     "notSureYetShowAll": "Not sure yet, show all",
     "tba": "TBA",
     "or": "or",
-    "and": "and"
+    "and": "and",
+    "aiLimit": "Today's free AI answers are used up. Try again tomorrow."
   },
   "aboutContent": {
     "checkedWithSources": "Checked, with sources",
@@ -79,7 +78,6 @@
     "withAnAccountYourDataIs": "With an account, your data is saved in one private row that only you can read.",
     "reviewsAndCommentsShowYourFirst": "Reviews and comments show your first name only.",
     "forTheStatisticsPageHapiCounts": "For the statistics page, Hapi counts a few actions anonymously, never with your name, email or account. The full list is on the \"Privacy and rules\" page.",
-    "paypalRunsInSandboxModeFor": "PayPal runs in sandbox mode for now: no real money moves.",
     "findMyNextStep": "Find my next step",
     "sourceCodeOnGithub": "Source code on GitHub",
     "wholeCost": "The whole cost, in one plan",
@@ -133,12 +131,6 @@
     "nextPass": "Next pass"
   },
   "calendarView": {
-    "yourCalendarIsPartOfHapi": "Your calendar is part of Hapi Premium",
-    "everyDeadlineYouSavedEveryProgramme": "Every deadline you saved, every programme you want to apply to and every payment from your cost plan in one month view. Export it to your phone with reminders two weeks, three days and one day before each date.",
-    "dateIs": "date is",
-    "datesAre": "dates are",
-    "waitingUpcomingExtraAlreadyWaitingFor": "{waiting} upcoming {extra} already waiting for you.",
-    "youCanKeepAddingThingsWith": "You can keep adding things with \"Add to calendar\". They are saved and show up here once you have Premium.",
     "exportToGoogleAppleOutlookIcs": "Export to Google / Apple / Outlook (.ics)",
     "event": "event",
     "events": "events",
@@ -166,8 +158,6 @@
     "answersFromCheckedDataOnly": "Answers from checked data only",
     "closeChat": "Close chat",
     "clear": "Clear",
-    "yourOwnStudyAbroadAssistant": "Your assistant for opportunities and studies",
-    "askAnythingWhatYouCanApply": "Ask anything: what you can apply to, which universities you can afford, how to write your motivation letter. It knows your profile and only uses checked data.",
     "hiAskMeAboutOpportunitiesUniversities": "Hi! Ask me about opportunities, universities, costs or applications. I only use what Hapi has checked for you.",
     "thinking": "Thinking",
     "theAiIsBusyRightNow": "The AI is busy right now. Try again in a moment.",
@@ -180,8 +170,6 @@
     "thinking": "Thinking…",
     "makeANewPlan": "Make a new plan",
     "makeThisWeeksPlan": "Make this week's plan",
-    "theCoachUnlocksWhenYourPremium": "The coach unlocks when your Premium subscription is active.",
-    "paypalSaysThisSubscriptionIsNot": "PayPal says this subscription is not active. Check the status above.",
     "theCoachIsUnavailableRightNow": "The coach is unavailable right now. Try again in a minute.",
     "titleDeadlineDate": "{title} · Deadline: {date} ·",
     "madeValueBuiltOnlyFromChecked": "Made {value}. Built only from checked data; always confirm on the official page."
@@ -209,9 +197,6 @@
     "paidSoFarCurrency": "Paid so far ({currency})"
   },
   "cvBuilder": {
-    "getPremium": "Get Premium",
-    "theCvBuilderIsPartOf": "The CV builder is part of Hapi Premium",
-    "aCvInTheOfficialEuropass": "A CV in the official Europass structure, with AI that polishes your own words without inventing anything.",
     "fillFromMyHapiProfile": "Fill from my Hapi profile",
     "makingPdf": "Making PDF…",
     "downloadPdf": "Download PDF",
@@ -276,7 +261,7 @@
   },
   "demoBanner": {
     "demoMode": "Demo mode",
-    "demoModeAMadeUpSample": "Demo mode: a made-up sample student, and Premium is unlocked without PayPal. <link>Leave demo</link>"
+    "demoModeAMadeUpSample": "Demo mode: a made-up sample student. <link>Leave demo</link>"
   },
   "detailLoading": {
     "loadingOpportunity": "Loading opportunity"
@@ -297,18 +282,17 @@
     "aboutHapi": "About Hapi",
     "everyFactLinksToItsOfficial": "Every fact links to its official source",
     "checkYourselfMeansNotConfirmedYet": "“Check yourself” means not confirmed yet",
-    "paypalRunsInSandboxModeNo": "PayPal runs in sandbox mode, no real money moves",
     "builtByAStudentForStudents": "Built by a student, for students.",
     "footer": "Footer",
-    "browse": "All topics"
+    "browse": "All topics",
+    "freeForStudents": "Everything in Hapi is free"
   },
   "homeContent": {
     "yourNextStep": "Your next",
     "abroad": "step",
-    "myOwnProblem": "I wanted opportunities abroad but did not know where to look, and I could not pay for much. So I built a tool for myself. Now anyone can use it: it shows what you can really apply to, until when, and what it costs.",
     "signedDevis": "Devis Hila, student in Shkodër.",
-    "readTheStory": "How it started",
-    "whatIsInside": "In Hapi right now: {opportunities} opportunities and {programmes} study programmes at {universities} universities in {countries} countries. Every one links to the page its facts come from."
+    "whatIsInside": "In Hapi right now: {opportunities} opportunities and {programmes} study programmes at {universities} universities in {countries} countries. Every one links to the page its facts come from.",
+    "whatHapiShows": "Scholarships, hackathons, internships, exchanges and universities. Hapi shows what you can really apply to, until when, and what it costs. It is free."
   },
   "homeStart": {
     "nameStartWithYourProfile": "{name}, start with your profile",
@@ -372,7 +356,8 @@
     "plan": "Plan",
     "about": "About",
     "hapiHome": "Hapi home",
-    "language": "Language"
+    "language": "Language",
+    "coach": "Coach"
   },
   "opportunitiesFeed": {
     "youCanApply": "You can apply",
@@ -490,36 +475,6 @@
     "seeOpportunities": "See opportunities",
     "noProfilePicked": "No profile picked",
     "openAnOpportunityAndTapA": "Open an opportunity and tap a student who joined it to see their profile here."
-  },
-  "premiumPanel": {
-    "aChatAssistantThatKnowsYour": "A chat assistant that knows your profile and answers from checked data only.",
-    "weeklyAiCoach": "Weekly AI coach",
-    "yourNextStepsEachWeekBuilt": "Your next steps each week, built from your profile, your saved opportunities and your cost plan.",
-    "cvBuilder": "CV builder",
-    "theEuropassStructureWithAiThat": "The Europass structure, with AI that polishes your own words. Download it as a PDF.",
-    "deadlineCalendar": "Deadline calendar",
-    "everyDeadlineProgrammeAndPaymentSent": "Every deadline, programme and payment, sent to your phone with reminders.",
-    "premiumIsActive": "Premium is active",
-    "waitingForYourApprovalOnPaypal": "Waiting for your approval on PayPal",
-    "approvedPaypalIsActivatingIt": "Approved, PayPal is activating it",
-    "pausedOnPaypal": "Paused on PayPal",
-    "cancelled": "Cancelled",
-    "expired": "Expired",
-    "premiumApprovedOnPaypal": "Premium approved on PayPal",
-    "premiumSubscriptionStarted": "Premium subscription started",
-    "hapiPremium": "Hapi Premium",
-    "aMonth": "a month",
-    "paidWithPaypalCancelAnyTime": "Paid with PayPal. Cancel any time. This is the PayPal sandbox, so no real money moves.",
-    "youCancelledOnPaypalNothingWas": "You cancelled on PayPal. Nothing was charged.",
-    "demoModePremiumIsUnlockedWithout": "Demo mode: Premium is unlocked without a PayPal subscription.",
-    "statusUnknown": "Status unknown",
-    "checkStatus": "Check status",
-    "startAgain": "Start again",
-    "openingPaypal": "Opening PayPal…",
-    "subscribeWithPaypal": "Subscribe with PayPal",
-    "paypalIsUnavailableRightNowTry": "PayPal is unavailable right now. Try again in a minute.",
-    "openIt": "Open it",
-    "everyAnswerAndStepLinksTo": "Every answer and step links to its official source and deadline. Everything that is free in Hapi today stays free."
   },
   "profileForm": {
     "a1Beginner": "A1 beginner",
@@ -1122,16 +1077,16 @@
     "planTitle": "Your",
     "planHighlight": "plan",
     "planSubtitle": "Every step from language certificate to your first day, then every cost in one table.",
-    "premiumTitle": "Go",
-    "premiumHighlight": "further",
-    "premiumSubtitle": "A chat assistant, a weekly AI coach, a Europass CV builder and your deadline calendar for €2.99 a month, paid with PayPal. The free parts of Hapi stay free.",
     "profileTitle": "Your",
     "profileHighlight": "profile",
     "profileSubtitle": "Hapi checks every opportunity and university against this. It stays in your browser, or in your account if you have one.",
     "universitiesTitle": "Universities",
     "universitiesHighlight": "that fit you",
     "universitiesSubtitle": "Every programme with the fee you would pay, entry test, application fee and dates. Rules check language and budget first; the AI only explains.",
-    "universitiesWhat": "universities"
+    "universitiesWhat": "universities",
+    "coachTitle": "Your",
+    "coachHighlight": "week",
+    "coachSubtitle": "Up to five steps for this week, built from your profile, your saved opportunities and your cost plan."
   },
   "myList": {
     "myList": "My list",
@@ -1156,11 +1111,6 @@
   "getApp": {
     "getTheApp": "Get the app",
     "onIphone": "In Safari, tap the share button, then “Add to Home Screen”. Hapi then opens like an app and works offline."
-  },
-  "storeApp": {
-    "premiumSubtitle": "A chat assistant, a weekly AI coach, a Europass CV builder and your deadline calendar.",
-    "notSoldHere": "This part belongs to Hapi Premium. Premium cannot be bought in the app.",
-    "demoBanner": "Demo mode: a made-up sample student. <link>Leave demo</link>"
   },
   "safety": {
     "report": "Report",
@@ -1189,7 +1139,6 @@
     "othersTitle": "Who else receives data",
     "othersSupabase": "Supabase stores the accounts and Vercel runs the website. Like every website, they see technical data such as your IP address.",
     "othersGemini": "When you use an AI function, what it needs (for example your profile, saved items or the text you typed) goes to Google Gemini. Hapi asks you before the first time.",
-    "othersPaypal": "If you start Premium, PayPal receives what the payment needs. Hapi never sees card numbers.",
     "othersNoAds": "Hapi has no ads, does not sell data and does not follow you on other websites.",
     "deleteTitle": "Delete your account and data",
     "deleteHow": "Log in, tap your initial at the top right and choose \"Delete my account\".",
@@ -1202,7 +1151,8 @@
     "ageTitle": "Young students",
     "ageText": "If you are under 16, ask a parent before you create an account.",
     "contact": "Questions, or no access to your account any more? <link>Write to us here</link>. This page is public, so leave out private details.",
-    "savedSubmission": "If you add an opportunity, Hapi saves what you write in the form, the language and the time, without your name, email or account."
+    "savedSubmission": "If you add an opportunity, Hapi saves what you write in the form, the language and the time, without your name, email or account.",
+    "savedAiCount": "To stop misuse, Hapi counts AI answers per internet address for one day. The address itself is not kept, only a scrambled code of it."
   },
   "counted": {
     "title": "What Hapi counts",

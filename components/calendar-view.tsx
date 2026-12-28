@@ -1,13 +1,12 @@
 "use client";
 
-import { storeApp } from "@/lib/in-app";
 import { tr } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { buildEvents, isoDay, KIND_LABEL, KIND_STYLE, toIcs, type CalEvent, type CustomEvent } from "@/lib/calendar";
 import { formatDay, formatDate } from "@/lib/dates";
-import { EMPTY_MARKS, EMPTY_PLAN, EMPTY_PREMIUM, EMPTY_SAVED, EMPTY_STATUS, STORAGE } from "@/lib/profile";
+import { EMPTY_MARKS, EMPTY_PLAN, EMPTY_SAVED, EMPTY_STATUS, STORAGE } from "@/lib/profile";
 import { useNow, useStored } from "@/lib/storage";
 import { useProfile } from "@/lib/use-profile";
 
@@ -23,7 +22,6 @@ export function CalendarView() {
   const [marks, setMarks] = useStored(STORAGE.uniMarks, EMPTY_MARKS);
   const [plan] = useStored(STORAGE.plan, EMPTY_PLAN);
   const [custom, setCustom] = useStored(STORAGE.events, NO_CUSTOM);
-  const [premium] = useStored(STORAGE.premium, EMPTY_PREMIUM);
   const [profile] = useProfile();
   const [status] = useStored(STORAGE.status, EMPTY_STATUS);
   const now = useNow();
@@ -39,33 +37,6 @@ export function CalendarView() {
   }, [events]);
 
   if (!now) return <p className="text-sm text-slate-500">{tr("common.loading")}</p>;
-  if (!(premium.status === "ACTIVE" && premium.subscriptionId)) {
-    const waiting = events.filter((e) => e.date >= isoDay(now)).length;
-    return (
-      <div className="relative mx-auto max-w-xl overflow-hidden rounded-2xl border border-violet-400/30 bg-panel p-8 text-center ">
-        <div className="relative space-y-4">
-          <p className="text-sm font-semibold text-slate-600">{tr("common.premium")}</p>
-          <h2 className="text-2xl font-bold">{tr("calendarView.yourCalendarIsPartOfHapi")}</h2>
-          <p className="text-slate-600">
-            {tr("calendarView.everyDeadlineYouSavedEveryProgramme")}
-          </p>
-          {waiting > 0 && (
-            <p className="text-sm text-violet-200">
-              {tr("calendarView.waitingUpcomingExtraAlreadyWaitingFor", { waiting, extra: waiting === 1 ? tr("calendarView.dateIs") : tr("calendarView.datesAre") })}
-            </p>
-          )}
-          {storeApp() ? (
-            <p className="text-sm text-slate-600">{tr("storeApp.notSoldHere")}</p>
-          ) : (
-            <Link href="/premium" className="premium-btn relative inline-flex items-center gap-2 overflow-hidden rounded-full px-6 py-2.5 text-sm font-semibold ">
-              <span className="relative">{tr("common.getPremium299Month")}</span>
-            </Link>
-          )}
-          <p className="text-xs text-slate-500">{tr("calendarView.youCanKeepAddingThingsWith")}</p>
-        </div>
-      </div>
-    );
-  }
   const today = isoDay(now);
   const view = cursor ?? { y: now.getFullYear(), m: now.getMonth() };
   const first = new Date(view.y, view.m, 1);

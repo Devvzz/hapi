@@ -3,7 +3,6 @@
 import { Fragment } from "react";
 import { tr, type Key } from "@/lib/i18n";
 import { trx } from "./rich-text";
-import { storeApp } from "@/lib/in-app";
 import { CountedList } from "./counted-list";
 import { PageHero } from "./ui";
 
@@ -11,8 +10,8 @@ import { PageHero } from "./ui";
 const CONTACT = "https://github.com/Devvzz/hapi/issues";
 
 const SECTIONS: { id: string; title: Key; items: Key[] }[] = [
-  { id: "saved", title: "privacy.savedTitle", items: ["privacy.savedDevice", "privacy.savedAccount", "privacy.savedPublic", "privacy.savedCount", "privacy.savedFeedback", "privacy.savedSubmission"] },
-  { id: "others", title: "privacy.othersTitle", items: ["privacy.othersSupabase", "privacy.othersGemini", "privacy.othersPaypal", "privacy.othersNoAds"] },
+  { id: "saved", title: "privacy.savedTitle", items: ["privacy.savedDevice", "privacy.savedAccount", "privacy.savedPublic", "privacy.savedCount", "privacy.savedFeedback", "privacy.savedAiCount", "privacy.savedSubmission"] },
+  { id: "others", title: "privacy.othersTitle", items: ["privacy.othersSupabase", "privacy.othersGemini", "privacy.othersNoAds"] },
   { id: "delete", title: "privacy.deleteTitle", items: ["privacy.deleteHow", "privacy.deleteWhat", "privacy.deleteDevice"] },
   { id: "rules", title: "privacy.rulesTitle", items: ["privacy.rulesKind", "privacy.rulesHonest", "privacy.rulesReport"] },
   { id: "age", title: "privacy.ageTitle", items: ["privacy.ageText"] },
@@ -27,7 +26,7 @@ export function PrivacyContent() {
         <section id={s.id} className="scroll-mt-28 space-y-3 rounded-2xl border border-slate-200 bg-panel p-6">
           <h2 className="text-xl font-bold">{tr(s.title)}</h2>
           <ul className="list-disc space-y-2 pl-5 text-slate-700">
-            {s.items.filter((k) => !(storeApp() && k === "privacy.othersPaypal")).map((k) => (
+            {s.items.map((k) => (
               <li key={k}>{tr(k)}</li>
             ))}
           </ul>

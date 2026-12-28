@@ -2,6 +2,7 @@ import { google } from "@ai-sdk/google";
 import { generateText, Output } from "ai";
 import { z } from "zod";
 import { RULES, withModel } from "@/lib/ai";
+import { overAiLimit } from "@/lib/ai-limit";
 
 const bodySchema = z.object({
   topic: z.string().max(200),
@@ -27,6 +28,9 @@ export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Bad request" }, { status: 400 });
   const { topic, country } = parsed.data;
+
+  const refused = await overAiLimit(request);
+  if (refused) return refused;
 
   try {
     // Step 1: grounded web search.

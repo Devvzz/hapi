@@ -1,6 +1,5 @@
 "use client";
 
-import { storeApp } from "@/lib/in-app";
 import { tr } from "@/lib/i18n";
 import Link from "next/link";
 import { PassportStamps } from "./passport-stamps";
@@ -12,7 +11,7 @@ const PRINCIPLES = [
   { get title() { return tr("aboutContent.wholeCost"); }, get text() { return tr("aboutContent.wholeCostText"); } },
 ];
 
-const STACK = ["Next.js", "TypeScript", "Tailwind CSS", "Google Gemini", "Vercel AI SDK", "PayPal Agent Toolkit", "Supabase", "AG Grid", "Vercel"];
+const STACK = ["Next.js", "TypeScript", "Tailwind CSS", "Google Gemini", "Vercel AI SDK", "Supabase", "AG Grid", "Vercel"];
 
 export function AboutContent({ opportunities, programmes, universities, confirmed }: { opportunities: number; programmes: number; universities: number; confirmed: number }) {
   return (
@@ -59,7 +58,7 @@ export function AboutContent({ opportunities, programmes, universities, confirme
         <div className="space-y-3">
           <h2 className="text-2xl font-extrabold">{tr("aboutContent.howItIsBuilt")}</h2>
           <p className="text-slate-700">{tr("aboutContent.theDataWasResearchedBeforeThe")}</p>
-          <p className="text-slate-600">{STACK.filter((t) => !(storeApp() && t.startsWith("PayPal"))).join(", ")}.</p>
+          <p className="text-slate-600">{STACK.join(", ")}.</p>
         </div>
         <div className="space-y-3">
           <h2 className="text-2xl font-extrabold">{tr("aboutContent.yourData")}</h2>
@@ -68,7 +67,6 @@ export function AboutContent({ opportunities, programmes, universities, confirme
             <li>{tr("aboutContent.withAnAccountYourDataIs")}</li>
             <li>{tr("aboutContent.reviewsAndCommentsShowYourFirst")}</li>
             <li>{tr("aboutContent.forTheStatisticsPageHapiCounts")}</li>
-            {!storeApp() && <li>{tr("aboutContent.paypalRunsInSandboxModeFor")}</li>}
           </ul>
         </div>
       </section>

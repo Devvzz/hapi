@@ -19,8 +19,6 @@
     "free": "Falas",
     "today": "sot",
     "loading": "Po ngarkohet…",
-    "getPremium299Month": "Merr Premium · €2.99/muaj",
-    "premium": "Premium",
     "today2": "Sot",
     "comingUp": "Së shpejti",
     "date": "Data",
@@ -60,7 +58,8 @@
     "notSureYetShowAll": "Nuk jam i sigurt, shfaqi të gjitha",
     "tba": "Pa datë ende",
     "or": "ose",
-    "and": "dhe"
+    "and": "dhe",
+    "aiLimit": "Përgjigjet falas të AI për sot mbaruan. Provo sërish nesër."
   },
   "aboutContent": {
     "checkedWithSources": "Të kontrolluara, me burime",
@@ -79,7 +78,6 @@
     "withAnAccountYourDataIs": "Me llogari, të dhënat e tua ruhen në një rresht privat që mund ta lexosh vetëm ti.",
     "reviewsAndCommentsShowYourFirst": "Vlerësimet dhe komentet shfaqin vetëm emrin tënd, pa mbiemër.",
     "forTheStatisticsPageHapiCounts": "Për faqen e statistikave, Hapi numëron disa veprime në mënyrë anonime, kurrë me emrin, emailin ose llogarinë tënde. Lista e plotë është te faqja \"Privatësia dhe rregullat\".",
-    "paypalRunsInSandboxModeFor": "PayPal punon për momentin në modalitetin e testimit (sandbox): nuk lëvizin para të vërteta.",
     "findMyNextStep": "Gjej hapin tim të radhës",
     "sourceCodeOnGithub": "Kodi burimor në GitHub",
     "wholeCost": "E gjithë kostoja, në një plan",
@@ -133,12 +131,6 @@
     "nextPass": "Bileta tjetër"
   },
   "calendarView": {
-    "yourCalendarIsPartOfHapi": "Kalendari është pjesë e Hapi Premium",
-    "everyDeadlineYouSavedEveryProgramme": "Çdo afat që ke ruajtur, çdo program ku do të aplikosh dhe çdo pagesë nga plani i kostove, në një pamje mujore. Eksportoje në telefon me kujtesa dy javë, tri ditë dhe një ditë para çdo date.",
-    "dateIs": "datë e ardhshme po të pret",
-    "datesAre": "data të ardhshme po të presin",
-    "waitingUpcomingExtraAlreadyWaitingFor": "{waiting} {extra} tashmë.",
-    "youCanKeepAddingThingsWith": "Mund të vazhdosh të shtosh me “Shto në kalendar”. Gjithçka ruhet dhe shfaqet këtu sapo të kesh Premium.",
     "exportToGoogleAppleOutlookIcs": "Eksporto në Google / Apple / Outlook (.ics)",
     "event": "aktivitet",
     "events": "aktivitete",
@@ -166,8 +158,6 @@
     "answersFromCheckedDataOnly": "Përgjigje vetëm nga të dhëna të kontrolluara",
     "closeChat": "Mbyll bisedën",
     "clear": "Pastro",
-    "yourOwnStudyAbroadAssistant": "Asistenti yt për mundësi dhe studime",
-    "askAnythingWhatYouCanApply": "Pyet çfarë të duash: ku mund të aplikosh, cilat universitete i përballon dot, si ta shkruash letrën e motivimit. Ai e njeh profilin tënd dhe përdor vetëm të dhëna të kontrolluara.",
     "hiAskMeAboutOpportunitiesUniversities": "Përshëndetje! Më pyet për mundësi, universitete, kosto ose aplikime. Përdor vetëm atë që Hapi ka kontrolluar për ty.",
     "thinking": "Po mendon",
     "theAiIsBusyRightNow": "AI është i zënë tani. Provo sërish pas pak.",
@@ -180,8 +170,6 @@
     "thinking": "Po mendon…",
     "makeANewPlan": "Bëj një plan të ri",
     "makeThisWeeksPlan": "Bëj planin e kësaj jave",
-    "theCoachUnlocksWhenYourPremium": "Trajneri hapet kur abonimi yt Premium është aktiv.",
-    "paypalSaysThisSubscriptionIsNot": "PayPal thotë se ky abonim nuk është aktiv. Kontrollo gjendjen më sipër.",
     "theCoachIsUnavailableRightNow": "Trajneri nuk është i disponueshëm tani. Provo sërish pas një minute.",
     "titleDeadlineDate": "{title} · Afati: {date} ·",
     "madeValueBuiltOnlyFromChecked": "Krijuar më {value}. Bazohet vetëm në të dhëna të kontrolluara; konfirmoje gjithmonë në faqen zyrtare."
@@ -209,9 +197,6 @@
     "paidSoFarCurrency": "Paguar deri tani ({currency})"
   },
   "cvBuilder": {
-    "getPremium": "Merr Premium",
-    "theCvBuilderIsPartOf": "Krijuesi i CV-së është pjesë e Hapi Premium",
-    "aCvInTheOfficialEuropass": "Një CV me strukturën zyrtare Europass, me AI që i përmirëson fjalët e tua pa shpikur asgjë.",
     "fillFromMyHapiProfile": "Plotëso nga profili im në Hapi",
     "makingPdf": "Po krijohet PDF…",
     "downloadPdf": "Shkarko PDF",
@@ -276,7 +261,7 @@
   },
   "demoBanner": {
     "demoMode": "Modaliteti demo",
-    "demoModeAMadeUpSample": "Modaliteti demo: një student shembull i shpikur, dhe Premium është i hapur pa PayPal. <link>Dil nga demo</link>"
+    "demoModeAMadeUpSample": "Modaliteti demo: një student shembull i shpikur. <link>Dil nga demo</link>"
   },
   "detailLoading": {
     "loadingOpportunity": "Po ngarkohet mundësia"
@@ -297,18 +282,17 @@
     "aboutHapi": "Rreth Hapit",
     "everyFactLinksToItsOfficial": "Çdo fakt ka lidhjen e burimit zyrtar",
     "checkYourselfMeansNotConfirmedYet": "“Kontrolloje vetë” do të thotë ende e pakonfirmuar",
-    "paypalRunsInSandboxModeNo": "PayPal është në modalitet testimi, nuk lëvizin para të vërteta",
     "builtByAStudentForStudents": "Krijuar nga një nxënës, për nxënës e studentë.",
     "footer": "Fundi i faqes",
-    "browse": "Të gjitha temat"
+    "browse": "Të gjitha temat",
+    "freeForStudents": "Gjithçka në Hapi është falas"
   },
   "homeContent": {
     "yourNextStep": "Hapi yt",
     "abroad": "i radhës",
-    "myOwnProblem": "Doja mundësi jashtë vendit, por nuk dija ku t'i kërkoja dhe nuk mund të paguaja shumë. Prandaj ndërtova një mjet për vete. Tani mund ta përdorë kushdo: të tregon ku mund të aplikosh vërtet, deri kur dhe sa kushton.",
     "signedDevis": "Devis Hila, nxënës në Shkodër.",
-    "readTheStory": "Si nisi",
-    "whatIsInside": "Tani në Hapi: {opportunities} mundësi dhe {programmes} programe studimi në {universities} universitete të {countries} shteteve. Secila ka lidhjen e faqes nga vijnë të dhënat."
+    "whatIsInside": "Tani në Hapi: {opportunities} mundësi dhe {programmes} programe studimi në {universities} universitete të {countries} shteteve. Secila ka lidhjen e faqes nga vijnë të dhënat.",
+    "whatHapiShows": "Bursa, hackathone, praktika, shkëmbime dhe universitete. Hapi të tregon ku mund të aplikosh vërtet, deri kur dhe sa kushton. Është falas."
   },
   "homeStart": {
     "nameStartWithYourProfile": "{name}, fillo me profilin tënd",
@@ -372,7 +356,8 @@
     "plan": "Plani",
     "about": "Rreth nesh",
     "hapiHome": "Kreu i Hapit",
-    "language": "Gjuha"
+    "language": "Gjuha",
+    "coach": "Trajneri"
   },
   "opportunitiesFeed": {
     "youCanApply": "Mund të aplikosh",
@@ -490,36 +475,6 @@
     "seeOpportunities": "Shiko mundësitë",
     "noProfilePicked": "Nuk ke zgjedhur profil",
     "openAnOpportunityAndTapA": "Hap një mundësi dhe kliko mbi një student që ka marrë pjesë për të parë profilin e tij këtu."
-  },
-  "premiumPanel": {
-    "aChatAssistantThatKnowsYour": "Një asistent që e njeh profilin tënd dhe përgjigjet vetëm nga të dhëna të kontrolluara.",
-    "weeklyAiCoach": "Trajneri javor me AI",
-    "yourNextStepsEachWeekBuilt": "Hapat e tu të radhës çdo javë, sipas profilit, mundësive të ruajtura dhe planit të kostove.",
-    "cvBuilder": "Krijuesi i CV-së",
-    "theEuropassStructureWithAiThat": "Struktura Europass, me AI që i përmirëson fjalët e tua. Shkarkoje si PDF.",
-    "deadlineCalendar": "Kalendari i afateve",
-    "everyDeadlineProgrammeAndPaymentSent": "Çdo afat, program dhe pagesë, në telefonin tënd me kujtesa.",
-    "premiumIsActive": "Premium është aktiv",
-    "waitingForYourApprovalOnPaypal": "Në pritje të miratimit tënd në PayPal",
-    "approvedPaypalIsActivatingIt": "U miratua, PayPal po e aktivizon",
-    "pausedOnPaypal": "I ndërprerë përkohësisht në PayPal",
-    "cancelled": "I anuluar",
-    "expired": "I skaduar",
-    "premiumApprovedOnPaypal": "Premium u miratua në PayPal",
-    "premiumSubscriptionStarted": "Nisi abonimi Premium",
-    "hapiPremium": "Hapi Premium",
-    "aMonth": "në muaj",
-    "paidWithPaypalCancelAnyTime": "Paguhet me PayPal. Anuloje kur të duash. Ky është PayPal sandbox, prandaj nuk lëvizin para të vërteta.",
-    "youCancelledOnPaypalNothingWas": "E anulove në PayPal. Nuk u pagua asgjë.",
-    "demoModePremiumIsUnlockedWithout": "Modaliteti demo: Premium është i hapur pa abonim në PayPal.",
-    "statusUnknown": "Gjendje e panjohur",
-    "checkStatus": "Kontrollo gjendjen",
-    "startAgain": "Fillo sërish",
-    "openingPaypal": "Po hapet PayPal…",
-    "subscribeWithPaypal": "Abonohu me PayPal",
-    "paypalIsUnavailableRightNowTry": "PayPal nuk është i disponueshëm tani. Provo sërish pas një minute.",
-    "openIt": "Hape",
-    "everyAnswerAndStepLinksTo": "Çdo përgjigje dhe hap ka lidhjen e burimit zyrtar dhe afatin. Gjithçka që sot është falas në Hapi mbetet falas."
   },
   "profileForm": {
     "a1Beginner": "A1 fillestar",
@@ -1122,16 +1077,16 @@
     "planTitle": "Plani",
     "planHighlight": "yt",
     "planSubtitle": "Çdo hap nga certifikata e gjuhës deri në ditën e parë, pastaj çdo kosto në një tabelë.",
-    "premiumTitle": "Shko",
-    "premiumHighlight": "më tej",
-    "premiumSubtitle": "Një asistent bisede, një trajner javor me AI, krijuesi i CV-së Europass dhe kalendari i afateve për €2.99 në muaj, me PayPal. Pjesët falas të Hapit mbeten falas.",
     "profileTitle": "Profili",
     "profileHighlight": "yt",
     "profileSubtitle": "Hapi e kontrollon çdo mundësi dhe universitet sipas këtij profili. Ai mbetet në shfletuesin tënd, ose në llogarinë tënde nëse ke një.",
     "universitiesTitle": "Universitete",
     "universitiesHighlight": "që të përshtaten",
     "universitiesSubtitle": "Çdo program me tarifën që do të paguaje, provimin e pranimit, tarifën e aplikimit dhe datat. Rregullat kontrollojnë së pari gjuhën dhe buxhetin; AI vetëm shpjegon.",
-    "universitiesWhat": "universitetet"
+    "universitiesWhat": "universitetet",
+    "coachTitle": "Java",
+    "coachHighlight": "jote",
+    "coachSubtitle": "Deri në pesë hapa për këtë javë, sipas profilit, mundësive të ruajtura dhe planit të kostove."
   },
   "myList": {
     "myList": "Lista ime",
@@ -1156,11 +1111,6 @@
   "getApp": {
     "getTheApp": "Merr aplikacionin",
     "onIphone": "Në Safari, prek butonin e ndarjes, pastaj “Add to Home Screen”. Hapi hapet si aplikacion dhe punon edhe pa internet."
-  },
-  "storeApp": {
-    "premiumSubtitle": "Një asistent bisede, një trajner javor me AI, krijuesi i CV-së Europass dhe kalendari i afateve.",
-    "notSoldHere": "Kjo pjesë i përket Hapi Premium. Premium nuk mund të blihet në aplikacion.",
-    "demoBanner": "Modaliteti demo: një student shembull i shpikur. <link>Dil nga demo</link>"
   },
   "safety": {
     "report": "Raporto",
@@ -1189,7 +1139,6 @@
     "othersTitle": "Kush tjetër merr të dhëna",
     "othersSupabase": "Supabase ruan llogaritë dhe Vercel mban faqen. Si çdo faqe interneti, ato shohin të dhëna teknike si adresa IP.",
     "othersGemini": "Kur përdor një funksion me AI, ajo që i duhet (për shembull profili, gjërat e ruajtura ose teksti që shkrove) shkon te Google Gemini. Hapi të pyet para herës së parë.",
-    "othersPaypal": "Nëse nis Premium, PayPal merr atë që i duhet pagesës. Hapi nuk i sheh kurrë numrat e kartave.",
     "othersNoAds": "Hapi nuk ka reklama, nuk shet të dhëna dhe nuk të ndjek në faqe të tjera.",
     "deleteTitle": "Fshi llogarinë dhe të dhënat",
     "deleteHow": "Hyr, prek shkronjën tënde lart djathtas dhe zgjidh \"Fshije llogarinë time\".",
@@ -1202,7 +1151,8 @@
     "ageTitle": "Nxënës të rinj",
     "ageText": "Nëse je nën 16 vjeç, pyet një prind para se të krijosh një llogari.",
     "contact": "Pyetje, ose nuk hyn dot më në llogari? <link>Na shkruaj këtu</link>. Ajo faqe është publike, prandaj mos shkruaj të dhëna private.",
-    "savedSubmission": "Nëse shton një mundësi, Hapi ruan atë që shkruan në formular, gjuhën dhe kohën, pa emrin, email-in ose llogarinë tënde."
+    "savedSubmission": "Nëse shton një mundësi, Hapi ruan atë që shkruan në formular, gjuhën dhe kohën, pa emrin, email-in ose llogarinë tënde.",
+    "savedAiCount": "Për të shmangur keqpërdorimin, Hapi numëron për një ditë përgjigjet e AI sipas adresës së internetit. Vetë adresa nuk ruhet, vetëm një kod i koduar i saj."
   },
   "counted": {
     "title": "Çfarë numëron Hapi",

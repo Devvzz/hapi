@@ -61,7 +61,7 @@ export const STORAGE = {
   saved: "hapi.saved",
   hidden: "hapi.hidden",
   log: "hapi.activity",
-  premium: "hapi.premium",
+  premium: "hapi.premium", // no longer used, but still kept with the account so older versions of Hapi do not lose it
   coach: "hapi.coach",
   cv: "hapi.cv",
   uniMarks: "hapi.uniMarks",
@@ -78,8 +78,6 @@ export const EMPTY_MARKS: Record<string, UniMark> = {};
 export type AppStatus = "todo" | "applied" | "accepted" | "no";
 export const EMPTY_STATUS: Record<string, AppStatus> = {};
 
-export type PremiumState = { subscriptionId: string | null; status: string | null };
-export const EMPTY_PREMIUM: PremiumState = { subscriptionId: null, status: null };
 
 export const LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
 

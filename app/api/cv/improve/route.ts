@@ -1,10 +1,9 @@
 import { generateText, Output } from "ai";
 import { z } from "zod";
 import { withModel } from "@/lib/ai";
-import { requirePremium, subscriptionIdSchema } from "@/lib/premium";
+import { overAiLimit } from "@/lib/ai-limit";
 
 const bodySchema = z.object({
-  subscriptionId: subscriptionIdSchema,
   kind: z.enum(["about", "activities", "skills"]),
   text: z.string().min(3).max(3000),
   context: z.string().max(300).optional(),
@@ -28,10 +27,10 @@ const CV_RULES =
 export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Bad request" }, { status: 400 });
-  const { subscriptionId, kind, text, context } = parsed.data;
+  const { kind, text, context } = parsed.data;
 
-  const denied = await requirePremium(subscriptionId);
-  if (denied) return denied;
+  const refused = await overAiLimit(request);
+  if (refused) return refused;
 
   try {
     const result = await withModel((call) =>

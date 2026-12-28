@@ -145,15 +145,6 @@ input[type="checkbox"] {
   background: rgb(31 94 255 / 0.18);
 }
 
-/* Premium button: plain orange, dark text so it can be read */
-.premium-btn {
-  background-color: var(--color-sunset);
-  color: var(--color-ink);
-}
-.premium-btn:hover {
-  background-color: #ff8159;
-}
-
 /* Welcome screen */
 @keyframes hapi-in {
   from {

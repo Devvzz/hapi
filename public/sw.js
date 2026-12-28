@@ -39,7 +39,7 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(request)
         .then((res) => {
-          // Addresses with ?… can hold a demo or PayPal return, so only plain pages are kept.
+          // Addresses with ?… can hold a demo or a shared link, so only plain pages are kept.
           if (res.ok && !url.search) event.waitUntil(store(url.pathname, res.clone()));
           return res;
         })

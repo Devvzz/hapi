@@ -1,5 +1,4 @@
 // Whether Hapi runs inside the iPhone app or the Android app from the stores.
-// The stores do not allow other payment systems for digital things, so the apps show no prices, PayPal or "Get Premium".
 export type StoreApp = "ios" | "android" | null;
 
 const KEY = "hapi.app";
