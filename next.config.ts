@@ -13,8 +13,6 @@ const nextConfig: NextConfig = {
       ],
     },
   ],
-  // Hapi Premium is gone and everything in it is free; old links lead to the coach.
-  redirects: async () => [{ source: "/premium", destination: "/coach", permanent: false }],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

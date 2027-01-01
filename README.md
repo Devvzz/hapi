@@ -4,7 +4,7 @@ Hapi is one place for students to find opportunities, near home or abroad, and p
 
 **Live app:** https://hapi-abroad.vercel.app · **Try everything at once:** add `?demo=1` to any page (a made-up sample student; your own data comes back when you leave demo mode).
 
-Everything in Hapi is **free**.
+Everything in Hapi is **free right now**. The AI parts (weekly coach, chat, CV help) are planned as Hapi Premium for €2.99 a month; there is no payment yet and nothing is locked. The rest stays free.
 
 ## Features
 
@@ -100,7 +100,7 @@ The data is for all students. Without an account, nothing about the student is s
 - University rules are simplified: language level and non-EU tuition. Each university's own page decides.
 - "Find more with AI" needs Google Search grounding, which the free Gemini tier may not allow. The checked list works without it.
 - The Saturday job checks a few pages per run and reads only the page text, so pages built fully with JavaScript may show as unclear.
-- The first version had a €2.99 Premium plan through PayPal in test mode. It was removed in December 2026 and its features are free now.
+- The first version had a €2.99 Premium plan through PayPal in test mode. The payment was removed in December 2026. `/premium` now only shows the plan: nothing is locked until there is a real payment.
 
 ## AI tools used
 

@@ -285,7 +285,7 @@
     "builtByAStudentForStudents": "Krijuar nga një nxënës, për nxënës e studentë.",
     "footer": "Fundi i faqes",
     "browse": "Të gjitha temat",
-    "freeForStudents": "Gjithçka në Hapi është falas"
+    "freeForStudents": "Tani gjithçka në Hapi është falas"
   },
   "homeContent": {
     "yourNextStep": "Hapi yt",
@@ -1247,5 +1247,20 @@
     "free": "Falas",
     "big": "Mundësia e madhe",
     "showAll": "Shfaqi të gjitha {count} ku mund të aplikosh"
+  },
+  "premium": {
+    "subtitle": "Pjesët e Hapit me AI. Ato kushtojnë para, prandaj më vonë do të kenë një çmim të vogël.",
+    "freeNow": "Tani falas, për të gjithë",
+    "priceLater": "Hapi është ende në provë, prandaj asgjë nuk është e mbyllur dhe ende nuk mund të paguash. Më vonë Premium do të kushtojë €2.99 në muaj. Do ta shohësh së pari këtu dhe nuk do të paguash kurrë asgjë pa e zgjedhur vetë.",
+    "inside": "Çfarë i përket Premium",
+    "coach": "Trajneri javor",
+    "coachText": "Deri në pesë hapa për javën tënde, sipas profilit, mundësive të ruajtura dhe planit të kostove.",
+    "chat": "Biseda",
+    "chatText": "Pyet për mundësitë e tua. E njeh profilin tënd dhe përgjigjet nga lista e Hapit. Hape me butonin e rrumbullakët poshtë.",
+    "cv": "Ndihma për CV",
+    "cvText": "AI i bën më të qarta fjalët e tua, pa shtuar fakte. Shkrimi dhe shkarkimi i CV-së mbetet falas.",
+    "staysFree": "Çfarë mbetet falas",
+    "staysFreeText": "Mundësitë, ato që të përshtaten, universitetet dhe tarifat, plani i kostove, kalendari dhe kujtesat.",
+    "note": "Pjesë e <link>Hapi Premium</link>. Falas sa kohë që Hapi është në provë."
   }
 }

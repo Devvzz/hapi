@@ -61,7 +61,7 @@ export const STORAGE = {
   saved: "hapi.saved",
   hidden: "hapi.hidden",
   log: "hapi.activity",
-  premium: "hapi.premium", // no longer used, but still kept with the account so older versions of Hapi do not lose it
+  premium: "hapi.premium", // not used while Premium is free, but still kept with the account so older versions of Hapi do not lose it
   coach: "hapi.coach",
   cv: "hapi.cv",
   uniMarks: "hapi.uniMarks",

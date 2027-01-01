@@ -285,7 +285,7 @@
     "builtByAStudentForStudents": "Built by a student, for students.",
     "footer": "Footer",
     "browse": "All topics",
-    "freeForStudents": "Everything in Hapi is free"
+    "freeForStudents": "Everything in Hapi is free right now"
   },
   "homeContent": {
     "yourNextStep": "Your next",
@@ -1247,5 +1247,20 @@
     "free": "Free",
     "big": "The big one",
     "showAll": "Show all {count} you can apply to"
+  },
+  "premium": {
+    "subtitle": "The AI parts of Hapi. They cost money to run, so later they will have a small price.",
+    "freeNow": "Free right now, for everyone",
+    "priceLater": "Hapi is still being tested, so nothing is locked and you cannot pay anything yet. Later Premium will cost €2.99 a month. You will see it here first, and nothing will ever be charged without you choosing it.",
+    "inside": "What belongs to Premium",
+    "coach": "Weekly coach",
+    "coachText": "Up to five steps for your week, from your profile, your saved opportunities and your cost plan.",
+    "chat": "Chat",
+    "chatText": "Ask about your matches. It knows your profile and answers from Hapi's list. Open it with the round button at the bottom.",
+    "cv": "CV help",
+    "cvText": "AI makes your own words clearer, without adding facts. Writing and downloading your CV stays free.",
+    "staysFree": "What stays free",
+    "staysFreeText": "Opportunities, your matches, universities and fees, the cost plan, the calendar and reminders.",
+    "note": "Part of <link>Hapi Premium</link>. Free while Hapi is being tested."
   }
 }

@@ -7,7 +7,7 @@ export async function GET() {
 
 > A free website where students find scholarships, hackathons, internships, exchanges, courses and universities they can really apply to, with the deadline, the real cost and a link to the official page. Built by Devis Hila, a student in Shkodër, Albania, first for students from Albania and Kosovo.
 
-Hapi has ${opportunities.length} opportunities and ${programs.length} study programmes. Everything on Hapi is free, without ads. Each opportunity page shows who can apply, the dates, the cost, the official source and the day it was last checked. Dates can change, so confirm them on the official page.
+Hapi has ${opportunities.length} opportunities and ${programs.length} study programmes. Everything on Hapi is free right now, without ads. Later the AI parts (weekly coach, chat, CV help) will be Hapi Premium for €2.99 a month; finding and matching stay free. Each opportunity page shows who can apply, the dates, the cost, the official source and the day it was last checked. Dates can change, so confirm them on the official page.
 
 ## Lists
 ${TOPICS.map((t) => `- [${t.title}](${SITE}/browse/${t.slug}): ${t.text}`).join("\n")}

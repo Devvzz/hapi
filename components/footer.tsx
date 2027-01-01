@@ -10,6 +10,7 @@ const FOOTER_LINKS = [
   { href: "/about", get label() { return tr("footer.aboutHapi"); } },
   { href: "/browse", get label() { return tr("footer.browse"); } },
   { href: "/submit", get label() { return tr("submit.footer"); } },
+  { href: "/premium", get label() { return "Premium"; } },
   { href: "/stats", get label() { return tr("common.hapiInNumbers"); } },
   { href: "/privacy", get label() { return tr("privacy.link"); } },
 ];
