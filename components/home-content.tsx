@@ -3,6 +3,7 @@
 import { tr } from "@/lib/i18n";
 import { BoardingPasses } from "./boarding-passes";
 import { ClosingSoon } from "./closing-soon";
+import { FirstThree } from "./first-three";
 import { HomeStart } from "./home-start";
 import { Reminders } from "./reminders";
 import { Survey } from "./survey";
@@ -26,6 +27,7 @@ export function HomeContent({ opportunities, programmes, universities, countries
         </div>
       </section>
 
+      <FirstThree />
       <HomeStart />
       <Reminders />
       <Survey />

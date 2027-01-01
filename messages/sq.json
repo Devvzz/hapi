@@ -1002,7 +1002,8 @@
     "costsAboutCostAboveYourLimit": "Kushton rreth €{cost}, mbi kufirin tënd prej €{limit}",
     "costUnknownCheckItFitsYour": "Kosto e panjohur: kontrollo nëse e përballon buxheti yt",
     "matchesYourInterestInValue": "Përputhet me interesin tënd për {value}",
-    "thisRoundIsClosed": "Ky raund është mbyllur"
+    "thisRoundIsClosed": "Ky raund është mbyllur",
+    "onlyForGirlsAndWomen": "Vetëm për vajza dhe gra"
   },
   "price": {
     "nonEuFeeYoursMayBeLower": "tarifa jashtë BE-së; tarifa për BE-në nuk jepet dhe shpesh është më e ulët",
@@ -1233,10 +1234,18 @@
     "footer": "Shto një mundësi"
   },
   "closingSoon": {
-    "showAll": "Shfaqi të gjitha ({count})"
+    "showAll": "Shfaqi të gjitha ({count})",
+    "youCanStillApply": "Mbyllen brenda 7 ditësh dhe mund të aplikosh"
   },
   "notFound": {
     "title": "Kjo faqe nuk ekziston",
     "text": "Lidhja mund të jetë e vjetër, ose mundësia u hoq sepse u mbyll."
+  },
+  "firstThree": {
+    "title": "Fillo me këto tri",
+    "soon": "Mbyllet këtë javë",
+    "free": "Falas",
+    "big": "Mundësia e madhe",
+    "showAll": "Shfaqi të gjitha {count} ku mund të aplikosh"
   }
 }

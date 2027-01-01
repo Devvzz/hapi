@@ -37,7 +37,7 @@ const VERDICT_STYLE: Record<Match["verdict"], string> = {
 const VERDICT_TEXT: Record<Match["verdict"], string> = { get fits() { return tr("opportunitiesFeed.fitsYou"); }, get check() { return tr("common.check"); }, get "not-eligible"() { return tr("opportunitiesFeed.notEligible"); } };
 
 type Filters = { type: string; maxPrice: number | null; sortKey: SortKey; travelOnly: boolean; certOnly: boolean; onlineOnly: boolean; soonOnly: boolean; localOnly: boolean; showAll: boolean; query: string; limit: number };
-const START: Filters = { type: "all", maxPrice: null, sortKey: "match", travelOnly: false, certOnly: false, onlineOnly: false, soonOnly: false, localOnly: false, showAll: false, query: "", limit: 30 };
+const START: Filters = { type: "all", maxPrice: null, sortKey: "match", travelOnly: false, certOnly: false, onlineOnly: false, soonOnly: false, localOnly: false, showAll: false, query: "", limit: 10 };
 
 // The filters stay as they were when the student opens an item and comes back.
 let last: Filters = START;
@@ -257,7 +257,7 @@ export function OpportunitiesFeed() {
           const costAdded = plan.some((r) => r.id === `opp-${o.id}`);
           const left = daysLeftLabel(m);
           const s = stats.get(o.id);
-          const facts = [costLabel(o), travelLabel(o), o.certificateIncluded ? tr("opportunitiesFeed.certificate") : null, whereLabel(o, tr("opportunitiesFeed.formatTba"))].filter(Boolean);
+          const facts = [o.eligibility.women ? tr("match.onlyForGirlsAndWomen") : null, costLabel(o), travelLabel(o), o.certificateIncluded ? tr("opportunitiesFeed.certificate") : null, whereLabel(o, tr("opportunitiesFeed.formatTba"))].filter(Boolean);
           const dates = [
             o.applyOpens && `${tr("opportunitiesFeed.opens")} ${formatDate(o.applyOpens)}`,
             o.eventDates && `${tr("opportunitiesFeed.event")} ${formatEventDates(o.eventDates)}`,

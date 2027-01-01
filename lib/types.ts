@@ -32,6 +32,8 @@ export type Opportunity = {
     levels: ("school" | "bachelor" | "master" | "phd" | "graduate")[] | null;
     // Read from the official page: who may apply by nationality or residence.
     nationality?: NationalityRule;
+    // Only for girls and women. Hapi does not ask for gender, so it is written on the card instead of filtered.
+    women?: true;
   };
   applyOpens: string | null;
   deadline: string | null;

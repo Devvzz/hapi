@@ -2,30 +2,30 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { opportunities } from "@/lib/data";
-import { daysUntil, formatDay, parseDeadline } from "@/lib/dates";
+import { formatDay, parseDeadline } from "@/lib/dates";
 import { tr, typeLabel } from "@/lib/i18n";
-import { useNow } from "@/lib/storage";
+import { useMatches } from "@/lib/use-matches";
 
 const FIRST = 8;
 
-// The departures board: every deadline of the next 7 days, one line each, the nearest first.
+// The departures board: the deadlines of the next 7 days, one line each, the nearest first.
+// With a profile only those the student can apply to.
 export function ClosingSoon() {
-  const now = useNow();
+  const { known, list } = useMatches();
   const [all, setAll] = useState(false);
-  const rows = useMemo(() => {
-    if (!now) return [];
-    return opportunities
-      .map((o) => ({ o, date: parseDeadline(o.deadline) }))
-      .filter((x): x is { o: (typeof opportunities)[number]; date: Date } => x.date !== null && x.date >= now && daysUntil(x.date, now) <= 7)
-      .sort((a, b) => a.date.getTime() - b.date.getTime())
-      .map((x) => ({ ...x, days: daysUntil(x.date, now) }));
-  }, [now]);
+  const rows = useMemo(
+    () =>
+      list
+        .filter(({ m }) => m.daysLeft !== null && m.daysLeft <= 7)
+        .map(({ o, m }) => ({ o, date: parseDeadline(o.deadline)!, days: m.daysLeft! }))
+        .sort((a, b) => a.date.getTime() - b.date.getTime()),
+    [list],
+  );
 
   if (rows.length === 0) return null;
   return (
     <section>
-      <h2 className="mb-4 text-3xl font-extrabold">{tr("whatsChanged.closingInTheNext7Days")}</h2>
+      <h2 className="mb-4 text-3xl font-extrabold">{tr(known ? "closingSoon.youCanStillApply" : "whatsChanged.closingInTheNext7Days")}</h2>
       <ul className="border-t-2 border-slate-900">
         {(all ? rows : rows.slice(0, FIRST)).map(({ o, date, days }) => (
           <li key={o.id} className="border-b border-slate-200">

@@ -132,7 +132,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
     [tr("common.cost"), cost(o)],
     [tr("opportunityDetail.travel"), o.travelPaid === "full" ? tr("opportunityDetail.paidByOrganiser") : o.travelPaid === "partial" ? tr("opportunityDetail.partlyPaid") : o.travelPaid === "none" ? tr("opportunityDetail.notCovered") : tr("opportunityDetail.checkYourself")],
     [tr("opportunityDetail.format"), whereLabel(o, tr("common.tba"))],
-    [tr("opportunityDetail.whoCanApply"), o.eligibility.levels ? sentence(o.eligibility.levels.map((l) => GROUP_LABEL[l]).join(", ")) : tr("opportunityDetail.notLimitedByEducationLevel")],
+    [tr("opportunityDetail.whoCanApply"), o.eligibility.women ? tr("match.onlyForGirlsAndWomen") : o.eligibility.levels ? sentence(o.eligibility.levels.map((l) => GROUP_LABEL[l]).join(", ")) : tr("opportunityDetail.notLimitedByEducationLevel")],
   ];
 
   return (

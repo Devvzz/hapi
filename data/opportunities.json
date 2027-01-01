@@ -8265,7 +8265,7 @@
     "provider": "Technovation",
     "mode": "online",
     "location": "Online",
-    "costType": null,
+    "costType": "free",
     "price": null,
     "discountNote": null,
     "travelPaid": "n/a",
@@ -8290,8 +8290,8 @@
       "teams"
     ],
     "sourceUrl": "https://technovationchallenge.org/submission-guidelines/",
-    "lastChecked": "2026-11-16",
-    "note": "Global season where teams of young people aged 8 to 18 build an app or AI project for a real problem and make a pitch video. Teams are placed in a Girls or a Co-ed track based on who is on the team. Divisions: Beginner 8 to 12, Junior 13 to 15, Senior 16 to 18, using the oldest member's age on 1 August 2027. Register your team by 11 March 2027 at 23:59 UTC. Projects are due 5 May 2027 at 5pm PDT (6 May, 02:00 Albania time). Cost is not stated on the official pages."
+    "lastChecked": "2027-01-01",
+    "note": "Global season where teams of young people aged 8 to 18 build an app or AI project for a real problem and make a pitch video. Boys can join too: since this season there is a Girls track and a Mixed track for co-ed or boys teams. Divisions: Beginner 8 to 12, Junior 13 to 15, Senior 16 to 18, using the oldest member's age on 1 August 2027, so you must not turn 19 before then. Register your team by 11 March 2027 at 23:59 UTC. Projects are due 5 May 2027 at 5pm PDT (6 May, 02:00 Albania time). It is free."
   },
   {
     "id": "kmp-contest-2027",
@@ -8830,7 +8830,8 @@
       "students": null,
       "levels": [
         "school"
-      ]
+      ],
+      "women": true
     },
     "applyOpens": null,
     "deadline": null,
@@ -12697,7 +12698,8 @@
         "regions": [],
         "evidence": "Të jenë shtetase të Republikës së Kosovës",
         "checked": "2026-12-23"
-      }
+      },
+      "women": true
     },
     "applyOpens": null,
     "deadline": null,
@@ -15544,7 +15546,8 @@
         "regions": [],
         "evidence": "women between 20 and 27 years of age",
         "checked": "2026-12-23"
-      }
+      },
+      "women": true
     },
     "applyOpens": null,
     "deadline": null,
@@ -17140,7 +17143,8 @@
       "students": true,
       "levels": [
         "school"
-      ]
+      ],
+      "women": true
     },
     "applyOpens": null,
     "deadline": null,

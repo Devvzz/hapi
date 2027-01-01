@@ -1002,7 +1002,8 @@
     "costsAboutCostAboveYourLimit": "Costs about €{cost}, above your limit of €{limit}",
     "costUnknownCheckItFitsYour": "Cost unknown: check it fits your budget",
     "matchesYourInterestInValue": "Matches your interest in {value}",
-    "thisRoundIsClosed": "This round is closed"
+    "thisRoundIsClosed": "This round is closed",
+    "onlyForGirlsAndWomen": "Only for girls and women"
   },
   "price": {
     "nonEuFeeYoursMayBeLower": "non-EU fee; the EU fee is not listed and is often lower",
@@ -1233,10 +1234,18 @@
     "footer": "Add an opportunity"
   },
   "closingSoon": {
-    "showAll": "Show all {count}"
+    "showAll": "Show all {count}",
+    "youCanStillApply": "Closing in 7 days, and you can apply"
   },
   "notFound": {
     "title": "This page is not here",
     "text": "The link may be old, or the opportunity was taken out because it closed."
+  },
+  "firstThree": {
+    "title": "Start with these three",
+    "soon": "Closes this week",
+    "free": "Free",
+    "big": "The big one",
+    "showAll": "Show all {count} you can apply to"
   }
 }

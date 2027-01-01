@@ -4,10 +4,14 @@ import { tr } from "@/lib/i18n";
 import { typeLabel } from "@/lib/i18n";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { opportunities, programs } from "@/lib/data";
+import { programs } from "@/lib/data";
 import { formatDate, parseDeadline } from "@/lib/dates";
 import { isoDay } from "@/lib/calendar";
+import { checkProgram } from "@/lib/eligibility";
 import { useNow } from "@/lib/storage";
+import type { Opportunity, Profile } from "@/lib/types";
+import { useMatches } from "@/lib/use-matches";
+import { useProfile } from "@/lib/use-profile";
 
 type Pass = { id: string; href: string; code: string; place: string; title: string; sub: string; date: string; label: string; extra: string; tone: string };
 
@@ -29,10 +33,11 @@ function bars(id: string): number[] {
   });
 }
 
-function pick(now: Date): Pass[] {
+// With a profile only programmes and opportunities the student can apply to.
+function pick(now: Date, open: Opportunity[], profile: Profile | null): Pass[] {
   const today = isoDay(now);
   const progs = programs
-    .filter((p) => p.applyBy && p.applyBy >= today && p.program)
+    .filter((p) => p.applyBy && p.applyBy >= today && p.program && (!profile || checkProgram(p, profile, today).status !== "no"))
     .sort((a, b) => a.applyBy!.localeCompare(b.applyBy!));
   const seen = new Set<string>();
   const out: Pass[] = [];
@@ -52,8 +57,8 @@ function pick(now: Date): Pass[] {
       tone: "",
     });
   }
-  const opp = opportunities
-    .filter((o) => (parseDeadline(o.deadline) ?? 0) >= now)
+  const opp = open
+    .filter((o) => !o.eligibility.women && (parseDeadline(o.deadline) ?? 0) >= now)
     .sort((a, b) => a.deadline!.localeCompare(b.deadline!))[0];
   if (opp) {
     const place = opp.location?.split(",")[0] || (opp.mode === "online" ? tr("common.online") : opp.provider);
@@ -122,7 +127,9 @@ function Ticket({ p }: { p: Pass }) {
 // Three boarding passes for the next real deadlines. They shuffle on their own, fan out on hover and move on with a click.
 export function BoardingPasses() {
   const now = useNow();
-  const passes = useMemo(() => (now ? pick(now) : []), [now]);
+  const [profile] = useProfile();
+  const { known, list } = useMatches();
+  const passes = useMemo(() => (now ? pick(now, list.map(({ o }) => o), known ? profile : null) : []), [now, list, known, profile]);
   const [front, setFront] = useState(0);
   const [paused, setPaused] = useState(false);
 
