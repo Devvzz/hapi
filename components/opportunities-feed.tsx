@@ -1,7 +1,7 @@
 "use client";
 
 import { aiAllowed } from "@/lib/ai-consent";
-import { getLang, tr } from "@/lib/i18n";
+import { getLang, tr, titleLabel } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import { interestLabel, typeLabel } from "@/lib/i18n";
 import { deadlineLabel, whereLabel } from "@/lib/labels";
@@ -109,7 +109,7 @@ export function OpportunitiesFeed() {
         if (onlineOnly && o.mode !== "online") return false;
         if (soonOnly && (m.daysLeft === null || m.closed || m.daysLeft > 30)) return false;
         if (words.length === 0) return true;
-        const text = plain(`${o.title} ${o.provider} ${o.tags.join(" ")} ${getLang() === "en" ? "" : topicsOf(o.tags).map(interestLabel).join(" ")} ${o.location ?? ""} ${o.type} ${typeLabel(o.type)}`);
+        const text = plain(`${o.title} ${titleLabel(o.title)} ${o.provider} ${o.tags.join(" ")} ${getLang() === "en" ? "" : topicsOf(o.tags).map(interestLabel).join(" ")} ${o.location ?? ""} ${o.type} ${typeLabel(o.type)}`);
         return words.every((w) => text.includes(w));
       })
       .sort((a, b) => compareMatches(a, b, sortKey));
@@ -148,7 +148,7 @@ export function OpportunitiesFeed() {
       ...plan,
       {
         id: `opp-${o.id}`,
-        item: o.title,
+        item: titleLabel(o.title),
         amount: o.price.amount,
         currency: o.price.currency,
         dueDate: o.deadline?.slice(0, 10) ?? null,
@@ -274,7 +274,7 @@ export function OpportunitiesFeed() {
                 <p className="text-sm text-slate-600 first-letter:uppercase">{typeLabel(o.type)} · {o.provider}</p>
                 <h2 className="mt-0.5 text-2xl font-bold leading-tight">
                   <Link href={`/opportunities/${o.id}`} className="hover:text-teal-700 hover:underline">
-                    {o.title}
+                    {titleLabel(o.title)}
                   </Link>
                 </h2>
                 <p className="mt-1.5 font-medium text-slate-900">{facts.join(" · ")}</p>

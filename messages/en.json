@@ -257,7 +257,8 @@
     "useThis": "Use this",
     "keepMine": "Keep mine",
     "clearTheWholeCvThisCannot": "Clear the whole CV? This cannot be undone.",
-    "eG112026": "e.g. 11/2026"
+    "eG112026": "e.g. 11/2026",
+    "yourName": "Your name"
   },
   "demoBanner": {
     "demoMode": "Demo mode",
@@ -1262,5 +1263,48 @@
     "staysFree": "What stays free",
     "staysFreeText": "Opportunities, your matches, universities and fees, the cost plan, the calendar and reminders.",
     "note": "Part of <link>Hapi Premium</link>. Free while Hapi is being tested."
+  },
+  "uniTypes": {
+    "public": "Public uni",
+    "private": "Private uni"
+  },
+  "topics": {
+    "albania-kosovo": "Opportunities for students in Albania and Kosovo",
+    "scholarships": "Scholarships for students",
+    "travel-paid": "Student opportunities with travel paid",
+    "hackathons": "Hackathons for students",
+    "competitions": "Competitions for students",
+    "internships": "Internships for students",
+    "exchanges": "Exchanges for students and young people",
+    "summer-schools": "Summer schools for students",
+    "conferences": "Conferences for students",
+    "certificates": "Certificates and exams for students",
+    "courses": "Courses for students",
+    "grants": "Grants for students and young people",
+    "albania-kosovo-text": "Events, competitions, internships, courses and communities that happen in Albania or Kosovo.",
+    "scholarships-text": "Scholarships for school pupils, bachelor and master students, with the deadline and what they cover.",
+    "travel-paid-text": "Programmes and events where the organiser pays the travel, fully or in part.",
+    "hackathons-text": "Online and on-site hackathons with their dates and entry cost.",
+    "competitions-text": "Science, business, writing and technology competitions with their deadlines.",
+    "internships-text": "Internships with their deadline, place and who can apply.",
+    "exchanges-text": "Youth exchanges and study semesters in another country.",
+    "summer-schools-text": "Summer schools with their dates and cost.",
+    "conferences-text": "Conferences and youth forums that students can join.",
+    "certificates-text": "Free, discounted and paid certificates, with the price.",
+    "courses-text": "Online and on-site courses, with their cost.",
+    "grants-text": "Grants for projects, research and studies, with their deadlines."
+  },
+  "browse": {
+    "title": "All opportunities by topic",
+    "all": "All topics",
+    "openNow": "{count} open now.",
+    "byCountry": "Universities by country",
+    "feesLine": "Fees, entry tests and dates for each are on the <link>universities page</link>.",
+    "nearest": "The nearest deadline comes first.",
+    "onlyMine": "Want only what you can apply to? <link>Fill in your profile</link>, no account needed.",
+    "source": "<link>Source</link>, checked {date}"
+  },
+  "tabs": {
+    "home": "Hapi – scholarships, hackathons and universities for students"
   }
 }

@@ -3,7 +3,7 @@
 import { aiAllowed } from "@/lib/ai-consent";
 import { countryName } from "@/lib/countries";
 import { plain } from "@/lib/clean-text";
-import { countryLabel, getLang, tr } from "@/lib/i18n";
+import { countryLabel, getLang, tr, uniTypeLabel } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -304,7 +304,7 @@ function Universities({ countries, fields, wish, degree }: { countries: string[]
                     {known && <StatusPill status={u.best} />}
                   </div>
                   <p className="text-sm text-slate-600">
-                    {[u.city, countryLabel(u.country), u.type].filter(Boolean).join(" · ")} · {known ? tr("universitiesList.okcountOfCountProgrammesOpenTo", { okCount, count: u.rows.length }) : `${u.rows.length} ${u.rows.length === 1 ? tr("universitiesList.programme") : tr("universitiesList.programmes")}`}
+                    {[u.city, countryLabel(u.country), u.type && uniTypeLabel(u.type)].filter(Boolean).join(" · ")} · {known ? tr("universitiesList.okcountOfCountProgrammesOpenTo", { okCount, count: u.rows.length }) : `${u.rows.length} ${u.rows.length === 1 ? tr("universitiesList.programme") : tr("universitiesList.programmes")}`}
                     {u.rows.some((r) => marks[r.p.id] === "apply") ? tr("universitiesList.countOnYourList", { count: u.rows.filter((r) => marks[r.p.id] === "apply").length }) : ""}
                   </p>
                 </div>

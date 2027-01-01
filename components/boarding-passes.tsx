@@ -1,6 +1,6 @@
 "use client";
 
-import { tr } from "@/lib/i18n";
+import { tr, titleLabel } from "@/lib/i18n";
 import { typeLabel } from "@/lib/i18n";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -67,7 +67,7 @@ function pick(now: Date, open: Opportunity[], profile: Profile | null): Pass[] {
       href: `/opportunities/${opp.id}`,
       code: place === "Online" ? "WEB" : code(place),
       place,
-      title: opp.title,
+      title: titleLabel(opp.title),
       sub: opp.provider,
       date: opp.deadline!.slice(0, 10),
       label: tr("common.deadline"),

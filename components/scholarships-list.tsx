@@ -1,7 +1,7 @@
 "use client";
 
 import { countryName, isCountry } from "@/lib/countries";
-import { countryLabel, tr } from "@/lib/i18n";
+import { countryLabel, tr, titleLabel } from "@/lib/i18n";
 import { useMemo, useState } from "react";
 import { opportunities, programs } from "@/lib/data";
 import { formatDate } from "@/lib/dates";
@@ -69,7 +69,7 @@ export function ScholarshipsList({ countries }: { countries: string[] }) {
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="text-sm text-slate-600">{o.provider}</p>
-                  <h3 className="font-semibold">{o.title}</h3>
+                  <h3 className="font-semibold">{titleLabel(o.title)}</h3>
                 </div>
                 <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs ${VERDICT[m.verdict]}`}>{VERDICT_TEXT[m.verdict]}</span>
               </div>

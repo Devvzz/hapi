@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { formatDay, parseDeadline } from "@/lib/dates";
-import { tr, typeLabel } from "@/lib/i18n";
+import { tr, typeLabel, titleLabel } from "@/lib/i18n";
 import { useMatches } from "@/lib/use-matches";
 
 const FIRST = 8;
@@ -31,7 +31,7 @@ export function ClosingSoon() {
           <li key={o.id} className="border-b border-slate-200">
             <Link href={`/opportunities/${o.id}`} className="grid grid-cols-[4.25rem_minmax(0,1fr)] items-baseline gap-x-4 py-3 hover:bg-slate-100 sm:grid-cols-[5rem_minmax(0,1fr)_9rem_7rem] sm:px-2">
               <span className="text-lg font-bold tabular-nums">{formatDay(date, { day: "numeric", month: "short" })}</span>
-              <span className="text-lg leading-snug">{o.title}</span>
+              <span className="text-lg leading-snug">{titleLabel(o.title)}</span>
               <span className="hidden text-slate-600 first-letter:uppercase sm:block">{typeLabel(o.type)}</span>
               <span className={`col-start-2 text-sm sm:col-start-auto sm:text-right sm:text-base ${days <= 2 ? "font-bold text-[#b93a0e]" : "text-slate-600"}`}>
                 {days === 0 ? tr("match.today") : days === 1 ? tr("match.tomorrow") : tr("match.inDays", { days })}

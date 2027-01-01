@@ -1,4 +1,5 @@
 import en from "@/messages/en.json";
+import titles from "@/data/titles.sq.json";
 import sq from "@/messages/sq.json";
 import { countryName } from "./countries";
 import { loadApp } from "./in-app";
@@ -84,6 +85,17 @@ export function countryLabel(name: string): string {
 // Interests are saved in the profile under their English name, so only the shown name is translated.
 export function interestLabel(name: string): string {
   return name in en.interests ? tr(`interests.${name as keyof typeof en.interests}`) : name;
+}
+
+// The Albanian title of an opportunity, by its English title: a changed title falls back to English.
+// Names of programmes and contests stay as they are, because students need them to find the official page.
+export function titleLabel(title: string): string {
+  return current === "sq" ? ((titles as Record<string, string>)[title] ?? title) : title;
+}
+
+const UNI_TYPES: Record<string, Key> = { "Public uni": "uniTypes.public", "Private uni": "uniTypes.private", Private: "uniTypes.private", "Public (grande école)": "uniTypes.public" };
+export function uniTypeLabel(type: string): string {
+  return type in UNI_TYPES ? tr(UNI_TYPES[type]) : type;
 }
 
 // "Tirana, Albania" or "Albania and Kosovo" with the countries in the chosen language.

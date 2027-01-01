@@ -1,7 +1,7 @@
 "use client";
 
 import { aiAllowed } from "@/lib/ai-consent";
-import { getLang, tr } from "@/lib/i18n";
+import { getLang, titleLabel, tr } from "@/lib/i18n";
 import { useState } from "react";
 import type { CoachStep } from "@/app/api/coach/route";
 import { formatDate } from "@/lib/dates";
@@ -69,7 +69,7 @@ export function Coach() {
                 <p className="text-slate-600">{s.why}</p>
                 {s.title && (
                   <p className="mt-1 text-xs text-slate-500">
-                    {tr("coach.titleDeadlineDate", { title: s.title, date: formatDate(s.deadline) })}{" "}
+                    {tr("coach.titleDeadlineDate", { title: titleLabel(s.title), date: formatDate(s.deadline) })}{" "}
                     {s.sourceUrl && (
                       <a href={s.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-teal-700 underline">
                         {tr("common.officialPage")}

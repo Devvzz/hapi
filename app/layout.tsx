@@ -4,6 +4,7 @@ import { Overpass, Overpass_Mono } from "next/font/google";
 import { Suspense } from "react";
 import { AccountProvider } from "@/components/account-provider";
 import { ChatWidget } from "@/components/chat-widget";
+import { TabTitle } from "@/components/tab-title";
 import { UsageCounter } from "@/components/usage-counter";
 import { DemoBanner } from "@/components/demo-banner";
 import { FeedbackButton } from "@/components/feedback-button";
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <FeedbackButton />
         <ChatWidget />
         <UsageCounter />
+        <TabTitle />
         <PhoneBridge />
         <AskDialog />
         </LangRoot>

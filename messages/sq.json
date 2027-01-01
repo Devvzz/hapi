@@ -257,7 +257,8 @@
     "useThis": "Përdor këtë",
     "keepMine": "Mbaj timen",
     "clearTheWholeCvThisCannot": "Ta pastroj të gjithë CV-në? Ky veprim nuk mund të kthehet.",
-    "eG112026": "p.sh. 11/2026"
+    "eG112026": "p.sh. 11/2026",
+    "yourName": "Emri yt"
   },
   "demoBanner": {
     "demoMode": "Modaliteti demo",
@@ -1262,5 +1263,48 @@
     "staysFree": "Çfarë mbetet falas",
     "staysFreeText": "Mundësitë, ato që të përshtaten, universitetet dhe tarifat, plani i kostove, kalendari dhe kujtesat.",
     "note": "Pjesë e <link>Hapi Premium</link>. Falas sa kohë që Hapi është në provë."
+  },
+  "uniTypes": {
+    "public": "universitet publik",
+    "private": "universitet privat"
+  },
+  "topics": {
+    "albania-kosovo": "Mundësi për studentë në Shqipëri dhe Kosovë",
+    "scholarships": "Bursa për studentë",
+    "travel-paid": "Mundësi me udhëtim të paguar",
+    "hackathons": "Hackathone për studentë",
+    "competitions": "Gara për studentë",
+    "internships": "Praktika për studentë",
+    "exchanges": "Shkëmbime për studentë dhe të rinj",
+    "summer-schools": "Shkolla verore për studentë",
+    "conferences": "Konferenca për studentë",
+    "certificates": "Certifikata dhe provime për studentë",
+    "courses": "Kurse për studentë",
+    "grants": "Grante për studentë dhe të rinj",
+    "albania-kosovo-text": "Aktivitete, gara, praktika, kurse dhe komunitete në Shqipëri ose Kosovë.",
+    "scholarships-text": "Bursa për nxënës, studentë bachelor dhe master, me afatin dhe çfarë mbulojnë.",
+    "travel-paid-text": "Programe dhe aktivitete ku organizatori e paguan udhëtimin, plotësisht ose pjesërisht.",
+    "hackathons-text": "Hackathone online dhe me praninë tënde, me datat dhe koston e hyrjes.",
+    "competitions-text": "Gara shkencore, biznesi, shkrimi dhe teknologjie me afatet e tyre.",
+    "internships-text": "Praktika me afatin, vendin dhe kush mund të aplikojë.",
+    "exchanges-text": "Shkëmbime rinore dhe semestra studimi në një shtet tjetër.",
+    "summer-schools-text": "Shkolla verore me datat dhe koston.",
+    "conferences-text": "Konferenca dhe forume rinore ku mund të marrin pjesë studentët.",
+    "certificates-text": "Certifikata falas, me zbritje dhe me pagesë, me çmimin.",
+    "courses-text": "Kurse online dhe me praninë tënde, me koston.",
+    "grants-text": "Grante për projekte, kërkime dhe studime, me afatet e tyre."
+  },
+  "browse": {
+    "title": "Të gjitha mundësitë sipas temës",
+    "all": "Të gjitha temat",
+    "openNow": "{count} të hapura tani.",
+    "byCountry": "Universitetet sipas shtetit",
+    "feesLine": "Tarifat, provimet e pranimit dhe datat i gjen te <link>faqja e universiteteve</link>.",
+    "nearest": "Afati më i afërt vjen i pari.",
+    "onlyMine": "Do vetëm ato ku mund të aplikosh? <link>Plotëso profilin</link>, pa llogari.",
+    "source": "<link>Burimi</link>, kontrolluar më {date}"
+  },
+  "tabs": {
+    "home": "Hapi: bursa, hackathone dhe universitete për studentë"
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { tr } from "@/lib/i18n";
+import { tr, titleLabel } from "@/lib/i18n";
 import { typeLabel } from "@/lib/i18n";
 import { capitalizeName } from "@/lib/user";
 import { useEffect, useState } from "react";
@@ -73,7 +73,7 @@ export function PeopleView({ id }: { id: string }) {
               <li key={o.id} className="welcome-in">
                 <Link href={`/opportunities/${o.id}`} className="glow-card block rounded-2xl border border-slate-200 bg-panel p-4">
                   <p className="text-sm text-slate-600">{typeLabel(o.type)}</p>
-                  <p className="font-medium text-slate-900">{o.title}</p>
+                  <p className="font-medium text-slate-900">{titleLabel(o.title)}</p>
                 </Link>
               </li>
             ))}
@@ -93,7 +93,7 @@ export function PeopleView({ id }: { id: string }) {
                 <li key={r.id} className="glow-card space-y-2 rounded-2xl border border-slate-200 bg-panel p-4">
                   <div className="flex items-center justify-between gap-2">
                     <Link href={`/opportunities/${r.opportunity_id}`} className="font-medium text-slate-900 hover:text-teal-800">
-                      {o?.title ?? r.opportunity_id}
+                      {o ? titleLabel(o.title) : r.opportunity_id}
                     </Link>
                     <Stars value={r.rating} />
                   </div>

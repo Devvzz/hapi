@@ -297,7 +297,7 @@ function CvPreview({ cv }: { cv: Cv }) {
     <article className="cv-print paper rounded-xl border border-slate-200 bg-white p-6 text-[13px] leading-snug text-slate-900 shadow-sm print:rounded-none print:border-0 print:p-0 print:shadow-none">
       <header className="border-b border-slate-200 pb-3">
         <p className="text-[10px] font-semibold uppercase tracking-widest text-[#0e47cb]">Curriculum vitae · Europass structure</p>
-        <h2 className="text-2xl font-bold">{name || "Your name"}</h2>
+        <h2 className="text-2xl font-bold">{name || tr("cvBuilder.yourName")}</h2>
         {contact.length > 0 && <p className="mt-1 text-xs text-slate-600">{contact.join("  ·  ")}</p>}
       </header>
 

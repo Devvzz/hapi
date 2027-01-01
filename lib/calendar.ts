@@ -1,4 +1,4 @@
-import { tr } from "./i18n";
+import { tr, titleLabel } from "./i18n";
 import { opportunities, programs } from "./data";
 import { parseDeadline } from "./dates";
 import { isAlwaysOpen } from "./labels";
@@ -64,7 +64,7 @@ export function buildEvents(saved: string[], marks: Record<string, UniMark>, pla
     const o = opportunities.find((x) => x.id === id);
     const at = status[id] ?? "todo";
     if (!o || at === "no") continue;
-    const add = (kind: EventKind, date: string | null) => date && events.push({ id: `${o.id}-${kind}`, date, title: o.title, kind, link: o.sourceUrl, source: "opportunity", refId: o.id });
+    const add = (kind: EventKind, date: string | null) => date && events.push({ id: `${o.id}-${kind}`, date, title: titleLabel(o.title), kind, link: o.sourceUrl, source: "opportunity", refId: o.id });
     // Once the application is sent, only what comes after it matters.
     if (at === "todo") {
       add("opens", day(o.applyOpens));
@@ -72,7 +72,7 @@ export function buildEvents(saved: string[], marks: Record<string, UniMark>, pla
     }
     add("event", firstDay(o.eventDates, isoDay(new Date())));
     add("results", day(o.resultsDate));
-    if (at === "todo" && !day(o.deadline)) undated.push({ id: o.id, title: o.title, why: isAlwaysOpen(o) ? tr("common.joinAnyTime") : o.deadline ? tr("calendar.deadlineDeadline", { deadline: o.deadline }) : tr("calendar.deadlineNotPublishedYet"), link: o.sourceUrl });
+    if (at === "todo" && !day(o.deadline)) undated.push({ id: o.id, title: titleLabel(o.title), why: isAlwaysOpen(o) ? tr("common.joinAnyTime") : o.deadline ? tr("calendar.deadlineDeadline", { deadline: o.deadline }) : tr("calendar.deadlineNotPublishedYet"), link: o.sourceUrl });
   }
 
   for (const [id, mark] of Object.entries(marks)) {

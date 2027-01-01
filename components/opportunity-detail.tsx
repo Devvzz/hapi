@@ -1,6 +1,6 @@
 "use client";
 
-import { getLang, tr } from "@/lib/i18n";
+import { getLang, tr, titleLabel } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import { typeLabel } from "@/lib/i18n";
 import { deadlineLabel, isAlwaysOpen, whereLabel } from "@/lib/labels";
@@ -108,7 +108,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
   }, [o, now, profile]);
 
   async function share() {
-    setCopied(await shareLink(`/opportunities/${o.id}`, o.title, getLang()));
+    setCopied(await shareLink(`/opportunities/${o.id}`, titleLabel(o.title), getLang()));
   }
 
   async function toggleLike() {
@@ -137,7 +137,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
 
   return (
     <div className="space-y-10">
-      <PageHero above={`${typeLabel(o.type)} · ${o.provider}`} title={o.title} subtitle={textsOf(o).note}>
+      <PageHero above={`${typeLabel(o.type)} · ${o.provider}`} title={titleLabel(o.title)} subtitle={textsOf(o).note}>
         <div className="flex flex-col items-end gap-2">
           {m && <span className={`rounded-full border px-3 py-1 text-sm ${VERDICT()[m.verdict][1]}`}>{VERDICT()[m.verdict][0]}</span>}
           {stats && stats.reviews > 0 && (
@@ -206,7 +206,7 @@ export function OpportunityDetail({ o }: { o: Opportunity }) {
               <li key={x.id}>
                 <Link href={`/opportunities/${x.id}`} className="glow-card block h-full space-y-1 rounded-2xl border border-slate-200 bg-panel p-4">
                   <span className="block text-sm text-slate-600 first-letter:uppercase">{typeLabel(x.type)} · {x.provider}</span>
-                  <span className="block font-semibold text-slate-900">{x.title}</span>
+                  <span className="block font-semibold text-slate-900">{titleLabel(x.title)}</span>
                   <span className="block text-xs text-slate-600">{isAlwaysOpen(x) ? tr("common.joinAnyTime") : tr("common.deadlineDate", { date: formatDate(x.deadline) })}</span>
                 </Link>
               </li>

@@ -1,6 +1,6 @@
 "use client";
 
-import { countryLabel, tr, typeLabel } from "@/lib/i18n";
+import { countryLabel, tr, typeLabel, titleLabel } from "@/lib/i18n";
 import { trx } from "./rich-text";
 import Link from "next/link";
 import { useMemo, useState, type ReactNode } from "react";
@@ -36,7 +36,7 @@ export function MyList() {
   const mine = useMemo(() => programs.filter((p) => marks[p.id] === "apply"), [marks]);
   const items = useMemo(() => {
     const list: Item[] = [
-      ...opportunities.filter((o) => saved.includes(o.id)).map((o) => ({ id: o.id, kind: `${typeLabel(o.type)} · ${o.provider}`, title: o.title, href: `/opportunities/${o.id}`, deadline: o.deadline, anyTime: isAlwaysOpen(o), program: false })),
+      ...opportunities.filter((o) => saved.includes(o.id)).map((o) => ({ id: o.id, kind: `${typeLabel(o.type)} · ${o.provider}`, title: titleLabel(o.title), href: `/opportunities/${o.id}`, deadline: o.deadline, anyTime: isAlwaysOpen(o), program: false })),
       ...mine.map((p) => ({ id: p.id, kind: `${p.university} · ${p.city ?? countryLabel(p.country)}`, title: p.program ?? p.university, href: p.sources[0] ?? "/universities", deadline: p.applyBy ?? null, program: true })),
     ];
     const step = (i: Item) => STEPS.findIndex((s) => s.value === (status[i.id] ?? "todo"));

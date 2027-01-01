@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { isoDay } from "@/lib/calendar";
-import { tr, typeLabel } from "@/lib/i18n";
+import { tr, typeLabel, titleLabel } from "@/lib/i18n";
 import { deadlineLabel } from "@/lib/labels";
 import { daysLeftLabel } from "@/lib/match";
 import { useNow } from "@/lib/storage";
@@ -31,7 +31,7 @@ export function FirstThree() {
             <li key={o.id} className="border-t-2 border-slate-900 py-5">
               <p className="font-bold text-teal-700">{KIND[kind]}</p>
               <h3 className="mt-1 text-2xl font-bold leading-tight">
-                <Link href={`/opportunities/${o.id}`} className="hover:text-teal-700 hover:underline">{o.title}</Link>
+                <Link href={`/opportunities/${o.id}`} className="hover:text-teal-700 hover:underline">{titleLabel(o.title)}</Link>
               </h3>
               <p className="mt-2 text-slate-600 first-letter:uppercase">{typeLabel(o.type)} · {o.provider}</p>
               <p className="mt-1">
